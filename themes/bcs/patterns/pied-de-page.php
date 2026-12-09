@@ -62,10 +62,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:heading {"className":"bcs-pied-titre"} -->
 <h2 class="wp-block-heading bcs-pied-titre"><?php esc_html_e( 'Suivre le club', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
-<!-- wp:social-links {"size":"has-large-icon-size","className":"bcs-reseaux","style":{"spacing":{"blockGap":{"left":"14px"}}}} -->
-<ul class="wp-block-social-links has-large-icon-size bcs-reseaux"><!-- wp:social-link {"url":"<?php echo esc_url( bcs_facebook_url() ); ?>","service":"facebook","label":"<?php echo esc_attr__( 'Le club sur Facebook', 'bcs' ); ?>"} /-->
-<!-- wp:social-link {"url":"<?php echo esc_url( bcs_instagram_url() ); ?>","service":"instagram","label":"<?php echo esc_attr__( 'Le club sur Instagram', 'bcs' ); ?>"} /--></ul>
-<!-- /wp:social-links -->
+<!-- wp:html -->
+<?php echo bcs_reseaux(); // phpcs:ignore WordPress.Security.EscapeOutput -- parties échappées dans bcs_reseaux(). ?>
+<!-- /wp:html -->
 </div>
 <!-- /wp:column -->
 </div>

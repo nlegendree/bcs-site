@@ -838,27 +838,57 @@ mark.has-jaune-background-color {
 	max-width: 34ch;
 }
 
-/* Réseaux du club (bloc Icônes de réseaux sociaux) : logos ronds aux couleurs des marques, 54 px. */
-.bcs-pied .bcs-reseaux {
-	margin: 4px 0 10px;
-}
-
-.bcs-pied .bcs-reseaux .wp-social-link a {
+/* Réseaux du club (bcs_reseaux()) : logos ronds de 54 px aux couleurs des marques, Facebook d'abord.
+   Tailles fixées en pixels (et sur le SVG lui-même) pour un rendu identique dans tous les navigateurs. */
+.bcs-reseaux {
 	display: flex;
-	min-height: 0;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin: 4px 0 10px;
+	padding: 0;
+	list-style: none;
 }
 
-.bcs-pied .bcs-reseaux .wp-social-link {
+.bcs-reseaux li {
+	margin: 0;
+}
+
+.bcs-pied .bcs-reseau,
+.bcs-reseau {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 54px;
+	height: 54px;
+	min-height: 0;
+	border-radius: 50%;
+	color: #FFFFFF;
+	text-decoration: none;
 	transition: transform var(--wp--custom--duree);
 }
 
-.bcs-pied .bcs-reseaux .wp-social-link:hover {
+.bcs-reseau svg {
+	flex: 0 0 auto;
+	width: 30px;
+	height: 30px;
+}
+
+.bcs-reseau--facebook {
+	background-color: #0866FF;
+}
+
+.bcs-reseau--instagram {
+	background-color: #F00075;
+}
+
+.bcs-reseau:hover {
+	color: #FFFFFF;
 	transform: translateY(-2px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.bcs-pied .bcs-reseaux .wp-social-link,
-	.bcs-pied .bcs-reseaux .wp-social-link:hover {
+	.bcs-reseau,
+	.bcs-reseau:hover {
 		transition: none;
 		transform: none;
 	}

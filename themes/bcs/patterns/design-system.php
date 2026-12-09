@@ -413,12 +413,11 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Sur fond sombre ou sur photo. Au survol, le bouton se soulève de 2 px. Au clavier, un anneau jaune de 3 px montre où l\'on est : essayez la touche Tab.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:social-links {"size":"has-large-icon-size","className":"bcs-reseaux","style":{"spacing":{"blockGap":{"left":"14px"}}}} -->
-<ul class="wp-block-social-links has-large-icon-size bcs-reseaux"><!-- wp:social-link {"url":"<?php echo esc_url( bcs_facebook_url() ); ?>","service":"facebook","label":"<?php echo esc_attr__( 'Le club sur Facebook', 'bcs' ); ?>"} /-->
-<!-- wp:social-link {"url":"<?php echo esc_url( bcs_instagram_url() ); ?>","service":"instagram","label":"<?php echo esc_attr__( 'Le club sur Instagram', 'bcs' ); ?>"} /--></ul>
-<!-- /wp:social-links -->
+<!-- wp:html -->
+<?php echo bcs_reseaux(); // phpcs:ignore WordPress.Security.EscapeOutput -- parties échappées dans bcs_reseaux(). ?>
+<!-- /wp:html -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Réseaux du club (pied de page) : bloc Icônes de réseaux sociaux, logos aux couleurs des marques, Facebook d\'abord. Adresses : filtres bcs_facebook_url et bcs_instagram_url.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Réseaux du club (pied de page) : logos ronds de 54 px aux couleurs des marques, Facebook d\'abord (fonction bcs_reseaux()). Adresses : filtres bcs_facebook_url et bcs_instagram_url.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
