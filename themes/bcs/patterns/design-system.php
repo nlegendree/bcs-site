@@ -372,7 +372,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/#formulaire' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/jouer-au-bcs/#tarifs' ) ); ?>"><?php esc_html_e( 'Voir les tarifs', 'bcs' ); ?></a></div>
@@ -400,7 +400,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/#formulaire' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/jouer-au-bcs/#tarifs' ) ); ?>"><?php esc_html_e( 'Voir les tarifs', 'bcs' ); ?></a></div>
@@ -946,9 +946,33 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:column -->
 </div>
 <!-- /wp:columns -->
-<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Formulaire de contact : celui de l\'extension Contact Form 7, mis aux couleurs du thème (champs de 54 px, libellés au-dessus, bouton bleu). Si l\'extension manque, un message invite à appeler le club.', 'bcs' ); ?></p>
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"40px"}}}} -->
+<div class="wp-block-columns">
+<!-- wp:column {"width":"60%"} -->
+<div class="wp-block-column" style="flex-basis:60%">
+<!-- wp:shortcode -->
+[contact-form-7 id="12353" title="Formulaire de contact"]
+<!-- /wp:shortcode -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Formulaire de contact', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Celui de l\'extension Contact Form 7, mis aux couleurs du thème : champs de 54 px, libellés au-dessus, liste déroulante avec un chevron dessiné, bouton bleu.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Un astérisque rouge marque les champs obligatoires, rappelé par « * obligatoire » en bas du formulaire. Envoyez-le vide pour voir les messages d\'erreur : en français, sous chaque champ, avec un pictogramme, puis un message général en rouge (en vert une fois le message parti).', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Si l\'extension manque, un message invite à appeler le club.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
 </div>
 <!-- /wp:group -->
 </section>
@@ -1030,13 +1054,14 @@ defined( 'ABSPATH' ) || exit;
 <div class="bcs-404-billard" aria-hidden="true"><svg viewBox="0 0 480 340" focusable="false" xmlns="http://www.w3.org/2000/svg">
 <rect class="bcs-404-cadre" x="0" y="0" width="480" height="290" rx="26"/>
 <rect class="bcs-404-tapis" x="24" y="24" width="432" height="242" rx="6"/>
-<g class="bcs-404-mouches"><circle cx="78" cy="12" r="2.5"/><circle cx="78" cy="278" r="2.5"/><circle cx="132" cy="12" r="2.5"/><circle cx="132" cy="278" r="2.5"/><circle cx="186" cy="12" r="2.5"/><circle cx="186" cy="278" r="2.5"/><circle cx="294" cy="12" r="2.5"/><circle cx="294" cy="278" r="2.5"/><circle cx="348" cy="12" r="2.5"/><circle cx="348" cy="278" r="2.5"/><circle cx="402" cy="12" r="2.5"/><circle cx="402" cy="278" r="2.5"/><circle cx="12" cy="84" r="2.5"/><circle cx="468" cy="84" r="2.5"/><circle cx="12" cy="145" r="2.5"/><circle cx="468" cy="145" r="2.5"/><circle cx="12" cy="206" r="2.5"/><circle cx="468" cy="206" r="2.5"/></g>
-<path class="bcs-404-trajet" pathLength="1" d="M110 200 L205 46 L434 140 L345 244 L264 171"/>
-<circle class="bcs-404-fantome" cx="264" cy="171" r="16"/>
-<line class="bcs-404-queue" x1="97" y1="220" x2="26" y2="335"/>
-<g class="bcs-404-bille bcs-404-bille-blanche"><circle cx="110" cy="200" r="16"/><text x="110" y="205.5">4</text></g>
-<g class="bcs-404-bille bcs-404-bille-rouge"><circle cx="240" cy="150" r="16"/><text x="240" y="155.5">0</text></g>
-<g class="bcs-404-bille bcs-404-bille-jaune"><circle cx="395" cy="70" r="16"/><text x="395" y="75.5">4</text></g>
+<g class="bcs-404-mouches"><circle cx="78" cy="12" r="2.5"/><circle cx="78" cy="278" r="2.5"/><circle cx="132" cy="12" r="2.5"/><circle cx="132" cy="278" r="2.5"/><circle cx="186" cy="12" r="2.5"/><circle cx="186" cy="278" r="2.5"/><circle cx="240" cy="12" r="2.5"/><circle cx="240" cy="278" r="2.5"/><circle cx="294" cy="12" r="2.5"/><circle cx="294" cy="278" r="2.5"/><circle cx="348" cy="12" r="2.5"/><circle cx="348" cy="278" r="2.5"/><circle cx="402" cy="12" r="2.5"/><circle cx="402" cy="278" r="2.5"/><circle cx="12" cy="84.5" r="2.5"/><circle cx="468" cy="84.5" r="2.5"/><circle cx="12" cy="145" r="2.5"/><circle cx="468" cy="145" r="2.5"/><circle cx="12" cy="205.5" r="2.5"/><circle cx="468" cy="205.5" r="2.5"/></g>
+<circle class="bcs-404-mouche-centrale" cx="240" cy="145" r="3"/>
+<path class="bcs-404-trajet" pathLength="1" d="M108 248 L188.8 207.6 L252 250 L440 124 L315 40 L272 182"/>
+<line class="bcs-404-queue" x1="88" y1="258" x2="2" y2="301"/>
+<circle class="bcs-404-choc bcs-404-choc-jaune" cx="208" cy="182" r="16"/><circle class="bcs-404-choc bcs-404-choc-rouge" cx="240" cy="182" r="16"/>
+<g class="bcs-404-bille bcs-404-bille-jaune"><circle cx="208" cy="182" r="16"/><text x="208" y="187.5">4</text></g>
+<g class="bcs-404-bille bcs-404-bille-rouge"><circle cx="240" cy="182" r="16"/><text x="240" y="187.5">0</text></g>
+<g class="bcs-404-bille bcs-404-bille-blanche"><circle cx="0" cy="0" r="16"/><text x="0" y="5.5">4</text></g>
 </svg></div>
 <!-- /wp:html -->
 </div>
@@ -1049,7 +1074,7 @@ defined( 'ABSPATH' ) || exit;
 <h3 class="wp-block-heading"><?php esc_html_e( 'Page introuvable (404)', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '« Fausse queue ! » : un billard vu du dessus, la bille blanche joue ses trois bandes et rate la rouge. L\'animation se joue une fois, et pas du tout si l\'appareil demande moins de mouvement.', 'bcs' ); ?></p>
+<p><?php esc_html_e( '« Fausse queue ! » : un billard vu du dessus, la blanche touche la jaune, fait trois bandes et vient toucher la rouge : les trois billes alignées écrivent « 404 ». L\'animation se joue une fois, et pas du tout si l\'appareil demande moins de mouvement.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p><?php esc_html_e( 'Sous le titre : retour à l\'accueil, contact, recherche, puis les six rubriques.', 'bcs' ); ?></p>

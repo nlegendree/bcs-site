@@ -28,7 +28,7 @@ defined( 'ABSPATH' ) || exit;
 <h1 class="wp-block-heading bcs-404-titre"><?php esc_html_e( 'Fausse queue !', 'bcs' ); ?></h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bcs-mesure","fontSize":"large"} -->
-<p class="bcs-mesure has-large-font-size"><?php esc_html_e( 'Cette page n\'existe pas, ou elle a changé d\'adresse avec le nouveau site. Reprenez la partie depuis l\'accueil, ou cherchez ce qu\'il vous faut.', 'bcs' ); ?></p>
+<p class="bcs-mesure has-large-font-size"><?php esc_html_e( 'Cette page n\'existe pas, ou elle a changé d\'adresse. Reprenez la partie depuis l\'accueil, ou cherchez ce qu\'il vous faut.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
@@ -36,7 +36,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Retour à l\'accueil', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'contact' ) ); ?>"><?php esc_html_e( 'Nous contacter', 'bcs' ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'contact', 'formulaire' ) ); ?>"><?php esc_html_e( 'Nous contacter', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -49,13 +49,14 @@ defined( 'ABSPATH' ) || exit;
 <div class="bcs-404-billard" aria-hidden="true"><svg viewBox="0 0 480 340" focusable="false" xmlns="http://www.w3.org/2000/svg">
 <rect class="bcs-404-cadre" x="0" y="0" width="480" height="290" rx="26"/>
 <rect class="bcs-404-tapis" x="24" y="24" width="432" height="242" rx="6"/>
-<g class="bcs-404-mouches"><circle cx="78" cy="12" r="2.5"/><circle cx="78" cy="278" r="2.5"/><circle cx="132" cy="12" r="2.5"/><circle cx="132" cy="278" r="2.5"/><circle cx="186" cy="12" r="2.5"/><circle cx="186" cy="278" r="2.5"/><circle cx="294" cy="12" r="2.5"/><circle cx="294" cy="278" r="2.5"/><circle cx="348" cy="12" r="2.5"/><circle cx="348" cy="278" r="2.5"/><circle cx="402" cy="12" r="2.5"/><circle cx="402" cy="278" r="2.5"/><circle cx="12" cy="84" r="2.5"/><circle cx="468" cy="84" r="2.5"/><circle cx="12" cy="145" r="2.5"/><circle cx="468" cy="145" r="2.5"/><circle cx="12" cy="206" r="2.5"/><circle cx="468" cy="206" r="2.5"/></g>
-<path class="bcs-404-trajet" pathLength="1" d="M110 200 L205 46 L434 140 L345 244 L264 171"/>
-<circle class="bcs-404-fantome" cx="264" cy="171" r="16"/>
-<line class="bcs-404-queue" x1="97" y1="220" x2="26" y2="335"/>
-<g class="bcs-404-bille bcs-404-bille-blanche"><circle cx="110" cy="200" r="16"/><text x="110" y="205.5">4</text></g>
-<g class="bcs-404-bille bcs-404-bille-rouge"><circle cx="240" cy="150" r="16"/><text x="240" y="155.5">0</text></g>
-<g class="bcs-404-bille bcs-404-bille-jaune"><circle cx="395" cy="70" r="16"/><text x="395" y="75.5">4</text></g>
+<g class="bcs-404-mouches"><circle cx="78" cy="12" r="2.5"/><circle cx="78" cy="278" r="2.5"/><circle cx="132" cy="12" r="2.5"/><circle cx="132" cy="278" r="2.5"/><circle cx="186" cy="12" r="2.5"/><circle cx="186" cy="278" r="2.5"/><circle cx="240" cy="12" r="2.5"/><circle cx="240" cy="278" r="2.5"/><circle cx="294" cy="12" r="2.5"/><circle cx="294" cy="278" r="2.5"/><circle cx="348" cy="12" r="2.5"/><circle cx="348" cy="278" r="2.5"/><circle cx="402" cy="12" r="2.5"/><circle cx="402" cy="278" r="2.5"/><circle cx="12" cy="84.5" r="2.5"/><circle cx="468" cy="84.5" r="2.5"/><circle cx="12" cy="145" r="2.5"/><circle cx="468" cy="145" r="2.5"/><circle cx="12" cy="205.5" r="2.5"/><circle cx="468" cy="205.5" r="2.5"/></g>
+<circle class="bcs-404-mouche-centrale" cx="240" cy="145" r="3"/>
+<path class="bcs-404-trajet" pathLength="1" d="M108 248 L188.8 207.6 L252 250 L440 124 L315 40 L272 182"/>
+<line class="bcs-404-queue" x1="88" y1="258" x2="2" y2="301"/>
+<circle class="bcs-404-choc bcs-404-choc-jaune" cx="208" cy="182" r="16"/><circle class="bcs-404-choc bcs-404-choc-rouge" cx="240" cy="182" r="16"/>
+<g class="bcs-404-bille bcs-404-bille-jaune"><circle cx="208" cy="182" r="16"/><text x="208" y="187.5">4</text></g>
+<g class="bcs-404-bille bcs-404-bille-rouge"><circle cx="240" cy="182" r="16"/><text x="240" y="187.5">0</text></g>
+<g class="bcs-404-bille bcs-404-bille-blanche"><circle cx="0" cy="0" r="16"/><text x="0" y="5.5">4</text></g>
 </svg></div>
 <!-- /wp:html -->
 </div>

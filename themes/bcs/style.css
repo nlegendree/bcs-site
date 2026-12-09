@@ -1337,8 +1337,10 @@ mark.has-jaune-background-color {
 }
 
 /* ---------------------------------------------------------------------------
- * 11 bis. Page introuvable (404) : un billard vu du dessus, la bille joue
- *    ses trois bandes et rate la rouge.
+ * 11 bis. Page introuvable (404) : un billard vu du dessus. La blanche touche
+ *    la jaune, fait trois bandes et vient au contact de la rouge : les trois
+ *    billes alignées écrivent « 404 ». Sans animation, on voit la fin du coup.
+ *    Images clés calculées (la bille ralentit) : ne pas les retoucher à la main.
  * ------------------------------------------------------------------------ */
 .bcs-404-titre {
 	font-size: clamp(44px, 7vw, 80px);
@@ -1360,7 +1362,8 @@ mark.has-jaune-background-color {
 	fill: var(--wp--preset--color--accent-1);
 }
 
-.bcs-404-mouches {
+.bcs-404-mouches,
+.bcs-404-mouche-centrale {
 	fill: rgba(255, 255, 255, 0.8);
 }
 
@@ -1374,13 +1377,6 @@ mark.has-jaune-background-color {
 	stroke-dashoffset: 0;
 }
 
-.bcs-404-fantome {
-	fill: none;
-	stroke: rgba(255, 255, 255, 0.75);
-	stroke-width: 2;
-	stroke-dasharray: 4 4;
-}
-
 .bcs-404-queue {
 	stroke: #d9b98a;
 	stroke-width: 7;
@@ -1390,6 +1386,10 @@ mark.has-jaune-background-color {
 .bcs-404-bille circle {
 	stroke: rgba(0, 0, 0, 0.25);
 	stroke-width: 1;
+}
+
+.bcs-404-bille-blanche {
+	transform: translate(272px, 182px);
 }
 
 .bcs-404-bille-blanche circle {
@@ -1402,6 +1402,15 @@ mark.has-jaune-background-color {
 
 .bcs-404-bille-jaune circle {
 	fill: var(--wp--preset--color--jaune);
+}
+
+.bcs-404-choc {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 2;
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center;
 }
 
 .bcs-404-bille text {
@@ -1421,29 +1430,54 @@ mark.has-jaune-background-color {
 		animation: bcs-404-coup 0.9s cubic-bezier(0.5, 0, 0.3, 1) both;
 	}
 
-	.bcs-404-trajet {
-		animation: bcs-404-trajet 1.6s 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+	.bcs-404-bille-blanche {
+		animation: bcs-404-roule 2.4s 0.75s linear both;
 	}
 
-	.bcs-404-fantome {
-		animation: bcs-404-apparition 0.4s 2.2s ease-out both;
+	.bcs-404-trajet {
+		animation: bcs-404-trajet 2.4s 0.75s linear both;
+	}
+
+	.bcs-404-choc {
+		animation: bcs-404-choc 0.6s ease-out;
+	}
+
+	.bcs-404-choc-jaune {
+		animation-delay: 0.91s;
+	}
+
+	.bcs-404-choc-rouge {
+		animation-delay: 3.15s;
 	}
 }
 
 @keyframes bcs-404-coup {
 	0% { transform: translate(0, 0); }
-	55% { transform: translate(-14px, 23px); }
-	85%, 100% { transform: translate(0, 0); }
+	55% { transform: translate(-23px, 12px); }
+	83%, 100% { transform: translate(5px, -3px); }
+}
+
+@keyframes bcs-404-roule {
+	0.0% { transform: translate(108px, 248px); }
+	6.8% { transform: translate(188.8px, 207.6px); }
+	12.9% { transform: translate(252px, 250px); }
+	34.3% { transform: translate(440px, 124px); }
+	53.7% { transform: translate(315px, 40px); }
+	100.0% { transform: translate(272px, 182px); }
 }
 
 @keyframes bcs-404-trajet {
-	from { stroke-dashoffset: 1; }
-	to { stroke-dashoffset: 0; }
+	0.0% { stroke-dashoffset: 1.000; }
+	6.8% { stroke-dashoffset: 0.869; }
+	12.9% { stroke-dashoffset: 0.759; }
+	34.3% { stroke-dashoffset: 0.432; }
+	53.7% { stroke-dashoffset: 0.214; }
+	100.0% { stroke-dashoffset: 0.000; }
 }
 
-@keyframes bcs-404-apparition {
-	from { opacity: 0; }
-	to { opacity: 1; }
+@keyframes bcs-404-choc {
+	0% { opacity: 0.9; transform: scale(1); }
+	100% { opacity: 0; transform: scale(1.9); }
 }
 
 /* Recherche (404, résultats de recherche) : grand champ, bouton bleu. */
@@ -1643,13 +1677,21 @@ mark.has-jaune-background-color {
 }
 
 .wpcf7-form label {
-	display: grid;
-	gap: 8px;
+	display: block;
 	font-weight: 700;
+}
+
+/* Libellé et astérisque sur la même ligne, le champ juste dessous. */
+.wpcf7-form label br {
+	display: none;
 }
 
 .wpcf7-form-control-wrap {
 	display: block;
+}
+
+.wpcf7-form label .wpcf7-form-control-wrap {
+	margin-top: 8px;
 }
 
 :where(.wpcf7-form, .wp-block-search) :is(input[type="text"], input[type="email"], input[type="tel"], input[type="search"], select, textarea) {
@@ -1668,6 +1710,36 @@ mark.has-jaune-background-color {
 .wpcf7-form textarea {
 	min-height: 180px;
 	resize: vertical;
+}
+
+/* Liste déroulante : chevron dessiné (trait arrondi), à la place de la flèche du navigateur. */
+.wpcf7-form select {
+	appearance: none;
+	padding-right: 52px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B63CE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+	background-position: right 16px center;
+	background-repeat: no-repeat;
+	background-size: 22px 22px;
+	cursor: pointer;
+}
+
+/* Champs obligatoires : astérisque après le libellé, légende « * obligatoire » en bas.
+   (Les lecteurs d'écran annoncent « obligatoire » sur le champ lui-même.) */
+.wpcf7-form .bcs-requis {
+	color: #B42318;
+	font-weight: 700;
+}
+
+.wpcf7-form .bcs-obligatoire {
+	margin: 0;
+	color: #4A5260;
+	font-size: var(--wp--preset--font-size--small, 16px);
+}
+
+/* Champ en erreur : bordure rouge et message juste dessous, précédé d'un pictogramme. */
+.wpcf7-form .wpcf7-not-valid {
+	border-color: #B42318;
+	box-shadow: 0 0 0 1px #B42318;
 }
 
 .wpcf7-form :is(input, select, textarea):focus-visible {
@@ -1692,15 +1764,51 @@ mark.has-jaune-background-color {
 }
 
 .wpcf7-not-valid-tip {
-	margin-top: 6px;
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+	margin-top: 8px;
 	color: #B42318;
+	font-size: inherit;
 	font-weight: 600;
 }
 
+.wpcf7-not-valid-tip::before {
+	content: "!";
+	flex: none;
+	width: 1.25em;
+	height: 1.25em;
+	border-radius: 50%;
+	background: #B42318;
+	color: #fff;
+	font-size: 0.85em;
+	font-weight: 800;
+	line-height: 1.25em;
+	text-align: center;
+}
+
+/* Message général sous le bouton : rouge si le message n'est pas parti, vert s'il est parti. */
 .wpcf7 form .wpcf7-response-output {
 	margin: 0;
 	padding: 14px 18px;
+	border: 2px solid #B42318;
 	border-radius: 10px;
+}
+
+/* Sélecteurs renforcés : ceux de Contact Form 7 (bordure jaune, verte...) ne doivent pas l'emporter. */
+.wpcf7 form.wpcf7-form:is(.invalid, .unaccepted, .payment-required, .failed, .aborted, .spam) .wpcf7-response-output {
+	border-color: #B42318;
+	border-radius: 10px;
+	background: #FEF3F2;
+	color: #7A271A;
+	font-weight: 600;
+}
+
+.wpcf7 form.wpcf7-form.sent .wpcf7-response-output {
+	border-color: #1F7A3A;
+	background: #ECFDF3;
+	color: #14532D;
+	font-weight: 600;
 }
 
 /* ---------------------------------------------------------------------------

@@ -189,11 +189,12 @@ function bcs_photo_url( string $nom ): string {
  * @param string $libelle Libellé du lien, déjà traduit.
  * @param string $classe  Classe CSS supplémentaire.
  * @param bool   $marquer Marquer le lien quand on est sur la page (faux pour un doublon, comme « Venir essayer »).
+ * @param string $ancre   Ancre dans la page (« formulaire » pour « Venir essayer »).
  */
-function bcs_lien_menu( string $cle, string $libelle, string $classe = '', bool $marquer = true ): string {
+function bcs_lien_menu( string $cle, string $libelle, string $classe = '', bool $marquer = true, string $ancre = '' ): string {
 	$attributs = array(
 		'label' => $libelle,
-		'url'   => bcs_url( $cle ),
+		'url'   => bcs_url( $cle, $ancre ),
 	);
 
 	$id = $marquer ? bcs_page_id( $cle ) : 0;
@@ -486,7 +487,8 @@ add_action( 'init', 'bcs_register_block_bindings' );
  *
  * La page Contact affiche le formulaire de Contact Form 7 par un bloc Code court.
  * Si l'extension est absente ou désactivée, un message de repli remplace le code
- * court, au lieu d'afficher « [contact-form-7 ...] » tel quel.
+ * court, au lieu d'afficher « [contact-form-7 ...] » tel quel. Les messages
+ * d'erreur et de confirmation sont ceux du thème, en français.
  * ---------------------------------------------------------------------------
  */
 
@@ -506,6 +508,51 @@ function bcs_formulaire_de_repli( string $html ): string {
 	);
 }
 add_filter( 'render_block_core/shortcode', 'bcs_formulaire_de_repli' );
+
+/**
+ * Messages du formulaire de contact : en français, courts et explicites, quelle que soit
+ * la langue dans laquelle le formulaire a été créé. S'affichent sous le champ concerné
+ * (validation) ou sous le formulaire (envoi).
+ *
+ * @return array<string, string> Statut de Contact Form 7 => message.
+ */
+function bcs_messages_formulaire(): array {
+	$messages = array(
+		'mail_sent_ok'      => __( 'Merci, votre message est bien parti. Le club vous répond dès que possible.', 'bcs' ),
+		'mail_sent_ng'      => __( 'Le message n\'a pas pu partir, à cause d\'un problème technique. Réessayez plus tard, ou appelez le club au 09 64 44 13 97.', 'bcs' ),
+		'validation_error'  => __( 'Le message n\'est pas parti : corrigez les champs signalés en rouge, puis renvoyez-le.', 'bcs' ),
+		'spam'              => __( 'Le message n\'a pas pu partir. Réessayez plus tard, ou appelez le club au 09 64 44 13 97.', 'bcs' ),
+		'accept_terms'      => __( 'Cochez la case d\'accord pour envoyer votre message.', 'bcs' ),
+		'invalid_required'  => __( 'Ce champ est obligatoire.', 'bcs' ),
+		'invalid_too_long'  => __( 'Ce texte est trop long : raccourcissez-le.', 'bcs' ),
+		'invalid_too_short' => __( 'Ce texte est trop court : complétez-le.', 'bcs' ),
+		'invalid_email'     => __( 'Cette adresse e-mail n\'est pas valide. Exemple : prenom.nom@exemple.fr', 'bcs' ),
+		'invalid_tel'       => __( 'Ce numéro de téléphone n\'est pas valide. Exemple : 06 12 34 56 78', 'bcs' ),
+		'invalid_url'       => __( 'Cette adresse web n\'est pas valide. Exemple : https://www.exemple.fr', 'bcs' ),
+		'invalid_date'      => __( 'Cette date n\'est pas valide. Exemple : 14/03/2027', 'bcs' ),
+		'invalid_number'    => __( 'Indiquez un nombre.', 'bcs' ),
+	);
+
+	/**
+	 * Filtre les messages du formulaire de contact.
+	 *
+	 * @param array $messages Statut de Contact Form 7 => message. Retirer une entrée rend la main au message réglé dans l'extension.
+	 */
+	return (array) apply_filters( 'bcs_messages_formulaire', $messages );
+}
+
+/**
+ * Remplace le message de Contact Form 7 par celui du thème, quand il en a un pour ce statut.
+ *
+ * @param string $message Message réglé dans le formulaire.
+ * @param string $status  Statut (mail_sent_ok, invalid_required...).
+ */
+function bcs_message_formulaire( $message, $status = '' ) {
+	$messages = bcs_messages_formulaire();
+
+	return isset( $messages[ $status ] ) ? $messages[ $status ] : $message;
+}
+add_filter( 'wpcf7_display_message', 'bcs_message_formulaire', 10, 2 );
 
 /*
  * ---------------------------------------------------------------------------

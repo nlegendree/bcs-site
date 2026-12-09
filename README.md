@@ -138,8 +138,13 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    et `equipe-d6.jpg` avant d'insérer la composition. Les joueurs de chaque équipe sont à revoir chaque saison.
    **Calendriers** (14934) : à chaque saison, remplacer dans l'éditeur le lien du PDF de la Ligue et les trois
    captures du championnat Pierre Lescaut.
-   La page Contact affiche le formulaire Contact Form 7 existant (ID 12353) ; ses champs peuvent être
-   alignés sur la maquette (Nom, E-mail, Objet, Message). Sans l'extension, un message invite à appeler le club.
+   La page Contact affiche le formulaire Contact Form 7 existant (ID 12353). Dans Contact > Formulaires,
+   remplacer son contenu par celui de l'aperçu (étape « Formulaire de contact » de `playground/blueprint.json`) :
+   Nom, E-mail, Objet, Message, astérisque `<span class="bcs-requis" aria-hidden="true">*</span>` après chaque
+   libellé obligatoire et légende `<p class="bcs-obligatoire" aria-hidden="true">* obligatoire</p>` avant le bouton.
+   Les messages d'erreur et de confirmation sont fournis par le thème, en français (`bcs_messages_formulaire()`) :
+   ceux réglés dans l'onglet Messages de l'extension ne s'affichent plus. Tous les boutons qui mènent au contact
+   ouvrent directement le formulaire (ancre `#formulaire`). Sans l'extension, un message invite à appeler le club.
 6. **Partenaires** : téléverser dans la médiathèque les logos de `playground/medias/`, sous leur nom
    (`logo-ffb.png`, `logo-ligue-normandie.png`, `logo-kozoom.png`) : le bandeau des partenaires et la page
    Le club les reprennent tout seuls, reliés aux sites officiels. Le bandeau se modifie dans Apparence > Éditeur >
