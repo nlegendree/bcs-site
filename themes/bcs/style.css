@@ -120,12 +120,36 @@ a:hover {
 	margin-top: auto;
 }
 
-.is-style-bcs-carte .is-style-bcs-suite a::after,
+.is-style-bcs-carte .is-style-bcs-suite a::before,
 .bcs-carte-resultat .wp-block-post-title a::after {
 	content: "";
 	position: absolute;
 	inset: 0;
+	z-index: 1;
 	border-radius: inherit;
+}
+
+/* Lien de carte : une petite flèche dit qu'il mène ailleurs ; elle avance au survol de la carte.
+   (Ignorée par les lecteurs d'écran ; la flèche ↗ des sites extérieurs garde son sens.) */
+.is-style-bcs-suite a:not(.wp-element-button)::after,
+.bcs-carte-lien p a:not(.wp-element-button)::after {
+	content: "\2192";
+	content: "\2192" / "";
+	display: inline-block;
+	margin-left: 0.35em;
+	transition: transform var(--wp--custom--duree);
+}
+
+:is(.is-style-bcs-carte, .bcs-carte-lien):hover :is(.is-style-bcs-suite, p) a:not(.wp-element-button)::after,
+.is-style-bcs-suite a:is(:hover, :focus-visible)::after {
+	transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.is-style-bcs-carte, .bcs-carte-lien):hover :is(.is-style-bcs-suite, p) a:not(.wp-element-button)::after,
+	.is-style-bcs-suite a:is(:hover, :focus-visible)::after {
+		transform: none;
+	}
 }
 
 /* Carte qui mène à un site extérieur (partenaires, classements) : le lien « Site de... » s'étend aussi
@@ -159,10 +183,11 @@ a:hover {
 	position: relative;
 }
 
-.bcs-carte-lien a::after {
+.bcs-carte-lien a::before {
 	content: "";
 	position: absolute;
 	inset: 0;
+	z-index: 1;
 	border-radius: inherit;
 }
 
