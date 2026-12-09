@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"slug": "bcs-etiquette",
+	"title": "Étiquette",
+	"blockTypes": [
+		"core/paragraph"
+	],
+	"styles": {
+		"color": {
+			"text": "var:preset|color|accent-4"
+		},
+		"typography": {
+			"fontSize": "14px",
+			"fontWeight": "700",
+			"letterSpacing": "0.1em",
+			"textTransform": "uppercase",
+			"lineHeight": "1.4"
+		}
+	}
+}

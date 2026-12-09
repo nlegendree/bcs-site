@@ -15,7 +15,8 @@
  *     (y compris l'ancienne adresse technique OVH) pointe vers https://www.billard-club-sottevillais.com ;
  *   - les liens internes ?page_id=N deviennent relatifs (/?page_id=N), pour naviguer dans l'aperçu ;
  *   - les pages structurelles reçoivent l'adresse (slug et page parente) de tools/export/adresses.json ;
- *   - les pages à retirer (doublons) ne sont pas importées, et les liens vers elles pointent vers leur remplaçante.
+ *   - les pages à retirer (doublons) ne sont pas importées, et les liens vers elles pointent vers leur remplaçante ;
+ *   - la page d'accueil reçoit la composition du thème bcs/accueil-contenu (PREVIEW_CONTENT).
  * Aucune image n'est téléchargée ni importée.
  *
  * Utilisation : node tools/export/to-wxr.mjs
@@ -80,6 +81,14 @@ const PREVIEW_PAGES = [
 		content: '<!-- wp:pattern {"slug":"bcs/design-system"} /-->',
 	},
 ];
+
+// Contenu remplacé dans l'aperçu : la page d'accueil reçoit la composition du thème
+// « Accueil : contenu de la page » (infos pratiques, première visite, portes d'entrée).
+// En production, la même opération se fait à la main dans l'éditeur, le jour de la mise en ligne
+// (voir le README) : l'ancien contenu de la page reste en place jusque-là.
+const PREVIEW_CONTENT = {
+	12321: '<!-- wp:pattern {"slug":"bcs/accueil-contenu"} /-->',
+};
 
 const MONTHS = 'janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre';
 const DATED = new RegExp(`\\b\\d{1,2}(er)?\\s+(${MONTHS})\\b|\\b(${MONTHS})\\s+\\d{4}\\b|\\b20\\d\\d\\b`, 'i');
@@ -169,7 +178,7 @@ function itemXml(page, plan) {
 		<dc:creator>${cdata('bcs')}</dc:creator>
 		<guid isPermaLink="false">${xml(page.guid?.rendered ?? page.link)}</guid>
 		<description></description>
-		<content:encoded>${cdata(adaptContent(page.content.rendered, plan.retirer))}</content:encoded>
+		<content:encoded>${cdata(PREVIEW_CONTENT[page.id] ?? adaptContent(page.content.rendered, plan.retirer))}</content:encoded>
 		<excerpt:encoded>${cdata('')}</excerpt:encoded>
 		<wp:post_id>${page.id}</wp:post_id>
 		<wp:post_date>${cdata(wpDate(page.date))}</wp:post_date>

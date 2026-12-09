@@ -13,10 +13,13 @@ design/              Maquettes qui font foi : PNG, sources HTML, logo (voir desi
 themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
   style.css          En-tête du thème et CSS complémentaire (survols, focus, pastilles, mouvement réduit)
   theme.json         Réglages visuels : couleurs, polices, tailles, espacements, styles des blocs
-  styles/            Styles de blocs (Carte, Surtitre, Blanc, Chiffres à droite) et de sections (fonds)
-  patterns/          Compositions de blocs, dont la page Design system
+  styles/            Styles de blocs (Carte, Surtitre, Étiquette, Grand chiffre, Lien de carte, Bandeau d'infos,
+                     Blanc, Chiffres à droite) et de sections (fonds)
+  templates/         Modèle de la page d'accueil (front-page.html)
+  parts/             Parties de modèle : en-tête, pied de page, partenaires
+  patterns/          Compositions de blocs : en-tête, pied de page, accueil, partenaires, page Design system
   assets/            Police Manrope (WOFF2, licence OFL) et logo du club
-  functions.php      Chargement des styles et réglages du thème
+  functions.php      Chargement des styles, adresses des pages (par ID), menu, derniers résultats
 plugins/bcs-core/    Extension : type de contenu Résultat et ses taxonomies
 playground/          Aperçu WordPress Playground
   content.xml        Contenu importé dans l'aperçu (généré, ne pas modifier à la main)
@@ -84,6 +87,8 @@ node tools/export/to-wxr.mjs
 Derrière un proxy (par exemple dans une session Claude Code dans le cloud), lancer l'export avec
 `NODE_USE_ENV_PROXY=1`. `content.xml` reprend les pages structurelles et les 30 pages de résultats les plus
 récentes, avec leurs IDs d'origine, plus la page Design system (ID 90001, propre à l'aperçu).
+Dans l'aperçu, la page d'accueil (ID 12321) reçoit la composition « Accueil : contenu de la page » à la place
+de son ancien contenu (voir ci-dessous pour la production).
 Les images restent sur le site actuel : aucune n'est téléchargée.
 
 ## Installation sur le site de production (plus tard)
@@ -91,3 +96,12 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
 1. Vérifier que le thème **Twenty Twenty-Five** est installé (il n'a pas besoin d'être activé).
 2. Envoyer le dossier `themes/bcs` dans `wp-content/themes/` et le dossier `plugins/bcs-core` dans `wp-content/plugins/`.
 3. Activer l'extension **BCS Core**, puis le thème **BCS**.
+4. **Page d'accueil** : le modèle du thème affiche le bandeau, l'agenda, les résultats, les actualités et les
+   partenaires. Le reste vient du contenu de la page « accueil » (ID 12321), à remplacer une fois :
+   Pages > accueil > tout sélectionner et supprimer l'ancien contenu > ajouter la composition
+   **« Accueil : contenu de la page »** (catégorie Billard Club Sottevillais). Jusque-là, l'ancien contenu
+   s'affiche entre le bandeau et l'agenda.
+5. **Partenaires** : Apparence > Éditeur > Compositions > Parties de modèle > Partenaires (logos à fournir).
+6. **À renseigner** : l'adresse de la page Facebook (filtre `bcs_facebook_url`), les pages « Mentions légales »
+   (`/mentions-legales/`) et « Politique de cookies » (`/politique-de-cookies/`) : le pied de page les relie
+   automatiquement dès qu'elles existent.

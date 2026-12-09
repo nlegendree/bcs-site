@@ -447,15 +447,15 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph -->
 <p><?php esc_html_e( 'Carte « porte d\'entrée » : un titre, deux lignes, un lien.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"bcs-carte-suite"} -->
-<p class="bcs-carte-suite"><a href="<?php echo esc_url( home_url( '/jouer-au-bcs/#tarifs' ) ); ?>"><?php esc_html_e( 'Tarifs et horaires', 'bcs' ); ?></a></p>
+<!-- wp:paragraph {"className":"is-style-bcs-suite"} -->
+<p class="is-style-bcs-suite"><a href="<?php echo esc_url( home_url( '/jouer-au-bcs/#tarifs' ) ); ?>"><?php esc_html_e( 'Tarifs et horaires', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
-<!-- wp:paragraph {"fontSize":"xx-large","textColor":"accent-1","style":{"typography":{"fontWeight":"800","lineHeight":"1"}}} -->
-<p class="has-accent-1-color has-text-color has-xx-large-font-size" style="font-weight:800;line-height:1">2</p>
+<!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
+<p class="is-style-bcs-grand-chiffre">2</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php esc_html_e( 'On vous montre les bases', 'bcs' ); ?></h3>
@@ -480,6 +480,46 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:column -->
 </div>
 <!-- /wp:columns -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une carte qui se termine par un paragraphe de style « Lien de carte » devient entièrement cliquable. Le grand chiffre bleu est le style « Grand chiffre » du paragraphe.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:columns {"className":"is-style-bcs-infos"} -->
+<div class="wp-block-columns is-style-bcs-infos">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Adresse', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( '123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Téléphone', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"fontSize":"x-large","style":{"typography":{"fontWeight":"700"}}} -->
+<p class="has-x-large-font-size" style="font-weight:700"><a href="tel:+33964441397">09 64 44 13 97</a></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Horaires d\'ouverture', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'À confirmer avec le club', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Bandeau d\'infos pratiques : style « Bandeau d\'infos » du bloc Colonnes, avec des paragraphes de style « Étiquette ». Les cases passent les unes sous les autres sur mobile.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </section>

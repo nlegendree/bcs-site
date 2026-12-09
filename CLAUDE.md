@@ -37,6 +37,10 @@ Les maquettes dans `design/` font foi. Chaque zone y est étiquetée **FIXE**, *
   ou des styles de blocs (`register_block_style`, variations de styles dans `theme.json`), **jamais de HTML figé**.
 - **AUTO** : Query Loop, extension ICS Calendar (Google Agenda) ou bloc Facebook.
 
+Dans une page, les zones FIXE et AUTO vivent dans le modèle (`templates/`, compositions appelées par
+`wp:pattern`), les zones ÉDITABLES dans le contenu de la page, fourni sous forme de composition à insérer
+(par exemple `bcs/accueil-contenu` pour la page d'accueil, ID 12321). En-tête et pied de page : `parts/`.
+
 Les informations inconnues restent marquées **[À CONFIRMER]** dans le contenu.
 Les données des maquettes sont en partie fictives : le contenu réel vient de l'export du site (`tools/export`).
 
@@ -70,7 +74,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   aucune page n'est recréée. Les pages structurelles reçoivent des adresses claires (permaliens « Nom de l'article »),
   selon une règle unique : libellé du menu, sinon libellé du bouton qui y mène, sous-pages sous leur rubrique,
   ancres pour les parties de page. La liste fait foi dans `tools/export/adresses.json`,
-  la règle est détaillée dans `docs/adresses-des-pages.md`. Tout lien du thème suit ces adresses.
+  la règle est détaillée dans `docs/adresses-des-pages.md`. Tout lien du thème suit ces adresses,
+  en partant de l'ID de la page (`bcs_url( 'contact' )`, liste dans `bcs_pages()` de `functions.php`).
 - Préfixes obligatoires, pour ne jamais entrer en collision avec WordPress, le parent ou une extension :
   fonctions et hooks PHP `bcs_`, patterns `bcs/`, styles de blocs `bcs-` (le nom devient la classe
   `is-style-bcs-...`), classes CSS `bcs-`,

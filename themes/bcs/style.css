@@ -95,10 +95,28 @@ a:hover {
 	box-shadow: var(--wp--preset--shadow--carte);
 }
 
-/* Le dernier lien d'une carte (« Tarifs et horaires ») se cale en bas. */
-.is-style-bcs-carte > .bcs-carte-suite {
+/* Lien de carte (style « Lien de carte » du paragraphe) : il se cale en bas de la carte,
+   et toute la carte devient cliquable (le lien s'étend sur la carte). */
+.is-style-bcs-carte:has(.is-style-bcs-suite a),
+.bcs-carte-resultat {
+	position: relative;
+}
+
+.is-style-bcs-carte > .is-style-bcs-suite {
 	margin-top: auto;
-	font-weight: 700;
+}
+
+.is-style-bcs-carte .is-style-bcs-suite a::after,
+.bcs-carte-resultat .wp-block-post-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+/* Grand chiffre d'une carte « étape » : collé au titre qui le suit. */
+.is-style-bcs-grand-chiffre {
+	margin-bottom: 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -342,7 +360,405 @@ mark.has-jaune-background-color {
 }
 
 /* ---------------------------------------------------------------------------
- * 8. Mouvement réduit : toutes les animations et transitions sont coupées.
+ * 8. En-tête (zone fixe) : noir, collé en haut de l'écran, menu complet
+ *    sur grand écran, menu repliable (bouton) en dessous de 1 200 px.
+ * ------------------------------------------------------------------------ */
+.bcs-entete-site {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 50;
+}
+
+/* Une ombre apparaît dès qu'on fait défiler la page (sans JavaScript). */
+@supports (animation-timeline: scroll()) {
+	.bcs-entete-site {
+		animation: bcs-entete-ombre linear both;
+		animation-timeline: scroll(root);
+		animation-range: 0 120px;
+	}
+}
+
+@keyframes bcs-entete-ombre {
+	from { box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+	to { box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6); }
+}
+
+@media (max-width: 600px) {
+	/* La barre d'administration ne suit pas le défilement sur téléphone. */
+	.admin-bar .bcs-entete-site {
+		top: 0;
+	}
+}
+
+.bcs-entete a {
+	color: inherit;
+}
+
+/* Logo et nom du club : un seul lien (celui du nom), étendu au logo. */
+.bcs-marque {
+	position: relative;
+	flex: none;
+}
+
+.bcs-marque-logo img {
+	width: 64px;
+	height: 60px;
+	object-fit: contain;
+}
+
+.bcs-marque-nom {
+	max-width: 8.5em;
+	margin: 0;
+	font-size: 19px;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+}
+
+.bcs-marque-nom a {
+	text-decoration: none;
+}
+
+.bcs-marque-nom a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+/* Liens du menu : soulignement épais au survol, cyan pour la page en cours. */
+.bcs-menu .wp-block-navigation-item__content {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 12px;
+	border-bottom: 3px solid transparent;
+	font-size: 16px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: border-color var(--wp--custom--duree), color var(--wp--custom--duree);
+}
+
+.bcs-menu .wp-block-navigation-item__content:hover {
+	border-bottom-color: currentColor;
+	text-decoration: none;
+}
+
+.bcs-menu :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content {
+	border-bottom-color: var(--wp--preset--color--accent-2);
+	color: var(--wp--preset--color--accent-2);
+}
+
+.bcs-menu .wp-block-navigation__container {
+	gap: 4px;
+}
+
+/* Bouton du menu repliable : carré de 52 px, bordé de blanc. */
+.bcs-menu .wp-block-navigation__responsive-container-open {
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	border: 2px solid currentColor;
+	border-radius: var(--wp--custom--rayon--bouton);
+}
+
+/* Menu ouvert (téléphone, tablette) : grands liens sur fond noir. */
+.bcs-menu .wp-block-navigation__responsive-container.is-menu-open {
+	padding: clamp(20px, 5vw, 56px);
+}
+
+.bcs-menu .wp-block-navigation__responsive-container-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	border: 2px solid currentColor;
+	border-radius: var(--wp--custom--rayon--bouton);
+}
+
+.bcs-menu .is-menu-open .wp-block-navigation__container {
+	gap: 4px;
+	width: 100%;
+}
+
+.bcs-menu .is-menu-open .wp-block-navigation-item {
+	width: 100%;
+}
+
+.bcs-menu .is-menu-open .wp-block-navigation-item__content {
+	width: 100%;
+	min-height: 56px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+	font-size: 24px;
+	font-weight: 700;
+}
+
+.bcs-menu .is-menu-open .bcs-menu-essai {
+	margin-top: 20px;
+}
+
+.bcs-menu .is-menu-open .bcs-menu-essai > .wp-block-navigation-item__content {
+	justify-content: center;
+	border: 0;
+	border-radius: var(--wp--custom--rayon--bouton);
+	background: var(--wp--preset--color--accent-1);
+	font-size: 20px;
+}
+
+/* Sous 1 200 px : seul le bouton du menu reste, comme sur la maquette mobile. */
+@media (max-width: 1199px) {
+	.bcs-entete-actions > .wp-block-buttons {
+		display: none;
+	}
+}
+
+/* À partir de 1 200 px : le menu s'affiche en entier, sans bouton. */
+@media (min-width: 1200px) {
+	.bcs-menu .wp-block-navigation__responsive-container-open {
+		display: none;
+	}
+
+	.bcs-menu .wp-block-navigation__responsive-container.hidden-by-default:not(.is-menu-open) {
+		display: block;
+		position: relative;
+		z-index: auto;
+		width: 100%;
+		background-color: inherit;
+		color: inherit;
+	}
+
+	.bcs-menu .wp-block-navigation__responsive-container.hidden-by-default:not(.is-menu-open) .wp-block-navigation__responsive-container-close {
+		display: none;
+	}
+
+	.bcs-menu .hidden-by-default:not(.is-menu-open) .bcs-menu-essai {
+		display: none;
+	}
+
+	.bcs-entete-actions .wp-block-button__link {
+		min-height: 46px;
+		padding: 8px 20px;
+		font-size: 16px;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 9. Pied de page (zone fixe)
+ * ------------------------------------------------------------------------ */
+/* Le pied de page suit directement la dernière section, sans bande blanche. */
+.wp-site-blocks > footer.wp-block-template-part {
+	margin-block-start: 0;
+}
+
+.bcs-pied {
+	font-size: 17px;
+}
+
+.bcs-pied p {
+	margin: 0;
+}
+
+.bcs-pied a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: inherit;
+}
+
+.bcs-pied .bcs-marque {
+	margin-bottom: 12px;
+}
+
+.bcs-pied .bcs-pied-titre {
+	margin: 0 0 6px;
+	color: var(--wp--preset--color--accent-2);
+	font-size: 16px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.bcs-pied .bcs-pied-accroche {
+	max-width: 34ch;
+}
+
+.bcs-pied-colonnes > .wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.bcs-pied-legal {
+	padding-top: 20px;
+	border-top: 1px solid #2A2F3A;
+	color: var(--wp--preset--color--gris-sur-sombre);
+	font-size: 15px;
+}
+
+.bcs-pied-legal .bcs-pied-copyright {
+	margin-right: auto;
+}
+
+/* ---------------------------------------------------------------------------
+ * 10. Accueil
+ * ------------------------------------------------------------------------ */
+
+/* Bandeau : photo de la salle en plein cadre, voile noir, texte en bas.
+   Le texte apparaît en douceur au chargement (pas d'animation de la photo). */
+.bcs-bandeau.wp-block-cover {
+	min-height: clamp(520px, 46vw, 660px) !important;
+	padding-right: 0;
+	padding-left: 0;
+	border-radius: 0;
+}
+
+/* Le texte s'aligne sur la grille de la page (1 180 px au plus) :
+   le bloc Bannière rétrécit son contenu quand il est placé en bas à gauche. */
+.wp-block-cover.bcs-bandeau.has-custom-content-position.has-custom-content-position > .wp-block-cover__inner-container {
+	width: 100%;
+}
+
+.bcs-bandeau-titre {
+	max-width: 16ch;
+}
+
+.bcs-bandeau-chapeau {
+	max-width: 52ch;
+}
+
+.bcs-bandeau .wp-block-cover__inner-container > * > * {
+	animation: bcs-apparition 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.bcs-bandeau .wp-block-cover__inner-container > * > :nth-child(2) {
+	animation-delay: 0.12s;
+}
+
+.bcs-bandeau .wp-block-cover__inner-container > * > :nth-child(3) {
+	animation-delay: 0.24s;
+}
+
+@keyframes bcs-apparition {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Bandeau d'infos pratiques (style « Bandeau d'infos » du bloc Colonnes). */
+.wp-block-columns.is-style-bcs-infos {
+	gap: 0;
+}
+
+.is-style-bcs-infos > .wp-block-column {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 24px 26px;
+	border-left: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.is-style-bcs-infos > .wp-block-column:first-child {
+	border-left: 0;
+}
+
+.is-style-bcs-infos > .wp-block-column.is-vertically-aligned-center {
+	align-self: stretch;
+	justify-content: center;
+}
+
+.is-style-bcs-infos > .wp-block-column > * {
+	margin: 0;
+}
+
+@media (min-width: 782px) and (max-width: 1000px) {
+	.wp-block-columns.is-style-bcs-infos {
+		flex-wrap: wrap !important;
+	}
+
+	.is-style-bcs-infos > .wp-block-column {
+		flex-basis: 50% !important;
+	}
+
+	.is-style-bcs-infos > .wp-block-column:nth-child(3) {
+		border-left: 0;
+	}
+
+	.is-style-bcs-infos > .wp-block-column:nth-child(n+3) {
+		border-top: 1px solid var(--wp--preset--color--accent-6);
+	}
+}
+
+@media (max-width: 781px) {
+	.is-style-bcs-infos > .wp-block-column {
+		border-left: 0;
+		border-top: 1px solid var(--wp--preset--color--accent-6);
+	}
+
+	.is-style-bcs-infos > .wp-block-column:first-child {
+		border-top: 0;
+	}
+}
+
+/* Cartes de résultat (boucle « Derniers résultats »). */
+.bcs-carte-resultat .wp-block-post-title {
+	margin: 0;
+	font-size: 21px;
+}
+
+.bcs-carte-resultat .wp-block-post-title a {
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+
+.bcs-carte-resultat:hover .wp-block-post-title a {
+	text-decoration: underline;
+}
+
+/* Cadre du fil Facebook : vide tant que l'internaute n'a pas accepté les cookies. */
+.bcs-facebook {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 400px;
+	padding: 24px;
+	border: 1.5px dashed #6B7480;
+	border-radius: var(--wp--custom--rayon--carte);
+	background: var(--wp--preset--color--accent-5);
+	text-align: center;
+}
+
+/* Partenaires : vignettes blanches de même hauteur, logo entier. */
+.bcs-partenaire {
+	min-height: 110px;
+	padding: 10px 16px;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--carte);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--accent-4);
+	font-size: 15px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.bcs-partenaire > * {
+	margin: 0;
+}
+
+.bcs-partenaire-logo img {
+	max-height: 90px;
+	width: auto;
+	object-fit: contain;
+	filter: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * 11. Mouvement réduit : toutes les animations et transitions sont coupées.
  * ------------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
 	*,
@@ -358,5 +774,9 @@ mark.has-jaune-background-color {
 	.wp-block-button__link:hover,
 	.is-style-bcs-carte:hover {
 		transform: none;
+	}
+
+	.bcs-entete-site {
+		animation: none;
 	}
 }

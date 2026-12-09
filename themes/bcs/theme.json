@@ -484,5 +484,22 @@
 				}
 			}
 		}
-	}
+	},
+	"templateParts": [
+		{
+			"area": "header",
+			"name": "header",
+			"title": "En-tête"
+		},
+		{
+			"area": "footer",
+			"name": "footer",
+			"title": "Pied de page"
+		},
+		{
+			"area": "uncategorized",
+			"name": "partenaires",
+			"title": "Partenaires"
+		}
+	]
 }
