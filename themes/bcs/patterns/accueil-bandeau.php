@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'contact', 'formulaire' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url_contact( 'Essai' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'jouer', 'tarifs' ) ); ?>"><?php esc_html_e( 'Voir les tarifs', 'bcs' ); ?></a></div>

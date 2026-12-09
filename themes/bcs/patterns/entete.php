@@ -32,12 +32,12 @@ defined( 'ABSPATH' ) || exit;
 <?php echo bcs_lien_menu( 'club', __( 'Le club', 'bcs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balisage de bloc, échappé au rendu. ?>
 <?php echo bcs_lien_menu( 'vie', __( 'Vie du club', 'bcs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balisage de bloc, échappé au rendu. ?>
 <?php echo bcs_lien_menu( 'contact', __( 'Contact', 'bcs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- balisage de bloc, échappé au rendu. ?>
-<?php echo bcs_lien_menu( 'contact', __( 'Venir essayer', 'bcs' ), 'bcs-menu-essai', false, 'formulaire' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+<?php echo bcs_lien_menu( 'contact', __( 'Venir essayer', 'bcs' ), 'bcs-menu-essai', false, bcs_url_contact( 'Essai' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 <!-- /wp:navigation -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'contact', 'formulaire' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url_contact( 'Essai' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

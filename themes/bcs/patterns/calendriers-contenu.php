@@ -3,7 +3,7 @@
  * Title: Compétitions : calendriers
  * Slug: bcs/calendriers-contenu
  * Categories: bcs
- * Description: Contenu modifiable de la page Calendriers : le calendrier de la Ligue (PDF), les calendriers du championnat Pierre Lescaut et les classements officiels. À mettre à jour chaque saison.
+ * Description: Contenu modifiable de la page Calendriers : le calendrier de la Ligue, les calendriers du championnat Pierre Lescaut et les classements officiels. À mettre à jour chaque saison.
  * Keywords: calendrier, ligue, Pierre Lescaut, classements
  * Post Types: page
  * Block Types: core/post-content
@@ -32,7 +32,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Calendrier-V06-24-09-2026.pdf"><?php esc_html_e( 'Ouvrir le calendrier (PDF)', 'bcs' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Calendrier-V06-24-09-2026.pdf"><?php esc_html_e( 'Ouvrir le calendrier', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'Agenda du club', 'bcs' ); ?></a></div>
@@ -40,7 +40,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:buttons -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Version du 24 septembre 2026 : la Ligue met ce calendrier à jour en cours de saison.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Version du 24 septembre 2026.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

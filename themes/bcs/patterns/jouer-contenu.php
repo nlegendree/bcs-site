@@ -116,7 +116,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:list -->
 <ul class="wp-block-list">
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Sept billards : deux de 3,10 m et cinq de 2,80 m', 'bcs' ); ?></li>
+<li><?php esc_html_e( '7 billards : 2 de 3,10 m et 5 de 2,80 m', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><?php esc_html_e( 'Salle entretenue chaque jour : tapis passés à l\'aspirateur, billes nettoyées en machine', 'bcs' ); ?></li>
@@ -202,7 +202,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'contact', 'formulaire' ) ); ?>"><?php esc_html_e( 'Contacter le club', 'bcs' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url_contact( 'Inscription' ) ); ?>"><?php esc_html_e( 'Contacter le club', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

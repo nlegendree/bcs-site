@@ -138,7 +138,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'contact', 'formulaire' ) ); ?>"><?php esc_html_e( 'Écrire au club', 'bcs' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url_contact( 'Proposer une fiche technique' ) ); ?>"><?php esc_html_e( 'Écrire au club', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

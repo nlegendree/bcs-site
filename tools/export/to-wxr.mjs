@@ -139,6 +139,26 @@ const PREVIEW_CONTENT = {
 		title: 'Fiches techniques',
 		excerpt: 'Les fiches techniques du club, réalisées en exclusivité pour le BCS par Didier Mollet, avec Jean-Noël Mary et Jean Sancho.',
 	},
+	213: {
+		pattern: 'bcs/fiches-quilles',
+		title: 'Les 5 quilles',
+		excerpt: 'Quinze fiches sur les systèmes du jeu italien, de la bricole par deux bandes à la grande Garuffa.',
+	},
+	215: {
+		pattern: 'bcs/fiches-bandes',
+		title: 'Les 3 bandes',
+		excerpt: 'Onze fiches pour calculer ses trajectoires à trois bandes, du Diamond System au système 3-6-9.',
+	},
+	219: {
+		pattern: 'bcs/fiches-jean-noel',
+		title: 'La page de Jean-Noël Mary',
+		excerpt: 'Huit fiches d\'un moniteur diplômé d\'État : points de rappel, rejet naturel et point de départ.',
+	},
+	222: {
+		pattern: 'bcs/fiches-jean-sancho',
+		title: 'La page de Jean Sancho',
+		excerpt: 'Trois fiches d\'un joueur de Pau : la direction de la 2 dans les points d\'échelle et deux systèmes à deux bandes.',
+	},
 	14934: {
 		pattern: 'bcs/calendriers-contenu',
 		title: 'Calendriers et classements',

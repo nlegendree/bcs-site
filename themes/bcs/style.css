@@ -861,6 +861,21 @@ mark.has-jaune-background-color {
 	align-items: center;
 }
 
+.bcs-consentement-boutons,
+.bcs-consentements-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 12px;
+}
+
+.bcs-facebook .bcs-consentement-boutons {
+	justify-content: center;
+}
+
+.bcs-consentements-actions {
+	margin-top: 24px;
+}
+
 .bcs-consentement-note {
 	margin: 0;
 	color: var(--wp--preset--color--accent-4);
@@ -1588,6 +1603,68 @@ mark.has-jaune-background-color {
 	border: 1px solid var(--wp--preset--color--accent-6);
 }
 
+/* Fiche technique (pages des 5 quilles, des 3 bandes...) : schéma à gauche, titre et lien vers le PDF.
+ * Toute la carte ouvre la fiche ; les liens des autres langues restent cliquables par-dessus. */
+.bcs-fiche {
+	position: relative;
+}
+
+.bcs-fiche > .bcs-fiche-vignette {
+	flex: none;
+	width: 150px;
+	margin: 0;
+}
+
+.bcs-fiche-vignette img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 1px solid #D3D8DF;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.bcs-fiche > .wp-block-group {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.bcs-fiche .bcs-fiche-repere {
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.bcs-fiche h3 {
+	line-height: 1.25;
+}
+
+.bcs-fiche-langues a {
+	position: relative;
+	z-index: 1;
+}
+
+/* Sur téléphone, le schéma passe au-dessus : le titre garde toute la largeur. */
+@media (max-width: 600px) {
+	.bcs-fiche.is-layout-flex {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 14px;
+	}
+}
+
+/* Texte lu seulement par les lecteurs d'écran (« Ouvrir la fiche » : laquelle ?). */
+.bcs-pour-lecteur {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
 /* Articles et listes (archives, recherche). */
 .bcs-article-date {
 	margin: 0;
@@ -1721,6 +1798,112 @@ mark.has-jaune-background-color {
 	background-repeat: no-repeat;
 	background-size: 22px 22px;
 	cursor: pointer;
+}
+
+/* Liste sur mesure (module formulaire.js) : même champ, et des choix sur fond blanc, grands et lisibles. */
+.bcs-liste {
+	position: relative;
+}
+
+.bcs-liste-champ {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	min-height: 54px;
+	padding: 12px 52px 12px 16px;
+	border: 1.5px solid #6B7480;
+	border-radius: 10px;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-weight: 400;
+	cursor: pointer;
+	user-select: none;
+}
+
+.bcs-liste-champ::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 16px;
+	width: 22px;
+	height: 22px;
+	margin-top: -11px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B63CE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform 0.2s ease;
+}
+
+/* Comme les autres champs : bordure bleue épaissie au focus, plutôt que l'anneau jaune des liens. */
+.bcs-liste-champ:focus,
+.bcs-liste-champ:focus-visible,
+.bcs-liste.is-ouverte .bcs-liste-champ {
+	border-color: var(--wp--preset--color--accent-1);
+	box-shadow: 0 0 0 1px var(--wp--preset--color--accent-1);
+	outline: none;
+}
+
+.bcs-liste.is-ouverte .bcs-liste-champ::after {
+	transform: rotate(180deg);
+}
+
+.wpcf7-form-control-wrap:has(.wpcf7-not-valid) .bcs-liste-champ {
+	border-color: #B42318;
+	box-shadow: 0 0 0 1px #B42318;
+}
+
+.bcs-liste-choix {
+	position: absolute;
+	z-index: 20;
+	top: calc(100% + 6px);
+	right: 0;
+	left: 0;
+	max-height: min(60vh, 336px);
+	margin: 0;
+	padding: 6px;
+	overflow-y: auto;
+	border: 1.5px solid #D3D8DF;
+	border-radius: 12px;
+	background: var(--wp--preset--color--base);
+	box-shadow: 0 12px 32px rgba(17, 24, 39, 0.16);
+	list-style: none;
+}
+
+.bcs-liste-choix[hidden] {
+	display: none;
+}
+
+.bcs-liste-option {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	min-height: 48px;
+	margin: 0;
+	padding: 10px 12px 10px 40px;
+	border-radius: 8px;
+	color: var(--wp--preset--color--contrast);
+	font-weight: 400;
+	cursor: pointer;
+	position: relative;
+}
+
+.bcs-liste-option.is-actif {
+	background: #E8F0FB;
+	color: var(--wp--preset--color--accent-1);
+}
+
+.bcs-liste-option[aria-selected="true"] {
+	font-weight: 700;
+}
+
+/* Coche devant le choix retenu. */
+.bcs-liste-option[aria-selected="true"]::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 12px;
+	width: 18px;
+	height: 18px;
+	margin-top: -9px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B63CE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Champs obligatoires : astérisque après le libellé, légende « * obligatoire » en bas.

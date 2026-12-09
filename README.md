@@ -124,6 +124,10 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    | Contact (520) | Contact : contenu de la page | Passez nous voir |
    | Plan du Site (142) | Plan du site : contenu de la page | Plan du site |
    | Pages techniques (39) | Formation : fiches techniques | Fiches techniques |
+   | Les 5 Quilles (213) | Fiches techniques : les 5 quilles | Les 5 quilles |
+   | Les 3 Bandes (215) | Fiches techniques : les 3 bandes | Les 3 bandes |
+   | La page de Jean Noel (219) | Fiches techniques : La page de Jean-Noël Mary | La page de Jean-Noël Mary |
+   | La page de Jean Sancho (222) | Fiches techniques : La page de Jean Sancho | La page de Jean Sancho |
    | Informations sportives (14934) | Compétitions : calendriers | Calendriers et classements |
    | L'histoire du club (188) | Le club : histoire du club | L'histoire du club |
    | L'histoire du billard (195) | Le club : histoire du billard | L'histoire du billard |
@@ -136,12 +140,19 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    Sans elle, un emplacement « Photo à fournir » s'affiche, à remplacer dans l'éditeur.
    **Compétitions** : de même, les photos d'équipe se téléversent sous les noms `equipe-d1.jpg`, `equipe-d4.jpg`
    et `equipe-d6.jpg` avant d'insérer la composition. Les joueurs de chaque équipe sont à revoir chaque saison.
-   **Calendriers** (14934) : à chaque saison, remplacer dans l'éditeur le lien du PDF de la Ligue et les trois
-   captures du championnat Pierre Lescaut.
+   **Calendriers** (14934) : à chaque saison, remplacer dans l'éditeur le lien du calendrier de la Ligue, la date
+   de sa version et les trois captures du championnat Pierre Lescaut.
+   **Fiches techniques** (213, 215, 219, 222) : les fiches reprennent les PDF et les schémas déjà en ligne. Pour en
+   ajouter une, dupliquer une carte de fiche dans l'éditeur et changer son schéma, son titre et son lien.
+   Deux liens faux de l'ancien site sont corrigés (5 quilles : fiches 3 et 13 inversées ; Jean-Noël Mary :
+   fiche n° 3 jamais proposée, n° 4 en double).
    La page Contact affiche le formulaire Contact Form 7 existant (ID 12353). Dans Contact > Formulaires,
    remplacer son contenu par celui de l'aperçu (étape « Formulaire de contact » de `playground/blueprint.json`) :
    Nom, E-mail, Objet, Message, astérisque `<span class="bcs-requis" aria-hidden="true">*</span>` après chaque
    libellé obligatoire et légende `<p class="bcs-obligatoire" aria-hidden="true">* obligatoire</p>` avant le bouton.
+   La liste « objet » porte l'option `default:get` et les choix Essai, Inscription, Formation,
+   Proposer une fiche technique, Partenariat, Autre : chaque bouton du site ouvre le formulaire avec le bon objet
+   (`bcs_url_contact()`, par exemple `/contact/?objet=Formation#formulaire`).
    Les messages d'erreur et de confirmation sont fournis par le thème, en français (`bcs_messages_formulaire()`) :
    ceux réglés dans l'onglet Messages de l'extension ne s'affichent plus. Tous les boutons qui mènent au contact
    ouvrent directement le formulaire (ancre `#formulaire`). Sans l'extension, un message invite à appeler le club.

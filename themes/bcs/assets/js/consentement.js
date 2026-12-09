@@ -3,8 +3,9 @@
  *
  * Les blocs qui accueillent un contenu tiers portent data-bcs-service, data-bcs-src, etc.
  * (voir bcs_marquer_contenu_tiers() dans functions.php). Tant que l'internaute n'a pas donné son accord,
- * le cadre n'est pas chargé : aucune requête vers Facebook ou Google. Un bouton « Afficher » demande l'accord,
- * service par service ; l'accord est gardé six mois dans le navigateur (localStorage, pas de cookie).
+ * le cadre n'est pas chargé : aucune requête vers Facebook ou Google. Un bouton « Afficher » demande l'accord
+ * pour ce service, un second « Tout autoriser » pour tous les services du site d'un coup ; l'accord est gardé
+ * six mois dans le navigateur (localStorage, pas de cookie).
  * Sur la page Politique de cookies, le bloc .bcs-consentements liste les services et permet de changer d'avis.
  *
  * Sans JavaScript, rien ne se charge et les liens « Suivre le club sur Facebook »,
@@ -59,6 +60,13 @@ function retirer( service ) {
 	ecrire( choix );
 }
 
+/** Accord pour tous les services, et chargement de tous les cadres de la page. */
+function toutAccorder() {
+	const maintenant = Date.now();
+	ecrire( { ...lire(), ...Object.fromEntries( Object.keys( services ).map( ( s ) => [ s, maintenant ] ) ) } );
+	document.querySelectorAll( '[data-bcs-service][data-bcs-src]' ).forEach( charger );
+}
+
 /** Remplace la demande d'accord par le cadre du service. */
 function charger( bloc ) {
 	if ( bloc.classList.contains( 'is-charge' ) ) {
@@ -102,11 +110,29 @@ function demander( bloc ) {
 		bloc.querySelector( 'iframe' )?.focus();
 	} );
 
+	const boutons = document.createElement( 'div' );
+	boutons.className = 'bcs-consentement-boutons';
+	boutons.append( bouton );
+
+	// Un seul clic pour tous les contenus externes du site (Facebook et Google Maps), plutôt qu'un par service.
+	const autres = Object.keys( services ).filter( ( s ) => s !== service );
+	if ( autres.length ) {
+		const tout = document.createElement( 'button' );
+		tout.type = 'button';
+		tout.className = 'wp-element-button bcs-bouton-secondaire bcs-consentement-tout';
+		tout.textContent = ( textes.tout || 'Tout autoriser (%s)' ).replace( '%s', Object.values( services ).join( ', ' ) );
+		tout.addEventListener( 'click', () => {
+			toutAccorder();
+			bloc.querySelector( 'iframe' )?.focus();
+		} );
+		boutons.append( tout );
+	}
+
 	const note = document.createElement( 'p' );
 	note.className = 'bcs-consentement-note';
 	note.textContent = textes.memoire || '';
 
-	demande.append( bouton, note );
+	demande.append( boutons, note );
 	// Le bouton d'accord passe avant le lien vers le service (« Ouvrir le plan dans Google Maps »).
 	const liens = bloc.querySelector( ':scope > .wp-block-buttons' );
 	if ( liens ) {
@@ -154,8 +180,29 @@ function gerer( conteneur ) {
 		);
 	};
 
+	// « Tout autoriser » et « Tout refuser », sous la liste.
+	const actions = document.createElement( 'div' );
+	actions.className = 'bcs-consentements-actions';
+	const toutOui = document.createElement( 'button' );
+	toutOui.type = 'button';
+	toutOui.className = 'wp-element-button';
+	toutOui.textContent = textes.toutOui || 'Tout autoriser';
+	toutOui.addEventListener( 'click', () => {
+		toutAccorder();
+		afficher();
+	} );
+	const toutNon = document.createElement( 'button' );
+	toutNon.type = 'button';
+	toutNon.className = 'wp-element-button bcs-bouton-secondaire';
+	toutNon.textContent = textes.toutNon || 'Tout refuser';
+	toutNon.addEventListener( 'click', () => {
+		Object.keys( services ).forEach( retirer );
+		afficher();
+	} );
+	actions.append( toutOui, toutNon );
+
 	afficher();
-	conteneur.replaceChildren( liste );
+	conteneur.replaceChildren( liste, actions );
 	conteneur.setAttribute( 'aria-live', 'polite' );
 }
 

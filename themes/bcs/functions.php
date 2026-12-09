@@ -37,6 +37,50 @@ function bcs_enqueue_consentement(): void {
 add_action( 'wp_enqueue_scripts', 'bcs_enqueue_consentement' );
 
 /**
+ * Petits modules chargés seulement sur les pages qui en ont besoin, au moment où le bloc s'affiche
+ * (les modèles à blocs sont rendus avant l'en-tête de la page : le module y est bien imprimé).
+ *
+ * - accordeons.js : sur ordinateur, ouvrir une question referme les autres (bloc Détails) ;
+ * - formulaire.js : liste déroulante aux couleurs du site et objet choisi d'après l'adresse.
+ */
+function bcs_enregistrer_modules(): void {
+	foreach ( array( 'accordeons', 'formulaire' ) as $module ) {
+		wp_register_script_module(
+			'bcs-' . $module,
+			get_theme_file_uri( 'assets/js/' . $module . '.js' ),
+			array(),
+			wp_get_theme()->get( 'Version' )
+		);
+	}
+}
+add_action( 'init', 'bcs_enregistrer_modules' );
+
+/**
+ * Charge le module des accordéons avec le premier bloc Détails de la page.
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_module_accordeons( string $html ): string {
+	wp_enqueue_script_module( 'bcs-accordeons' );
+	return $html;
+}
+add_filter( 'render_block_core/details', 'bcs_module_accordeons' );
+
+/**
+ * Charge le module du formulaire avec un formulaire Contact Form 7 (code court ou bloc de l'extension).
+ *
+ * @param string $html Rendu du code court.
+ * @param string $tag  Nom du code court.
+ */
+function bcs_module_formulaire( $html, $tag ) {
+	if ( 'contact-form-7' === $tag || 'contact-form' === $tag ) {
+		wp_enqueue_script_module( 'bcs-formulaire' );
+	}
+	return $html;
+}
+add_filter( 'do_shortcode_tag', 'bcs_module_formulaire', 10, 2 );
+
+/**
  * Applique la même feuille de style dans l'éditeur de blocs.
  */
 function bcs_setup(): void {
@@ -141,6 +185,25 @@ function bcs_url( string $cle, string $ancre = '' ): string {
 }
 
 /**
+ * Adresse du formulaire de contact, avec l'objet déjà choisi.
+ *
+ * Le formulaire Contact Form 7 lit l'objet dans l'adresse (option « default:get » de la liste
+ * « objet ») ; le module formulaire.js fait de même si l'option manque. L'objet doit être
+ * l'un des choix de la liste, écrit à l'identique.
+ *
+ * @param string $objet Objet du message (« Essai », « Inscription », « Formation »...), ou rien.
+ */
+function bcs_url_contact( string $objet = '' ): string {
+	$url = bcs_url( 'contact' );
+
+	if ( '' !== $objet ) {
+		$url = add_query_arg( 'objet', rawurlencode( $objet ), $url );
+	}
+
+	return $url . '#formulaire';
+}
+
+/**
  * Adresse d'une page repérée par son chemin (« mentions-legales »), ou chaîne vide si elle n'existe pas.
  *
  * @param string $chemin Chemin de la page.
@@ -189,12 +252,12 @@ function bcs_photo_url( string $nom ): string {
  * @param string $libelle Libellé du lien, déjà traduit.
  * @param string $classe  Classe CSS supplémentaire.
  * @param bool   $marquer Marquer le lien quand on est sur la page (faux pour un doublon, comme « Venir essayer »).
- * @param string $ancre   Ancre dans la page (« formulaire » pour « Venir essayer »).
+ * @param string $url     Adresse à utiliser à la place de celle de la page (« Venir essayer » ouvre le formulaire).
  */
-function bcs_lien_menu( string $cle, string $libelle, string $classe = '', bool $marquer = true, string $ancre = '' ): string {
+function bcs_lien_menu( string $cle, string $libelle, string $classe = '', bool $marquer = true, string $url = '' ): string {
 	$attributs = array(
 		'label' => $libelle,
-		'url'   => bcs_url( $cle, $ancre ),
+		'url'   => '' !== $url ? $url : bcs_url( $cle ),
 	);
 
 	$id = $marquer ? bcs_page_id( $cle ) : 0;
@@ -652,6 +715,10 @@ function bcs_donnees_consentement( array $donnees ): array {
 			'textes'   => array(
 				/* translators: %s: nom du service (Facebook, Google Maps) */
 				'afficher' => __( 'Afficher (j\'accepte les cookies de %s)', 'bcs' ),
+				/* translators: %s: noms des services (Facebook, Google Maps) */
+				'tout'     => __( 'Tout autoriser (%s)', 'bcs' ),
+				'toutOui'  => __( 'Tout autoriser', 'bcs' ),
+				'toutNon'  => __( 'Tout refuser', 'bcs' ),
 				'retirer'  => __( 'Retirer mon accord', 'bcs' ),
 				'accorder' => __( 'Autoriser', 'bcs' ),
 				'autorise' => __( 'Autorisé', 'bcs' ),

@@ -372,7 +372,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/#formulaire' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url_contact( 'Essai' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/jouer-au-bcs/#tarifs' ) ); ?>"><?php esc_html_e( 'Voir les tarifs', 'bcs' ); ?></a></div>
@@ -400,7 +400,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/contact/#formulaire' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url_contact( 'Essai' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline"} -->
 <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/jouer-au-bcs/#tarifs' ) ); ?>"><?php esc_html_e( 'Voir les tarifs', 'bcs' ); ?></a></div>
@@ -850,7 +850,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:group -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Toute la ligne est cliquable, la flèche bleue pivote à l\'ouverture.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Toute la ligne est cliquable, la flèche bleue pivote à l\'ouverture. Sur ordinateur, ouvrir une question referme les autres ; sur téléphone, chacune reste ouverte.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -1189,7 +1189,52 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:group -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Contenu tiers (classes « bcs-carte-google » et « bcs-facebook ») : un bouton demande l\'accord, gardé six mois dans le navigateur et modifiable dans la politique de cookies. Sans accord, le lien vers le service reste.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Contenu tiers (classes « bcs-carte-google » et « bcs-facebook ») : un bouton demande l\'accord pour ce service, un second « Tout autoriser » vaut pour Facebook et Google Maps d\'un coup. L\'accord est gardé six mois dans le navigateur et se modifie dans la politique de cookies. Sans accord, le lien vers le service reste.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"40px"}}}} -->
+<div class="wp-block-columns">
+<!-- wp:column {"width":"60%"} -->
+<div class="wp-block-column" style="flex-basis:60%">
+<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-fiche">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q15.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « La grande Garuffa »', 'bcs' ); ?>"/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"bcs-fiche-repere","textColor":"accent-4","fontSize":"small"} -->
+<p class="bcs-fiche-repere has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Fiche 15 · parue le 27 avril 2004', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'La grande Garuffa', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Bricole par 2 bandes avant avec effet retenu', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"is-style-bcs-suite"} -->
+<p class="is-style-bcs-suite"><a href="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/15-Bricolepar2bandesavantaveceffetretenu-LaGrandeGaruffa.pdf"><?php esc_html_e( 'Ouvrir la fiche', 'bcs' ); ?><span class="bcs-pour-lecteur"> <?php esc_html_e( '« La grande Garuffa »', 'bcs' ); ?></span> <?php esc_html_e( '(PDF)', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%">
+<!-- wp:group {"style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Fiche technique', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Pages des fiches (5 quilles, 3 bandes...) : le schéma, le numéro et la date, le titre, puis « Ouvrir la fiche (PDF) ». Toute la carte ouvre la fiche ; deux par ligne sur ordinateur, une sur téléphone.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
