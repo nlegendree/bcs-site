@@ -70,9 +70,10 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:heading {"className":"bcs-pied-titre"} -->
 <h2 class="wp-block-heading bcs-pied-titre"><?php esc_html_e( 'Suivre le club', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p><?php $bcs_facebook = bcs_facebook_url(); ?><a href="<?php echo esc_url( $bcs_facebook ? $bcs_facebook : '#facebook' ); ?>"><?php esc_html_e( 'Facebook', 'bcs' ); ?></a><?php if ( ! $bcs_facebook ) : ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'URL à confirmer', 'bcs' ); ?></mark><?php endif; ?></p>
-<!-- /wp:paragraph -->
+<!-- wp:social-links {"size":"has-large-icon-size","className":"bcs-reseaux","style":{"spacing":{"blockGap":{"left":"14px"}}}} -->
+<ul class="wp-block-social-links has-large-icon-size bcs-reseaux"><!-- wp:social-link {"url":"<?php echo esc_url( bcs_facebook_url() ); ?>","service":"facebook","label":"<?php echo esc_attr__( 'Le club sur Facebook', 'bcs' ); ?>"} /-->
+<!-- wp:social-link {"url":"<?php echo esc_url( bcs_instagram_url() ); ?>","service":"instagram","label":"<?php echo esc_attr__( 'Le club sur Instagram', 'bcs' ); ?>"} /--></ul>
+<!-- /wp:social-links -->
 <!-- wp:paragraph -->
 <p><a href="https://www.ffbillard.com/"><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->

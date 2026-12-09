@@ -737,6 +737,32 @@ mark.has-jaune-background-color {
 	max-width: 34ch;
 }
 
+/* Réseaux du club (bloc Icônes de réseaux sociaux) : logos ronds aux couleurs des marques, 54 px. */
+.bcs-pied .bcs-reseaux {
+	margin: 4px 0 10px;
+}
+
+.bcs-pied .bcs-reseaux .wp-social-link a {
+	display: flex;
+	min-height: 0;
+}
+
+.bcs-pied .bcs-reseaux .wp-social-link {
+	transition: transform var(--wp--custom--duree);
+}
+
+.bcs-pied .bcs-reseaux .wp-social-link:hover {
+	transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bcs-pied .bcs-reseaux .wp-social-link,
+	.bcs-pied .bcs-reseaux .wp-social-link:hover {
+		transition: none;
+		transform: none;
+	}
+}
+
 .bcs-pied-colonnes > .wp-block-column {
 	display: flex;
 	flex-direction: column;

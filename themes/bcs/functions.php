@@ -222,6 +222,13 @@ function bcs_facebook_url(): string {
 }
 
 /**
+ * Adresse du compte Instagram du club (filtre bcs_instagram_url), affichée dans le pied de page.
+ */
+function bcs_instagram_url(): string {
+	return (string) apply_filters( 'bcs_instagram_url', 'https://www.instagram.com/billard_club_sottevillais/' );
+}
+
+/**
  * Adresse d'une photo de la médiathèque, repérée par son nom de fichier sans extension
  * (« herve-famchon » pour herve-famchon.jpg), ou chaîne vide si elle n'a pas été téléversée.
  *

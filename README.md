@@ -191,3 +191,5 @@ aujourd'hui, pourra afficher l'agenda complet.
    filtre `bcs_facebook_url`) et le plan Google Maps ne se chargent qu'après accord ; le choix est gardé six mois,
    et le lien « Gérer les cookies » du pied de page rouvre la bannière. Rien à régler, aucune extension de cookies
    à installer.
+   Le pied de page affiche les logos Facebook et Instagram du club (filtres `bcs_facebook_url` et
+   `bcs_instagram_url` pour changer les adresses).
