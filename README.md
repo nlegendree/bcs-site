@@ -64,7 +64,10 @@ désactiver les extensions une à une, ou supprimer les données des sites `play
 `wpsandbox.wordpress.net` (Paramètres > Confidentialité > Données des sites). Sinon, vérifier qu'un
 antivirus ou un réseau filtrant (entreprise, VPN) ne bloque pas `playground.wordpress.net`,
 `wpsandbox.wordpress.net` et `wordpress-playground-cors-proxy.net`.
-Après un push, GitHub peut servir l'ancienne version des fichiers pendant 5 minutes.
+**Le lien d'aperçu ne change jamais** : il suit toujours le dernier état de la branche. Mais GitHub et le
+navigateur gardent le blueprint en mémoire 5 minutes : juste après un push, un simple rafraîchissement peut
+remontrer l'ancienne version. Pour forcer la dernière version, ajouter n'importe quel numéro après
+`blueprint.json`, en le changeant à chaque fois : `.../playground/blueprint.json?v=2`, puis `?v=3`, etc.
 
 Le blueprint pointe vers une branche précise du dépôt. Sur une nouvelle branche, le mettre à jour avec :
 
