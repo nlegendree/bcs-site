@@ -12,7 +12,8 @@
  * Transformations, pour l'aperçu uniquement (le site de production n'est pas touché) :
  *   - les images restent sur le site d'origine : toute URL /wp-content/uploads/ du site
  *     (y compris l'ancienne adresse technique OVH) pointe vers https://www.billard-club-sottevillais.com ;
- *   - les liens internes ?page_id=N deviennent relatifs (/?page_id=N), pour naviguer dans l'aperçu.
+ *   - les liens internes ?page_id=N deviennent relatifs (/?page_id=N), pour naviguer dans l'aperçu ;
+ *   - les pages structurelles reçoivent les adresses claires de tools/export/adresses.json.
  * Aucune image n'est téléchargée ni importée.
  *
  * Utilisation : node tools/export/to-wxr.mjs
@@ -25,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DATA_DIR = join(ROOT, 'tools', 'export', 'data');
 const OUTPUT = join(ROOT, 'playground', 'content.xml');
+const SLUGS_FILE = join(ROOT, 'tools', 'export', 'adresses.json');
 
 const SITE = 'https://www.billard-club-sottevillais.com';
 /** Adresses sous lesquelles le site actuel publie ses propres liens et images. */
@@ -108,7 +110,7 @@ function isResult(page, byId) {
 	return page.parent === 0 && DATED.test(title) && COMPETITION.test(title);
 }
 
-function itemXml(page) {
+function itemXml(page, slugs) {
 	return `
 	<item>
 		<title>${cdata(decode(page.title.rendered))}</title>
@@ -126,7 +128,7 @@ function itemXml(page) {
 		<wp:post_modified_gmt>${cdata(wpDate(page.modified_gmt))}</wp:post_modified_gmt>
 		<wp:comment_status>${cdata('closed')}</wp:comment_status>
 		<wp:ping_status>${cdata('closed')}</wp:ping_status>
-		<wp:post_name>${cdata(decodeURIComponent(page.slug))}</wp:post_name>
+		<wp:post_name>${cdata(slugs[page.id] ?? decodeURIComponent(page.slug))}</wp:post_name>
 		<wp:status>${cdata('publish')}</wp:status>
 		<wp:post_parent>${page.parent}</wp:post_parent>
 		<wp:menu_order>${page.menu_order}</wp:menu_order>
@@ -140,6 +142,7 @@ async function main() {
 	const pages = JSON.parse(await readFile(join(DATA_DIR, 'pages.json'), 'utf8'));
 	const summary = JSON.parse(await readFile(join(DATA_DIR, 'summary.json'), 'utf8'));
 	const byId = new Map(pages.map((page) => [page.id, page]));
+	const slugs = JSON.parse(await readFile(SLUGS_FILE, 'utf8'));
 
 	const missing = Object.keys(STRUCTURAL_IDS).filter((id) => !byId.has(Number(id)));
 	if (missing.length) {
@@ -198,7 +201,7 @@ async function main() {
 		<wp:author_first_name>${cdata('')}</wp:author_first_name>
 		<wp:author_last_name>${cdata('')}</wp:author_last_name>
 	</wp:author>
-${items.map(itemXml).join('\n')}
+${items.map((page) => itemXml(page, slugs)).join('\n')}
 </channel>
 </rss>
 `;

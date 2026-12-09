@@ -8,6 +8,7 @@ WordPress existant. Le contenu actuel du site reste en place. Les règles du pro
 ## Structure du dépôt
 
 ```
+docs/                Documentation : adresses des pages (anciennes et nouvelles)
 design/              Maquettes qui font foi : PNG, sources HTML, logo (voir design/README.md)
 themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
   style.css          En-tête du thème et CSS complémentaire
@@ -21,6 +22,7 @@ tools/playground/    set-branch.mjs : fait pointer le blueprint vers une branche
 tools/export/        Récupération du contenu du site actuel
   export.mjs         Lit l'API REST publique du site, écrit le JSON brut dans data/ (non committé)
   to-wxr.mjs         Construit playground/content.xml à partir de data/
+  adresses.json      Nouvelles adresses (slugs) des pages structurelles
 ```
 
 Aucune étape de build : les fichiers du dépôt sont ceux qu'on installe.

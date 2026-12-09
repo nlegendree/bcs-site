@@ -41,13 +41,13 @@
 		{
 			"step": "installTheme",
 			"progress": {
-				"caption": "Installation de Twenty Twenty-Five"
+				"caption": "Vérification de Twenty Twenty-Five"
 			},
 			"themeData": {
 				"resource": "wordpress.org/themes",
 				"slug": "twentytwentyfive"
 			},
-			"ifAlreadyInstalled": "overwrite",
+			"ifAlreadyInstalled": "skip",
 			"options": {
 				"activate": false
 			}
