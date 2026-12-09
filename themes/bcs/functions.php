@@ -23,6 +23,20 @@ function bcs_enqueue_styles(): void {
 add_action( 'wp_enqueue_scripts', 'bcs_enqueue_styles' );
 
 /**
+ * Module de consentement : charge le fil Facebook et la carte Google Maps seulement après accord
+ * (voir bcs_contenus_tiers()). Petit module natif, sans bibliothèque ; sans JavaScript, les liens restent.
+ */
+function bcs_enqueue_consentement(): void {
+	wp_enqueue_script_module(
+		'bcs-consentement',
+		get_theme_file_uri( 'assets/js/consentement.js' ),
+		array(),
+		wp_get_theme()->get( 'Version' )
+	);
+}
+add_action( 'wp_enqueue_scripts', 'bcs_enqueue_consentement' );
+
+/**
  * Applique la même feuille de style dans l'éditeur de blocs.
  */
 function bcs_setup(): void {
@@ -79,6 +93,8 @@ function bcs_pages(): array {
 		'fiches'       => array( 39, '/formation/fiches-techniques/' ),
 		'quilles'      => array( 213, '/formation/fiches-techniques/5-quilles/' ),
 		'bandes'       => array( 215, '/formation/fiches-techniques/3-bandes/' ),
+		'jean-noel'    => array( 219, '/formation/fiches-techniques/jean-noel/' ),
+		'jean-sancho'  => array( 222, '/formation/fiches-techniques/jean-sancho/' ),
 		'calendriers'  => array( 14934, '/competitions/calendriers/' ),
 		'archives'     => array( 7193, '/competitions/archives/' ),
 		'ancien-site'  => array( 127, '/competitions/archives/ancien-site/' ),
@@ -136,12 +152,10 @@ function bcs_url_par_chemin( string $chemin ): string {
 }
 
 /**
- * Adresse de la page Facebook du club, ou chaîne vide tant qu'elle n'est pas connue.
- *
- * [À CONFIRMER] avec le club, puis à renseigner ici ou par le filtre bcs_facebook_url.
+ * Adresse de la page Facebook du club (modifiable par le filtre bcs_facebook_url ; chaîne vide : pas de page).
  */
 function bcs_facebook_url(): string {
-	return (string) apply_filters( 'bcs_facebook_url', '' );
+	return (string) apply_filters( 'bcs_facebook_url', 'https://www.facebook.com/Perefouras1234/' );
 }
 
 /**
@@ -492,3 +506,112 @@ function bcs_formulaire_de_repli( string $html ): string {
 	);
 }
 add_filter( 'render_block_core/shortcode', 'bcs_formulaire_de_repli' );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Contenus tiers (Facebook, Google Maps), chargés après accord
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Contenus tiers : classe du bloc qui les accueille => service, nom affiché et adresse du cadre (iframe).
+ *
+ * @return array<string, array{service: string, nom: string, src: string, titre: string}>
+ */
+function bcs_contenus_tiers(): array {
+	$tiers    = array();
+	$facebook = bcs_facebook_url();
+
+	if ( '' !== $facebook ) {
+		$tiers['bcs-facebook'] = array(
+			'service' => 'facebook',
+			'nom'     => 'Facebook',
+			'titre'   => __( 'Fil Facebook du Billard Club Sottevillais', 'bcs' ),
+			'src'     => add_query_arg(
+				array(
+					'href'                  => rawurlencode( $facebook ),
+					'tabs'                  => 'timeline',
+					'width'                 => '500',
+					'height'                => '640',
+					'small_header'          => 'true',
+					'adapt_container_width' => 'true',
+					'hide_cover'            => 'false',
+					'show_facepile'         => 'false',
+					'locale'                => 'fr_FR',
+				),
+				'https://www.facebook.com/plugins/page.php'
+			),
+		);
+	}
+
+	$tiers['bcs-carte-google'] = array(
+		'service' => 'google-maps',
+		'nom'     => 'Google Maps',
+		'titre'   => __( 'Plan d\'accès au Billard Club Sottevillais', 'bcs' ),
+		'src'     => 'https://www.google.com/maps?q=' . rawurlencode( '123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen' ) . '&z=16&output=embed',
+	);
+
+	/**
+	 * Filtre les contenus tiers chargés après accord.
+	 *
+	 * @param array $tiers Classe du bloc => service, nom, titre et adresse du cadre.
+	 */
+	return (array) apply_filters( 'bcs_contenus_tiers', $tiers );
+}
+
+/**
+ * Marque les blocs qui accueillent un contenu tiers (classes bcs-facebook, bcs-carte-google) :
+ * le module consentement.js y ajoute le bouton d'accord, puis le cadre une fois l'accord donné.
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_marquer_contenu_tiers( string $html ): string {
+	if ( ! str_contains( $html, 'bcs-facebook' ) && ! str_contains( $html, 'bcs-carte-google' ) ) {
+		return $html;
+	}
+
+	$balises = new WP_HTML_Tag_Processor( $html );
+	while ( $balises->next_tag() ) {
+		foreach ( bcs_contenus_tiers() as $classe => $tiers ) {
+			if ( $balises->has_class( $classe ) && null === $balises->get_attribute( 'data-bcs-service' ) ) {
+				$balises->set_attribute( 'data-bcs-service', $tiers['service'] );
+				$balises->set_attribute( 'data-bcs-nom', $tiers['nom'] );
+				$balises->set_attribute( 'data-bcs-titre', $tiers['titre'] );
+				$balises->set_attribute( 'data-bcs-src', $tiers['src'] );
+			}
+		}
+	}
+
+	return $balises->get_updated_html();
+}
+add_filter( 'render_block_core/group', 'bcs_marquer_contenu_tiers' );
+
+/**
+ * Données du module de consentement : textes traduisibles et liste des services.
+ * WordPress les publie dans la page (script JSON « wp-script-module-data-bcs-consentement »).
+ *
+ * @param array $donnees Données déjà prévues pour le module.
+ */
+function bcs_donnees_consentement( array $donnees ): array {
+	$services = array();
+	foreach ( bcs_contenus_tiers() as $tiers ) {
+		$services[ $tiers['service'] ] = $tiers['nom'];
+	}
+
+	return array_merge(
+		$donnees,
+		array(
+			'services' => $services,
+			'textes'   => array(
+				/* translators: %s: nom du service (Facebook, Google Maps) */
+				'afficher' => __( 'Afficher (j\'accepte les cookies de %s)', 'bcs' ),
+				'retirer'  => __( 'Retirer mon accord', 'bcs' ),
+				'accorder' => __( 'Autoriser', 'bcs' ),
+				'autorise' => __( 'Autorisé', 'bcs' ),
+				'refuse'   => __( 'Non autorisé', 'bcs' ),
+				'memoire'  => __( 'Votre choix est gardé six mois dans ce navigateur. Vous pouvez le modifier à tout moment dans la politique de cookies.', 'bcs' ),
+			),
+		)
+	);
+}
+add_filter( 'script_module_data_bcs-consentement', 'bcs_donnees_consentement' );

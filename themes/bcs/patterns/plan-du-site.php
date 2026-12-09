@@ -59,6 +59,12 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:list-item -->
 <li><a href="<?php echo esc_url( bcs_url( 'bandes' ) ); ?>"><?php esc_html_e( 'Les 3 bandes', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="<?php echo esc_url( bcs_url( 'jean-noel' ) ); ?>"><?php esc_html_e( 'La page de Jean-Noël Mary', 'bcs' ); ?></a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="<?php echo esc_url( bcs_url( 'jean-sancho' ) ); ?>"><?php esc_html_e( 'La page de Jean Sancho', 'bcs' ); ?></a></li>
+<!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
 </div>
@@ -74,7 +80,10 @@ defined( 'ABSPATH' ) || exit;
 <li><a href="<?php echo esc_url( bcs_url( 'resultats' ) ); ?>"><?php esc_html_e( 'Résultats de la saison', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><a href="<?php echo esc_url( bcs_url( 'calendriers' ) ); ?>"><?php esc_html_e( 'Calendriers et informations sportives', 'bcs' ); ?></a></li>
+<li><a href="<?php echo esc_url( bcs_url( 'competitions' ) ); ?>"><?php esc_html_e( 'Les équipes du club', 'bcs' ); ?></a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="<?php echo esc_url( bcs_url( 'calendriers' ) ); ?>"><?php esc_html_e( 'Calendriers et classements', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><a href="<?php echo esc_url( bcs_url( 'archives' ) ); ?>"><?php esc_html_e( 'Archives des saisons passées', 'bcs' ); ?></a></li>
@@ -123,7 +132,7 @@ defined( 'ABSPATH' ) || exit;
 <li><a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'Agenda', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><a href="<?php echo esc_url( bcs_url( 'vie' ) ); ?>"><?php esc_html_e( 'Temps forts de l\'année', 'bcs' ); ?></a></li>
+<li><a href="<?php echo esc_url( bcs_url( 'vie', 'temps-forts' ) ); ?>"><?php esc_html_e( 'Temps forts de l\'année', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><a href="<?php echo esc_url( bcs_url( 'animations' ) ); ?>"><?php esc_html_e( 'Archives des animations', 'bcs' ); ?></a></li>

@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
-<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Saison 2026/2027', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'à confirmer', 'bcs' ); ?></mark></p>
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Saison 2026/2027', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Les tarifs', 'bcs' ); ?></h2>
@@ -116,7 +116,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:list -->
 <ul class="wp-block-list">
 <!-- wp:list-item -->
-<li><mark class="bcs-a-confirmer"><?php esc_html_e( 'Nombre et type de billards à confirmer', 'bcs' ); ?></mark></li>
+<li><?php esc_html_e( 'Sept billards : deux de 3,10 m et cinq de 2,80 m', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><?php esc_html_e( 'Salle entretenue chaque jour : tapis passés à l\'aspirateur, billes nettoyées en machine', 'bcs' ); ?></li>
@@ -228,19 +228,19 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group bcs-faq">
 <!-- wp:details {"showContent":true} -->
 <details class="wp-block-details" open><summary><?php esc_html_e( 'Faut-il savoir jouer ?', 'bcs' ); ?></summary><!-- wp:paragraph -->
-<p><?php esc_html_e( 'Non : le club accueille les débutants et propose une formation dès le premier niveau.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Réponse à confirmer', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Non : le club accueille les débutants et propose une formation dès le premier niveau.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'Faut-il apporter son matériel ?', 'bcs' ); ?></summary><!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Réponse à confirmer', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Non : le club peut prêter du matériel aux débutants. À terme, mieux vaut investir dans du matériel personnel, et le BCS peut vous aider à le choisir et à l\'acheter.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'Peut-on venir à deux ?', 'bcs' ); ?></summary><!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Réponse à confirmer', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Bien sûr ! Et même à trois ou à quatre : le plus important, c\'est de venir.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->

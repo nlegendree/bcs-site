@@ -128,6 +128,58 @@ a:hover {
 	border-radius: inherit;
 }
 
+/* Carte qui mène à un site extérieur (partenaires, classements) : le lien « Site de... » s'étend aussi
+   sur toute la carte. Son ::after porte déjà la flèche, l'extension passe donc par ::before. */
+.is-style-bcs-carte:has(.bcs-lien-externe a) {
+	position: relative;
+}
+
+.is-style-bcs-carte .bcs-lien-externe a::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+}
+
+/* Vignette de logo seule (bandeau des partenaires) : tout le cadre est cliquable. */
+.bcs-partenaire:has(a) {
+	position: relative;
+}
+
+.bcs-partenaire a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+/* Carte dont le seul lien est dans le texte ou un bouton (classe bcs-carte-lien) : il s'étend aussi sur la carte. */
+.bcs-carte-lien {
+	position: relative;
+}
+
+.bcs-carte-lien a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+/* Au clavier, l'anneau entoure toute la tuile, comme la zone cliquable. */
+.is-style-bcs-carte:has(:is(.is-style-bcs-suite, .bcs-lien-externe) a:focus-visible),
+.bcs-carte-resultat:has(.wp-block-post-title a:focus-visible),
+.bcs-partenaire:has(a:focus-visible),
+.bcs-carte-lien:has(a:focus-visible) {
+	outline: 3px solid var(--wp--preset--color--jaune);
+	outline-offset: 3px;
+}
+
+/* Survol de la tuile : son lien se souligne, pour montrer où l'on va. */
+.is-style-bcs-carte:hover :is(.is-style-bcs-suite, .bcs-lien-externe) a {
+	text-decoration-thickness: 2px;
+}
+
 /* Grand chiffre d'une carte « étape » : collé au titre qui le suit. */
 .is-style-bcs-grand-chiffre {
 	margin-bottom: 0;
@@ -789,6 +841,72 @@ mark.has-jaune-background-color {
 	text-decoration: underline;
 }
 
+/* Contenus tiers (fil Facebook, carte Google Maps) : un cadre en pointillés et un bouton d'accord
+   tant que l'internaute n'a rien accepté (module consentement.js), puis le contenu lui-même. */
+.bcs-carte-google {
+	padding: 24px;
+	border: 1.5px dashed #6B7480;
+	border-radius: var(--wp--custom--rayon--carte);
+	background: var(--wp--preset--color--accent-5);
+}
+
+.bcs-consentement-demande {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.bcs-facebook .bcs-consentement-demande {
+	align-items: center;
+}
+
+.bcs-consentement-note {
+	margin: 0;
+	color: var(--wp--preset--color--accent-4);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.is-charge .bcs-consentement-texte {
+	display: none;
+}
+
+.bcs-facebook.is-charge,
+.bcs-carte-google.is-charge {
+	border-style: solid;
+	background: var(--wp--preset--color--base);
+}
+
+.bcs-facebook.is-charge {
+	padding: 16px;
+	min-height: 0;
+}
+
+.bcs-tiers-cadre iframe {
+	display: block;
+	width: 100%;
+	border: 0;
+	border-radius: 8px;
+}
+
+.bcs-tiers-cadre--facebook iframe {
+	max-width: 500px;
+	height: 640px;
+	margin-inline: auto;
+}
+
+.bcs-tiers-cadre--google-maps iframe {
+	aspect-ratio: 16 / 9;
+	min-height: 320px;
+}
+
+/* Bouton secondaire créé par le module (politique de cookies) : contour, sans fond. */
+.wp-element-button.bcs-bouton-secondaire {
+	border: 2px solid currentColor;
+	background: transparent;
+	color: var(--wp--preset--color--contrast);
+}
+
 /* Cadre du fil Facebook : vide tant que l'internaute n'a pas accepté les cookies. */
 .bcs-facebook {
 	display: flex;
@@ -1092,6 +1210,130 @@ mark.has-jaune-background-color {
 /* Commissions d'un membre du bureau. */
 .bcs-membre-commissions {
 	line-height: 1.4;
+}
+
+/* Joueurs d'une équipe : une ligne par joueur, sans puce. */
+.bcs-joueurs {
+	display: grid;
+	gap: 2px;
+	padding-left: 0;
+	list-style: none;
+	font-weight: 600;
+}
+
+.bcs-joueurs li {
+	margin: 0;
+}
+
+/* Calendriers du championnat (captures) : cadre blanc, agrandissement au toucher. */
+.bcs-calendrier img {
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: 8px;
+	background: var(--wp--preset--color--base);
+	filter: none;
+}
+
+.bcs-calendrier figcaption {
+	font-weight: 700;
+	text-align: center;
+}
+
+/* Articles (histoire du club, du billard, mentions légales) : une colonne de lecture confortable. */
+.bcs-article {
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.65;
+}
+
+.bcs-article h2 {
+	clear: both;
+	margin-top: var(--wp--preset--spacing--50);
+	font-size: var(--wp--preset--font-size--x-large);
+}
+
+.bcs-chapeau {
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.bcs-article figcaption {
+	color: var(--wp--preset--color--accent-4);
+	font-size: var(--wp--preset--font-size--small);
+}
+
+/* Illustrations d'époque (petits originaux) : posées à côté du texte, jamais agrandies. */
+.bcs-vignette.alignright,
+.bcs-vignette.alignleft {
+	max-width: 45%;
+	margin-top: 6px;
+	margin-bottom: 16px;
+}
+
+.bcs-vignette.alignright {
+	margin-left: 28px;
+}
+
+.bcs-vignette.alignleft {
+	margin-right: 28px;
+}
+
+@media (max-width: 600px) {
+	.bcs-vignette.alignright,
+	.bcs-vignette.alignleft {
+		float: none;
+		max-width: none;
+		margin-inline: auto;
+	}
+}
+
+/* Citation : un trait bleu à gauche, le texte en grand. */
+.wp-block-pullquote.bcs-citation {
+	margin-block: var(--wp--preset--spacing--40);
+	padding: 8px 0 8px 28px;
+	border: 0;
+	border-left: 4px solid var(--wp--preset--color--accent-1);
+	text-align: left;
+}
+
+.bcs-citation blockquote p {
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.bcs-citation cite {
+	color: var(--wp--preset--color--accent-4);
+	font-size: var(--wp--preset--font-size--small);
+	font-style: normal;
+}
+
+/* Politique de cookies : un service par ligne, son état et le bouton pour changer d'avis. */
+.bcs-consentements-liste {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bcs-consentements-liste li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 20px;
+}
+
+.bcs-consentements-service {
+	min-width: 8em;
+	font-weight: 700;
+}
+
+.bcs-consentements-etat {
+	flex: 1;
+}
+
+.bcs-consentements-etat.is-autorise {
+	color: #1F7A3A;
+	font-weight: 600;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1476,7 +1718,8 @@ mark.has-jaune-background-color {
 
 	.wp-element-button:hover,
 	.wp-block-button__link:hover,
-	.is-style-bcs-carte:hover {
+	.is-style-bcs-carte:hover,
+	.bcs-partenaire:has(a:hover) {
 		transform: none;
 	}
 

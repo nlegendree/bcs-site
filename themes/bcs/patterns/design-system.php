@@ -1062,6 +1062,120 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
+<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( '12 · Articles, tuiles et contenus tiers', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Lire, cliquer, choisir', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Les pages d\'histoire se lisent comme un article. Les tuiles qui mènent quelque part sont cliquables en entier. Les contenus de Facebook et de Google ne se chargent qu\'avec l\'accord de l\'internaute.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:columns -->
+<div class="wp-block-columns">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"bcs-chapeau","fontSize":"x-large"} -->
+<p class="bcs-chapeau has-x-large-font-size"><?php esc_html_e( 'Chapeau d\'article : la première phrase, en grand (classe « bcs-chapeau »).', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"8rem"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"style":{"spacing":{"blockGap":"2px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
+<p class="is-style-bcs-grand-chiffre">1973</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Création du club', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"2px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
+<p class="is-style-bcs-grand-chiffre">180 m²</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'de salle', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:pullquote {"className":"bcs-citation"} -->
+<figure class="wp-block-pullquote bcs-citation"><blockquote><p><?php esc_html_e( 'On se serait cru dans un authentique pub anglais.', 'bcs' ); ?></p><cite><?php esc_html_e( 'Citation (classe « bcs-citation »)', 'bcs' ); ?></cite></blockquote></figure>
+<!-- /wp:pullquote -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"className":"is-style-bcs-carte bcs-carte-recit","style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-carte-recit">
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/03/Ph-080-1024x576.jpg" alt="<?php esc_attr_e( 'Une partie de billard pendant la soirée 5 Quilles', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
+<!-- /wp:image -->
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( '20 février 2026', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Soirée 5 Quilles', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Carte de compte rendu : toute la tuile est cliquable, pas seulement son lien.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"is-style-bcs-suite"} -->
+<p class="is-style-bcs-suite"><a href="<?php echo esc_url( home_url( '/?page_id=16453' ) ); ?>"><?php esc_html_e( 'Lire le compte rendu', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"className":"bcs-carte-google","style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-carte-google">
+<!-- wp:paragraph -->
+<p><strong><?php esc_html_e( 'Le club sur la carte', 'bcs' ); ?></strong></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-consentement-texte","textColor":"accent-4","fontSize":"small"} -->
+<p class="bcs-consentement-texte has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'La carte est fournie par Google Maps, qui dépose ses propres cookies : elle ne s\'affiche qu\'avec votre accord.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://www.google.com/maps/search/?api=1&amp;query=123%20rue%20Pierre-Jean%20de%20B%C3%A9ranger%2C%2076300%20Sotteville-l%C3%A8s-Rouen"><?php esc_html_e( 'Ouvrir le plan dans Google Maps', 'bcs' ); ?></a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Contenu tiers (classes « bcs-carte-google » et « bcs-facebook ») : un bouton demande l\'accord, gardé six mois dans le navigateur et modifiable dans la politique de cookies. Sans accord, le lien vers le service reste.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
 <!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
@@ -1069,7 +1183,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
-<p class="is-style-bcs-surtitre"><?php esc_html_e( '12 · Pour tout le monde', 'bcs' ); ?></p>
+<p class="is-style-bcs-surtitre"><?php esc_html_e( '13 · Pour tout le monde', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Accessible et rapide, par construction', 'bcs' ); ?></h2>
@@ -1127,7 +1241,7 @@ defined( 'ABSPATH' ) || exit;
 <h3 class="wp-block-heading"><?php esc_html_e( 'Respectueux', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Polices hébergées sur le site, aucun appel à Google. Le fil Facebook ne se charge qu\'avec l\'accord de l\'internaute.', 'bcs' ); ?></p>
+<p><?php esc_html_e( 'Polices hébergées sur le site, aucun appel à Google. Le fil Facebook et la carte Google Maps ne se chargent qu\'avec l\'accord de l\'internaute.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

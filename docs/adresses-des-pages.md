@@ -69,6 +69,11 @@ Le site actuel utilise les permaliens « simples » (`?page_id=43`). La refonte 
 | ID | Page actuelle | Nouvelle adresse |
 |---|---|---|
 | 142 | Plan du Site | `/plan-du-site/` |
+| (à créer) | Mentions légales | `/mentions-legales/` |
+| (à créer) | Politique de cookies | `/politique-de-cookies/` |
+
+Les deux pages légales n'existent pas encore : elles seront créées à la mise en ligne, avec exactement
+ces adresses (le pied de page les trouve par leur chemin, puisque leur ID n'est pas connu d'avance).
 
 Les **pages de résultats** gardent leur nom actuel, déjà lisible (`/libre-r4-t2-6-decembre-2026/`).
 Elles passeront dans le type de contenu Résultat de l'extension BCS Core, sous `/resultats/` :

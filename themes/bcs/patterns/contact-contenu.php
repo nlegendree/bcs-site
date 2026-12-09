@@ -40,8 +40,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"className":"bcs-telephone"} -->
 <p class="bcs-telephone"><a href="tel:+33964441397">09 64 44 13 97</a></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p><?php esc_html_e( 'E-mail :', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'à confirmer', 'bcs' ); ?></mark></p>
+<!-- wp:paragraph {"className":"bcs-email"} -->
+<p class="bcs-email"><?php esc_html_e( 'E-mail :', 'bcs' ); ?> <a href="mailto:76300bcs@gmail.com">76300bcs@gmail.com</a></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
@@ -73,9 +73,6 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"fontSize":"small"} -->
 <p class="has-small-font-size"><?php esc_html_e( 'Une façade bleue, au 123 rue Pierre-Jean de Béranger.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Photo de 2014 : à mettre à jour ?', 'bcs' ); ?></mark></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p><a href="https://www.openstreetmap.org/search?query=123%20rue%20Pierre-Jean%20de%20B%C3%A9ranger%2C%2076300%20Sotteville-l%C3%A8s-Rouen"><?php esc_html_e( 'Voir le plan sur OpenStreetMap', 'bcs' ); ?></a></p>
-<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </div>
@@ -98,6 +95,23 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Accès', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"bcs-carte-google","style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-carte-google">
+<!-- wp:paragraph -->
+<p><strong><?php esc_html_e( 'Le club sur la carte', 'bcs' ); ?></strong></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-consentement-texte","textColor":"accent-4","fontSize":"small"} -->
+<p class="bcs-consentement-texte has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'La carte est fournie par Google Maps, qui dépose ses propres cookies : elle ne s\'affiche qu\'avec votre accord.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://www.google.com/maps/search/?api=1&amp;query=123%20rue%20Pierre-Jean%20de%20B%C3%A9ranger%2C%2076300%20Sotteville-l%C3%A8s-Rouen"><?php esc_html_e( 'Ouvrir le plan dans Google Maps', 'bcs' ); ?></a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
 </div>
 <!-- /wp:group -->
 <!-- wp:columns -->

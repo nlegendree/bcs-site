@@ -84,6 +84,23 @@ const PREVIEW_PAGES = [
 		template: 'page-no-title',
 		content: '<!-- wp:pattern {"slug":"bcs/design-system"} /-->',
 	},
+	// Pages légales : à créer en production avec ces adresses (le pied de page les trouve par leur chemin).
+	{
+		id: 90002,
+		title: 'Mentions légales',
+		slug: 'mentions-legales',
+		template: '',
+		excerpt: 'Qui édite ce site, qui l\'héberge, et ce que le club fait de vos données.',
+		content: '<!-- wp:pattern {"slug":"bcs/mentions-legales"} /-->',
+	},
+	{
+		id: 90003,
+		title: 'Politique de cookies',
+		slug: 'politique-de-cookies',
+		template: '',
+		excerpt: 'Aucun cookie de mesure d\'audience ni de publicité : Facebook et Google Maps ne se chargent qu\'avec votre accord.',
+		content: '<!-- wp:pattern {"slug":"bcs/politique-de-cookies"} /-->',
+	},
 ];
 
 // Contenu remplacé dans l'aperçu : la page d'accueil et les pages des rubriques reçoivent la composition
@@ -116,6 +133,26 @@ const PREVIEW_CONTENT = {
 		pattern: 'bcs/vie-contenu',
 		title: 'Au-delà du tapis, la convivialité',
 		excerpt: 'Tournois internes, soirées à thème, randonnées : le BCS, c\'est aussi des moments partagés toute l\'année.',
+	},
+	39: {
+		pattern: 'bcs/fiches-techniques',
+		title: 'Fiches techniques',
+		excerpt: 'Les fiches techniques du club, réalisées en exclusivité pour le BCS par Didier Mollet, avec Jean-Noël Mary et Jean Sancho.',
+	},
+	14934: {
+		pattern: 'bcs/calendriers-contenu',
+		title: 'Calendriers et classements',
+		excerpt: 'Le calendrier de la Ligue, les rencontres du championnat Pierre Lescaut et les classements officiels.',
+	},
+	188: {
+		pattern: 'bcs/histoire-club',
+		title: 'L\'histoire du club',
+		excerpt: 'De l\'étage d\'un café sottevillais à la salle de la rue Pierre-Jean de Béranger : cinquante ans de billard français.',
+	},
+	195: {
+		pattern: 'bcs/histoire-billard',
+		title: 'L\'histoire du billard',
+		excerpt: 'Du billard de terre au billard français : comment un bâton recourbé a donné son nom au jeu.',
 	},
 	142: {
 		pattern: 'bcs/plan-du-site',
@@ -188,7 +225,7 @@ function previewItemXml(page, exportedAt) {
 		<guid isPermaLink="false">${xml(`${SITE}/?page_id=${page.id}`)}</guid>
 		<description></description>
 		<content:encoded>${cdata(page.content)}</content:encoded>
-		<excerpt:encoded>${cdata('')}</excerpt:encoded>
+		<excerpt:encoded>${cdata(page.excerpt ?? '')}</excerpt:encoded>
 		<wp:post_id>${page.id}</wp:post_id>
 		<wp:post_date>${cdata(date)}</wp:post_date>
 		<wp:post_date_gmt>${cdata(date)}</wp:post_date_gmt>

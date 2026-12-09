@@ -60,6 +60,9 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Le bloc Facebook (Page Plugin) n'est chargé **qu'après consentement** de l'internaute.
 - Il est **toujours** accompagné d'un bouton « Suivre le club sur Facebook », qui reste seul si les cookies
   sont refusés ou si le fil ne se charge pas.
+- Même règle pour la carte **Google Maps** (page Contact), avec le lien « Ouvrir le plan dans Google Maps ».
+  L'accord est demandé au clic, service par service, par le module `assets/js/consentement.js`
+  (blocs de classe `bcs-facebook` ou `bcs-carte-google`), et se modifie dans la page Politique de cookies.
 
 ## Extension bcs-core
 

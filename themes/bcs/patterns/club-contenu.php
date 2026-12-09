@@ -138,7 +138,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
-<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Saison 2026/2027', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'à confirmer (liste 2025/2026)', 'bcs' ); ?></mark></p>
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Saison 2026/2027', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Le bureau directeur', 'bcs' ); ?></h2>

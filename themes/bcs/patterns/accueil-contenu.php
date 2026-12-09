@@ -83,7 +83,7 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading"><?php esc_html_e( 'Votre première visite en 3 étapes', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
-<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php echo wp_kses_post( __( 'Aucun matériel, aucun niveau requis. <mark class="bcs-a-confirmer">Séance découverte gratuite ? À confirmer</mark>', 'bcs' ) ); ?></p>
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Aucun matériel, aucun niveau requis, et la séance découverte est gratuite.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

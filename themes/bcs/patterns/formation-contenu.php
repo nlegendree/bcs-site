@@ -126,7 +126,7 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading"><?php esc_html_e( 'Un club-école reconnu par la Fédération', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size"><?php esc_html_e( 'Le Billard Club Sottevillais est labellisé « Club-école » par la Fédération Française de Billard. Ce label reconnaît l\'école de billard du club : accueil des débutants, séances encadrées, formateurs diplômés.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Description du label à confirmer', 'bcs' ); ?></mark></p>
+<p class="has-large-font-size"><?php esc_html_e( 'Le Billard Club Sottevillais est labellisé « Club-école » par la Fédération Française de Billard. Ce label reconnaît l\'école de billard du club : accueil des débutants, séances encadrées, formateurs diplômés.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:group {"className":"bcs-faits","style":{"spacing":{"blockGap":{"top":"16px","left":"40px"}}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group bcs-faits">
@@ -156,7 +156,7 @@ defined( 'ABSPATH' ) || exit;
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'Saison', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '2025-2026', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'renouvellement 2026/2027 à confirmer', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( '2025-2026 et 2026-2027', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -169,7 +169,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:column {"verticalAlignment":"center","width":"42%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-label-ecole"} -->
-<figure class="wp-block-image size-full bcs-label-ecole"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Label-Ecole-1024x650.jpg" alt="<?php esc_attr_e( 'Label fédéral « Club-école de la Fédération Française de Billard », niveau 1 Initiation découverte, carambole, attribué au Billard Club Sottevillais pour la saison 2025-2026', 'bcs' ); ?>"/></figure>
+<figure class="wp-block-image size-full bcs-label-ecole"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Label-Ecole-1024x650.jpg" alt="<?php esc_attr_e( 'Label fédéral « Club-école de la Fédération Française de Billard », niveau 1 Initiation découverte, carambole, attribué au Billard Club Sottevillais, valable pour les saisons 2025-2026 et 2026-2027', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->
@@ -274,8 +274,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:column -->
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center">
-<!-- wp:group {"className":"is-style-bcs-carte bcs-carte-ligne","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
-<div class="wp-block-group is-style-bcs-carte bcs-carte-ligne">
+<!-- wp:group {"className":"is-style-bcs-carte bcs-carte-ligne bcs-carte-lien","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-carte-ligne bcs-carte-lien">
 <!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
 <p class="is-style-bcs-grand-chiffre">0 €</p>
 <!-- /wp:paragraph -->
@@ -330,13 +330,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:column -->
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
-<!-- wp:group {"className":"bcs-photo-vide","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
-<div class="wp-block-group bcs-photo-vide">
-<!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Photo à fournir', 'bcs' ); ?></mark></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
+<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2025/09/Porte-ouverteW-1024x576.jpg" alt="<?php esc_attr_e( 'Des enfants s\'essaient au billard dans la salle du club, accompagnés par des membres', 'bcs' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php esc_html_e( 'Scolaires : opération Ludosport', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
@@ -352,7 +348,7 @@ defined( 'ABSPATH' ) || exit;
 </section>
 <!-- /wp:group -->
 <!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
+<section id="fiches" class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
@@ -361,81 +357,96 @@ defined( 'ABSPATH' ) || exit;
 <p class="is-style-bcs-surtitre"><?php esc_html_e( 'Pour progresser', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Ressources de formation', 'bcs' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Les fiches techniques du club', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
-<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Les documents et liens utiles entre deux séances.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Liste à confirmer avec le club', 'bcs' ); ?></mark></p>
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Des fiches illustrées, réalisées par des joueurs et des amis du club : de quoi travailler entre deux séances.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:columns -->
-<div class="wp-block-columns">
-<!-- wp:column {"className":"is-style-bcs-carte"} -->
-<div class="wp-block-column is-style-bcs-carte">
+<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"14rem"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
+<div class="wp-block-group is-style-bcs-carte">
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
-<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Lien externe', 'bcs' ); ?></p>
+<p class="is-style-bcs-etiquette"><?php esc_html_e( '15 fiches', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Règles du jeu', 'bcs' ); ?></h3>
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Les 5 quilles', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Par Didier Mollet', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Le code sportif et les règles officielles de la Fédération Française de Billard.', 'bcs' ); ?></p>
+<p><?php esc_html_e( 'Bricoles, traversino, filotto : les systèmes du jeu italien, figure par figure.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"is-style-bcs-suite"} -->
-<p class="is-style-bcs-suite"><a href="https://www.ffbillard.com/"><?php esc_html_e( 'Ouvrir le site de la FFB', 'bcs' ); ?></a></p>
+<p class="is-style-bcs-suite"><a href="<?php echo esc_url( bcs_url( 'quilles' ) ); ?>"><?php esc_html_e( 'Voir les fiches', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
-<!-- /wp:column -->
-<!-- wp:column {"className":"is-style-bcs-carte"} -->
-<div class="wp-block-column is-style-bcs-carte">
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
+<div class="wp-block-group is-style-bcs-carte">
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
-<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Sur le site', 'bcs' ); ?></p>
+<p class="is-style-bcs-etiquette"><?php esc_html_e( '11 fiches', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Pages techniques', 'bcs' ); ?></h3>
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Les 3 bandes', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Par Didier Mollet', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Les pages techniques du club : 5 quilles, 3 bandes et conseils de joueurs.', 'bcs' ); ?></p>
+<p><?php esc_html_e( 'Diamond System, système plus, 3-6-9 : calculer ses trajectoires à trois bandes.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"is-style-bcs-suite"} -->
-<p class="is-style-bcs-suite"><a href="<?php echo esc_url( bcs_url( 'fiches' ) ); ?>"><?php esc_html_e( 'Lire les pages techniques', 'bcs' ); ?></a></p>
+<p class="is-style-bcs-suite"><a href="<?php echo esc_url( bcs_url( 'bandes' ) ); ?>"><?php esc_html_e( 'Voir les fiches', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
-<!-- /wp:column -->
-<!-- wp:column {"className":"is-style-bcs-carte"} -->
-<div class="wp-block-column is-style-bcs-carte">
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
+<div class="wp-block-group is-style-bcs-carte">
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
-<p class="is-style-bcs-etiquette"><?php esc_html_e( 'PDF', 'bcs' ); ?></p>
+<p class="is-style-bcs-etiquette"><?php esc_html_e( '8 fiches', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Programme de la saison', 'bcs' ); ?></h3>
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'La page de Jean-Noël Mary', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p><?php esc_html_e( 'Le contenu des 15 séances, niveau par niveau.', 'bcs' ); ?></p>
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Moniteur diplômé d\'État, ami du club', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Document à fournir', 'bcs' ); ?></mark></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:column -->
-<!-- wp:column {"className":"is-style-bcs-carte"} -->
-<div class="wp-block-column is-style-bcs-carte">
-<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
-<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Lien externe', 'bcs' ); ?></p>
-<!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Vidéos', 'bcs' ); ?></h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p><?php esc_html_e( 'Matchs et démonstrations à regarder sur Kozoom.', 'bcs' ); ?></p>
+<p><?php esc_html_e( 'Points de rappel, rejet naturel, point de départ : les conseils d\'un moniteur.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"is-style-bcs-suite"} -->
-<p class="is-style-bcs-suite"><a href="https://www.kozoom.com/"><?php esc_html_e( 'Ouvrir Kozoom', 'bcs' ); ?></a></p>
+<p class="is-style-bcs-suite"><a href="<?php echo esc_url( bcs_url( 'jean-noel' ) ); ?>"><?php esc_html_e( 'Voir les fiches', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
-<!-- /wp:column -->
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
+<div class="wp-block-group is-style-bcs-carte">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( '3 fiches', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'La page de Jean Sancho', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Joueur de Pau', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Direction de la 2 dans les points d\'échelle, deux bandes avant dans la longueur et dans le tiers.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"is-style-bcs-suite"} -->
+<p class="is-style-bcs-suite"><a href="<?php echo esc_url( bcs_url( 'jean-sancho' ) ); ?>"><?php esc_html_e( 'Voir les fiches', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
 </div>
-<!-- /wp:columns -->
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( bcs_url( 'fiches' ) ); ?>"><?php esc_html_e( 'Toutes les fiches techniques', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </section>

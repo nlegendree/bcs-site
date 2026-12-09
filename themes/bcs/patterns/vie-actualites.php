@@ -59,8 +59,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph -->
 <p><strong><?php esc_html_e( 'Fil Facebook du club', 'bcs' ); ?></strong></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Les dernières publications du club s\'affichent ici, si vous acceptez les cookies de Facebook. Sinon, le bouton « Suivre le club sur Facebook » reste à votre disposition.', 'bcs' ); ?></p>
+<!-- wp:paragraph {"className":"bcs-consentement-texte","textColor":"accent-4","fontSize":"small"} -->
+<p class="bcs-consentement-texte has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Les dernières publications du club s\'affichent ici avec votre accord : Facebook dépose alors ses propres cookies. Sinon, le bouton « Suivre le club sur Facebook » reste à votre disposition.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

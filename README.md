@@ -123,6 +123,10 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    | Vie du club (35) | Vie du club : contenu de la page | Au-delà du tapis, la convivialité |
    | Contact (520) | Contact : contenu de la page | Passez nous voir |
    | Plan du Site (142) | Plan du site : contenu de la page | Plan du site |
+   | Pages techniques (39) | Formation : fiches techniques | Fiches techniques |
+   | Informations sportives (14934) | Compétitions : calendriers | Calendriers et classements |
+   | L'histoire du club (188) | Le club : histoire du club | L'histoire du club |
+   | L'histoire du billard (195) | Le club : histoire du billard | L'histoire du billard |
 
    Le **bandeau** de chaque page se remplit seul : le surtitre est la rubrique de la page (ou de sa page
    parente), le grand titre est le titre de la page, le chapeau est son **extrait** (réglages de la page >
@@ -130,6 +134,10 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    **Formation** : avant d'insérer la composition, téléverser la photo d'Hervé Famchon dans la médiathèque
    sous le nom `herve-famchon.jpg` (fichier dans `playground/medias/`) : la composition la reprend toute seule.
    Sans elle, un emplacement « Photo à fournir » s'affiche, à remplacer dans l'éditeur.
+   **Compétitions** : de même, les photos d'équipe se téléversent sous les noms `equipe-d1.jpg`, `equipe-d4.jpg`
+   et `equipe-d6.jpg` avant d'insérer la composition. Les joueurs de chaque équipe sont à revoir chaque saison.
+   **Calendriers** (14934) : à chaque saison, remplacer dans l'éditeur le lien du PDF de la Ligue et les trois
+   captures du championnat Pierre Lescaut.
    La page Contact affiche le formulaire Contact Form 7 existant (ID 12353) ; ses champs peuvent être
    alignés sur la maquette (Nom, E-mail, Objet, Message). Sans l'extension, un message invite à appeler le club.
 6. **Partenaires** : téléverser dans la médiathèque les logos de `playground/medias/`, sous leur nom
@@ -139,6 +147,9 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
 7. **Doublons et anciens articles** : passer en brouillon les pages retirées (3455, 181, 1681) et les
    20 anciens articles de blog (liste dans `docs/adresses-des-pages.md`) ; BCS Core redirige leurs anciennes
    adresses. Ranger la page Archives (127) sous Compétitions › Archives, avec l'identifiant `ancien-site`.
-8. **À renseigner** : l'adresse de la page Facebook (filtre `bcs_facebook_url`), les pages « Mentions légales »
-   (`/mentions-legales/`) et « Politique de cookies » (`/politique-de-cookies/`) : le pied de page les relie
-   automatiquement dès qu'elles existent.
+8. **Pages légales** : créer les pages « Mentions légales » (identifiant `mentions-legales`) et « Politique de
+   cookies » (identifiant `politique-de-cookies`), y insérer les compositions du même nom, et reprendre leur
+   extrait (liste `PREVIEW_PAGES` de `tools/export/to-wxr.mjs`).
+   Le pied de page les relie automatiquement dès qu'elles existent. Compléter les numéros RNA et SIRET.
+9. **Facebook et Google Maps** : le fil Facebook (page du club, filtre `bcs_facebook_url`) et le plan Google Maps
+   ne se chargent qu'après l'accord de l'internaute (module `assets/js/consentement.js`) : rien à régler.
