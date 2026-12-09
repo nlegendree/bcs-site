@@ -53,6 +53,14 @@ https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.co
 https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/blueprint.json
 <!-- /apercu -->
 
+**Lien à partager** (président, bureau, membres du club) : le même site vu comme un internaute, sans connexion,
+sans barre d'administration ni bouton « Modifier », en plein écran sans l'interface de Playground.
+Rien ne peut être modifié : chaque personne reçoit sa propre copie temporaire, effacée à la fermeture de l'onglet.
+
+<!-- apercu-visiteur -->
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/apercu-visiteur.json&mode=seamless&storage=temp
+<!-- /apercu-visiteur -->
+
 Le blueprint installe Twenty Twenty-Five, le thème BCS et l'extension BCS Core depuis ce dépôt, ICS Calendar
 et Contact Form 7 depuis wordpress.org (avec un formulaire de contact sous le même ID que sur le site, 12353), importe `playground/content.xml`, passe le site en français, règle les permaliens sur
 « Nom de l'article » et la page d'accueil statique. L'aperçu repart de zéro à chaque ouverture du lien :
