@@ -188,3 +188,31 @@ Individuel (maquette 09) :
 
 Aucune perte : le texte du compte rendu, débarrassé de l'intro et des feuilles reprises dans les champs,
 devient le commentaire du club, et le HTML d'origine est conservé dans `bcs_origine`.
+
+## 7. Pratiques à changer (et non à reproduire)
+
+Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau formulaire ne les recopie pas :
+
+| Aujourd'hui | Demain |
+|---|---|
+| Chaque feuille déposée deux fois (image pour la voir, PDF pour la télécharger) | **Un seul fichier par feuille** : la photo prise au téléphone ou le PDF reçu. Une image s'affiche directement ; un PDF s'affiche avec son aperçu si l'hébergeur sait le fabriquer, sinon sous forme de carte « Document PDF » avec Ouvrir / Télécharger. Les anciens résultats gardent leurs deux fichiers. |
+| Fichiers nommés à la main (« FM_T3_LIBRE R4_19-01-2025_FECAMP_C3 ») | **Renommés automatiquement** au dépôt depuis les champs du résultat : `2025-01-19-libre-r4-t3-poule-c.pdf`. Médiathèque rangée sans effort. |
+| Phrase d'intro et image `sport.jpg` recopiées à chaque fois | Supprimées : le modèle de page les remplace. |
+| Joueurs et places écrits en phrases (« Frédéric Tedd s'impose… 1ʳᵉ place ») | Une ligne par joueur, avec **les noms déjà saisis proposés** pendant la frappe (aucune faute, aucun nom retapé). |
+| Joueurs par poule écrits dans l'Agenda, puis réécrits dans le résultat | L'agenda vient du Google Agenda du club (une date = un événement) ; le résultat se saisit une fois, et la date passée de l'agenda affiche « Voir le résultat ». |
+| « En attente » écrit en texte, puis la page réécrite (jusqu'à 5 versions) | On publie tout de suite avec la feuille « en attente » ; le tableau de bord la signale ; la compléter = déposer le fichier. |
+| Sommaire de saison mis à jour à la main à chaque résultat | Archive automatique, filtrée par saison. |
+| Résultats rangés tantôt sous Compétitions, tantôt à la racine | Plus de rangement à choisir : les filtres font le tri. |
+| Saisie pensée pour l'ordinateur | Formulaire utilisable aussi **sur téléphone**, au bord du billard, avec l'appareil photo pour la feuille. |
+
+### Comptes rendus de la vie du club : les Articles de WordPress
+
+Les comptes rendus (galette, Beaujolais, assemblée générale, soirées : environ 5 par an, 110 pages depuis 2011)
+sont exactement ce pour quoi WordPress a prévu les **Articles** : un contenu daté, avec photos, listé
+automatiquement du plus récent au plus ancien. Le club les écrit aujourd'hui comme des pages, et la page
+Vie du club affiche des cartes « temps forts » choisies à la main.
+
+Proposition : rouvrir les Articles sous le nom **« Comptes rendus »** dans l'admin, avec une mise en page
+prête à remplir (titre, date, texte, galerie native), et alimenter automatiquement les « temps forts » de la page
+Vie du club avec les derniers comptes rendus. Les anciennes pages pourraient y être converties plus tard avec la même
+méthode que les résultats (même ID, réversible), mais ce n'est pas nécessaire au départ.
