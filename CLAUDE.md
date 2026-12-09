@@ -57,7 +57,10 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 
 ## Compatibilité WordPress
 
-- Compatibilité **WordPress 7.1** et **PHP 8.1** minimum (en-têtes `Requires at least: 7.1` et `Requires PHP: 8.1`).
+- Compatibilité **WordPress 7.1** et **PHP 8.1** minimum (en-têtes `Requires at least: 7.1` et `Requires PHP: 8.1`),
+  mais le code vise **la dernière version** de WordPress et de PHP : le club prévoit de mettre à jour la production
+  (failles de sécurité corrigées). L'aperçu tourne donc sur la dernière version de WordPress, et on n'utilise
+  aucune fonction dépréciée.
 - Les anciennes URLs `?page_id=` doivent continuer à fonctionner : les IDs des pages existantes sont conservés,
   aucune page n'est recréée.
 - Préfixes obligatoires, pour ne jamais entrer en collision avec WordPress, le parent ou une extension :
@@ -91,8 +94,11 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   classiques (à importer dans le bloc Navigation), les widgets et les réglages de l'outil de personnalisation.
 - Contenu déjà rédigé avec l'éditeur de blocs (colonnes, groupes, boutons, images, fichiers...).
 - Extensions repérées : Contact Form 7, FooGallery, Wordfence.
-- Les URLs publiques utilisent `?rest_route=` et `?page_id=` : les permaliens sont probablement en mode « simple »
-  [À CONFIRMER].
+- Permaliens en mode « simple » : le contenu contient près de 1 000 liens internes en `?page_id=N`,
+  certains sur l'ancienne adresse technique `billardcf.cluster010.ovh.net`. D'où l'importance de garder les IDs.
+- Contenu (export du 9 décembre 2026) : 684 pages, dont environ 520 pages de résultats et 90 pages de vie du club,
+  20 anciens articles (2011-2015), 2 189 médias. L'agenda (page 140) est une page rédigée à la main,
+  sans Google Agenda : l'adresse ICS du calendrier du club est [À CONFIRMER].
 
 ## Aperçu
 

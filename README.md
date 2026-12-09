@@ -14,8 +14,12 @@ themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
   theme.json         Réglages visuels : couleurs, polices, tailles, espacements, styles de blocs
   functions.php      Chargement des styles et réglages du thème
 plugins/bcs-core/    Extension : type de contenu Résultat et ses taxonomies
-playground/          Aperçu WordPress Playground (blueprint et contenu importé)   [phase 3]
-tools/export/        Scripts de récupération du contenu du site actuel            [phase 2]
+playground/          Aperçu WordPress Playground
+  content.xml        Contenu importé dans l'aperçu (généré, ne pas modifier à la main)
+  blueprint.json     Recette de l'aperçu                                          [phase 3]
+tools/export/        Récupération du contenu du site actuel
+  export.mjs         Lit l'API REST publique du site, écrit le JSON brut dans data/ (non committé)
+  to-wxr.mjs         Construit playground/content.xml à partir de data/
 ```
 
 Aucune étape de build : les fichiers du dépôt sont ceux qu'on installe.
@@ -30,6 +34,22 @@ https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.co
 ```
 
 Le blueprint sera disponible à la phase 3 ; le lien exact de la branche de travail sera ajouté ici à ce moment-là.
+
+## Mettre à jour le contenu de l'aperçu
+
+Avec Node 22 ou plus, sans dépendance :
+
+```bash
+node tools/export/export.mjs
+```
+
+```bash
+node tools/export/to-wxr.mjs
+```
+
+Derrière un proxy (par exemple dans une session Claude Code dans le cloud), lancer l'export avec
+`NODE_USE_ENV_PROXY=1`. `content.xml` reprend les pages structurelles et les 30 pages de résultats les plus
+récentes, avec leurs IDs d'origine. Les images restent sur le site actuel : aucune n'est téléchargée.
 
 ## Installation sur le site de production (plus tard)
 
