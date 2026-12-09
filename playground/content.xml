@@ -25,6 +25,7 @@
 		<wp:author_first_name><![CDATA[]]></wp:author_first_name>
 		<wp:author_last_name><![CDATA[]]></wp:author_last_name>
 	</wp:author>
+	<wp:category><wp:term_id>6</wp:term_id><wp:category_nicename><![CDATA[agenda]]></wp:category_nicename><wp:category_parent><![CDATA[]]></wp:category_parent><wp:cat_name><![CDATA[L'agenda]]></wp:cat_name></wp:category>
 
 	<item>
 		<title><![CDATA[Apprendre et progresser, à tout âge]]></title>
@@ -121,46 +122,6 @@
 		<wp:status><![CDATA[publish]]></wp:status>
 		<wp:post_parent>0</wp:post_parent>
 		<wp:menu_order>4</wp:menu_order>
-		<wp:post_type><![CDATA[page]]></wp:post_type>
-		<wp:post_password><![CDATA[]]></wp:post_password>
-		<wp:is_sticky>0</wp:is_sticky>
-	</item>
-
-	<item>
-		<title><![CDATA[Archives]]></title>
-		<link>https://www.billard-club-sottevillais.com/?page_id=127</link>
-		<pubDate>Sun, 09 Oct 2011 15:31:27 GMT</pubDate>
-		<dc:creator><![CDATA[bcs]]></dc:creator>
-		<guid isPermaLink="false">http://billardcf.cluster010.ovh.net/?page_id=127</guid>
-		<description></description>
-		<content:encoded><![CDATA[<h3 style="padding-left: 30px;">Voici les archives du site:</h3>
-<ul style="padding-left: 60px;">
-<ul>
-<li>
-<h3><span class="Apple-style-span" style="font-weight: bold;"><a title="Les animations" href="http://bcs76.free.fr/vieclub/anim/anim.htm" target="_blank">Animations</a></span></h3>
-</li>
-<li>
-<h3><span class="Apple-style-span" style="font-weight: bold;"><a title="Les anciens résultats" href="http://bcs76.free.fr/vieclub/res_spor/2010_2011/res-sportifs.htm" target="_blank">Résultats</a></span></h3>
-</li>
-<li>
-<h3><span class="Apple-style-span" style="font-weight: bold;"><a title="Les archives des compétitions" href="http://bcs76.free.fr/vieclub/vieclub/archives%20competitions/archives%20competitions.htm" target="_blank">Compétitions</a></span></h3>
-</li>
-</ul>
-</ul>
-<p style="text-align: center; padding-left: 60px;"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-131" title="archive" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/archive-icon.png" alt="" width="128" height="128" srcset="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/archive-icon.png 128w, https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/archive-icon-48x48.png 48w" sizes="auto, (max-width: 128px) 100vw, 128px" /></p>
-]]></content:encoded>
-		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
-		<wp:post_id>127</wp:post_id>
-		<wp:post_date><![CDATA[2011-10-09 15:31:27]]></wp:post_date>
-		<wp:post_date_gmt><![CDATA[2011-10-09 15:31:27]]></wp:post_date_gmt>
-		<wp:post_modified><![CDATA[2011-10-09 15:59:18]]></wp:post_modified>
-		<wp:post_modified_gmt><![CDATA[2011-10-09 15:59:18]]></wp:post_modified_gmt>
-		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
-		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
-		<wp:post_name><![CDATA[archives]]></wp:post_name>
-		<wp:status><![CDATA[publish]]></wp:status>
-		<wp:post_parent>0</wp:post_parent>
-		<wp:menu_order>0</wp:menu_order>
 		<wp:post_type><![CDATA[page]]></wp:post_type>
 		<wp:post_password><![CDATA[]]></wp:post_password>
 		<wp:is_sticky>0</wp:is_sticky>
@@ -271,14 +232,14 @@ jeudi 18 février &#8211; Débutants &#8211; 18h/19 et initiés 19/20h</p>
 	</item>
 
 	<item>
-		<title><![CDATA[Plan du Site]]></title>
+		<title><![CDATA[Plan du site]]></title>
 		<link>https://www.billard-club-sottevillais.com/?page_id=142</link>
 		<pubDate>Sun, 09 Oct 2011 15:44:15 GMT</pubDate>
 		<dc:creator><![CDATA[bcs]]></dc:creator>
 		<guid isPermaLink="false">http://billardcf.cluster010.ovh.net/?page_id=142</guid>
 		<description></description>
-		<content:encoded><![CDATA[]]></content:encoded>
-		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"bcs/plan-du-site"} /-->]]></content:encoded>
+		<excerpt:encoded><![CDATA[Toutes les rubriques du site et leurs pages, sur une seule page.]]></excerpt:encoded>
 		<wp:post_id>142</wp:post_id>
 		<wp:post_date><![CDATA[2011-10-09 15:44:15]]></wp:post_date>
 		<wp:post_date_gmt><![CDATA[2011-10-09 15:44:15]]></wp:post_date_gmt>
@@ -2187,103 +2148,6 @@ Il faut aussi remercier toutes les « petites mains » qui ont fait la plonge,
 	</item>
 
 	<item>
-		<title><![CDATA[Le Bureau Directeur]]></title>
-		<link>https://www.billard-club-sottevillais.com/?page_id=181</link>
-		<pubDate>Sun, 09 Oct 2011 16:18:20 GMT</pubDate>
-		<dc:creator><![CDATA[bcs]]></dc:creator>
-		<guid isPermaLink="false">http://billardcf.cluster010.ovh.net/?page_id=181</guid>
-		<description></description>
-		<content:encoded><![CDATA[<p style="text-align: center;"><span style="color: #000000;"><span style="font-size: small;">COMPOSITION DU BUREAU DIRECTEUR &#8211; SAISON 2025- 2026</span></span></p>
-<table border="5" cellpadding="3" align="center">
-<tbody>
-<tr>
-<td align="center" bgcolor="#FFFFFF" width="193"><a href="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/Pierrel-B.jpg"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-7219" title="Pierrel-B" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/Pierrel-B.jpg" alt="" width="134" height="180" /></a></td>
-<td align="center" bgcolor="#FFFFFF" width="283"><span style="font-family: 'Cooper Black'; font-size: 16px;">Bruno<br />
-PIERREL</span></td>
-<td align="center" bgcolor="#FFFFFF" width="231"><span style="font-size: 14px;">Président<br />
-Communication<br />
-Commission sportive<br />
-Commission sponsor<br />
-Formation et Jeunesse<br />
-Commission Internet</span></td>
-</tr>
-<tr>
-<td align="center" bgcolor="#FFFFFF" width="193"><span style="line-height: 19px;"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-12473" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2020/09/Sauvage-Xavier.jpg" alt="" width="135" height="180" /></span></td>
-<td align="center" bgcolor="#FFFFFF" width="283"><span style="font-family: 'Cooper Black'; font-size: 16px;">Xavier<br />
-SAUVAGE</span></td>
-<td align="center" bgcolor="#FFFFFF" width="231">Secrétaire<br />
-Formation et jeunesse</td>
-</tr>
-<tr>
-<td align="center" bgcolor="#FFFFFF" width="193"><a href="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/Pollet-D.jpg"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-7225" title="Pollet-D" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/Pollet-D.jpg" alt="" width="134" height="180" /></a></td>
-<td align="center" bgcolor="#FFFFFF" width="283"><span style="font-family: 'Cooper Black'; font-size: 16px;">Didier<br />
-POLLET </span></td>
-<td align="center" bgcolor="#FFFFFF" width="231"><span style="font-size: 14px;">Trésorier<br />
-Communication<br />
-Animation<br />
-Commission Internet<br />
-Commission sponsor<br />
-</span></td>
-</tr>
-<tr>
-<td align="center" bgcolor="#FFFFFF" width="193"><span style="line-height: 19px;"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-4985" title="eric" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/eric.jpg" alt="" width="135" height="180" /></span></td>
-<td align="center" bgcolor="#FFFFFF" width="283"><span style="font-family: 'Cooper Black'; font-size: 16px;">Eric<br />
-VIOLETTE</span></td>
-<td align="center" bgcolor="#FFFFFF" width="231"><span style="font-size: 14px;">Trésorier adjoint<br />
-Commission sponsor</span></td>
-</tr>
-<tr>
-<td align="center" bgcolor="#FFFFFF" width="193"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-14155" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2023/06/C-Ponthieux00.jpg" alt="" width="135" height="180" /></td>
-<td align="center" bgcolor="#FFFFFF" width="283"><span style="font-family: 'Cooper Black'; font-size: 16px;">Christian<br />
-PONTHIEUX</span></td>
-<td align="center" bgcolor="#FFFFFF" width="231"><span style="font-size: 14px;">Secrétaire sportif<br />
-Commission sportive</span></td>
-</tr>
-<tr>
-<td align="center" bgcolor="#FFFFFF" width="193"><a href="https://www.billard-club-sottevillais.com/wp-content/uploads/2022/07/JP-Megnan.jpg"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-13364" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2022/07/JP-Megnan.jpg" alt="" width="134" height="180" /></a></td>
-<td align="center" bgcolor="#FFFFFF" width="283"><span style="font-family: 'Cooper Black'; font-size: 16px;">Jean-Pierre<br />
-MEGNAN</span></td>
-<td align="center" bgcolor="#FFFFFF" width="231"><span style="font-size: 14px;">Commission sportive</span></td>
-</tr>
-<tr>
-<td align="center" bgcolor="#FFFFFF" width="193"><a href="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Cedric-web.jpg"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-16768" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Cedric-web.jpg" alt="" width="134" height="179" /></a></td>
-<td align="center" bgcolor="#FFFFFF" width="283"><span style="font-family: 'Cooper Black'; font-size: 16px;">Cédric Legendre</span></td>
-<td align="center" bgcolor="#FFFFFF" width="231"><span style="font-size: 14px;">Commission sponsor<br />
-Formation et Jeunesse</span></td>
-</tr>
-<tr>
-<td align="center" bgcolor="#FFFFFF" width="193"><a href="https://www.billard-club-sottevillais.com/wp-content/uploads/2024/06/Guy-Grenu.jpg"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-14784" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2024/06/Guy-Grenu.jpg" alt="" width="134" height="180" /></a></td>
-<td align="center" bgcolor="#FFFFFF" width="283"><span style="font-family: 'Cooper Black'; font-size: 16px;">Guy<br />
-GRENU</span></td>
-<td align="center" bgcolor="#FFFFFF" width="231"><span style="font-size: 14px;">Membre du bureau</span></td>
-</tr>
-<tr>
-<td style="text-align: center;" align="center" bgcolor="#FFFFFF" width="193"><a href="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/S-Hidee.jpg"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-16765" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/S-Hidee.jpg" alt="" width="134" height="180" srcset="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/S-Hidee.jpg 433w, https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/S-Hidee-225x300.jpg 225w" sizes="auto, (max-width: 134px) 100vw, 134px" /></a></td>
-<td align="center" bgcolor="#FFFFFF" width="283"><span style="font-family: 'Cooper Black'; font-size: 16px;">Sébastien<br />
-Hidée</span></td>
-<td align="center" bgcolor="#FFFFFF" width="231"><span style="font-size: 14px;">Gestion du bar</span></td>
-</tr>
-</tbody>
-</table>
-]]></content:encoded>
-		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
-		<wp:post_id>181</wp:post_id>
-		<wp:post_date><![CDATA[2011-10-09 16:18:20]]></wp:post_date>
-		<wp:post_date_gmt><![CDATA[2011-10-09 16:18:20]]></wp:post_date_gmt>
-		<wp:post_modified><![CDATA[2026-10-10 16:27:44]]></wp:post_modified>
-		<wp:post_modified_gmt><![CDATA[2026-10-10 16:27:44]]></wp:post_modified_gmt>
-		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
-		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
-		<wp:post_name><![CDATA[bureau-directeur]]></wp:post_name>
-		<wp:status><![CDATA[publish]]></wp:status>
-		<wp:post_parent>75</wp:post_parent>
-		<wp:menu_order>0</wp:menu_order>
-		<wp:post_type><![CDATA[page]]></wp:post_type>
-		<wp:post_password><![CDATA[]]></wp:post_password>
-		<wp:is_sticky>0</wp:is_sticky>
-	</item>
-
-	<item>
 		<title><![CDATA[L’histoire du Club]]></title>
 		<link>https://www.billard-club-sottevillais.com/?page_id=188</link>
 		<pubDate>Sun, 09 Oct 2011 16:26:16 GMT</pubDate>
@@ -2383,35 +2247,6 @@ Telle était la vie du Billard Club Sottevillais dans les années 70 et 80.</p>
 		<wp:status><![CDATA[publish]]></wp:status>
 		<wp:post_parent>75</wp:post_parent>
 		<wp:menu_order>0</wp:menu_order>
-		<wp:post_type><![CDATA[page]]></wp:post_type>
-		<wp:post_password><![CDATA[]]></wp:post_password>
-		<wp:is_sticky>0</wp:is_sticky>
-	</item>
-
-	<item>
-		<title><![CDATA[L’AGENDA]]></title>
-		<link>https://www.billard-club-sottevillais.com/?page_id=1681</link>
-		<pubDate>Thu, 05 Apr 2012 07:30:06 GMT</pubDate>
-		<dc:creator><![CDATA[bcs]]></dc:creator>
-		<guid isPermaLink="false">http://www.billard-club-sottevillais.com/?page_id=1681</guid>
-		<description></description>
-		<content:encoded><![CDATA[<h2>Sur cette page retrouvez les actualités des prochains mois.</h2>
-<h2 style="text-align: center;"><img loading="lazy" decoding="async" class="aligncenter size-large wp-image-11516" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2019/10/Calend-2019-2020-1024x320.jpg" alt="" width="200" height="63" srcset="https://www.billard-club-sottevillais.com/wp-content/uploads/2019/10/Calend-2019-2020-1024x320.jpg 1024w, https://www.billard-club-sottevillais.com/wp-content/uploads/2019/10/Calend-2019-2020-300x94.jpg 300w, https://www.billard-club-sottevillais.com/wp-content/uploads/2019/10/Calend-2019-2020-768x240.jpg 768w" sizes="auto, (max-width: 200px) 100vw, 200px" /></h2>
-<h6 style="padding-left: 30px;"><strong><span style="color: white;"><br />
-Pour télécharger le calendrier sportif du BCS, suivez ce lien : <a href="https://www.billard-club-sottevillais.com/wp-content/uploads/20-19/10/Calend-2019-2020.jpg"><span style="color: white;"> Calendrier-19-20</span></a></span></strong></h6>
-]]></content:encoded>
-		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
-		<wp:post_id>1681</wp:post_id>
-		<wp:post_date><![CDATA[2012-04-05 07:30:06]]></wp:post_date>
-		<wp:post_date_gmt><![CDATA[2012-04-05 07:30:06]]></wp:post_date_gmt>
-		<wp:post_modified><![CDATA[2020-07-24 23:49:06]]></wp:post_modified>
-		<wp:post_modified_gmt><![CDATA[2020-07-24 23:49:06]]></wp:post_modified_gmt>
-		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
-		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
-		<wp:post_name><![CDATA[archives]]></wp:post_name>
-		<wp:status><![CDATA[publish]]></wp:status>
-		<wp:post_parent>140</wp:post_parent>
-		<wp:menu_order>60</wp:menu_order>
 		<wp:post_type><![CDATA[page]]></wp:post_type>
 		<wp:post_password><![CDATA[]]></wp:post_password>
 		<wp:is_sticky>0</wp:is_sticky>
@@ -3173,6 +3008,54 @@ Départ petite bande (système TUZUL)</strong></span></td>
 		<wp:post_type><![CDATA[page]]></wp:post_type>
 		<wp:post_password><![CDATA[]]></wp:post_password>
 		<wp:is_sticky>0</wp:is_sticky>
+	</item>
+
+	<item>
+		<title><![CDATA[Septembre]]></title>
+		<link>https://www.billard-club-sottevillais.com/?p=1679</link>
+		<pubDate>Thu, 05 Apr 2012 07:04:50 GMT</pubDate>
+		<dc:creator><![CDATA[bcs]]></dc:creator>
+		<guid isPermaLink="false">http://www.billard-club-sottevillais.com/?p=1679</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p>&nbsp;</p>
+<h2><strong>Vendredi 4 septembre &#8211; Assemblée Générale du BCS</strong></h2>
+<h6>
+<p style="text-align: justify;">Habituellement, nous tenons notre Assemblée Générale au mois de juin mais la crise sanitaire nous a obligé à la reporter au vendredi 4 septembre à 17h15.<br />
+Au cours de cette AG, nous aurons des décisions importantes à prendre. Nous comptons donc sur votre présence.<br />
+A l&rsquo;issue de l&rsquo;assemblée, vous serez conviés à un apéritif dinatoire.</p>
+</h6>
+<h2><strong>Samedi 5 septembre &#8211; Carrefour des Associations</strong></h2>
+<p><strong></strong></p>
+<p><strong></strong></p>
+<p><strong></p>
+<h6>
+<p style="text-align: justify;">Le Carrefour des Associations aura lieu le samedi 5 septembre. Bien sûr, le BCS sera présent à cette manifestation.  Nous avons besoin de volontaires pour animer notre stand, réservez donc cette date et soyez avec nous ce samedi.</p>
+</h6>
+<h2><strong>Dimanche 6 septembre &#8211; Assemblée Générale de la Ligue de Normandie</strong></h2>
+<p><strong></strong></p>
+<p><strong></strong></p>
+<p><strong></p>
+<h6>
+<p style="text-align: justify;">Le BCS sera représenté à l&rsquo;AG de la Ligue.</p>
+</h6>
+<p></strong></strong><strong><strong></strong></strong><strong><strong></strong></strong></p>
+]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>1679</wp:post_id>
+		<wp:post_date><![CDATA[2012-04-05 07:04:50]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2012-04-05 07:04:50]]></wp:post_date_gmt>
+		<wp:post_modified><![CDATA[2020-08-12 12:38:21]]></wp:post_modified>
+		<wp:post_modified_gmt><![CDATA[2020-08-12 12:38:21]]></wp:post_modified_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[news-1]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="category" nicename="agenda"><![CDATA[L'agenda]]></category>
 	</item>
 
 	<item>

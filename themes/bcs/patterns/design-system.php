@@ -953,6 +953,115 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
+<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( '11 · Liens et repères', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Partenaires, recherche, page introuvable', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Les logos des partenaires mènent à leur site officiel ; la recherche et la page 404 aident à retrouver son chemin.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","minimumColumnWidth":"12rem"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group bcs-partenaire">
+<?php $bcs_logo = bcs_photo_url( 'logo-ffb' ); if ( $bcs_logo ) : ?>
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><a href="https://www.ffbillard.com/"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt="<?php esc_attr_e( 'Fédération Française de Billard (site officiel)', 'bcs' ); ?>"/></a></figure>
+<!-- /wp:image -->
+<?php else : ?>
+<!-- wp:paragraph -->
+<p><a href="https://www.ffbillard.com/"><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
+<?php endif; ?>
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group bcs-partenaire">
+<?php $bcs_logo = bcs_photo_url( 'logo-ligue-normandie' ); if ( $bcs_logo ) : ?>
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><a href="https://billardnormandie.fr/"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt="<?php esc_attr_e( 'Ligue de Normandie de Billard (site officiel)', 'bcs' ); ?>"/></a></figure>
+<!-- /wp:image -->
+<?php else : ?>
+<!-- wp:paragraph -->
+<p><a href="https://billardnormandie.fr/"><?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
+<?php endif; ?>
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group bcs-partenaire">
+<?php $bcs_logo = bcs_photo_url( 'logo-kozoom' ); if ( $bcs_logo ) : ?>
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><a href="https://www.kozoom.com/"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt="<?php esc_attr_e( 'Kozoom (site officiel)', 'bcs' ); ?>"/></a></figure>
+<!-- /wp:image -->
+<?php else : ?>
+<!-- wp:paragraph -->
+<p><a href="https://www.kozoom.com/"><?php esc_html_e( 'Kozoom', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
+<?php endif; ?>
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Vignette de partenaire : logo entier sur fond blanc, relié au site officiel ; la bordure passe au bleu au survol. Logos téléversés dans la médiathèque sous leur nom (logo-ffb, logo-ligue-normandie, logo-kozoom).', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:search {"label":"<?php echo esc_attr__( 'Rechercher sur le site', 'bcs' ); ?>","buttonText":"<?php echo esc_attr__( 'Rechercher', 'bcs' ); ?>","className":"bcs-recherche"} /-->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Recherche : champ et bouton de 54 px, sur la page 404 et la page des résultats de recherche. Les listes (archives, recherche) se parcourent avec des numéros de page de 48 px.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:columns {"className":"is-style-section-5 bcs-ds-404","style":{"spacing":{"padding":{"top":"32px","bottom":"32px","left":"32px","right":"32px"}}}} -->
+<div class="wp-block-columns is-style-section-5 bcs-ds-404" style="padding-top:32px;padding-right:32px;padding-bottom:32px;padding-left:32px">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"className":"bcs-404-ds","layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-404-ds">
+<!-- wp:html -->
+<div class="bcs-404-billard" aria-hidden="true"><svg viewBox="0 0 480 340" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<rect class="bcs-404-cadre" x="0" y="0" width="480" height="290" rx="26"/>
+<rect class="bcs-404-tapis" x="24" y="24" width="432" height="242" rx="6"/>
+<g class="bcs-404-mouches"><circle cx="78" cy="12" r="2.5"/><circle cx="78" cy="278" r="2.5"/><circle cx="132" cy="12" r="2.5"/><circle cx="132" cy="278" r="2.5"/><circle cx="186" cy="12" r="2.5"/><circle cx="186" cy="278" r="2.5"/><circle cx="294" cy="12" r="2.5"/><circle cx="294" cy="278" r="2.5"/><circle cx="348" cy="12" r="2.5"/><circle cx="348" cy="278" r="2.5"/><circle cx="402" cy="12" r="2.5"/><circle cx="402" cy="278" r="2.5"/><circle cx="12" cy="84" r="2.5"/><circle cx="468" cy="84" r="2.5"/><circle cx="12" cy="145" r="2.5"/><circle cx="468" cy="145" r="2.5"/><circle cx="12" cy="206" r="2.5"/><circle cx="468" cy="206" r="2.5"/></g>
+<path class="bcs-404-trajet" pathLength="1" d="M110 200 L205 46 L434 140 L345 244 L264 171"/>
+<circle class="bcs-404-fantome" cx="264" cy="171" r="16"/>
+<line class="bcs-404-queue" x1="97" y1="220" x2="26" y2="335"/>
+<g class="bcs-404-bille bcs-404-bille-blanche"><circle cx="110" cy="200" r="16"/><text x="110" y="205.5">4</text></g>
+<g class="bcs-404-bille bcs-404-bille-rouge"><circle cx="240" cy="150" r="16"/><text x="240" y="155.5">0</text></g>
+<g class="bcs-404-bille bcs-404-bille-jaune"><circle cx="395" cy="70" r="16"/><text x="395" y="75.5">4</text></g>
+</svg></div>
+<!-- /wp:html -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Page introuvable (404)', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( '« Fausse queue ! » : un billard vu du dessus, la bille blanche joue ses trois bandes et rate la rouge. L\'animation se joue une fois, et pas du tout si l\'appareil demande moins de mouvement.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Sous le titre : retour à l\'accueil, contact, recherche, puis les six rubriques.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
 <!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
@@ -960,7 +1069,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
-<p class="is-style-bcs-surtitre"><?php esc_html_e( '11 · Pour tout le monde', 'bcs' ); ?></p>
+<p class="is-style-bcs-surtitre"><?php esc_html_e( '12 · Pour tout le monde', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Accessible et rapide, par construction', 'bcs' ); ?></h2>

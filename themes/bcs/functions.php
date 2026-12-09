@@ -74,12 +74,15 @@ function bcs_pages(): array {
 		'contact'      => array( 520, '/contact/' ),
 		'resultats'    => array( 14916, '/resultats/' ),
 		'agenda'       => array( 140, '/agenda/' ),
-		'bureau'       => array( 181, '/le-club/bureau-directeur/' ),
 		'histoire'     => array( 188, '/le-club/histoire-du-club/' ),
 		'billard'      => array( 195, '/le-club/histoire-du-billard/' ),
 		'fiches'       => array( 39, '/formation/fiches-techniques/' ),
+		'quilles'      => array( 213, '/formation/fiches-techniques/5-quilles/' ),
+		'bandes'       => array( 215, '/formation/fiches-techniques/3-bandes/' ),
 		'calendriers'  => array( 14934, '/competitions/calendriers/' ),
 		'archives'     => array( 7193, '/competitions/archives/' ),
+		'animations'   => array( 7188, '/vie-du-club/archives/' ),
+		'plan'         => array( 142, '/plan-du-site/' ),
 	);
 
 	/**
@@ -223,6 +226,24 @@ function bcs_menu_rubrique_active( string $html, array $block ): string {
 }
 add_filter( 'render_block_core/navigation-link', 'bcs_menu_rubrique_active', 10, 2 );
 
+/**
+ * Ajoute à chaque lien du menu la barre qui souligne l'onglet (élément décoratif).
+ *
+ * Une vraie balise plutôt qu'un pseudo-élément : d'une page à l'autre, la barre de l'onglet
+ * en cours glisse vers le nouvel onglet (transition de vue entre documents, voir style.css).
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_menu_barre_onglet( string $html ): string {
+	$fin = strrpos( $html, '</a>' );
+	if ( false === $fin ) {
+		return $html;
+	}
+
+	return substr_replace( $html, '<span class="bcs-onglet" aria-hidden="true"></span>', $fin, 0 );
+}
+add_filter( 'render_block_core/navigation-link', 'bcs_menu_barre_onglet', 20 );
+
 /*
  * ---------------------------------------------------------------------------
  * Derniers résultats (zone AUTO de l'accueil)
@@ -336,6 +357,10 @@ function bcs_rubriques(): array {
  * @param int $page_id ID de la page.
  */
 function bcs_rubrique( int $page_id ): string {
+	if ( 'post' === get_post_type( $page_id ) ) {
+		return __( 'Articles', 'bcs' );
+	}
+
 	$ids = array_map( 'intval', array_merge( array( $page_id ), get_post_ancestors( $page_id ) ) );
 
 	foreach ( $ids as $id ) {
@@ -346,7 +371,50 @@ function bcs_rubrique( int $page_id ): string {
 		}
 	}
 
+	// Pages rangées à la racine (résultats, comptes rendus) : la rubrique de la liste qui les recense.
+	foreach ( array(
+		'resultats'  => array( 'resultats', 'archives' ),
+		'vie'        => array( 'animations' ),
+	) as $rubrique => $listes ) {
+		foreach ( $listes as $liste ) {
+			if ( in_array( $page_id, bcs_pages_listees( bcs_page_id( $liste ) ), true ) ) {
+				return bcs_rubriques()[ $rubrique ] ?? get_bloginfo( 'name' );
+			}
+		}
+	}
+
 	return get_bloginfo( 'name' );
+}
+
+/**
+ * IDs des pages vers lesquelles pointe une page de liste (liens ?page_id=), et celles vers lesquelles
+ * pointent ces pages à leur tour : Archives › saison 2024/2025 › résultats de la saison.
+ *
+ * @param int $liste_id   ID de la page de liste.
+ * @param int $profondeur Niveaux de listes à suivre.
+ * @return int[]
+ */
+function bcs_pages_listees( int $liste_id, int $profondeur = 2 ): array {
+	static $cache = array();
+
+	if ( ! $liste_id || $profondeur < 1 ) {
+		return array();
+	}
+	if ( isset( $cache[ $liste_id ][ $profondeur ] ) ) {
+		return $cache[ $liste_id ][ $profondeur ];
+	}
+
+	preg_match_all( '/[?&](?:#038;|amp;)?page_id=(\d+)/', (string) get_post_field( 'post_content', $liste_id ), $liens );
+	$ids = array_values( array_diff( array_unique( array_map( 'intval', $liens[1] ) ), array( $liste_id ) ) );
+
+	$tous = $ids;
+	foreach ( $ids as $id ) {
+		$tous = array_merge( $tous, bcs_pages_listees( $id, $profondeur - 1 ) );
+	}
+
+	$cache[ $liste_id ][ $profondeur ] = array_values( array_unique( $tous ) );
+
+	return $cache[ $liste_id ][ $profondeur ];
 }
 
 /**

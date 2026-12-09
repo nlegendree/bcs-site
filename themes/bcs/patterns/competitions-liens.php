@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"8px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
 <!-- wp:paragraph {"className":"bcs-liens-officiels"} -->
-<p class="bcs-liens-officiels"><?php esc_html_e( 'Classements officiels :', 'bcs' ); ?> <a href="https://www.ffbillard.com/"><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></a>, <?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'URL à confirmer', 'bcs' ); ?></mark></p>
+<p class="bcs-liens-officiels"><?php esc_html_e( 'Classements officiels :', 'bcs' ); ?> <a href="https://www.ffbillard.com/"><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></a>, <a href="https://billardnormandie.fr/"><?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bcs-liens-officiels"} -->
 <p class="bcs-liens-officiels"><?php esc_html_e( 'Sur le site :', 'bcs' ); ?> <a href="<?php echo esc_url( bcs_url( 'calendriers' ) ); ?>"><?php esc_html_e( 'calendriers et informations sportives', 'bcs' ); ?></a>, <a href="<?php echo esc_url( bcs_url( 'archives' ) ); ?>"><?php esc_html_e( 'archives des saisons passées', 'bcs' ); ?></a></p>

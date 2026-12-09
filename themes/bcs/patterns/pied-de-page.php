@@ -77,7 +77,7 @@ defined( 'ABSPATH' ) || exit;
 <p><a href="https://www.ffbillard.com/"><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'URL à confirmer', 'bcs' ); ?></mark></p>
+<p><a href="https://billardnormandie.fr/"><?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
@@ -93,6 +93,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p><?php $bcs_url = bcs_url_par_chemin( 'politique-de-cookies' ); if ( $bcs_url ) : ?><a href="<?php echo esc_url( $bcs_url ); ?>"><?php esc_html_e( 'Politique de cookies', 'bcs' ); ?></a><?php else : ?><?php esc_html_e( 'Politique de cookies', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'page à créer', 'bcs' ); ?></mark><?php endif; ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( bcs_url( 'plan' ) ); ?>"><?php esc_html_e( 'Plan du site', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

@@ -1,6 +1,6 @@
 {
 	"_regle": "Une entrée du menu = son libellé (/jouer-au-bcs/). Une page sans entrée de menu prend le libellé du bouton qui y mène (/resultats/, /agenda/). Une sous-page vit sous sa rubrique (/le-club/bureau-directeur/). Un bouton qui mène à une partie de page est une ancre, pas une page (/jouer-au-bcs/#tarifs). Voir docs/adresses-des-pages.md.",
-	"_format": "ID de page : slug, parent (ID, 0 = racine). parent absent = parent d'origine. \"retirer\": page dépubliée, redirigée vers \"vers\".",
+	"_format": "ID de page : slug, parent (ID, 0 = racine). parent absent = parent d'origine. \"retirer\": page dépubliée, redirigée (301) vers \"vers\", à l'ancre \"ancre\" si elle est donnée. Même liste dans plugins/bcs-core (bcs_core_redirections).",
 	"pages": {
 		"12321": { "slug": "accueil", "parent": 0 },
 		"3510": { "slug": "jouer-au-bcs", "parent": 0 },
@@ -15,7 +15,6 @@
 		"7193": { "slug": "archives", "parent": 43 },
 		"14934": { "slug": "calendriers", "parent": 43 },
 		"75": { "slug": "le-club", "parent": 0 },
-		"181": { "slug": "bureau-directeur", "parent": 75 },
 		"188": { "slug": "histoire-du-club", "parent": 75 },
 		"195": { "slug": "histoire-du-billard", "parent": 75 },
 		"35": { "slug": "vie-du-club", "parent": 0 },
@@ -24,11 +23,12 @@
 		"520": { "slug": "contact", "parent": 0 },
 		"14916": { "slug": "resultats", "parent": 0 },
 		"140": { "slug": "agenda", "parent": 0 },
-		"1681": { "slug": "archives", "parent": 140 },
-		"127": { "slug": "archives", "parent": 0 },
 		"142": { "slug": "plan-du-site", "parent": 0 }
 	},
 	"retirer": {
-		"3455": { "vers": 5, "raison": "Doublon exact de la page Formation (5)." }
+		"3455": { "vers": 5, "raison": "Doublon exact de la page Formation (5)." },
+		"181": { "vers": 75, "ancre": "bureau", "raison": "La section « Le bureau directeur » de la page Le club reprend les membres, leurs rôles et leurs commissions." },
+		"1681": { "vers": 140, "raison": "Ancienne page d'agenda (calendrier 2019-2020), remplacée par l'Agenda (140)." },
+		"127": { "vers": 7193, "raison": "Page de 2011 qui renvoie vers l'ancien site (bcs76.free.fr), fermé : les archives sont dans Compétitions › Archives (7193)." }
 	}
 }

@@ -425,27 +425,74 @@ mark.has-jaune-background-color {
 	inset: 0;
 }
 
-/* Liens du menu : soulignement épais au survol, cyan pour la page en cours. */
+/* Liens du menu : une barre épaisse se déploie sous l'onglet survolé ; cyan pour la page en cours.
+ * D'une page à l'autre, la barre cyan glisse de l'ancien onglet vers le nouveau (transition de vue). */
 .bcs-menu .wp-block-navigation-item__content {
+	position: relative;
 	display: inline-flex;
 	align-items: center;
 	min-height: 48px;
 	padding: 0 12px;
-	border-bottom: 3px solid transparent;
 	font-size: 16px;
 	font-weight: 600;
 	text-decoration: none;
-	transition: border-color var(--wp--custom--duree), color var(--wp--custom--duree);
+	transition: color var(--wp--custom--duree);
 }
 
 .bcs-menu .wp-block-navigation-item__content:hover {
-	border-bottom-color: currentColor;
 	text-decoration: none;
 }
 
+.bcs-onglet {
+	display: none;
+}
+
+.bcs-menu .bcs-onglet {
+	display: block;
+	position: absolute;
+	right: 12px;
+	bottom: 0;
+	left: 12px;
+	height: 3px;
+	border-radius: 2px;
+	background: currentColor;
+	transform: scaleX(0);
+	transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color var(--wp--custom--duree);
+}
+
+.bcs-menu .wp-block-navigation-item__content:is(:hover, :focus-visible) .bcs-onglet {
+	transform: scaleX(1);
+}
+
 .bcs-menu :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content {
-	border-bottom-color: var(--wp--preset--color--accent-2);
 	color: var(--wp--preset--color--accent-2);
+}
+
+.bcs-menu :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content .bcs-onglet {
+	background: var(--wp--preset--color--accent-2);
+	transform: scaleX(1);
+	view-transition-name: bcs-onglet;
+}
+
+/* Changement de page : l'en-tête reste immobile, la barre glisse, le contenu se fond. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+.bcs-entete-site {
+	view-transition-name: bcs-entete;
+}
+
+::view-transition-group(bcs-onglet) {
+	animation-duration: 0.4s;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.2s;
 }
 
 .bcs-menu .wp-block-navigation__container {
@@ -492,6 +539,14 @@ mark.has-jaune-background-color {
 	border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 	font-size: 24px;
 	font-weight: 700;
+}
+
+.bcs-menu .is-menu-open .bcs-onglet {
+	display: none;
+}
+
+.bcs-menu .is-menu-open :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content {
+	border-bottom: 3px solid var(--wp--preset--color--accent-2);
 }
 
 .bcs-menu .is-menu-open .bcs-menu-essai {
@@ -998,6 +1053,325 @@ mark.has-jaune-background-color {
 
 .bcs-derniers-resultats .wp-block-post-template.is-layout-grid .bcs-carte-resultat {
 	flex: 1;
+}
+
+/* Partenaires : le logo relié au site officiel réagit au survol comme une carte. */
+.bcs-partenaire:has(a) {
+	transition: border-color var(--wp--custom--duree), transform var(--wp--custom--duree);
+}
+
+.bcs-partenaire:has(a:hover) {
+	border-color: var(--wp--preset--color--accent-1);
+	transform: translateY(-2px);
+}
+
+.bcs-partenaire-logo a {
+	display: block;
+}
+
+/* Lien vers un site extérieur : petite flèche, ignorée par les lecteurs d'écran. */
+.bcs-lien-externe a::after {
+	content: "\00a0\2197";
+	content: "\00a0\2197" / "";
+}
+
+/* Commissions d'un membre du bureau. */
+.bcs-membre-commissions {
+	line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------------
+ * 11 bis. Page introuvable (404) : un billard vu du dessus, la bille joue
+ *    ses trois bandes et rate la rouge.
+ * ------------------------------------------------------------------------ */
+.bcs-404-titre {
+	font-size: clamp(44px, 7vw, 80px);
+	line-height: 1;
+}
+
+.bcs-404-billard svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.bcs-404-cadre {
+	fill: #24180f;
+	stroke: rgba(255, 255, 255, 0.12);
+}
+
+.bcs-404-tapis {
+	fill: var(--wp--preset--color--accent-1);
+}
+
+.bcs-404-mouches {
+	fill: rgba(255, 255, 255, 0.8);
+}
+
+.bcs-404-trajet {
+	fill: none;
+	stroke: rgba(255, 255, 255, 0.75);
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 0;
+}
+
+.bcs-404-fantome {
+	fill: none;
+	stroke: rgba(255, 255, 255, 0.75);
+	stroke-width: 2;
+	stroke-dasharray: 4 4;
+}
+
+.bcs-404-queue {
+	stroke: #d9b98a;
+	stroke-width: 7;
+	stroke-linecap: round;
+}
+
+.bcs-404-bille circle {
+	stroke: rgba(0, 0, 0, 0.25);
+	stroke-width: 1;
+}
+
+.bcs-404-bille-blanche circle {
+	fill: #fff;
+}
+
+.bcs-404-bille-rouge circle {
+	fill: #d7262e;
+}
+
+.bcs-404-bille-jaune circle {
+	fill: var(--wp--preset--color--jaune);
+}
+
+.bcs-404-bille text {
+	fill: var(--wp--preset--color--contrast);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 800;
+	text-anchor: middle;
+}
+
+.bcs-404-bille-rouge text {
+	fill: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.bcs-404-queue {
+		animation: bcs-404-coup 0.9s cubic-bezier(0.5, 0, 0.3, 1) both;
+	}
+
+	.bcs-404-trajet {
+		animation: bcs-404-trajet 1.6s 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+	}
+
+	.bcs-404-fantome {
+		animation: bcs-404-apparition 0.4s 2.2s ease-out both;
+	}
+}
+
+@keyframes bcs-404-coup {
+	0% { transform: translate(0, 0); }
+	55% { transform: translate(-14px, 23px); }
+	85%, 100% { transform: translate(0, 0); }
+}
+
+@keyframes bcs-404-trajet {
+	from { stroke-dashoffset: 1; }
+	to { stroke-dashoffset: 0; }
+}
+
+@keyframes bcs-404-apparition {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+/* Recherche (404, résultats de recherche) : grand champ, bouton bleu. */
+.bcs-recherche .wp-block-search__label {
+	font-weight: 600;
+}
+
+.bcs-recherche .wp-block-search__inside-wrapper {
+	gap: 8px;
+	max-width: 560px;
+}
+
+.bcs-recherche .wp-block-search__input {
+	min-height: 54px;
+	padding: 0 16px;
+	border: 1.5px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--bouton);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-size: 18px;
+}
+
+.bcs-recherche .wp-block-search__button {
+	min-height: 54px;
+	margin: 0;
+	padding: 0 22px;
+	border: 0;
+	border-radius: var(--wp--custom--rayon--bouton);
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--base);
+	font-weight: 700;
+}
+
+.bcs-recherche .wp-block-search__button:hover {
+	background: var(--wp--preset--color--bleu-survol);
+}
+
+/* ---------------------------------------------------------------------------
+ * 11 ter. Pages non maquettées (résultats, comptes rendus, pages techniques,
+ *    articles) : le contenu existant prend le style du site, sans être retouché.
+ *    Les styles en ligne hérités de l'ancien éditeur sont neutralisés quand ils
+ *    nuisent à la lecture (texte minuscule, justifié, police absente, blanc sur blanc).
+ * ------------------------------------------------------------------------ */
+.bcs-contenu-page [style*="font-size: xx-small"],
+.bcs-contenu-page [style*="font-size: x-small"],
+.bcs-contenu-page [style*="font-size: small"] {
+	font-size: inherit !important;
+}
+
+.bcs-contenu-page [style*="font-family"] {
+	font-family: inherit !important;
+}
+
+.bcs-contenu-page [style*="text-align: justify"] {
+	text-align: start !important;
+}
+
+.bcs-contenu-page [style*="color: #ffffff"],
+.bcs-contenu-page [style*="color: #00ffff"] {
+	color: inherit !important;
+}
+
+/* Anciens titres de niveau 4 (listes de résultats, comptes rendus) : lisibles comme des titres. */
+.bcs-contenu-page > h4,
+.bcs-contenu-page > .wp-block-heading:is(h4, h5) {
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.3;
+}
+
+/* Balises de mise en forme restées ouvertes autour de paragraphes : elles redeviennent des blocs,
+ * pour que leur contenu reste dans la colonne de texte. */
+.bcs-contenu-page > :is(strong, b, em, i, span, a, font):has(> :is(p, h1, h2, h3, h4, h5, h6, div, ul, ol, table, figure)) {
+	display: block;
+}
+
+.bcs-contenu-page h6 {
+	font-size: inherit;
+	font-weight: inherit;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.bcs-contenu-page > p:empty {
+	display: none;
+}
+
+.bcs-contenu-page img {
+	max-width: 100%;
+	height: auto;
+}
+
+.bcs-contenu-page img.aligncenter,
+.bcs-contenu-page .aligncenter > img {
+	display: block;
+	margin-inline: auto;
+}
+
+/* Anciens tableaux de mise en page : jamais plus larges que l'écran. */
+.bcs-contenu-page table:not(.wp-block-table table) {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+	border-collapse: collapse;
+}
+
+.bcs-contenu-page table[border]:not([border="0"]) :is(td, th) {
+	padding: 8px 12px;
+	border: 1px solid var(--wp--preset--color--accent-6);
+}
+
+/* Articles et listes (archives, recherche). */
+.bcs-article-date {
+	margin: 0;
+	font-weight: 600;
+}
+
+.bcs-carte-liste :is(h2, p) {
+	margin: 0;
+}
+
+.bcs-carte-liste .wp-block-post-title a {
+	text-decoration: none;
+}
+
+.bcs-carte-liste .wp-block-post-title a:hover {
+	text-decoration: underline;
+}
+
+.bcs-pagination {
+	gap: 8px;
+	margin-top: var(--wp--preset--spacing--50);
+	font-weight: 600;
+}
+
+.bcs-pagination :is(a, .current) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 48px;
+	min-height: 48px;
+	padding: 0 12px;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--bouton);
+	text-decoration: none;
+}
+
+.bcs-pagination .current {
+	border-color: var(--wp--preset--color--accent-1);
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--base);
+}
+
+.bcs-article-suite:not(:has(a)) {
+	display: none;
+}
+
+.bcs-article-suite a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	font-weight: 600;
+}
+
+/* Plan du site. */
+.bcs-plan-rubrique h2 a {
+	text-decoration: none;
+}
+
+.bcs-plan-rubrique h2 a:hover {
+	text-decoration: underline;
+}
+
+.bcs-plan-liens {
+	margin: 0;
+	padding-left: 1.1em;
+}
+
+.bcs-plan-liens li + li {
+	margin-top: 6px;
+}
+
+.bcs-plan-liens a {
+	display: inline-block;
+	padding-block: 6px;
 }
 
 /* ---------------------------------------------------------------------------

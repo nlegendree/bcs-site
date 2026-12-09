@@ -3,7 +3,7 @@
  * Title: Partenaires du club
  * Slug: bcs/partenaires
  * Categories: bcs
- * Description: Bandeau des partenaires : logos et lien vers la page du club. Modifiable dans l'éditeur du site (partie de modèle « Partenaires »).
+ * Description: Bandeau des partenaires : logos reliés aux sites officiels, et lien vers la page du club. Modifiable dans l'éditeur du site (partie de modèle « Partenaires »).
  * Keywords: partenaires, logos, sponsors
  * Inserter: yes
  *
@@ -23,30 +23,48 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group">
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-partenaire-logo"} -->
-<figure class="wp-block-image size-full bcs-partenaire-logo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2013/11/mairie.png" alt="<?php esc_attr_e( 'Mairie de Sotteville-lès-Rouen', 'bcs' ); ?>"/></figure>
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><a href="https://www.sotteville-les-rouen.fr/"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2013/11/mairie.png" alt="<?php esc_attr_e( 'Mairie de Sotteville-lès-Rouen (site officiel)', 'bcs' ); ?>"/></a></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
+<?php $bcs_logo = bcs_photo_url( 'logo-ffb' ); if ( $bcs_logo ) : ?>
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><a href="https://www.ffbillard.com/"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt="<?php esc_attr_e( 'Fédération Française de Billard (site officiel)', 'bcs' ); ?>"/></a></figure>
+<!-- /wp:image -->
+<?php else : ?>
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></p>
+<p><a href="https://www.ffbillard.com/"><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
+<?php endif; ?>
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
+<?php $bcs_logo = bcs_photo_url( 'logo-ligue-normandie' ); if ( $bcs_logo ) : ?>
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><a href="https://billardnormandie.fr/"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt="<?php esc_attr_e( 'Ligue de Normandie de Billard (site officiel)', 'bcs' ); ?>"/></a></figure>
+<!-- /wp:image -->
+<?php else : ?>
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?></p>
+<p><a href="https://billardnormandie.fr/"><?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
+<?php endif; ?>
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
+<?php $bcs_logo = bcs_photo_url( 'logo-kozoom' ); if ( $bcs_logo ) : ?>
+<!-- wp:image {"sizeSlug":"full","linkDestination":"custom","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><a href="https://www.kozoom.com/"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt="<?php esc_attr_e( 'Kozoom (site officiel)', 'bcs' ); ?>"/></a></figure>
+<!-- /wp:image -->
+<?php else : ?>
 <!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Autre partenaire à confirmer', 'bcs' ); ?></mark></p>
+<p><a href="https://www.kozoom.com/"><?php esc_html_e( 'Kozoom', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
+<?php endif; ?>
 </div>
 <!-- /wp:group -->
 </div>

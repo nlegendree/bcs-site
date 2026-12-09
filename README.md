@@ -19,15 +19,16 @@ themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
                      Compétitions (page-43.html), Vie du club (page-35.html) : IDs des pages, qui ne changent jamais
   parts/             Parties de modèle : en-tête, pied de page, partenaires
   patterns/          Compositions de blocs : en-tête, pied de page, bandeau de page, accueil, contenus des pages
-                     (jouer, formation, compétitions, club, vie, contact), agendas, partenaires, Design system
+                     (jouer, formation, compétitions, club, vie, contact, plan du site), agendas, partenaires,
+                     page 404, articles, archives et recherche, Design system
   assets/            Police Manrope (WOFF2, licence OFL) et logo du club
   functions.php      Chargement des styles, adresses des pages (par ID), menu, derniers résultats,
                      rubrique et chapeau du bandeau de page, formulaire de repli
-plugins/bcs-core/    Extension : type de contenu Résultat et ses taxonomies
+plugins/bcs-core/    Extension : redirection des pages retirées (doublons) ; type de contenu Résultat (à venir)
 playground/          Aperçu WordPress Playground
   content.xml        Contenu importé dans l'aperçu (généré, ne pas modifier à la main)
   blueprint.json     Recette de l'aperçu (version de PHP et de WordPress, installations, réglages)
-  medias/            Photos fournies par le club pour l'aperçu (ajoutées à la médiathèque de l'aperçu)
+  medias/            Photos et logos fournis par le club pour l'aperçu (ajoutés à la médiathèque de l'aperçu)
 tools/playground/    set-branch.mjs : fait pointer le blueprint vers une branche
 tools/export/        Récupération du contenu du site actuel
   export.mjs         Lit l'API REST publique du site, écrit le JSON brut dans data/ (non committé)
@@ -97,7 +98,9 @@ récentes, avec leurs IDs d'origine, plus la page Design system (ID 90001, propr
 Dans l'aperçu, la page d'accueil et les pages des rubriques (Jouer au BCS, Formation, Compétitions, Le club,
 Vie du club, Contact) reçoivent la composition de contenu du thème à la place de leur ancien contenu, ainsi que
 le titre et l'extrait des maquettes (liste `PREVIEW_CONTENT` de `to-wxr.mjs` ; voir ci-dessous pour la production).
-Les cinq derniers comptes rendus de la Vie du club sont aussi importés, pour que leurs liens fonctionnent.
+Les cinq derniers comptes rendus de la Vie du club sont aussi importés, pour que leurs liens fonctionnent,
+ainsi qu'un ancien article de blog (modèle des articles). Les pages retirées (doublons, voir
+`docs/adresses-des-pages.md`) ne sont pas importées : leurs liens mènent à la page qui les remplace.
 Les images restent sur le site actuel : aucune n'est téléchargée.
 
 ## Installation sur le site de production (plus tard)
@@ -120,6 +123,7 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    | Le BCS (75) | Le club : contenu de la page | Une association, des bénévoles, une passion |
    | Vie du club (35) | Vie du club : contenu de la page | Au-delà du tapis, la convivialité |
    | Contact (520) | Contact : contenu de la page | Passez nous voir |
+   | Plan du Site (142) | Plan du site : contenu de la page | Plan du site |
 
    Le **bandeau** de chaque page se remplit seul : le surtitre est la rubrique de la page (ou de sa page
    parente), le grand titre est le titre de la page, le chapeau est son **extrait** (réglages de la page >
@@ -129,7 +133,13 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    Sans elle, un emplacement « Photo à fournir » s'affiche, à remplacer dans l'éditeur.
    La page Contact affiche le formulaire Contact Form 7 existant (ID 12353) ; ses champs peuvent être
    alignés sur la maquette (Nom, E-mail, Objet, Message). Sans l'extension, un message invite à appeler le club.
-6. **Partenaires** : Apparence > Éditeur > Compositions > Parties de modèle > Partenaires (logos à fournir).
-7. **À renseigner** : l'adresse de la page Facebook (filtre `bcs_facebook_url`), les pages « Mentions légales »
+6. **Partenaires** : téléverser dans la médiathèque les logos de `playground/medias/`, sous leur nom
+   (`logo-ffb.png`, `logo-ligue-normandie.png`, `logo-kozoom.png`) : le bandeau des partenaires et la page
+   Le club les reprennent tout seuls, reliés aux sites officiels. Le bandeau se modifie dans Apparence > Éditeur >
+   Compositions > Parties de modèle > Partenaires.
+7. **Doublons** : passer en brouillon les pages retirées (3455, 181, 1681, 127, liste dans
+   `docs/adresses-des-pages.md`) ; BCS Core redirige leurs anciennes adresses. Proposé au club : supprimer les
+   20 anciens articles de blog (diapositives vides et textes publicitaires pour des casinos en ligne).
+8. **À renseigner** : l'adresse de la page Facebook (filtre `bcs_facebook_url`), les pages « Mentions légales »
    (`/mentions-legales/`) et « Politique de cookies » (`/politique-de-cookies/`) : le pied de page les relie
    automatiquement dès qu'elles existent.

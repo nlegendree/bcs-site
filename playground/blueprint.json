@@ -124,22 +124,59 @@
 			"code": "<?php require '/wordpress/wp-load.php'; $bcs_id = wp_insert_post( array( 'import_id' => 12353, 'post_type' => 'wpcf7_contact_form', 'post_status' => 'publish', 'post_title' => 'Formulaire de contact' ) ); $bcs_props = WPCF7_ContactForm::get_template()->get_properties(); $bcs_props['form'] = \"<label> Nom (obligatoire)\\n    [text* nom autocomplete:name] </label>\\n\\n<label> E-mail (obligatoire)\\n    [email* email autocomplete:email] </label>\\n\\n<label> Objet\\n    [select objet \\\"Essai\\\" \\\"Inscription\\\" \\\"Formation\\\" \\\"Partenariat\\\" \\\"Autre\\\"] </label>\\n\\n<label> Message (obligatoire)\\n    [textarea* message] </label>\\n\\n[submit \\\"Envoyer le message\\\"]\"; $bcs_props['mail']['subject'] = '[_site_title] : [objet]'; $bcs_props['mail']['body'] = \"De : [nom] <[email]>\\nObjet : [objet]\\n\\n[message]\"; $bcs_props['mail']['additional_headers'] = 'Reply-To: [email]'; $bcs_props['mail_2']['active'] = false; $bcs_form = wpcf7_contact_form( $bcs_id ); $bcs_form->set_properties( $bcs_props ); $bcs_form->save();"
 		},
 		{
+			"step": "mkdir",
+			"path": "/tmp/bcs-medias"
+		},
+		{
 			"step": "writeFile",
 			"progress": {
-				"caption": "Photo d'Hervé Famchon, fournie par le club"
+				"caption": "Photo d'Hervé Famchon, fourni par le club"
 			},
-			"path": "/tmp/herve-famchon.jpg",
+			"path": "/tmp/bcs-medias/herve-famchon.jpg",
 			"data": {
 				"resource": "url",
 				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/medias/herve-famchon.jpg"
 			}
 		},
 		{
+			"step": "writeFile",
+			"progress": {
+				"caption": "Logo de la FFB, fourni par le club"
+			},
+			"path": "/tmp/bcs-medias/logo-ffb.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/medias/logo-ffb.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"progress": {
+				"caption": "Logo de la Ligue de Normandie, fourni par le club"
+			},
+			"path": "/tmp/bcs-medias/logo-ligue-normandie.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/medias/logo-ligue-normandie.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"progress": {
+				"caption": "Logo de Kozoom, fourni par le club"
+			},
+			"path": "/tmp/bcs-medias/logo-kozoom.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/medias/logo-kozoom.png"
+			}
+		},
+		{
 			"step": "runPHP",
 			"progress": {
-				"caption": "Ajout de la photo à la médiathèque"
+				"caption": "Ajout des photos et logos à la médiathèque"
 			},
-			"code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/image.php'; $bcs_fichier = wp_upload_bits( 'herve-famchon.jpg', null, file_get_contents( '/tmp/herve-famchon.jpg' ) ); $bcs_id = wp_insert_attachment( array( 'post_mime_type' => 'image/jpeg', 'post_title' => 'Hervé Famchon', 'post_name' => 'herve-famchon', 'post_status' => 'inherit' ), $bcs_fichier['file'] ); wp_update_attachment_metadata( $bcs_id, wp_generate_attachment_metadata( $bcs_id, $bcs_fichier['file'] ) );"
+			"code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/image.php'; foreach ( glob( '/tmp/bcs-medias/*' ) as $bcs_source ) { $bcs_fichier = wp_upload_bits( basename( $bcs_source ), null, file_get_contents( $bcs_source ) ); $bcs_nom = pathinfo( $bcs_source, PATHINFO_FILENAME ); $bcs_id = wp_insert_attachment( array( 'post_mime_type' => wp_check_filetype( $bcs_source )['type'], 'post_title' => $bcs_nom, 'post_name' => $bcs_nom, 'post_status' => 'inherit' ), $bcs_fichier['file'] ); wp_update_attachment_metadata( $bcs_id, wp_generate_attachment_metadata( $bcs_id, $bcs_fichier['file'] ) ); }"
 		},
 		{
 			"step": "setSiteLanguage",

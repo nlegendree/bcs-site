@@ -101,6 +101,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Le bureau directeur', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
+<!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Les membres du bureau et les commissions dont ils s\'occupent.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"17rem"}} -->
@@ -117,6 +120,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Président', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-membre-commissions","fontSize":"small"} -->
+<p class="bcs-membre-commissions has-small-font-size"><?php esc_html_e( 'Communication, sportive, sponsors, formation et jeunesse, site internet', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -135,6 +141,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Secrétaire', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-membre-commissions","fontSize":"small"} -->
+<p class="bcs-membre-commissions has-small-font-size"><?php esc_html_e( 'Formation et jeunesse', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </div>
@@ -151,6 +160,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Trésorier', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-membre-commissions","fontSize":"small"} -->
+<p class="bcs-membre-commissions has-small-font-size"><?php esc_html_e( 'Communication, animation, site internet, sponsors', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -169,6 +181,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Trésorier adjoint', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-membre-commissions","fontSize":"small"} -->
+<p class="bcs-membre-commissions has-small-font-size"><?php esc_html_e( 'Sponsors', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </div>
@@ -186,6 +201,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Secrétaire sportif', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-membre-commissions","fontSize":"small"} -->
+<p class="bcs-membre-commissions has-small-font-size"><?php esc_html_e( 'Commission sportive', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </div>
@@ -201,7 +219,10 @@ defined( 'ABSPATH' ) || exit;
 <h3 class="wp-block-heading has-large-font-size">Jean-Pierre Megnan</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Commission sportive', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Membre du bureau', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-membre-commissions","fontSize":"small"} -->
+<p class="bcs-membre-commissions has-small-font-size"><?php esc_html_e( 'Commission sportive', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -218,7 +239,10 @@ defined( 'ABSPATH' ) || exit;
 <h3 class="wp-block-heading has-large-font-size">Cédric Legendre</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Sponsoring, formation et jeunesse', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Membre du bureau', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-membre-commissions","fontSize":"small"} -->
+<p class="bcs-membre-commissions has-small-font-size"><?php esc_html_e( 'Sponsors, formation et jeunesse', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -252,7 +276,10 @@ defined( 'ABSPATH' ) || exit;
 <h3 class="wp-block-heading has-large-font-size">Sébastien Hidée</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Gestion du bar', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Membre du bureau', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-membre-commissions","fontSize":"small"} -->
+<p class="bcs-membre-commissions has-small-font-size"><?php esc_html_e( 'Gestion du bar', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -260,9 +287,6 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph -->
-<p><a href="<?php echo esc_url( bcs_url( 'bureau' ) ); ?>"><?php esc_html_e( 'Le bureau et ses commissions', 'bcs' ); ?></a></p>
-<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </section>
@@ -281,64 +305,103 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"9rem"}} -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"13rem"}} -->
 <div class="wp-block-group">
 <!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
 <div class="wp-block-group is-style-bcs-carte">
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-partenaire-logo"} -->
-<figure class="wp-block-image size-full bcs-partenaire-logo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2013/11/mairie.png" alt="<?php esc_attr_e( 'Logo de la ville de Sotteville-lès-Rouen', 'bcs' ); ?>"/></figure>
+<figure class="wp-block-image size-full bcs-partenaire-logo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2013/11/mairie.png" alt=""/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:group -->
 <!-- wp:heading {"level":3,"fontSize":"large"} -->
 <h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Mairie de Sotteville-lès-Rouen', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
+<!-- wp:paragraph {"fontSize":"small","textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'La ville soutient le club et la vie associative sottevillaise.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-lien-externe"} -->
+<p class="bcs-lien-externe"><a href="https://www.sotteville-les-rouen.fr/"><?php esc_html_e( 'Site de la ville', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
 <div class="wp-block-group is-style-bcs-carte">
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
+<?php $bcs_logo = bcs_photo_url( 'logo-ffb' ); if ( $bcs_logo ) : ?>
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt=""/></figure>
+<!-- /wp:image -->
+<?php else : ?>
 <!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Logo à fournir', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<?php endif; ?>
 </div>
 <!-- /wp:group -->
 <!-- wp:heading {"level":3,"fontSize":"large"} -->
 <h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
+<!-- wp:paragraph {"fontSize":"small","textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Le club lui est affilié : licences, compétitions et label école.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-lien-externe"} -->
+<p class="bcs-lien-externe"><a href="https://www.ffbillard.com/"><?php esc_html_e( 'Site de la FFB', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
 <div class="wp-block-group is-style-bcs-carte">
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
+<?php $bcs_logo = bcs_photo_url( 'logo-ligue-normandie' ); if ( $bcs_logo ) : ?>
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt=""/></figure>
+<!-- /wp:image -->
+<?php else : ?>
 <!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Logo à fournir', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<?php endif; ?>
 </div>
 <!-- /wp:group -->
 <!-- wp:heading {"level":3,"fontSize":"large"} -->
 <h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
+<!-- wp:paragraph {"fontSize":"small","textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Elle organise les compétitions régionales et les classements.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-lien-externe"} -->
+<p class="bcs-lien-externe"><a href="https://billardnormandie.fr/"><?php esc_html_e( 'Site de la Ligue', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
 <div class="wp-block-group is-style-bcs-carte">
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
+<?php $bcs_logo = bcs_photo_url( 'logo-kozoom' ); if ( $bcs_logo ) : ?>
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt=""/></figure>
+<!-- /wp:image -->
+<?php else : ?>
 <!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Logo à fournir', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Kozoom', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<?php endif; ?>
 </div>
 <!-- /wp:group -->
 <!-- wp:heading {"level":3,"fontSize":"large"} -->
 <h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Kozoom', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
-<!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size"><mark class="bcs-a-confirmer"><?php esc_html_e( 'Partenariat à confirmer', 'bcs' ); ?></mark></p>
+<!-- wp:paragraph {"fontSize":"small","textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Le média du billard : compétitions en direct et vidéos.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-lien-externe"} -->
+<p class="bcs-lien-externe"><a href="https://www.kozoom.com/"><?php esc_html_e( 'Site de Kozoom', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

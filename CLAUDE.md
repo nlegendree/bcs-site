@@ -66,6 +66,10 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Le type de contenu Résultat (`bcs_resultat`) et ses taxonomies (discipline, niveau, équipe, saison) vivent
   dans `plugins/bcs-core`, **jamais dans le thème** : le contenu doit survivre à un changement de thème.
 - Les filtres de l'archive des résultats sont des **liens vers les archives de taxonomies**, sans JavaScript.
+- Une page qui fait doublon n'est jamais gardée : elle est **retirée** (dépubliée) et BCS Core redirige (301) ses
+  anciennes adresses vers sa remplaçante (`bcs_core_redirections()`, même liste que la clé `retirer` de
+  `tools/export/adresses.json`). Toute page, même non maquettée, s'affiche dans le style du site
+  (modèles `page`, `single`, `archive`, `search`, `404` du thème enfant).
 
 ## Compatibilité WordPress
 

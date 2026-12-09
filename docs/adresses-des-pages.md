@@ -58,18 +58,15 @@ Le site actuel utilise les permaliens « simples » (`?page_id=43`). La refonte 
 | 16734 | Résultats sportifs saison 2025/ 2026 | `/competitions/2025-2026/` |
 | 7193 | Archives compétition | `/competitions/archives/` |
 | 14934 | Informations sportives | `/competitions/calendriers/` |
-| 181 | Le Bureau Directeur | `/le-club/bureau-directeur/` |
 | 188 | L’histoire du Club | `/le-club/histoire-du-club/` |
 | 195 | L’histoire du Billard | `/le-club/histoire-du-billard/` |
 | 15811 | Année 2024  / 2025 | `/vie-du-club/2024-2025/` |
 | 7188 | Archives Animation | `/vie-du-club/archives/` |
-| 1681 | L’AGENDA | `/agenda/archives/` |
 
 ### Pied de page et divers
 
 | ID | Page actuelle | Nouvelle adresse |
 |---|---|---|
-| 127 | Archives | `/archives/` |
 | 142 | Plan du Site | `/plan-du-site/` |
 
 Les **pages de résultats** gardent leur nom actuel, déjà lisible (`/libre-r4-t2-6-decembre-2026/`).
@@ -81,13 +78,31 @@ du type `/resultats/discipline/libre/` (à définir avec BCS Core).
 
 - **Jouer au BCS** n'existe pas encore sur le site : c'est la page des tarifs (3510) qui devient la page
   « Jouer au BCS » de la maquette (tarifs, adhésion, horaires). Son titre sera à changer.
-- **La formation au BCS (3455)** est un doublon exact de la page Formation (5) : elle sera dépubliée, et son
-  ancienne adresse redirigée vers `/formation/` (redirection prévue dans BCS Core).
-- **Archives (127)**, page de 2011 qui renvoie vers les archives : à garder ou retirer selon le futur pied de page.
+- **Plan du site (142)**, vide aujourd'hui, reçoit la composition « Plan du site » (lien dans le pied de page).
+
+## Pages retirées (doublons)
+
+Une page qui fait double emploi avec une autre est **retirée** : elle passe en brouillon (ou à la corbeille),
+et l'extension **BCS Core** redirige (301) son ancienne adresse `?page_id=` vers sa remplaçante,
+à l'ancre de la partie qui reprend son contenu. Les liens du contenu qui pointaient vers elle continuent donc
+de fonctionner. La liste fait foi dans `tools/export/adresses.json` (clé `retirer`) et dans
+`bcs_core_redirections()` (`plugins/bcs-core/bcs-core.php`), à tenir identiques.
+
+| ID | Page retirée | Remplacée par | Pourquoi |
+|---|---|---|---|
+| 3455 | La formation au BCS | `/formation/` (5) | Doublon exact de la page Formation. |
+| 181 | Le Bureau Directeur | `/le-club/#bureau` (75) | La section « Le bureau directeur » de Le club reprend les membres, leurs rôles et leurs commissions. |
+| 1681 | L’AGENDA | `/agenda/` (140) | Ancienne page d'agenda (calendrier 2019-2020). |
+| 127 | Archives | `/competitions/archives/` (7193) | Page de 2011 qui renvoie vers l'ancien site bcs76.free.fr, fermé. |
+
+Les **articles de blog** (20, de 2011 à 2015) ne sont reliés à aucune page. Seize sont d'anciennes diapositives
+de l'ancien thème ou des mois d'agenda presque vides ; les quatre derniers (2014-2015) sont des textes
+publicitaires pleins de liens vers des casinos en ligne. Leur suppression est proposée au club.
 
 ## À faire sur le site de production, le jour de la mise en ligne
 
 1. Réglages > Permaliens : choisir « Nom de l'article ».
 2. Pour chaque page du tableau : Pages > modifier > panneau Page > Lien (identifiant) et Page parente.
-3. Vérifier quelques anciennes adresses, par exemple `https://www.billard-club-sottevillais.com/?page_id=43`,
+3. Passer les pages retirées (tableau ci-dessus) en brouillon, BCS Core étant activée.
+4. Vérifier quelques anciennes adresses, par exemple `https://www.billard-club-sottevillais.com/?page_id=43`,
    qui doit rediriger vers `/competitions/`.

@@ -15,7 +15,9 @@
  *     (y compris l'ancienne adresse technique OVH) pointe vers https://www.billard-club-sottevillais.com ;
  *   - les liens internes ?page_id=N deviennent relatifs (/?page_id=N), pour naviguer dans l'aperçu ;
  *   - les pages structurelles reçoivent l'adresse (slug et page parente) de tools/export/adresses.json ;
- *   - les pages à retirer (doublons) ne sont pas importées, et les liens vers elles pointent vers leur remplaçante ;
+ *   - les pages à retirer (doublons) ne sont pas importées, et les liens vers elles pointent vers leur remplaçante
+ *     (et son ancre : /?page_id=75#bureau) ; en production, BCS Core redirige leurs anciennes adresses ;
+ *   - un ancien article de blog (POST_IDS) est importé, pour voir le modèle des articles ;
  *   - la page d'accueil et les pages des rubriques reçoivent les compositions de contenu du thème,
  *     avec le titre et l'extrait (chapeau du bandeau) des maquettes (PREVIEW_CONTENT).
  * Aucune image n'est téléchargée ni importée.
@@ -55,12 +57,10 @@ const STRUCTURAL_IDS = {
 	15761: 'Vie du club : Assemblée générale 2025',
 	5: 'La formation au BCS (rubrique)',
 	75: 'Le BCS',
-	181: 'Le bureau directeur',
 	188: 'L\'histoire du club',
 	195: 'L\'histoire du billard',
 	3510: 'Les tarifs',
 	140: 'Agenda',
-	1681: 'L\'agenda (ancienne page)',
 	520: 'Contact',
 	39: 'Pages techniques',
 	213: 'Les 5 quilles',
@@ -68,8 +68,15 @@ const STRUCTURAL_IDS = {
 	219: 'La page de Jean Noël',
 	222: 'La page de Jean Sancho',
 	142: 'Plan du site',
-	127: 'Archives',
 };
+
+/**
+ * Articles de blog importés, pour voir leur modèle : un ancien mois d'agenda, le seul article qui ait un vrai texte
+ * sans être publicitaire. Les autres articles du site sont d'anciennes diapositives vides (catégories Slider,
+ * Les Billes), des mois d'agenda vides et quatre articles de 2014-2015 truffés de liens vers des casinos en ligne :
+ * ils ne sont pas importés (leur suppression est proposée au club, voir le README).
+ */
+const POST_IDS = [1679];
 
 /** Pages parentes dont tous les descendants sont des résultats sportifs. */
 const RESULT_PARENTS = [43, 7193];
@@ -119,6 +126,11 @@ const PREVIEW_CONTENT = {
 		title: 'Au-delà du tapis, la convivialité',
 		excerpt: 'Tournois internes, soirées à thème, randonnées : le BCS, c\'est aussi des moments partagés toute l\'année.',
 	},
+	142: {
+		pattern: 'bcs/plan-du-site',
+		title: 'Plan du site',
+		excerpt: 'Toutes les rubriques du site et leurs pages, sur une seule page.',
+	},
 	520: {
 		pattern: 'bcs/contact-contenu',
 		title: 'Passez nous voir',
@@ -155,7 +167,9 @@ function adaptContent(content, retired) {
 	return content
 		.replace(new RegExp(`https?://(?:${hosts})/+wp-content/uploads/`, 'g'), `${SITE}/wp-content/uploads/`)
 		.replace(new RegExp(`https?://(?:${hosts})/*(?:index\\.php)?\\?page_id=(\\d+)`, 'g'), '/?page_id=$1')
-		.replace(/\/\?page_id=(\d+)/g, (link, id) => (retired[id] ? `/?page_id=${retired[id].vers}` : link));
+		.replace(/\/\?page_id=(\d+)(#[\w-]*)?/g, (link, id, hash) =>
+			retired[id] ? `/?page_id=${retired[id].vers}${retired[id].ancre ? `#${retired[id].ancre}` : hash ?? ''}` : link,
+		);
 }
 
 function isResult(page, byId) {
@@ -204,7 +218,7 @@ function previewItemXml(page, exportedAt) {
 	</item>`;
 }
 
-function itemXml(page, plan) {
+function itemXml(page, plan, categories = new Map()) {
 	const target = plan.pages[page.id] ?? {};
 	const preview = PREVIEW_CONTENT[page.id];
 	const content = preview ? `<!-- wp:pattern {"slug":"${preview.pattern}"} /-->` : adaptContent(page.content.rendered, plan.retirer);
@@ -227,17 +241,28 @@ function itemXml(page, plan) {
 		<wp:ping_status>${cdata('closed')}</wp:ping_status>
 		<wp:post_name>${cdata(target.slug ?? decodeURIComponent(page.slug))}</wp:post_name>
 		<wp:status>${cdata('publish')}</wp:status>
-		<wp:post_parent>${target.parent ?? page.parent}</wp:post_parent>
-		<wp:menu_order>${page.menu_order}</wp:menu_order>
-		<wp:post_type>${cdata('page')}</wp:post_type>
+		<wp:post_parent>${target.parent ?? page.parent ?? 0}</wp:post_parent>
+		<wp:menu_order>${page.menu_order ?? 0}</wp:menu_order>
+		<wp:post_type>${cdata(page.type)}</wp:post_type>
 		<wp:post_password>${cdata('')}</wp:post_password>
-		<wp:is_sticky>0</wp:is_sticky>
+		<wp:is_sticky>0</wp:is_sticky>${(page.categories ?? [])
+			.map((id) => categories.get(id))
+			.filter(Boolean)
+			.map((cat) => `\n\t\t<category domain="category" nicename="${xml(cat.slug)}">${cdata(decode(cat.name))}</category>`)
+			.join('')}
 	</item>`;
 }
 
 async function main() {
 	const pages = JSON.parse(await readFile(join(DATA_DIR, 'pages.json'), 'utf8'));
 	const summary = JSON.parse(await readFile(join(DATA_DIR, 'summary.json'), 'utf8'));
+	const allPosts = JSON.parse(await readFile(join(DATA_DIR, 'posts.json'), 'utf8'));
+	const categories = new Map(JSON.parse(await readFile(join(DATA_DIR, 'categories.json'), 'utf8')).map((cat) => [cat.id, cat]));
+	const posts = POST_IDS.map((id) => allPosts.find((post) => post.id === id));
+	if (posts.some((post) => !post)) {
+		throw new Error(`Articles absents de l'export : ${POST_IDS.filter((id, i) => !posts[i]).join(', ')}`);
+	}
+	const postCategories = [...new Set(posts.flatMap((post) => post.categories))].map((id) => categories.get(id)).filter(Boolean);
 	const byId = new Map(pages.map((page) => [page.id, page]));
 	const plan = JSON.parse(await readFile(SLUGS_FILE, 'utf8'));
 	const parentOf = (page) => plan.pages[page.id]?.parent ?? page.parent;
@@ -299,7 +324,11 @@ async function main() {
 		<wp:author_first_name>${cdata('')}</wp:author_first_name>
 		<wp:author_last_name>${cdata('')}</wp:author_last_name>
 	</wp:author>
+${postCategories
+	.map((cat) => `\t<wp:category><wp:term_id>${cat.id}</wp:term_id><wp:category_nicename>${cdata(cat.slug)}</wp:category_nicename><wp:category_parent>${cdata('')}</wp:category_parent><wp:cat_name>${cdata(decode(cat.name))}</wp:cat_name></wp:category>`)
+	.join('\n')}
 ${items.filter((page) => !plan.retirer[page.id]).map((page) => itemXml(page, plan)).join('\n')}
+${posts.map((post) => itemXml(post, plan, categories)).join('\n')}
 ${PREVIEW_PAGES.map((page) => previewItemXml(page, summary.exported_at)).join('\n')}
 </channel>
 </rss>
@@ -311,6 +340,7 @@ ${PREVIEW_PAGES.map((page) => previewItemXml(page, summary.exported_at)).join('\
 	console.log(`${OUTPUT}`);
 	console.log(`  ${Object.keys(STRUCTURAL_IDS).length} pages structurelles`);
 	console.log(`  ${latest.length} pages de résultats (sur ${results.length} repérées), du ${latest.at(-1)?.date.slice(0, 10)} au ${latest[0]?.date.slice(0, 10)}`);
+	console.log(`  ${posts.length} articles de blog`);
 	console.log(`  ${PREVIEW_PAGES.length} page(s) propre(s) à l'aperçu : ${PREVIEW_PAGES.map((page) => `/${page.slug}/`).join(', ')}`);
 	console.log(`  ${items.length + PREVIEW_PAGES.length} pages au total`);
 }
