@@ -1,0 +1,8 @@
+# Données brutes de l'export du site (jamais committées)
+tools/export/data/
+
+# Divers
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

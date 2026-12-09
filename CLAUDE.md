@@ -1,0 +1,110 @@
+# CLAUDE.md : règles permanentes du projet BCS
+
+Refonte du site du Billard Club Sottevillais (https://www.billard-club-sottevillais.com/).
+Le site de production est un WordPress hébergé chez OVH, auquel nous n'avons pas accès.
+Le livrable est **uniquement** un thème enfant (`themes/bcs`) et une petite extension (`plugins/bcs-core`),
+installés sur le site existant. Le contenu actuel du site reste en place et doit continuer à s'afficher.
+
+## Avant chaque tâche
+
+1. Relire ce fichier.
+2. Relire la maquette concernée dans `design/` : le PNG (`design/maquettes/`) pour le rendu,
+   la source (`design/source/*.dc.html`) pour les textes exacts, les classes et les zones.
+   L'index des planches est dans `design/README.md`.
+
+## Thème
+
+- Thème enfant de **Twenty Twenty-Five** dans `themes/bcs`, **thème à blocs uniquement**.
+- Pas de page builder, pas de jQuery, pas de framework CSS, **pas d'étape de build obligatoire** :
+  les fichiers du dépôt sont ceux qui seront installés.
+- Ne jamais modifier le thème parent : on le surcharge par des fichiers de même nom dans le thème enfant
+  (`templates/`, `parts/`, `patterns/`, `styles/`).
+- Réglages visuels **d'abord dans `theme.json`** (palette, typographies, tailles, espacements, styles de blocs),
+  CSS ensuite seulement, pour ce que `theme.json` ne sait pas exprimer.
+
+## Maquettes et zones
+
+Les maquettes dans `design/` font foi. Chaque zone y est étiquetée **FIXE**, **AUTO** ou **ÉDITABLE**
+(attribut `data-zone` dans les sources, étiquette colorée sur les PNG) :
+
+- **FIXE** : template parts ou patterns verrouillés (`templateLock`, `lock`). Effets travaillés autorisés.
+- **ÉDITABLE** : blocs natifs modifiables dans l'éditeur. Les effets se font uniquement en CSS, sur des classes
+  ou des styles de blocs (`register_block_style`, variations de styles dans `theme.json`), **jamais de HTML figé**.
+- **AUTO** : Query Loop, extension ICS Calendar (Google Agenda) ou bloc Facebook.
+
+Les informations inconnues restent marquées **[À CONFIRMER]** dans le contenu.
+Les données des maquettes sont en partie fictives : le contenu réel vient de l'export du site (`tools/export`).
+
+## Polices
+
+- Polices **hébergées localement** dans `themes/bcs/assets/fonts` (RGPD : **aucun appel à Google Fonts**,
+  ni à aucun autre CDN).
+- Déclarées dans `theme.json` (`settings.typography.fontFamilies[].fontFace`, `src` en `file:./assets/fonts/...`),
+  au format WOFF2, avec `font-display: swap`. Ainsi WordPress les précharge dans l'éditeur et le site,
+  et elles restent compatibles avec la bibliothèque de polices de WordPress.
+
+## Facebook
+
+- Le bloc Facebook (Page Plugin) n'est chargé **qu'après consentement** de l'internaute.
+- Il est **toujours** accompagné d'un bouton « Suivre le club sur Facebook », qui reste seul si les cookies
+  sont refusés ou si le fil ne se charge pas.
+
+## Extension bcs-core
+
+- Le type de contenu Résultat (`bcs_resultat`) et ses taxonomies (discipline, niveau, équipe, saison) vivent
+  dans `plugins/bcs-core`, **jamais dans le thème** : le contenu doit survivre à un changement de thème.
+- Les filtres de l'archive des résultats sont des **liens vers les archives de taxonomies**, sans JavaScript.
+
+## Compatibilité WordPress
+
+- Compatibilité **WordPress 7.1** et **PHP 8.1** minimum (en-têtes `Requires at least: 7.1` et `Requires PHP: 8.1`).
+- Les anciennes URLs `?page_id=` doivent continuer à fonctionner : les IDs des pages existantes sont conservés,
+  aucune page n'est recréée.
+- Préfixes obligatoires, pour ne jamais entrer en collision avec WordPress, le parent ou une extension :
+  fonctions et hooks PHP `bcs_`, patterns et styles de blocs `bcs/`, classes CSS `bcs-`,
+  domaines de traduction `bcs` (thème) et `bcs-core` (extension).
+- PHP propre : `defined( 'ABSPATH' ) || exit;` en tête des fichiers, sorties échappées (`esc_html`, `esc_attr`,
+  `esc_url`, `wp_kses_post`), textes traduisibles (`__()`, `esc_html__()`), aucune requête SQL directe.
+- Le thème ne dépend d'aucune extension : si ICS Calendar, Contact Form 7 ou une autre extension est absente,
+  la page s'affiche quand même (zone vide ou message de repli, jamais d'erreur).
+- **Couleurs :** le contenu existant utilise déjà des classes de couleurs, de dégradés et de tailles de WordPress
+  (`has-vivid-red-color`, `has-very-dark-gray-color`, `has-large-font-size`...). Elles doivent continuer à
+  s'afficher : on ne supprime pas les préréglages par défaut de WordPress tant que le contenu s'en sert.
+  La palette du thème reprend aussi les identifiants de Twenty Twenty-Five (`base`, `contrast`, `accent-1`...),
+  pour que les patterns et styles hérités du parent restent cohérents.
+- **Animations :** CSS d'abord (transitions, `@keyframes`, animations au défilement derrière `@supports`).
+  JavaScript seulement si indispensable : petit module natif chargé avec `wp_enqueue_script_module`
+  ou l'API Interactivity de WordPress, jamais de bibliothèque. Amélioration progressive : tout le contenu
+  est visible et utilisable sans JavaScript.
+- **Mouvement réduit :** toutes les animations sont coupées avec `@media (prefers-reduced-motion: reduce)`.
+
+## Accessibilité et langue
+
+- Accessibilité **WCAG AA** : contrastes, tailles de texte généreuses, cibles tactiles d'au moins 44 px,
+  focus visible, navigation au clavier, textes alternatifs. Le public est souvent senior.
+- Tous les textes du site sont **en français**.
+
+## Site de production (constaté le 9 décembre 2026)
+
+- WordPress 7.1.5, PHP 8.4, Apache chez OVH.
+- Thème actuel : **Twenty Seventeen** (thème classique). Le passage à un thème à blocs fait perdre les menus
+  classiques (à importer dans le bloc Navigation), les widgets et les réglages de l'outil de personnalisation.
+- Contenu déjà rédigé avec l'éditeur de blocs (colonnes, groupes, boutons, images, fichiers...).
+- Extensions repérées : Contact Form 7, FooGallery, Wordfence.
+- Les URLs publiques utilisent `?rest_route=` et `?page_id=` : les permaliens sont probablement en mode « simple »
+  [À CONFIRMER].
+
+## Aperçu
+
+- L'aperçu se fait **uniquement** dans WordPress Playground, à partir de `playground/blueprint.json`,
+  qui doit **toujours rester fonctionnel** sur la branche de travail.
+- Lien d'aperçu :
+  `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/<branche>/playground/blueprint.json`
+- Les images du contenu restent sur leurs URLs d'origine (`www.billard-club-sottevillais.com/wp-content/uploads/...`) :
+  on ne télécharge ni ne committe aucune image du site.
+- Les données brutes de l'export (`tools/export/data/`) ne sont jamais committées.
+
+## Méthode
+
+Travail par phases. À la fin de chaque phase : commit, push, résumé, lien d'aperçu à jour, puis attendre
+la validation avant de continuer.

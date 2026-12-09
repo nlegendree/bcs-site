@@ -1,0 +1,19 @@
+/*
+Theme Name: BCS
+Theme URI: https://www.billard-club-sottevillais.com/
+Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
+Author: Billard Club Sottevillais
+Template: twentytwentyfive
+Version: 0.1.0
+Requires at least: 7.1
+Tested up to: 7.2
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: bcs
+*/
+
+/*
+ * Les réglages visuels se font d'abord dans theme.json.
+ * Ce fichier ne contient que ce que theme.json ne sait pas exprimer.
+ */
