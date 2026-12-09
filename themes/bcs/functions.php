@@ -594,10 +594,6 @@ function bcs_messages_formulaire(): array {
 		'invalid_url'       => __( 'Cette adresse web n\'est pas valide. Exemple : https://www.exemple.fr', 'bcs' ),
 		'invalid_date'      => __( 'Cette date n\'est pas valide. Exemple : 14/03/2027', 'bcs' ),
 		'invalid_number'    => __( 'Indiquez un nombre.', 'bcs' ),
-		'upload_failed'            => __( 'La pièce jointe n\'a pas pu être envoyée. Réessayez, ou envoyez-la par e-mail au club.', 'bcs' ),
-		'upload_failed_php_error'  => __( 'La pièce jointe n\'a pas pu être envoyée. Réessayez, ou envoyez-la par e-mail au club.', 'bcs' ),
-		'upload_file_type_invalid' => __( 'Ce type de fichier n\'est pas accepté : joignez un PDF, une image (JPG, PNG) ou un document (Word, LibreOffice).', 'bcs' ),
-		'upload_file_too_large'    => __( 'Ce fichier est trop lourd : 10 Mo au plus. Réduisez-le, ou envoyez-le par e-mail au club.', 'bcs' ),
 	);
 
 	/**

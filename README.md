@@ -169,8 +169,6 @@ aujourd'hui, pourra afficher l'agenda complet.
    remplacer son contenu par celui de l'aperçu (étape « Formulaire de contact » de `playground/blueprint.json`) :
    Nom, E-mail, Objet, Message, astérisque `<span class="bcs-requis" aria-hidden="true">*</span>` après chaque
    libellé obligatoire et légende `<p class="bcs-obligatoire" aria-hidden="true">* obligatoire</p>` avant le bouton.
-   Champ facultatif « Pièce jointe » (`<span class="bcs-facultatif">(facultatif)</span>`, aide `bcs-aide`) :
-   `[file fichier limit:10mb filetypes:pdf|jpg|jpeg|png|doc|docx|odt]`, et `[fichier]` dans « Fichiers joints ».
    La liste « objet » porte l'option `default:get` et les choix Essai, Inscription, Formation,
    Proposer une fiche technique, Partenariat, Autre : chaque bouton du site ouvre le formulaire avec le bon objet
    (`bcs_url_contact()`, par exemple `/contact/?objet=Formation#formulaire`).
@@ -193,6 +191,3 @@ aujourd'hui, pourra afficher l'agenda complet.
    filtre `bcs_facebook_url`) et le plan Google Maps ne se chargent qu'après accord ; le choix est gardé six mois,
    et le lien « Gérer les cookies » du pied de page rouvre la bannière. Rien à régler, aucune extension de cookies
    à installer.
-10. **Pièce jointe du formulaire** : le champ `[file fichier ...]` (10 Mo au plus) envoie le fichier avec l'e-mail
-   (onglet E-mail de Contact Form 7, champ « Fichiers joints » : `[fichier]`). Vérifier auprès d'OVH que la taille
-   maximale d'envoi de PHP (`upload_max_filesize`) dépasse 10 Mo.
