@@ -74,12 +74,6 @@ defined( 'ABSPATH' ) || exit;
 <ul class="wp-block-social-links has-large-icon-size bcs-reseaux"><!-- wp:social-link {"url":"<?php echo esc_url( bcs_facebook_url() ); ?>","service":"facebook","label":"<?php echo esc_attr__( 'Le club sur Facebook', 'bcs' ); ?>"} /-->
 <!-- wp:social-link {"url":"<?php echo esc_url( bcs_instagram_url() ); ?>","service":"instagram","label":"<?php echo esc_attr__( 'Le club sur Instagram', 'bcs' ); ?>"} /--></ul>
 <!-- /wp:social-links -->
-<!-- wp:paragraph -->
-<p><a href="https://www.ffbillard.com/"><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></a></p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p><a href="https://billardnormandie.fr/"><?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?></a></p>
-<!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 </div>
