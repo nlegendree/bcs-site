@@ -50,7 +50,7 @@ https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.co
 **Aperçu de la branche de travail actuelle** (connexion automatique à l'administration) :
 
 <!-- apercu -->
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/blueprint.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/blueprint.json
 <!-- /apercu -->
 
 **Lien à partager** (président, bureau, membres du club) : le même site vu comme un internaute, sans connexion,
@@ -58,7 +58,7 @@ sans barre d'administration ni bouton « Modifier », en plein écran sans l'int
 Rien ne peut être modifié : chaque personne reçoit sa propre copie temporaire, effacée à la fermeture de l'onglet.
 
 <!-- apercu-visiteur -->
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/apercu-visiteur.json&mode=seamless&storage=temp
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/apercu-visiteur.json&mode=seamless&storage=temp
 <!-- /apercu-visiteur -->
 
 Le blueprint installe Twenty Twenty-Five, le thème BCS et l'extension BCS Core depuis ce dépôt, ICS Calendar

@@ -32,7 +32,7 @@
 			},
 			"file": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/content.xml"
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/content.xml"
 			},
 			"fetchAttachments": false,
 			"rewriteUrls": false,
@@ -60,7 +60,7 @@
 			"themeData": {
 				"resource": "git:directory",
 				"url": "https://github.com/nlegendree/bcs-site",
-				"ref": "claude/quirky-feynman-9lw45w",
+				"ref": "claude/admin-contribution",
 				"refType": "branch",
 				"path": "themes/bcs"
 			},
@@ -78,7 +78,7 @@
 			"pluginData": {
 				"resource": "git:directory",
 				"url": "https://github.com/nlegendree/bcs-site",
-				"ref": "claude/quirky-feynman-9lw45w",
+				"ref": "claude/admin-contribution",
 				"refType": "branch",
 				"path": "plugins/bcs-core"
 			},
@@ -135,7 +135,7 @@
 			"path": "/tmp/bcs-medias/herve-famchon.jpg",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/medias/herve-famchon.jpg"
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/medias/herve-famchon.jpg"
 			}
 		},
 		{
@@ -146,7 +146,7 @@
 			"path": "/tmp/bcs-medias/logo-ffb.png",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/medias/logo-ffb.png"
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/medias/logo-ffb.png"
 			}
 		},
 		{
@@ -157,7 +157,7 @@
 			"path": "/tmp/bcs-medias/logo-ligue-normandie.png",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/medias/logo-ligue-normandie.png"
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/medias/logo-ligue-normandie.png"
 			}
 		},
 		{
@@ -168,7 +168,7 @@
 			"path": "/tmp/bcs-medias/logo-kozoom.png",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/medias/logo-kozoom.png"
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/medias/logo-kozoom.png"
 			}
 		},
 		{
