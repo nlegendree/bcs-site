@@ -129,27 +129,12 @@ a:hover {
 	border-radius: inherit;
 }
 
-/* Lien de carte : une petite flèche dit qu'il mène ailleurs ; elle avance au survol de la carte.
-   (Ignorée par les lecteurs d'écran ; la flèche ↗ des sites extérieurs garde son sens.) */
+/* Lien de carte : la même petite flèche ↗ que les liens vers les sites extérieurs,
+   pour dire que la carte mène ailleurs (ignorée par les lecteurs d'écran). */
 .is-style-bcs-suite a:not(.wp-element-button)::after,
 .bcs-carte-lien p a:not(.wp-element-button)::after {
-	content: "\2192";
-	content: "\2192" / "";
-	display: inline-block;
-	margin-left: 0.35em;
-	transition: transform var(--wp--custom--duree);
-}
-
-:is(.is-style-bcs-carte, .bcs-carte-lien):hover :is(.is-style-bcs-suite, p) a:not(.wp-element-button)::after,
-.is-style-bcs-suite a:is(:hover, :focus-visible)::after {
-	transform: translateX(4px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	:is(.is-style-bcs-carte, .bcs-carte-lien):hover :is(.is-style-bcs-suite, p) a:not(.wp-element-button)::after,
-	.is-style-bcs-suite a:is(:hover, :focus-visible)::after {
-		transform: none;
-	}
+	content: "\00a0\2197";
+	content: "\00a0\2197" / "";
 }
 
 /* Carte qui mène à un site extérieur (partenaires, classements) : le lien « Site de... » s'étend aussi
