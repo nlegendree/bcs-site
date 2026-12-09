@@ -47,6 +47,13 @@ depuis wordpress.org, importe `playground/content.xml`, passe le site en frança
 « Nom de l'article » et la page d'accueil statique. L'aperçu repart de zéro à chaque ouverture du lien :
 rien n'est enregistré. Il faut 1 à 2 minutes pour le premier chargement.
 
+**Si l'aperçu plante** (« WordPress bridge did not start » ou « Could not download required files ») :
+le navigateur n'arrive pas à joindre les serveurs de Playground (`playground.wordpress.net`,
+`wpsandbox.wordpress.net`, `wordpress-playground-cors-proxy.net`). Essayer dans une fenêtre normale
+(pas de navigation privée) de Chrome, Edge ou Firefox, en désactivant les bloqueurs de publicité ou de
+pisteurs pour ces sites, et sur un autre réseau si celui-ci filtre (réseau d'entreprise, VPN).
+Après un push, GitHub peut servir l'ancienne version des fichiers pendant 5 minutes.
+
 Le blueprint pointe vers une branche précise du dépôt. Sur une nouvelle branche, le mettre à jour avec :
 
 ```bash
