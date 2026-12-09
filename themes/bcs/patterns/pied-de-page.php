@@ -20,14 +20,6 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-columns bcs-pied-colonnes">
 <!-- wp:column {"width":"34%"} -->
 <div class="wp-block-column" style="flex-basis:34%">
-<!-- wp:group {"className":"bcs-marque bcs-marque--pied","style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
-<div class="wp-block-group bcs-marque bcs-marque--pied">
-<!-- wp:image {"width":"64px","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-logo bcs-marque-logo"} -->
-<figure class="wp-block-image size-full is-resized bcs-logo bcs-marque-logo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-bcs.jpg' ) ); ?>" alt="" style="width:64px"/></figure>
-<!-- /wp:image -->
-<!-- wp:site-title {"level":0,"className":"bcs-marque-nom"} /-->
-</div>
-<!-- /wp:group -->
 <!-- wp:paragraph {"textColor":"gris-sur-sombre","className":"bcs-pied-accroche"} -->
 <p class="bcs-pied-accroche has-gris-sur-sombre-color has-text-color"><?php esc_html_e( 'Le billard français à Sotteville-lès-Rouen : loisir, formation et compétition.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
