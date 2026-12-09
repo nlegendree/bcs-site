@@ -16,7 +16,8 @@ themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
 plugins/bcs-core/    Extension : type de contenu Résultat et ses taxonomies
 playground/          Aperçu WordPress Playground
   content.xml        Contenu importé dans l'aperçu (généré, ne pas modifier à la main)
-  blueprint.json     Recette de l'aperçu                                          [phase 3]
+  blueprint.json     Recette de l'aperçu (version de PHP et de WordPress, installations, réglages)
+tools/playground/    set-branch.mjs : fait pointer le blueprint vers une branche
 tools/export/        Récupération du contenu du site actuel
   export.mjs         Lit l'API REST publique du site, écrit le JSON brut dans data/ (non committé)
   to-wxr.mjs         Construit playground/content.xml à partir de data/
@@ -33,7 +34,22 @@ le blueprint `playground/blueprint.json` d'une branche du dépôt :
 https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/<branche>/playground/blueprint.json
 ```
 
-Le blueprint sera disponible à la phase 3 ; le lien exact de la branche de travail sera ajouté ici à ce moment-là.
+**Aperçu de la branche de travail actuelle** (connexion automatique à l'administration) :
+
+<!-- apercu -->
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/blueprint.json
+<!-- /apercu -->
+
+Le blueprint installe Twenty Twenty-Five, le thème BCS et l'extension BCS Core depuis ce dépôt, ICS Calendar
+depuis wordpress.org, importe `playground/content.xml`, passe le site en français, règle les permaliens sur
+« Nom de l'article » et la page d'accueil statique. L'aperçu repart de zéro à chaque ouverture du lien :
+rien n'est enregistré. Il faut 1 à 2 minutes pour le premier chargement.
+
+Le blueprint pointe vers une branche précise du dépôt. Sur une nouvelle branche, le mettre à jour avec :
+
+```bash
+node tools/playground/set-branch.mjs
+```
 
 ## Mettre à jour le contenu de l'aperçu
 

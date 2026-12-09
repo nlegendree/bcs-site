@@ -1,0 +1,137 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Aperçu de la refonte du site du Billard Club Sottevillais",
+		"description": "Thème enfant BCS (Twenty Twenty-Five), extension BCS Core, ICS Calendar et contenu réel du site actuel.",
+		"author": "nlegendree",
+		"categories": [
+			"Thème"
+		]
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.4",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Suppression du contenu de démonstration"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; foreach ( get_posts( array( 'post_type' => 'any', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $bcs_id ) { wp_delete_post( $bcs_id, true ); }"
+		},
+		{
+			"step": "importWxr",
+			"progress": {
+				"caption": "Import du contenu du site actuel"
+			},
+			"file": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/content.xml"
+			},
+			"fetchAttachments": false,
+			"rewriteUrls": false,
+			"importComments": false
+		},
+		{
+			"step": "installTheme",
+			"progress": {
+				"caption": "Installation de Twenty Twenty-Five"
+			},
+			"themeData": {
+				"resource": "wordpress.org/themes",
+				"slug": "twentytwentyfive"
+			},
+			"ifAlreadyInstalled": "overwrite",
+			"options": {
+				"activate": false
+			}
+		},
+		{
+			"step": "installTheme",
+			"progress": {
+				"caption": "Installation du thème BCS"
+			},
+			"themeData": {
+				"resource": "git:directory",
+				"url": "https://github.com/nlegendree/bcs-site",
+				"ref": "claude/quirky-feynman-9lw45w",
+				"refType": "branch",
+				"path": "themes/bcs"
+			},
+			"ifAlreadyInstalled": "overwrite",
+			"options": {
+				"activate": true,
+				"targetFolderName": "bcs"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"progress": {
+				"caption": "Installation de l'extension BCS Core"
+			},
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/nlegendree/bcs-site",
+				"ref": "claude/quirky-feynman-9lw45w",
+				"refType": "branch",
+				"path": "plugins/bcs-core"
+			},
+			"ifAlreadyInstalled": "overwrite",
+			"options": {
+				"activate": true,
+				"targetFolderName": "bcs-core"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"progress": {
+				"caption": "Installation d'ICS Calendar"
+			},
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "ics-calendar"
+			},
+			"ifAlreadyInstalled": "overwrite",
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteLanguage",
+			"progress": {
+				"caption": "Passage du site en français"
+			},
+			"language": "fr_FR"
+		},
+		{
+			"step": "setSiteOptions",
+			"progress": {
+				"caption": "Réglages du site"
+			},
+			"options": {
+				"blogname": "Billard Club Sottevillais",
+				"blogdescription": "Le billard français à Sotteville-lès-Rouen",
+				"timezone_string": "Europe/Paris",
+				"date_format": "j F Y",
+				"time_format": "G\\hi",
+				"start_of_week": 1,
+				"show_on_front": "page",
+				"page_on_front": 12321,
+				"page_for_posts": 0
+			}
+		},
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Permaliens « Nom de l'article »"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; global $wp_rewrite; $wp_rewrite->set_permalink_structure( '/%postname%/' ); flush_rewrite_rules( true );"
+		}
+	]
+}
