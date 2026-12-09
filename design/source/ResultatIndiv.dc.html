@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Résultat : Libre R4, 2e tour</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs {{zc}}">
+<dc-import name="Header" page="competitions" hint-size="100%,88px"></dc-import>
+
+<section class="sec phero" data-zone="Auto · en-tête d'article (titre + champs du formulaire)">
+<div class="wrap">
+<ol class="fil" aria-label="Fil d'Ariane"><li><a href="Accueil.dc.html">Accueil</a></li><li><a href="Competitions.dc.html">Compétitions &amp; agenda</a></li><li><a href="Resultats.dc.html">Résultats</a></li><li>Libre R4, 2e tour</li></ol>
+<h1>Libre R4, 2e tour</h1>
+<div class="meta"><span>6 décembre 2026</span><span>·</span><span>[Lieu]</span><span class="tag t-indiv">Libre</span><span class="niv">R4</span><span class="tag t-vie">2e tour</span></div>
+</div>
+</section>
+
+<section class="sec" data-zone="Auto · joueurs du BCS (champs répétés du formulaire)">
+<div class="wrap">
+<div class="head"><p class="kicker">Individuel</p><h2>Les joueurs du BCS</h2></div>
+<ol class="joueurs">
+<li class="top"><p class="rang">1er de poule</p><div class="qui"><b>Bruno P.</b><span>Meilleur résultat du club</span></div><div class="stats"><div><b>120</b><span>points</span></div><div><b>4,00</b><span>moyenne</span></div><div><b>18</b><span>meilleure série</span></div></div></li>
+<li><p class="rang">3e de poule</p><div class="qui"><b>Joueur 2</b></div><div class="stats"><div><b>96</b><span>points</span></div><div><b>3,20</b><span>moyenne</span></div></div></li>
+<li><p class="rang">4e de poule</p><div class="qui"><b>Joueur 3</b><span class="muted">Statistiques non renseignées</span></div></li>
+</ol>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Auto · commentaire du club (facultatif, section masquée si vide)">
+<div class="wrap" style="max-width: 820px; gap: 16px">
+<p class="kicker">Le mot du club</p>
+<p class="lead">[Commentaire facultatif saisi par le bénévole : deux ou trois phrases sur la journée.]</p>
+</div>
+</section>
+
+<section class="sec" data-zone="Auto · feuilles de match (une ou plusieurs) + photo facultative">
+<div class="wrap">
+<div class="g2" style="gap: 40px; align-items: start">
+<div class="stack"><h2>Feuille de match</h2><div class="feuille"><p><b>Feuille de poule</b></p><a href="#zoom" aria-label="Agrandir : feuille de poule"><div class="scan" data-picture-slot="contain" style="width: 100%; aspect-ratio: 4 / 3">Photo ou scan : affiché entier, centré sur fond blanc</div></a><div class="row"><a class="btn contour" href="#zoom">Agrandir</a><a class="btn plein" href="#pdf">Télécharger</a></div></div></div>
+<div class="stack"><h2>Photo de la journée</h2><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo facultative</div><p class="muted">Facultative. S'il y a plusieurs feuilles de match, elles se rangent côte à côte (voir l'article par équipes).</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Auto · Google Agenda (prochaine date, même discipline)">
+<div class="wrap">
+<div class="head"><p class="kicker">Et ensuite</p><h2>Prochaine date</h2></div>
+<ul class="dates"><li><div class="jour"><b>13</b><span>déc.</span></div><div class="quoi">2e tour de Libre N3</div><span class="tag t-indiv">Individuel</span></li></ul>
+<div class="row"><a class="btn contour" href="Resultats.dc.html">Tous les résultats</a></div>
+<p class="officiel">Classement officiel : <a href="https://www.ffbillard.com">FFB</a>, <a href="#ligue">Ligue de Normandie</a></p>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+renderVals() { return { zc: (this.props.zones ?? true) ? 'zones' : '' }; }
+}
+</script>
+</body>
+</html>

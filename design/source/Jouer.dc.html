@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Jouer au BCS : tarifs, adhésion, horaires</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs {{zc}}">
+<dc-import name="Header" page="jouer" hint-size="100%,104px"></dc-import>
+
+<section class="sec phero" data-zone="Fixe · bandeau de page (modèle de page)">
+<div class="wrap">
+<p class="kicker">Jouer au BCS</p>
+<h1>Tarifs, adhésion et horaires</h1>
+<p class="lead">Tout ce qu'il faut savoir pour jouer au club, que vous veniez une heure de temps en temps ou tous les jours.</p>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · tarifs (bloc Tableau)">
+<div class="wrap">
+<div class="head"><p class="kicker">Saison 2026/2027 <span class="conf">à confirmer</span></p><h2>Les tarifs</h2></div>
+<div class="scroll">
+<table class="tarifs">
+<thead><tr><th scope="col">Formule</th><th scope="col">Adultes</th><th scope="col">15-21 ans</th><th scope="col">Moins de 15 ans</th></tr></thead>
+<tbody>
+<tr><th scope="row">Adhésion club</th><td>26 €</td><td>26 €</td><td>26 €</td></tr>
+<tr><th scope="row">Licence FFB</th><td>69 €</td><td>15 €</td><td>15 €</td></tr>
+<tr><th scope="row">Licence Découverte<small>Plus de 21 ans, jamais licencié FFB</small></th><td>44 €</td><td>-</td><td>-</td></tr>
+<tr><th scope="row">10 heures de billard</th><td>30 €</td><td>-</td><td>-</td></tr>
+<tr><th scope="row">Forfait annuel illimité</th><td>252 €</td><td>108 €</td><td>58 €</td></tr>
+</tbody>
+</table>
+</div>
+<div class="g3">
+<div class="card"><h3>Forfait annuel</h3><p>5 % de remise si paiement en 3 fois maximum (déduite du dernier versement). Paiement mensuel possible, sans remise.</p></div>
+<div class="card"><h3>10 heures de billard</h3><p>Crédit sans date d'expiration. À deux joueurs, seule la moitié du temps est décomptée.</p></div>
+<div class="card"><h3>Matériel neuf</h3><p>Tapis et billes remplacés chaque année avant le début de la saison.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · horaires et salle (Colonnes : Liste, Image)">
+<div class="wrap">
+<div class="g2" style="gap: 56px">
+<div class="stack" style="gap: 20px"><div class="head"><p class="kicker">Quand venir</p><h2>Horaires d'ouverture</h2></div><p class="lead"><span class="conf">Horaires de la salle à confirmer</span></p><p class="muted">Cette section est la seule source des horaires : l'accueil et le pied de page y renvoient.</p></div>
+<div class="stack" style="gap: 20px"><div class="head"><p class="kicker">La salle</p><h2>L'équipement</h2></div><ul class="liste"><li><span class="conf">Nombre et type de tables à confirmer</span></li><li>Tapis et billes neufs à chaque saison</li><li>Bar géré par le club</li></ul><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 16 / 9">Photo : vue d'ensemble de la salle</div></div>
+</div>
+</div>
+</section>
+
+<section class="sec sombre" data-zone="Éditable · inscription (Colonnes + Bouton)">
+<div class="wrap">
+<div class="head"><p class="kicker">Adhésion</p><h2>Comment s'inscrire</h2></div>
+<div class="g3">
+<div class="card"><span class="num">1</span><h3>Venez essayer</h3><p>Passez au club ou écrivez-nous pour convenir d'un moment.</p></div>
+<div class="card"><span class="num">2</span><h3>Choisissez votre formule</h3><p>Adhésion, licence, carte de 10 heures ou forfait annuel : on vous conseille.</p></div>
+<div class="card"><span class="num">3</span><h3>Réglez sur place</h3><p>L'inscription se fait au club, auprès d'un membre du bureau.</p></div>
+</div>
+<div class="row"><a class="btn plein" href="Contact.dc.html">Contacter le club</a></div>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · mini FAQ (bloc Détails)">
+<div class="wrap" style="max-width: 860px">
+<div class="head"><p class="kicker">Questions fréquentes</p><h2>Avant de venir</h2></div>
+<div class="faq">
+<details open><summary>Faut-il savoir jouer ?</summary><p><span class="conf">Réponse à confirmer</span> Non : le club accueille les débutants et propose une formation dès le premier niveau.</p></details>
+<details><summary>Faut-il apporter son matériel ?</summary><p><span class="conf">Réponse à confirmer</span></p></details>
+<details><summary>Peut-on venir à deux ?</summary><p><span class="conf">Réponse à confirmer</span></p></details>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":4150}}'>
+class Component extends DCLogic {
+renderVals() { return { zc: (this.props.zones ?? true) ? 'zones' : '' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Accueil.dc.html": {
+   "expand": "fill",
+   "h": 5000,
+   "title": "1. Accueil (desktop)",
+   "w": 1440,
+   "x": 0,
+   "y": 8700
+  },
+  "AccueilMobile.dc.html": {
+   "expand": "fill",
+   "h": 8000,
+   "title": "1. Accueil (mobile)",
+   "w": 390,
+   "x": 1520,
+   "y": 8700
+  },
+  "Club.dc.html": {
+   "expand": "fill",
+   "h": 4500,
+   "title": "5. Le club (desktop)",
+   "w": 1440,
+   "x": 8280,
+   "y": 8700
+  },
+  "ClubMobile.dc.html": {
+   "expand": "fill",
+   "h": 5900,
+   "title": "5. Le club (mobile)",
+   "w": 390,
+   "x": 9800,
+   "y": 8700
+  },
+  "Competitions.dc.html": {
+   "expand": "fill",
+   "h": 3900,
+   "is_interactive": true,
+   "title": "4. Compétitions & agenda (desktop)",
+   "w": 1440,
+   "x": 6210,
+   "y": 8700
+  },
+  "CompetitionsAvant.dc.html": {
+   "expand": "fill",
+   "h": 3350,
+   "is_interactive": true,
+   "title": "4. Compétitions & agenda : AVANT (desktop)",
+   "w": 1440,
+   "x": 6210,
+   "y": 17800
+  },
+  "CompetitionsAvantMobile.dc.html": {
+   "expand": "fill",
+   "h": 5450,
+   "is_interactive": true,
+   "title": "4. Compétitions & agenda : AVANT (mobile)",
+   "w": 390,
+   "x": 7730,
+   "y": 17800
+  },
+  "CompetitionsMobile.dc.html": {
+   "expand": "fill",
+   "h": 7300,
+   "is_interactive": true,
+   "title": "4. Compétitions & agenda (mobile)",
+   "w": 390,
+   "x": 7730,
+   "y": 8700
+  },
+  "Contact.dc.html": {
+   "expand": "fill",
+   "h": 3100,
+   "title": "7. Contact & accès (desktop)",
+   "w": 1440,
+   "x": 12420,
+   "y": 8700
+  },
+  "ContactMobile.dc.html": {
+   "expand": "fill",
+   "h": 4300,
+   "title": "7. Contact & accès (mobile)",
+   "w": 390,
+   "x": 13940,
+   "y": 8700
+  },
+  "Footer.dc.html": {
+   "h": 400,
+   "title": "Zone fixe : pied de page",
+   "w": 1440,
+   "x": 1520,
+   "y": 260
+  },
+  "Formation.dc.html": {
+   "expand": "fill",
+   "h": 5050,
+   "title": "3. Formation (desktop)",
+   "w": 1440,
+   "x": 4140,
+   "y": 8700
+  },
+  "FormationMobile.dc.html": {
+   "expand": "fill",
+   "h": 7700,
+   "title": "3. Formation (mobile)",
+   "w": 390,
+   "x": 5660,
+   "y": 8700
+  },
+  "Header.dc.html": {
+   "h": 88,
+   "title": "Zone fixe : en-tête",
+   "w": 1440,
+   "x": 1520,
+   "y": 0
+  },
+  "Jouer.dc.html": {
+   "expand": "fill",
+   "h": 4150,
+   "title": "2. Jouer au BCS (desktop)",
+   "w": 1440,
+   "x": 2070,
+   "y": 8700
+  },
+  "JouerMobile.dc.html": {
+   "expand": "fill",
+   "h": 5800,
+   "title": "2. Jouer au BCS (mobile)",
+   "w": 390,
+   "x": 3590,
+   "y": 8700
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 8000,
+   "title": "Design system BCS",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Polices.dc.html": {
+   "expand": "fill",
+   "h": 1400,
+   "title": "Propositions de polices",
+   "w": 1440,
+   "x": 1520,
+   "y": 820
+  },
+  "ResultatEquipe.dc.html": {
+   "expand": "fill",
+   "h": 4100,
+   "title": "10. Article Résultat par équipes (desktop)",
+   "w": 1440,
+   "x": 12420,
+   "y": 17800
+  },
+  "ResultatEquipeMobile.dc.html": {
+   "expand": "fill",
+   "h": 5600,
+   "title": "10. Article Résultat par équipes (mobile)",
+   "w": 390,
+   "x": 13940,
+   "y": 17800
+  },
+  "ResultatIndiv.dc.html": {
+   "expand": "fill",
+   "h": 3400,
+   "title": "9. Article Résultat individuel (desktop)",
+   "w": 1440,
+   "x": 10350,
+   "y": 17800
+  },
+  "ResultatIndivMobile.dc.html": {
+   "expand": "fill",
+   "h": 5000,
+   "title": "9. Article Résultat individuel (mobile)",
+   "w": 390,
+   "x": 11870,
+   "y": 17800
+  },
+  "Resultats.dc.html": {
+   "expand": "fill",
+   "h": 2600,
+   "is_interactive": true,
+   "title": "8. Archive Résultats (desktop)",
+   "w": 1440,
+   "x": 8280,
+   "y": 17800
+  },
+  "ResultatsMobile.dc.html": {
+   "expand": "fill",
+   "h": 4600,
+   "is_interactive": true,
+   "title": "8. Archive Résultats (mobile)",
+   "w": 390,
+   "x": 9800,
+   "y": 17800
+  },
+  "Vie.dc.html": {
+   "expand": "fill",
+   "h": 4350,
+   "title": "6. Vie du club (desktop)",
+   "w": 1440,
+   "x": 10350,
+   "y": 8700
+  },
+  "VieMobile.dc.html": {
+   "expand": "fill",
+   "h": 6900,
+   "title": "6. Vie du club (mobile)",
+   "w": 390,
+   "x": 11870,
+   "y": 8700
+  },
+  "Agenda.dc.html": {
+   "x": 2070,
+   "y": 17800,
+   "w": 1440,
+   "h": 2500,
+   "title": "11. Agenda complet (desktop)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AgendaMobile.dc.html": {
+   "x": 3590,
+   "y": 17800,
+   "w": 390,
+   "h": 4000,
+   "title": "11. Agenda complet (mobile)",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-08T23:10:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "t-ds",
+  "t-pages",
+  "n-zones",
+  "t-res",
+  "n-res"
+ ],
+ "notes": {
+  "n-res": {
+   "fill": "orange",
+   "text": "Données d'exemple\n\nSeuls « Libre R4, 2e tour », « Bruno P. : 1er de poule » et « BCS 6 : 2 La Saussaye A » viennent du brief. Les autres dates, classements, scores et statistiques sont fictifs, pour montrer les états (victoire, nul, défaite, stats absentes).\n\nLa page Compétitions modifiée est juste au-dessus de sa version AVANT.",
+   "w": 420,
+   "x": 5700,
+   "y": 17800
+  },
+  "n-zones": {
+   "fill": "blue",
+   "text": "Lecture des maquettes\n\nPointillés bleus = zone FIXE (composition du thème, jamais modifiée).\nTrait jaune = zone ÉDITABLE (blocs WordPress natifs, le bloc utilisé est nommé).\nDouble trait magenta = zone AUTO (alimentée par Google Agenda ou Facebook, rien à saisir dans WordPress).\n\nLes repères se masquent via Tweaks > zones.\nLes mentions surlignées en jaune sont À CONFIRMER avec le club.",
+   "w": 420,
+   "x": 3040,
+   "y": 0
+  },
+  "t-ds": {
+   "kind": "title1",
+   "maxW": 2960,
+   "text": "1. Design system et zones fixes partagées",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "t-pages": {
+   "kind": "title1",
+   "maxW": 8000,
+   "text": "2. Maquettes : chaque page en desktop puis mobile",
+   "w": 240,
+   "x": 0,
+   "y": 8400
+  },
+  "t-res": {
+   "kind": "title1",
+   "maxW": 8000,
+   "text": "3. Résultats : page Compétitions avant modification, archive et articles",
+   "w": 240,
+   "x": 6210,
+   "y": 17500
+  },
+  "t-agenda": {
+   "x": 2070,
+   "y": 17500,
+   "text": "Agenda complet",
+   "kind": "title1",
+   "maxW": 1910
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Header.dc.html",
+  "Footer.dc.html",
+  "Polices.dc.html",
+  "Accueil.dc.html",
+  "AccueilMobile.dc.html",
+  "Jouer.dc.html",
+  "JouerMobile.dc.html",
+  "Formation.dc.html",
+  "FormationMobile.dc.html",
+  "Competitions.dc.html",
+  "CompetitionsMobile.dc.html",
+  "Club.dc.html",
+  "ClubMobile.dc.html",
+  "Vie.dc.html",
+  "VieMobile.dc.html",
+  "Contact.dc.html",
+  "ContactMobile.dc.html",
+  "CompetitionsAvant.dc.html",
+  "CompetitionsAvantMobile.dc.html",
+  "Resultats.dc.html",
+  "ResultatsMobile.dc.html",
+  "ResultatIndiv.dc.html",
+  "ResultatIndivMobile.dc.html",
+  "ResultatEquipe.dc.html",
+  "ResultatEquipeMobile.dc.html",
+  "Agenda.dc.html",
+  "AgendaMobile.dc.html"
+ ],
+ "pages": [],
+ "title": "Billard Club Sottevillais : design system et maquettes"
+}

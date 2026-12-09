@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le club : histoire, bureau, partenaires</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs {{zc}}">
+<dc-import name="Header" page="club" hint-size="100%,104px"></dc-import>
+
+<section class="sec phero" data-zone="Fixe · bandeau de page (modèle de page)">
+<div class="wrap">
+<p class="kicker">Le club</p>
+<h1>Une association, des bénévoles, une passion</h1>
+<p class="lead">Le Billard Club Sottevillais fait vivre le billard français à Sotteville-lès-Rouen, porté par ses membres.</p>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · histoire (Colonnes)">
+<div class="wrap">
+<div class="head"><p class="kicker">Notre histoire</p><h2>Le BCS en quelques dates</h2><p class="muted"><span class="conf">4 à 5 dates clés à confirmer avec le club</span></p></div>
+<div class="g5 frise">
+<div><b>[Année]</b><span>Création du club</span></div>
+<div><b>[Année]</b><span>[Date clé à préciser]</span></div>
+<div><b>[Année]</b><span>[Date clé à préciser]</span></div>
+<div><b>[Année]</b><span>[Date clé à préciser]</span></div>
+<div><b>[Année]</b><span>[Date clé à préciser]</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · bureau (Colonnes : Image, nom ; 1 fois par an)">
+<div class="wrap">
+<div class="head"><p class="kicker">Saison 2026/2027 <span class="conf">à confirmer (liste 2025/2026)</span></p><h2>Le bureau directeur</h2></div>
+<div class="g4 duo">
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait</div><h3>Bruno Pierrel</h3><p class="muted">Président</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait</div><h3>Xavier Sauvage</h3><p class="muted">Secrétaire</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait</div><h3>Didier Pollet</h3><p class="muted">Trésorier</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait</div><h3>Eric Violette</h3><p class="muted">Trésorier adjoint</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait</div><h3>Christian Ponthieux</h3><p class="muted">Secrétaire sportif</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait</div><h3>Jean-Pierre Megnan</h3><p class="muted">Commission sportive</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait</div><h3>Cédric Legendre</h3><p class="muted">Sponsoring, formation et jeunesse</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait</div><h3>Guy Grenu</h3><p class="muted">Membre du bureau</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait</div><h3>Sébastien Hidée</h3><p class="muted">Gestion du bar</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · partenaires (Colonnes : Image, Titre)">
+<div class="wrap">
+<div class="head"><p class="kicker">Partenaires et institutions</p><h2>Ils accompagnent le club</h2></div>
+<div class="g4 duo">
+<div class="card"><div class="logo-slot" data-picture-slot="contain" style="width: 100%; height: 110px">Logo FFB</div><h3>Fédération Française de Billard</h3></div>
+<div class="card"><div class="logo-slot" data-picture-slot="contain" style="width: 100%; height: 110px">Logo Ligue</div><h3>Ligue de Normandie de Billard</h3></div>
+<div class="card"><div class="logo-slot" data-picture-slot="contain" style="width: 100%; height: 110px">Logo Mairie</div><h3>Mairie de Sotteville-lès-Rouen</h3></div>
+<div class="card"><div class="logo-slot" data-picture-slot="contain" style="width: 100%; height: 110px">Logo Kozoom</div><h3>Kozoom</h3></div>
+</div>
+</div>
+</section>
+
+<section class="sec sombre" data-zone="Éditable · devenir partenaire (Titre + Bouton)">
+<div class="wrap" style="gap: 24px">
+<p class="kicker">Devenir partenaire</p>
+<h2>Soutenez un club associatif de votre ville</h2>
+<p class="lead">Formation des jeunes, compétitions, vie locale : parlons de ce que nous pouvons construire ensemble.</p>
+<div class="row"><a class="btn plein" href="Contact.dc.html">Contacter le club</a></div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":4500}}'>
+class Component extends DCLogic {
+renderVals() { return { zc: (this.props.zones ?? true) ? 'zones' : '' }; }
+}
+</script>
+</body>
+</html>

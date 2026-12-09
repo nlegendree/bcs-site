@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil : Billard Club Sottevillais</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs {{zc}}">
+<dc-import name="Header" page="accueil" hint-size="100%,104px"></dc-import>
+
+<section class="hero" data-zone="Fixe · bandeau d'accueil (bloc Bannière, photo plein cadre)">
+<div data-picture-slot="" style="position: absolute; inset: 0; background: #2A2F3A; color: #C5CCD6; display: flex; align-items: flex-start; justify-content: center; padding: 28px; font-weight: 600">Photo de la salle, plein cadre</div>
+<div class="voile"></div>
+<div class="wrap">
+
+<h1 style="max-width: 16ch">Le billard français, à deux pas de chez vous</h1>
+<p class="lead">Un club associatif, des tables refaites à neuf chaque saison et des passionnés pour vous accueillir. Poussez la porte : on vous prête une queue.</p>
+<div class="row"><a class="btn plein" href="Contact.dc.html">Venir essayer</a><a class="btn contour" href="Jouer.dc.html">Voir les tarifs</a></div>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · infos pratiques (Colonnes + Bouton)" style="padding-top: 48px; padding-bottom: 48px">
+<div class="wrap">
+<div class="strip">
+<div><b>Adresse</b><span>123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen</span></div>
+<div><b>Horaires d'ouverture</b><span class="conf">À confirmer avec le club</span><a href="Jouer.dc.html">Voir les horaires</a></div>
+<div><b>Téléphone</b><a href="tel:+33964441397" style="font-size: 22px; font-weight: 700">09 64 44 13 97</a></div>
+<div style="justify-content: center"><a class="btn contour" href="Contact.dc.html">Itinéraire</a></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · première visite (Colonnes de 3 Groupes)">
+<div class="wrap">
+<div class="head"><p class="kicker">Du virtuel au réel</p><h2>Votre première visite en 3 étapes</h2><p class="lead muted">Aucun matériel, aucun niveau requis. <span class="conf">Séance découverte gratuite ? À confirmer</span></p></div>
+<div class="g3">
+<div class="card"><span class="num">1</span><h3>On vous accueille</h3><p>Un membre du club vous fait visiter la salle et vous prête une queue.</p></div>
+<div class="card"><span class="num">2</span><h3>On vous montre les bases</h3><p>La position, le coup de queue, le premier point : dix minutes suffisent pour commencer.</p></div>
+<div class="card"><span class="num">3</span><h3>Vous jouez</h3><p>Seul, à deux ou avec un habitué, à votre rythme.</p></div>
+</div>
+<div class="row"><a class="btn plein" href="Contact.dc.html">Prévenir de ma venue</a></div>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · 3 portes d'entrée (Colonnes : Image, Titre, lien)">
+<div class="wrap">
+<div class="head"><p class="kicker">Trois façons de pratiquer</p><h2>Choisissez votre porte d'entrée</h2></div>
+<div class="g3">
+<a class="card" href="Jouer.dc.html"><div class="photo" data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3">Photo : partie entre membres</div><h3>Jouer en loisir</h3><p>Venez quand vous voulez, à l'heure ou au forfait annuel.</p><span class="suite">Tarifs, adhésion, horaires</span></a>
+<a class="card" href="Formation.dc.html"><div class="photo" data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3">Photo : séance de formation</div><h3>Apprendre</h3><p>Des cours le jeudi soir avec un entraîneur fédéral, du débutant au confirmé.</p><span class="suite">La formation au BCS</span></a>
+<a class="card" href="Competitions.dc.html"><div class="photo" data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 3">Photo : match par équipes</div><h3>Compétition</h3><p>Trois équipes engagées et des tournois individuels toute la saison.</p><span class="suite">Équipes et agenda</span></a>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Auto · Google Agenda (ICS) + type de contenu Résultat">
+<div class="wrap">
+<div class="g2" style="gap: 56px">
+<div class="stack" style="gap: 24px">
+<div class="head"><p class="kicker">Agenda</p><h2>Prochaines dates</h2></div>
+<ul class="dates">
+<li><div class="jour"><b>13</b><span>déc.</span></div><div class="quoi">2e tour de Libre N3</div><span class="tag t-indiv">Individuel</span></li>
+<li><div class="jour"><b>19</b><span>déc.</span></div><div class="quoi">1er tour 4 Billes R1<small>Cany-Barville</small></div><span class="tag t-indiv">Individuel</span></li>
+<li><div class="jour"><b>5</b><span>janv.</span></div><div class="quoi">D1 à Cormelles-le-Royal<small>D4 contre Argences</small></div><span class="tag">Équipe</span></li>
+</ul>
+<div class="row"><a class="btn contour" href="Agenda.dc.html">Voir tout le calendrier</a></div>
+</div>
+<div class="stack" style="gap: 24px">
+<div class="head"><p class="kicker">Résultats</p><h2>Derniers résultats</h2></div>
+<div class="stack">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="3"><a class="res" href="{{r.href}}"><div class="res-top"><span class="res-date">{{r.date}}</span><span class="{{r.tagCls}}">{{r.disc}}</span><span class="niv">{{r.niv}}</span></div><h3>{{r.titre}}</h3><p class="muted">{{r.lieu}}</p><sc-if value="{{r.indiv}}" hint-placeholder-val="{{ true }}"><p class="res-best"><b>{{r.qui}}</b> {{r.quoi}}</p></sc-if><sc-if value="{{r.team}}" hint-placeholder-val="{{ false }}"><p class="res-best"><span class="sc">BCS <b>{{r.sa}} : {{r.sb}}</b> {{r.adv}}</span><span class="{{r.etatCls}}">{{r.etat}}</span></p></sc-if></a></sc-for>
+</div>
+<div class="row"><a class="btn contour" href="Resultats.dc.html">Tous les résultats</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" data-zone="Auto · page Facebook (bloc HTML : Page Plugin)">
+<div class="wrap">
+<div class="g2" style="gap: 56px; align-items: center">
+<div class="stack" style="gap: 20px"><div class="head"><p class="kicker">Actualités</p><h2>Dernières nouvelles</h2></div><p class="lead muted">La vie du club au jour le jour, publiée sur sa page Facebook.</p><div class="row"><a class="btn blanc" href="#facebook">Suivre le club sur Facebook</a></div></div>
+<div class="fb"><div class="plugin"><b>Bloc Facebook (Page Plugin)</b><span>Les dernières publications du club s'affichent ici. Si les cookies sont refusés, le cadre reste vide et le bouton prend le relais.</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · partenaires (bloc Galerie)" style="padding-top: 56px; padding-bottom: 56px">
+<div class="wrap" style="gap: 24px">
+<p class="kicker">Ils soutiennent le club</p>
+<div class="g4 duo">
+<div class="logo-slot" data-picture-slot="contain" style="width: 100%; height: 110px">Fédération Française de Billard</div>
+<div class="logo-slot" data-picture-slot="contain" style="width: 100%; height: 110px">Ligue de Normandie de Billard</div>
+<div class="logo-slot" data-picture-slot="contain" style="width: 100%; height: 110px">Mairie de Sotteville-lès-Rouen</div>
+<div class="logo-slot" data-picture-slot="contain" style="width: 100%; height: 110px">Kozoom</div>
+</div>
+<a href="Club.dc.html">Tous les partenaires et devenir partenaire</a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":5000}}'>
+class Component extends DCLogic {
+renderVals() {
+const I = 'ResultatIndiv.dc.html', E = 'ResultatEquipe.dc.html';
+const raw = [
+['2026-12', '6 déc. 2026', 'Libre R4, 2e tour', 'Libre', 'R4', '[Lieu]', 'indiv', 'Bruno P.', '1er de poule', I],
+['2026-11', '29 nov. 2026', 'D1, réception de La Saussaye A', 'Équipe', 'D1', 'Sotteville-lès-Rouen', 'D1', '10', '6', 'La Saussaye A', E],
+['2026-11', '22 nov. 2026', '3 Bandes R2, 1er tour', '3 Bandes', 'R2', '[Lieu]', 'indiv', 'Joueur 2', '2e de poule', I],
+['2026-11', '21 nov. 2026', 'D4, déplacement à [Club]', 'Équipe', 'D4', '[Lieu]', 'D4', '4', '4', '[Adversaire]', E],
+['2026-11', '15 nov. 2026', 'Cadre R1, 1er tour', 'Cadre', 'R1', '[Lieu]', 'indiv', 'Joueur 3', '3e de poule', I],
+['2026-11', '14 nov. 2026', 'D6, réception de [Club]', 'Équipe', 'D6', 'Sotteville-lès-Rouen', 'D6', '2', '6', '[Adversaire]', E]
+];
+const all = raw.map((x) => {
+if (x[6] === 'indiv') return { mois: x[0], date: x[1], titre: x[2], disc: x[3], niv: x[4], lieu: x[5], indiv: true, team: false, eq: '', qui: x[7], quoi: x[8], href: x[9], tagCls: 'tag t-indiv' };
+const a = Number(x[7]), b = Number(x[8]);
+return { mois: x[0], date: x[1], titre: x[2], disc: x[3], niv: x[4], lieu: x[5], indiv: false, team: true, eq: x[6], sa: x[7], sb: x[8], adv: x[9], href: x[10], tagCls: 'tag', etat: a > b ? 'Victoire' : (a === b ? 'Nul' : 'Défaite'), etatCls: a > b ? 'etat v' : (a === b ? 'etat' : 'etat d') };
+});
+return { zc: (this.props.zones ?? true) ? 'zones' : '', results: all.slice(0, 3) };
+}
+}
+</script>
+</body>
+</html>

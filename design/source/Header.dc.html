@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>En-tête du site BCS</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs">
+<header class="hdr" data-zone="Fixe · en-tête">
+<a class="brand" href="Accueil.dc.html"><img src="/_blob/c6c1ecdb3d2bbcb1aed3c526a53cddf0" alt="Logo du Billard Club Sottevillais"><span>Billard Club<br>Sottevillais</span></a>
+<nav class="nav" aria-label="Navigation principale">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="7"><a class="{{it.cls}}" href="{{it.href}}">{{it.label}}</a></sc-for>
+</nav>
+<a class="btn plein" href="Contact.dc.html">Venir essayer</a>
+<button class="burger" aria-label="Ouvrir le menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"page":{"editor":"enum","default":"accueil","options":["accueil","jouer","formation","competitions","club","vie","contact"]},"$preview":{"width":1440,"height":104}}'>
+class Component extends DCLogic {
+renderVals() {
+const cur = this.props.page ?? 'accueil';
+const defs = [['accueil','Accueil','Accueil'],['jouer','Jouer au BCS','Jouer'],['formation','Formation','Formation'],['competitions','Compétitions','Competitions'],['club','Le club','Club'],['vie','Vie du club','Vie'],['contact','Contact','Contact']];
+return { items: defs.map((d) => ({ label: d[1], href: d[2] + '.dc.html', cls: d[0] === cur ? 'on' : '' })) };
+}
+}
+</script>
+</body>
+</html>

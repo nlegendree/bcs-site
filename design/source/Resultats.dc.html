@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Résultats du club</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs {{zc}}">
+<dc-import name="Header" page="competitions" hint-size="100%,88px"></dc-import>
+
+<section class="sec phero" data-zone="Fixe · bandeau de page (modèle d'archive)">
+<div class="wrap">
+<ol class="fil" aria-label="Fil d'Ariane"><li><a href="Accueil.dc.html">Accueil</a></li><li><a href="Competitions.dc.html">Compétitions &amp; agenda</a></li><li>Résultats</li></ol>
+<h1>Résultats du club</h1>
+<p class="lead">Tous les résultats des joueurs et des équipes du BCS, saison par saison.</p>
+</div>
+</section>
+
+<section class="sec" data-zone="Auto · archive du type de contenu Résultat (filtres + liste)">
+<div class="wrap">
+<div class="filtres" role="group" aria-label="Filtrer les résultats">
+<label>Discipline<select value="{{disc}}" onChange="{{setDisc}}"><option value="">Toutes</option><option>Libre</option><option>Bande</option><option>3 Bandes</option><option>Cadre</option><option>4 Billes</option><option>5 Quilles</option></select></label>
+<label>Type<select value="{{type}}" onChange="{{setType}}"><option value="">Tous</option><option value="indiv">Individuel</option><option value="team">Équipe</option></select></label>
+<label>Équipe<select value="{{eq}}" onChange="{{setEq}}"><option value="">Toutes</option><option>D1</option><option>D4</option><option>D6</option></select></label>
+<label>Saison<select value="{{saison}}" onChange="{{setSaison}}"><option>2026/2027</option><option>2025/2026</option></select></label>
+</div>
+<p class="muted" aria-live="polite">{{count}}</p>
+<div class="g3">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><sc-if value="{{r.head}}" hint-placeholder-val="{{ false }}"><h3 class="mois">{{r.label}}</h3></sc-if><sc-if value="{{r.card}}" hint-placeholder-val="{{ true }}"><a class="res" href="{{r.href}}"><div class="res-top"><span class="res-date">{{r.date}}</span><span class="{{r.tagCls}}">{{r.disc}}</span><span class="niv">{{r.niv}}</span></div><h3>{{r.titre}}</h3><p class="muted">{{r.lieu}}</p><sc-if value="{{r.indiv}}" hint-placeholder-val="{{ true }}"><p class="res-best"><b>{{r.qui}}</b> {{r.quoi}}</p></sc-if><sc-if value="{{r.team}}" hint-placeholder-val="{{ false }}"><p class="res-best"><span class="sc">BCS <b>{{r.sa}} : {{r.sb}}</b> {{r.adv}}</span><span class="{{r.etatCls}}">{{r.etat}}</span></p></sc-if></a></sc-if></sc-for>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div class="vide stack" style="align-items: flex-start"><p><b>Aucun résultat pour ces filtres.</b></p><p>Essayez une autre discipline ou une autre saison.</p><button class="btn contour" onClick="{{reset}}">Réinitialiser les filtres</button></div></sc-if>
+<nav class="pagi" aria-label="Pagination"><a href="#p1" aria-current="page">1</a><a href="#p2">2</a><a href="#p3">3</a><a href="#p2">Suivant</a></nav>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Fixe · liens officiels" style="padding-top: 28px; padding-bottom: 28px">
+<div class="wrap"><p class="officiel">Classements officiels : <a href="https://www.ffbillard.com">FFB</a>, <a href="#ligue">Ligue de Normandie</a></p></div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const disc = st.disc || '', type = st.type || '', eq = st.eq || '', saison = st.saison || '2026/2027';
+const I = 'ResultatIndiv.dc.html', E = 'ResultatEquipe.dc.html';
+const raw = [
+['2026-12', '6 déc. 2026', 'Libre R4, 2e tour', 'Libre', 'R4', '[Lieu]', 'indiv', 'Bruno P.', '1er de poule', I],
+['2026-11', '29 nov. 2026', 'D1, réception de La Saussaye A', 'Équipe', 'D1', 'Sotteville-lès-Rouen', 'D1', '10', '6', 'La Saussaye A', E],
+['2026-11', '22 nov. 2026', '3 Bandes R2, 1er tour', '3 Bandes', 'R2', '[Lieu]', 'indiv', 'Joueur 2', '2e de poule', I],
+['2026-11', '21 nov. 2026', 'D4, déplacement à [Club]', 'Équipe', 'D4', '[Lieu]', 'D4', '4', '4', '[Adversaire]', E],
+['2026-11', '15 nov. 2026', 'Cadre R1, 1er tour', 'Cadre', 'R1', '[Lieu]', 'indiv', 'Joueur 3', '3e de poule', I],
+['2026-11', '14 nov. 2026', 'D6, réception de [Club]', 'Équipe', 'D6', 'Sotteville-lès-Rouen', 'D6', '2', '6', '[Adversaire]', E]
+];
+const all = raw.map((x) => {
+if (x[6] === 'indiv') return { mois: x[0], date: x[1], titre: x[2], disc: x[3], niv: x[4], lieu: x[5], indiv: true, team: false, eq: '', qui: x[7], quoi: x[8], href: x[9], tagCls: 'tag t-indiv' };
+const a = Number(x[7]), b = Number(x[8]);
+return { mois: x[0], date: x[1], titre: x[2], disc: x[3], niv: x[4], lieu: x[5], indiv: false, team: true, eq: x[6], sa: x[7], sb: x[8], adv: x[9], href: x[10], tagCls: 'tag', etat: a > b ? 'Victoire' : (a === b ? 'Nul' : 'Défaite'), etatCls: a > b ? 'etat v' : (a === b ? 'etat' : 'etat d') };
+});
+const noms = { '2026-12': 'Décembre 2026', '2026-11': 'Novembre 2026' };
+const list = saison !== '2026/2027' ? [] : all.filter((r) => (!disc || r.disc === disc) && (!type || (type === 'team') === r.team) && (!eq || r.eq === eq));
+const rows = [];
+let cur = '';
+list.forEach((r) => { if (r.mois !== cur) { cur = r.mois; rows.push({ head: true, card: false, label: noms[r.mois] }); } rows.push(Object.assign({ head: false, card: true }, r)); });
+const set = (k) => (e) => this.setState({ [k]: e.target.value });
+return { zc: (this.props.zones ?? true) ? 'zones' : '', rows: rows, empty: list.length === 0, count: list.length + (list.length > 1 ? ' résultats' : ' résultat'), disc: disc, type: type, eq: eq, saison: saison, setDisc: set('disc'), setType: set('type'), setEq: set('eq'), setSaison: set('saison'), reset: () => this.setState({ disc: '', type: '', eq: '', saison: '2026/2027' }) };
+}
+}
+</script>
+</body>
+</html>

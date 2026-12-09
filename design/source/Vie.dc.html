@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Vie du club</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs {{zc}}">
+<dc-import name="Header" page="vie" hint-size="100%,104px"></dc-import>
+
+<section class="sec phero" data-zone="Fixe · bandeau de page (modèle de page)">
+<div class="wrap">
+<p class="kicker">Vie du club</p>
+<h1>Au-delà du tapis, la convivialité</h1>
+<p class="lead">Tournois internes, soirées à thème, randonnées : le BCS, c'est aussi des moments partagés toute l'année.</p>
+</div>
+</section>
+
+<section class="sec" data-zone="Auto · page Facebook (bloc HTML : Page Plugin)">
+<div class="wrap">
+<div class="g2" style="gap: 56px; align-items: center">
+<div class="stack" style="gap: 20px">
+<div class="head"><p class="kicker">Actualités</p><h2>Les nouvelles du club, en direct</h2></div>
+<p class="lead muted">Résultats du week-end, photos des soirées, annonces : tout est publié sur la page Facebook du club.</p>
+<div class="row"><a class="btn blanc" href="#facebook">Suivre le club sur Facebook</a></div>
+<p class="muted" style="font-size: 16px">Le fil ne s'affiche pas ? Il dépend des cookies Facebook : le bouton fonctionne toujours.</p>
+</div>
+<div class="fb"><div class="plugin" style="min-height: 520px"><b>Bloc Facebook (Page Plugin)</b><span>Fil des publications de la page du club</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Auto · Google Agenda (catégorie Vie du club uniquement)">
+<div class="wrap">
+<div class="head"><p class="kicker">Agenda</p><h2>Prochains rendez-vous du club</h2><p class="muted">Liste automatique depuis le Google Agenda : il suffit d'y ajouter l'événement.</p></div>
+<ul class="dates">
+<li><div class="jour"><b>[jj]</b><span>janv.</span></div><div class="quoi">Galette des rois</div><span class="tag t-vie">Vie du club</span></li>
+<li><div class="jour"><b>[jj]</b><span>juin</span></div><div class="quoi">Assemblée générale</div><span class="tag t-vie">Vie du club</span></li>
+</ul>
+<div class="row"><a class="btn contour" href="Agenda.dc.html">Voir tout le calendrier</a></div>
+</div>
+</section>
+
+<section class="sec" data-zone="Fixe · temps forts (compo, rarement modifiée)">
+<div class="wrap">
+<div class="head"><p class="kicker">Tout au long de la saison</p><h2>Les temps forts de l'année</h2></div>
+<div class="g3">
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo : tournoi interne</div><h3>Tournois internes</h3><p class="muted">Toute la saison</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo : Grand Prix</div><h3>Grand Prix</h3><p class="muted">Le rendez-vous sportif du club</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo : randonnée</div><h3>Randonnées</h3><p class="muted">Sorties entre membres</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo : soirée à thème</div><h3>Soirées à thème</h3><p class="muted">Soirée 5 Quilles, soirée Beaujolais</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo : galette des rois</div><h3>Galette des rois</h3><p class="muted">En janvier</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo : assemblée générale</div><h3>Assemblée générale</h3><p class="muted">En juin</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · galerie (bloc Galerie)">
+<div class="wrap">
+<div class="head"><p class="kicker">Galerie</p><h2>Le club en images</h2></div>
+<div class="g4 duo">
+<div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo 1</div>
+<div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo 2</div>
+<div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo 3</div>
+<div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo 4</div>
+<div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo 5</div>
+<div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo 6</div>
+<div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo 7</div>
+<div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Photo 8</div>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":4350}}'>
+class Component extends DCLogic {
+renderVals() { return { zc: (this.props.zones ?? true) ? 'zones' : '' }; }
+}
+</script>
+</body>
+</html>

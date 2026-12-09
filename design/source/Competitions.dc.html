@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compétitions et agenda du BCS</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs {{zc}}">
+<dc-import name="Header" page="competitions" hint-size="100%,104px"></dc-import>
+
+<section class="sec phero" data-zone="Fixe · bandeau de page (modèle de page)">
+<div class="wrap">
+<p class="kicker">COMPÉTITIONS</p>
+<h1>Toute la saison, date par date</h1>
+<p class="lead">Équipe et tournois individuels : les dates à venir et les résultats du club.</p>
+</div>
+</section>
+
+<section class="sec" data-zone="Auto · Google Agenda (catégorie Compétitions, filtre Équipe / Individuel)">
+<div class="wrap">
+<div class="head"><p class="kicker">Agenda des compétitions</p><h2>Les prochaines dates</h2><p class="muted">Uniquement les compétitions. Filtrez par type :</p></div>
+<div class="row" role="group" aria-label="Filtrer l'agenda par type">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button class="{{f.cls}}" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+</div>
+<ul class="dates">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="7"><li><div class="jour"><b>{{e.d}}</b><span>{{e.m}}</span></div><div class="quoi">{{e.t}}<small>{{e.lieu}}</small></div><sc-if value="{{e.hasRes}}" hint-placeholder-val="{{ false }}"><a class="voir" href="ResultatIndiv.dc.html">Voir le résultat</a></sc-if><sc-if value="{{e.noRes}}" hint-placeholder-val="{{ true }}"><span class="{{e.tagCls}}">{{e.typeLabel}}</span></sc-if></li></sc-for>
+</ul>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p class="vide">Aucune date de ce type à venir pour le moment.</p></sc-if>
+<p class="muted">Quand un événement passé a un article Résultat, sa pastille est remplacée par le lien « Voir le résultat ».</p>
+<div class="row"><a class="btn contour" href="Agenda.dc.html">Voir tout le calendrier du club</a></div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · équipes (1 fois par an) + Auto · dernier résultat">
+<div class="wrap">
+<div class="head"><p class="kicker">Championnat par équipes</p><h2>Les équipes du club</h2></div>
+<div class="g3">
+<div class="card"><span class="num">D1</span><h3>Équipe D1</h3><p><span class="conf">Joueurs à confirmer</span></p><p class="muted">Dernier résultat · 29 nov.</p><p class="res-best" style="margin-top: 0"><span class="sc">BCS <b>10 : 6</b> La Saussaye A</span><span class="etat v">Victoire</span></p><a class="suite" href="Resultats.dc.html">Résultats de l'équipe</a></div>
+<div class="card"><span class="num">D4</span><h3>Équipe D4</h3><p><span class="conf">Joueurs à confirmer</span></p><p class="muted">Dernier résultat · 21 nov.</p><p class="res-best" style="margin-top: 0"><span class="sc">BCS <b>4 : 4</b> [Adversaire]</span><span class="etat">Nul</span></p><a class="suite" href="Resultats.dc.html">Résultats de l'équipe</a></div>
+<div class="card"><span class="num">D6</span><h3>Équipe D6</h3><p><span class="conf">Joueurs à confirmer</span></p><p class="muted">Dernier résultat · 14 nov.</p><p class="res-best" style="margin-top: 0"><span class="sc">BCS <b>2 : 6</b> [Adversaire]</span><span class="etat d">Défaite</span></p><a class="suite" href="Resultats.dc.html">Résultats de l'équipe</a></div>
+</div>
+</div>
+</section>
+
+<section class="sec" data-zone="Auto · type de contenu Résultat (6 derniers articles)">
+<div class="wrap">
+<div class="head"><p class="kicker">Résultats</p><h2>Derniers résultats du club</h2><p class="lead muted">Toutes les compétitions où un joueur du BCS était engagé, du plus récent au plus ancien.</p></div>
+<div class="g3">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="6"><a class="res" href="{{r.href}}"><div class="res-top"><span class="res-date">{{r.date}}</span><span class="{{r.tagCls}}">{{r.disc}}</span><span class="niv">{{r.niv}}</span></div><h3>{{r.titre}}</h3><p class="muted">{{r.lieu}}</p><sc-if value="{{r.indiv}}" hint-placeholder-val="{{ true }}"><p class="res-best"><b>{{r.qui}}</b> {{r.quoi}}</p></sc-if><sc-if value="{{r.team}}" hint-placeholder-val="{{ false }}"><p class="res-best"><span class="sc">BCS <b>{{r.sa}} : {{r.sb}}</b> {{r.adv}}</span><span class="{{r.etatCls}}">{{r.etat}}</span></p></sc-if></a></sc-for>
+</div>
+<div class="row"><a class="btn plein" href="Resultats.dc.html">Tous les résultats</a></div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Fixe · liens officiels" style="padding-top: 28px; padding-bottom: 28px">
+<div class="wrap"><p class="officiel">Classements officiels : <a href="https://www.ffbillard.com">FFB</a>, <a href="#ligue">Ligue de Normandie</a></p></div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+renderVals() {
+const cur = (this.state && this.state.f) || 'tous';
+const types = { form: ['Formation', 'tag t-form'], equipes: ['Équipe', 'tag'], indiv: ['Individuel', 'tag t-indiv'], vie: ['Vie du club', 'tag t-vie'] };
+const evs = [
+['6', 'déc.', '2e tour de Libre R4', 'Terminé', 'indiv', true],
+['13', 'déc.', '2e tour de Libre N3', '', 'indiv'],
+['19', 'déc.', '1er tour 4 Billes R1', 'Cany-Barville', 'indiv'],
+['20', 'déc.', '1er tour 5 Quilles N1', 'Louviers', 'indiv'],
+['5', 'janv.', 'D1 à Cormelles-le-Royal', 'D4 contre Argences', 'equipes'],
+['19', 'janv.', 'La D1 reçoit Lisieux', 'Au club', 'equipes'],
+['16', 'févr.', 'La D1 reçoit Fécamp A', 'Au club', 'equipes']
+];
+const events = evs.filter((e) => cur === 'tous' || e[4] === cur).map((e) => ({ d: e[0], m: e[1], t: e[2], lieu: e[3], typeLabel: types[e[4]][0], tagCls: types[e[4]][1], hasRes: !!e[5], noRes: !e[5] }));
+const I = 'ResultatIndiv.dc.html', E = 'ResultatEquipe.dc.html';
+const raw = [
+['2026-12', '6 déc. 2026', 'Libre R4, 2e tour', 'Libre', 'R4', '[Lieu]', 'indiv', 'Bruno P.', '1er de poule', I],
+['2026-11', '29 nov. 2026', 'D1, réception de La Saussaye A', 'Équipe', 'D1', 'Sotteville-lès-Rouen', 'D1', '10', '6', 'La Saussaye A', E],
+['2026-11', '22 nov. 2026', '3 Bandes R2, 1er tour', '3 Bandes', 'R2', '[Lieu]', 'indiv', 'Joueur 2', '2e de poule', I],
+['2026-11', '21 nov. 2026', 'D4, déplacement à [Club]', 'Équipe', 'D4', '[Lieu]', 'D4', '4', '4', '[Adversaire]', E],
+['2026-11', '15 nov. 2026', 'Cadre R1, 1er tour', 'Cadre', 'R1', '[Lieu]', 'indiv', 'Joueur 3', '3e de poule', I],
+['2026-11', '14 nov. 2026', 'D6, réception de [Club]', 'Équipe', 'D6', 'Sotteville-lès-Rouen', 'D6', '2', '6', '[Adversaire]', E]
+];
+const all = raw.map((x) => {
+if (x[6] === 'indiv') return { mois: x[0], date: x[1], titre: x[2], disc: x[3], niv: x[4], lieu: x[5], indiv: true, team: false, eq: '', qui: x[7], quoi: x[8], href: x[9], tagCls: 'tag t-indiv' };
+const a = Number(x[7]), b = Number(x[8]);
+return { mois: x[0], date: x[1], titre: x[2], disc: x[3], niv: x[4], lieu: x[5], indiv: false, team: true, eq: x[6], sa: x[7], sb: x[8], adv: x[9], href: x[10], tagCls: 'tag', etat: a > b ? 'Victoire' : (a === b ? 'Nul' : 'Défaite'), etatCls: a > b ? 'etat v' : (a === b ? 'etat' : 'etat d') };
+});
+const defs = [['tous', 'Tout', 'tag t-vie'], ['equipes', 'Équipe', 'tag'], ['indiv', 'Individuel', 'tag t-indiv']];
+const filters = defs.map((f) => ({ label: f[1], cls: f[2] + (f[0] === cur ? ' on' : ''), pressed: f[0] === cur ? 'true' : 'false', pick: () => this.setState({ f: f[0] }) }));
+return { zc: (this.props.zones ?? true) ? 'zones' : '', results: all, events: events, empty: events.length === 0, filters: filters };
+}
+}
+</script>
+</body>
+</html>

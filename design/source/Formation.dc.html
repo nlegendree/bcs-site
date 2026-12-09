@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Formation au BCS</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs {{zc}}">
+<dc-import name="Header" page="formation" hint-size="100%,104px"></dc-import>
+
+<section class="sec phero" data-zone="Fixe · bandeau de page (modèle de page)">
+<div class="wrap">
+<p class="kicker">Formation</p>
+<h1>Apprendre et progresser, à tout âge</h1>
+<p class="lead">Des séances encadrées chaque jeudi soir, du premier coup de queue au perfectionnement en compétition.</p>
+<div class="row"><a class="btn plein" href="Contact.dc.html">Réserver un essai</a></div>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · encadrant (bloc Média et texte)">
+<div class="wrap">
+<div class="g2" style="gap: 56px; align-items: center">
+<div class="photo" data-picture-slot style="width: 100%; max-width: 420px; aspect-ratio: 4 / 5">Portrait : Hervé Famchon</div>
+<div class="stack" style="gap: 20px">
+<div class="head"><p class="kicker">Encadrant principal</p><h2>Hervé Famchon</h2></div>
+<p class="lead">Master et entraîneur fédéral, formateur rémunéré par le club.</p>
+<ul class="liste"><li>Formateurs spécialisés en 5 quilles et en 3 bandes</li><li>Accompagnement par des initiateurs titulaires du CFA</li></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · niveaux (Colonnes de 3 Groupes)">
+<div class="wrap">
+<div class="head"><p class="kicker">Le jeudi soir</p><h2>Trois niveaux, un même encadrement</h2></div>
+<div class="g3">
+<div class="card"><span class="num">1</span><h3>Débutants</h3><p style="font: 800 30px 'Manrope', sans-serif; color: #0B63CE">18h à 19h</p><p>Chaque jeudi soir. Les bases : position, visée, premiers points.</p></div>
+<div class="card"><span class="num">2</span><h3>Initiés</h3><p style="font: 800 30px 'Manrope', sans-serif; color: #0B63CE">19h à 20h</p><p>Chaque jeudi soir. Effets, rappels, construction des séries.</p></div>
+<div class="card"><span class="num">3</span><h3>Confirmés</h3><p style="font: 800 30px 'Manrope', sans-serif; color: #0B63CE">5 séances de 2 h</p><p>Au moins 5 séances à dates fixées, listées plus bas.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec sombre" data-zone="Éditable · tarif formation (Colonnes)">
+<div class="wrap">
+<div class="g2" style="gap: 56px; align-items: center">
+<div class="stack" style="gap: 14px"><p class="kicker">Tarif</p><h2>50 € pour 15 séances</h2><p class="lead">Reste à charge pour les adhérents du club.</p></div>
+<div class="card" style="flex-direction: row; align-items: center; gap: 20px"><span class="num">0 €</span><div><h3>Gratuit pour les moins de 18 ans</h3><p class="muted">Tarif adhérents pour les autres. <a href="Jouer.dc.html">Voir les tarifs d'adhésion</a></p></div></div>
+</div>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · jeunes et scolaires (Colonnes : Image, texte)">
+<div class="wrap">
+<div class="head"><p class="kicker">Jeunes et scolaires</p><h2>Le billard, ça commence tôt</h2></div>
+<div class="g2">
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 16 / 9">Photo : jeunes du club</div><h3>Jeunes : le mercredi après-midi</h3><p>Un suivi dédié aux jeunes joueurs du club, chaque mercredi après-midi.</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 16 / 9">Photo : initiation scolaire</div><h3>Scolaires : opération Ludosport</h3><p>Initiation au billard français pour des élèves du primaire, dans le cadre de l'opération Ludosport de la ville de Sotteville.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · ressources (Colonnes : liens + bloc Fichier)">
+<div class="wrap">
+<div class="head"><p class="kicker">Pour progresser</p><h2>Ressources de formation</h2><p class="muted">Les documents et liens utiles entre deux séances. <span class="conf">Liste à confirmer avec le club</span></p></div>
+<div class="g4">
+<a class="card" href="#regles"><p class="kicker">Lien externe</p><h3>Règles du jeu</h3><p>Le code sportif et les règles officielles de la Fédération Française de Billard.</p><span class="suite">Ouvrir le site de la FFB</span></a>
+<a class="card" href="#fiches"><p class="kicker">PDF</p><h3>Fiches techniques</h3><p>Les pages techniques du club : positions, coups de base, exercices.</p><span class="suite">Télécharger</span></a>
+<a class="card" href="#programme"><p class="kicker">PDF</p><h3>Programme de la saison</h3><p>Le contenu des 15 séances, niveau par niveau.</p><span class="suite">Télécharger</span></a>
+<a class="card" href="#videos"><p class="kicker">Lien externe</p><h3>Vidéos</h3><p>Matchs et démonstrations à regarder sur Kozoom.</p><span class="suite">Ouvrir Kozoom</span></a>
+</div>
+</div>
+</section>
+
+<section class="sec" data-zone="Auto · Google Agenda (catégorie Formation uniquement)">
+<div class="wrap">
+<div class="head"><p class="kicker">Agenda</p><h2>Prochaines séances</h2><p class="muted">Les dates des séances (dont celles des confirmés) viennent du Google Agenda du club : rien à saisir dans WordPress.</p></div>
+<ul class="dates">
+<li><div class="jour"><b>[jj]</b><span>[mois]</span></div><div class="quoi">Séance confirmés<small>2 heures</small></div><span class="tag t-form">Formation</span></li>
+<li><div class="jour"><b>[jj]</b><span>[mois]</span></div><div class="quoi">Séance confirmés<small>2 heures</small></div><span class="tag t-form">Formation</span></li>
+</ul>
+<p class="vide">Si l'agenda ne contient aucune séance à venir : « Pas de séance programmée pour le moment. Contactez le club. »</p>
+<div class="row"><a class="btn contour" href="Agenda.dc.html">Voir tout le calendrier</a></div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · appel à l'action (Titre + Bouton)">
+<div class="wrap" style="align-items: center; text-align: center; gap: 24px">
+<h2>Envie d'essayer une séance ?</h2>
+<p class="lead muted">Dites-nous votre niveau, on vous indique le bon créneau.</p>
+<a class="btn plein" href="Contact.dc.html">Réserver un essai</a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":5050}}'>
+class Component extends DCLogic {
+renderVals() { return { zc: (this.props.zones ?? true) ? 'zones' : '' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Design system du BCS</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sw{height:96px;border-radius:12px;border:1px solid #DDE1E7}
+.bar{height:16px;background:#0B63CE;border-radius:3px}
+</style>
+</helmet>
+<div class="bcs">
+
+<section class="sec" style="background: #0A0A0B; color: #FFFFFF; padding-top: 64px; padding-bottom: 64px">
+<div class="wrap" style="gap: 20px">
+<div class="row" style="gap: 24px"><img src="/_blob/c6c1ecdb3d2bbcb1aed3c526a53cddf0" alt="Logo du Billard Club Sottevillais" style="width: 120px; height: 112px; object-fit: contain"><div class="head"><p class="kicker" style="color: #7CCBFF">Billard Club Sottevillais</p><h1 style="font-size: 64px">Design system</h1></div></div>
+<p class="lead" style="color: #C5CCD6">Un site de club contemporain : blanc, noir, un seul bleu, une typographie affirmée et de vraies photos. Le billard se lit dans les images et les textes, pas dans le décor. Tout est construit en blocs WordPress natifs (thème enfant de Twenty Twenty-Five).</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head"><p class="kicker">01 · Couleurs</p><h2>Noir, blanc, un bleu</h2><p class="lead muted">Le noir prolonge le fond du logo, le bleu vient de son cyan (assombri pour le contraste). Aucune autre couleur décorative : les photos apportent le reste. Tous les couples texte / fond respectent le niveau AA.</p></div>
+<div class="g4">
+<div class="stack" style="gap: 8px"><div class="sw" style="background: #FFFFFF"></div><b>Blanc · #FFFFFF</b><span class="muted">Fond principal des pages.</span></div>
+<div class="stack" style="gap: 8px"><div class="sw" style="background: #F3F5F7"></div><b>Gris clair · #F3F5F7</b><span class="muted">Sections alternées, bandeaux de page.</span></div>
+<div class="stack" style="gap: 8px"><div class="sw" style="background: #111318"></div><b>Encre · #111318</b><span class="muted">Texte, en-têtes de tableau, sections sombres. 18:1 sur blanc.</span></div>
+<div class="stack" style="gap: 8px"><div class="sw" style="background: #0A0A0B"></div><b>Noir · #0A0A0B</b><span class="muted">En-tête, pied de page, voile du bandeau photo.</span></div>
+<div class="stack" style="gap: 8px"><div class="sw" style="background: #0B63CE"></div><b>Bleu BCS · #0B63CE</b><span class="muted">Boutons, liens, chiffres clés. Texte blanc dessus : 5,7:1.</span></div>
+<div class="stack" style="gap: 8px"><div class="sw" style="background: #7CCBFF"></div><b>Cyan logo · #7CCBFF</b><span class="muted">Accent sur fond sombre uniquement (surtitres, page active).</span></div>
+<div class="stack" style="gap: 8px"><div class="sw" style="background: #4A5361"></div><b>Gris texte · #4A5361</b><span class="muted">Texte secondaire. 7,8:1 sur blanc. Traits : #DDE1E7.</span></div>
+<div class="stack" style="gap: 8px"><div class="sw" style="background: #FFD84D"></div><b>Jaune signal · #FFD84D</b><span class="muted">Focus clavier uniquement (et repères « à confirmer » des maquettes).</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris">
+<div class="wrap">
+<div class="head"><p class="kicker">02 · Typographies (Google Fonts)</p><h2>Manrope, une seule famille</h2></div>
+<div class="g2">
+<div class="card" style="gap: 16px"><p class="muted">Manrope · 800 · titres</p><p style="font: 800 68px/1 'Manrope', sans-serif; letter-spacing: -.02em">Venez essayer</p><p style="font: 800 40px/1.05 'Manrope', sans-serif; letter-spacing: -.02em">Tarifs et horaires</p><p style="font: 800 24px/1.2 'Manrope', sans-serif">Votre première visite en 3 étapes</p><p class="muted">H1 : 38 à 76 px · H2 : 30 à 48 px · H3 : 24 px. Interlignage 1,05, approche resserrée.</p></div>
+<div class="card" style="gap: 16px"><p class="muted">Manrope · 400, 600, 700 · texte</p><p style="font-size: 22px">Chapeau 22 px : poussez la porte, on vous prête une queue et on vous montre les bases.</p><p>Texte courant 18 px, interlignage 1,6. Formes rondes et ouvertes, confortables pour un public de tout âge. Une seule famille à charger : meilleur pour la vitesse.</p><p style="font-size: 15px">Mention 15 px minimum, jamais en dessous.</p><p class="kicker">Surtitre 14 px, capitales espacées</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head"><p class="kicker">03 · Espacements et grille</p><h2>Une échelle simple, beaucoup d'air</h2></div>
+<div class="g2">
+<div class="stack">
+<div class="row"><div class="bar" style="width: 8px"></div><span>8 px · détail</span></div>
+<div class="row"><div class="bar" style="width: 16px"></div><span>16 px · entre boutons</span></div>
+<div class="row"><div class="bar" style="width: 28px"></div><span>28 px · gouttière des grilles, marge des cartes</span></div>
+<div class="row"><div class="bar" style="width: 40px"></div><span>40 px · entre blocs d'une section</span></div>
+<div class="row"><div class="bar" style="width: 104px"></div><span>48 à 104 px · marge haute et basse des sections</span></div>
+</div>
+<div class="stack"><p>Largeur de contenu : 1180 px maximum. Colonnes égales par 2, 3 ou 4 (bloc Colonnes), repliées en 2 puis 1 colonne sous 1000 et 700 px.</p><p>Rayons : 12 px pour cartes, tableaux et photos, 10 px pour boutons et champs. Cibles tactiles : 54 px de haut, boutons pleine largeur sur mobile.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris">
+<div class="wrap">
+<div class="head"><p class="kicker">04 · Boutons (bloc Boutons)</p><h2>Deux styles, un seul principal par écran</h2></div>
+<div class="g2">
+<div class="stack"><div class="row"><a class="btn plein" href="#b">Venir essayer</a><a class="btn contour" href="#b">Voir les tarifs</a></div><div class="row"><a class="btn blanc" href="#b">Suivre le club sur Facebook</a></div><p class="muted">Sur fond clair : plein bleu, contour, et blanc neutre pour Facebook.</p></div>
+<div class="stack sombre" style="padding: 28px; border-radius: 12px"><div class="row"><a class="btn plein" href="#b">Venir essayer</a><a class="btn contour" href="#b">Voir les tarifs</a></div><p class="muted">Sur fond sombre ou photo. Survol : léger soulèvement de 2 px. Focus clavier : anneau jaune de 3 px.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head"><p class="kicker">05 · Cartes (bloc Groupe)</p><h2>Sobres, avec un survol discret</h2><p class="lead muted">Bordure fine, fond blanc. Au survol : la bordure passe au bleu et la carte se soulève de 3 px. Uniquement en CSS.</p></div>
+<div class="g3">
+<a class="card" href="#c"><h3>Jouer en loisir</h3><p>Carte « porte d'entrée » : titre, deux lignes, lien.</p><span class="suite">Tarifs et horaires</span></a>
+<div class="card"><span class="num">2</span><h3>On vous montre les bases</h3><p>Carte « étape » : grand chiffre bleu, titre, texte.</p></div>
+<div class="card"><div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait</div><h3>Prénom Nom</h3><p class="muted">Carte « personne » : portrait 4:5, nom, rôle.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris">
+<div class="wrap">
+<div class="head"><p class="kicker">06 · Tableaux (bloc Tableau)</p><h2>Lisibles d'abord</h2><p class="muted">En-tête encre, lignes de 18 px, chiffres alignés à droite, ligne survolée teintée. Sur mobile, le tableau défile dans son cadre.</p></div>
+<div class="scroll"><table class="tarifs"><thead><tr><th scope="col">Formule</th><th scope="col">Adultes</th><th scope="col">15-21 ans</th><th scope="col">Moins de 15 ans</th></tr></thead><tbody><tr><th scope="row">Adhésion club</th><td>26 €</td><td>26 €</td><td>26 €</td></tr><tr><th scope="row">Forfait annuel illimité<small>Précision sous le libellé</small></th><td>252 €</td><td>108 €</td><td>58 €</td></tr></tbody></table></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head"><p class="kicker">07 · Photos</p><h2>De vraies photos du club, harmonisées</h2></div>
+<div class="g3">
+<div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 3">Paysage 4:3 (salle, événements)</div>
+<div class="photo" data-picture-slot style="width: 100%; aspect-ratio: 4 / 5">Portrait 4:5 (bureau, formateurs)</div>
+<div class="stack"><p><b>Trois règles, appliquées par le thème :</b></p><ul class="liste"><li>Formats imposés (4:3, 4:5 ou 16:9, recadrage automatique) : toutes les vignettes ont la même forme.</li><li>Filtre très léger (saturation 90 %, contraste +3 %) pour rapprocher des photos prises au téléphone sous des éclairages différents.</li><li>Arrondi de 12 px, aucun cadre ni effet.</li></ul><p><b>Bandeau d'accueil :</b> une seule photo plein cadre de la salle (bloc Bannière), assombrie par un voile noir pour la lisibilité. Image fixe, compressée en WebP, chargée en priorité : pas d'animation, pas de vidéo.</p><p class="muted">Déposez une photo sur un emplacement pour tester.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec sombre">
+<div class="wrap">
+<div class="head"><p class="kicker">08 · D'où vient le contenu</p><h2>Trois types de zones</h2><p class="lead muted">Aucun article n'est rédigé dans WordPress. Tout ce qui bouge en cours de saison vient de Facebook ou du Google Agenda ; WordPress ne porte que ce qui change une fois par an.</p></div>
+<div class="g3">
+<div class="card"><h3>Fixe</h3><p>En-tête, pied de page, bandeaux, compositions du thème (modèles et compositions de blocs verrouillées). Jamais modifié par les bénévoles.</p><p class="muted">Repère : pointillés bleus.</p></div>
+<div class="card"><h3>Éditable</h3><p>Blocs natifs (Titre, Paragraphe, Colonnes, Tableau, Image, Galerie, Boutons, Détails). Retouché une fois par an : tarifs, horaires, bureau, formation.</p><p class="muted">Repère : trait jaune, avec le nom du bloc.</p></div>
+<div class="card"><h3>Auto</h3><p>Listes de dates (Google Agenda via extension ICS) et fil d'actualité (Facebook Page Plugin dans un bloc HTML). Rien à saisir dans WordPress.</p><p class="muted">Repère : double trait magenta.</p></div>
+</div>
+<div class="scroll"><table class="tarifs"><thead><tr><th scope="col">Page</th><th scope="col" style="text-align: left">Contenu qui bouge</th><th scope="col" style="text-align: left">Source</th></tr></thead><tbody>
+<tr><th scope="row">Accueil</th><td style="text-align: left">3 prochaines dates, dernières nouvelles</td><td style="text-align: left">Google Agenda + Facebook</td></tr>
+<tr><th scope="row">Jouer au BCS</th><td style="text-align: left">Aucun (tarifs et horaires : 1 fois par an)</td><td style="text-align: left">WordPress</td></tr>
+<tr><th scope="row">Formation</th><td style="text-align: left">Prochaines séances</td><td style="text-align: left">Google Agenda, catégorie Formation</td></tr>
+<tr><th scope="row">Compétitions &amp; agenda</th><td style="text-align: left">Toutes les dates, matchs des équipes</td><td style="text-align: left">Google Agenda (résultats : liens FFB et Ligue)</td></tr>
+<tr><th scope="row">Le club</th><td style="text-align: left">Aucun (bureau : 1 fois par an)</td><td style="text-align: left">WordPress</td></tr>
+<tr><th scope="row">Vie du club</th><td style="text-align: left">Actualités, rendez-vous du club</td><td style="text-align: left">Facebook + Google Agenda, catégorie Vie du club</td></tr>
+<tr><th scope="row">Contact &amp; accès</th><td style="text-align: left">Aucun</td><td style="text-align: left">WordPress</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="head"><p class="kicker">09 · Composants automatiques</p><h2>Liste de dates et cadre Facebook, avec leurs états vides</h2></div>
+<div class="g2">
+<div class="stack"><ul class="dates"><li><div class="jour"><b>19</b><span>déc.</span></div><div class="quoi">1er tour 4 Billes R1<small>Cany-Barville</small></div><span class="tag t-indiv">Individuel</span></li><li><div class="jour"><b>5</b><span>janv.</span></div><div class="quoi">D1 à Cormelles-le-Royal</div><span class="tag">Équipe</span></li></ul><div class="row"><span class="tag t-form">Formation</span><span class="tag">Équipe</span><span class="tag t-indiv">Individuel</span><span class="tag t-vie">Vie du club</span></div><p class="vide">État vide : « Aucune date à venir pour le moment. »</p><p class="muted">La catégorie vient de l'agenda (un agenda ou un mot-clé par type). Elle est toujours écrite en toutes lettres, la pastille n'est qu'un renfort.</p></div>
+<div class="stack"><div class="fb"><div class="plugin" style="min-height: 200px"><b>Bloc Facebook (Page Plugin)</b><span>Chargé : le fil s'affiche, style imposé par Facebook.</span></div><a class="btn blanc" href="#fb">Suivre le club sur Facebook</a></div><div class="fb"><div class="plugin" style="min-height: 120px"><b>Cookies refusés ou fil indisponible</b><span>Le cadre reste vide : le bouton suffit.</span></div><a class="btn blanc" href="#fb">Suivre le club sur Facebook</a></div><p class="muted">Le fil est chargé en différé (au défilement) pour ne pas ralentir la page.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris">
+<div class="wrap">
+<div class="head"><p class="kicker">10 · Carte résultat</p><h2>Un composant, deux variantes, trois états</h2><p class="muted">Utilisée sur l'accueil, la page Compétitions et l'archive. Aucune photo requise : date, compétition, pastille de type avec la discipline, niveau, lieu, puis le meilleur résultat BCS ou le score de l'équipe. L'état est toujours écrit en toutes lettres.</p></div>
+<div class="g3">
+<a class="res" href="#r"><div class="res-top"><span class="res-date">6 déc. 2026</span><span class="tag t-indiv">Libre</span><span class="niv">R4</span></div><h3>Libre R4, 2e tour</h3><p class="muted">[Lieu]</p><p class="res-best"><b>Bruno P.</b> 1er de poule</p></a>
+<a class="res" href="#r"><div class="res-top"><span class="res-date">29 nov. 2026</span><span class="tag">Équipe</span><span class="niv">D1</span></div><h3>D1, réception de La Saussaye A</h3><p class="muted">Sotteville-lès-Rouen</p><p class="res-best"><span class="sc">BCS <b>10 : 6</b> La Saussaye A</span><span class="etat v">Victoire</span></p></a>
+<div class="stack"><div class="row"><span class="etat v">Victoire</span><span class="etat">Nul</span><span class="etat d">Défaite</span></div><p class="muted">Victoire : plein bleu. Nul : contour. Défaite : gris. Le badge niveau est en encre, la pastille reprend le code des filtres de l'agenda (carré encre : individuel, carré bleu : équipe).</p></div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8100}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Contact et accès</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs {{zc}}">
+<dc-import name="Header" page="contact" hint-size="100%,104px"></dc-import>
+
+<section class="sec phero" data-zone="Fixe · bandeau de page (modèle de page)">
+<div class="wrap">
+<p class="kicker">Contact &amp; accès</p>
+<h1>Passez nous voir</h1>
+<p class="lead">Le plus simple : venir au club. Sinon, un appel ou un message, et on vous répond.</p>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · coordonnées (Colonnes) + carte (bloc HTML)">
+<div class="wrap">
+<div class="g2" style="gap: 56px">
+<div class="stack" style="gap: 24px">
+<div class="head"><p class="kicker">Nous trouver</p><h2>Adresse et téléphone</h2></div>
+<p class="lead">123 rue Pierre-Jean de Béranger<br>76300 Sotteville-lès-Rouen</p>
+<p><a href="tel:+33964441397" style="font: 800 34px 'Manrope', sans-serif; text-decoration: none">09 64 44 13 97</a></p>
+<p>E-mail : <span class="conf">à confirmer</span></p>
+<div class="row"><a class="btn plein" href="#itineraire">Calculer mon itinéraire</a><a class="btn contour" href="tel:+33964441397">Appeler le club</a></div>
+<p><a href="Jouer.dc.html">Voir les horaires d'ouverture</a></p>
+</div>
+<div class="plugin" style="min-height: 420px; border-radius: 16px"><b>Carte interactive</b><span>123 rue Pierre-Jean de Béranger, Sotteville-lès-Rouen</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · accès (Colonnes)">
+<div class="wrap">
+<div class="head"><p class="kicker">Venir au club</p><h2>Accès</h2></div>
+<div class="g3">
+<div class="card"><h3>Transports en commun</h3><p><span class="conf">Lignes et arrêts à confirmer</span></p></div>
+<div class="card"><h3>Stationnement</h3><p><span class="conf">À confirmer</span></p></div>
+<div class="card"><h3>Accessibilité PMR</h3><p><span class="conf">À confirmer</span></p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · formulaire (extension de formulaire)">
+<div class="wrap" style="max-width: 760px">
+<div class="head"><p class="kicker">Nous écrire</p><h2>Un essai, une inscription, une question ?</h2></div>
+<form class="form">
+<label>Nom<input type="text" name="nom" autocomplete="name"></label>
+<label>E-mail<input type="email" name="email" autocomplete="email"></label>
+<label>Objet<select name="objet"><option>Essai</option><option>Inscription</option><option>Formation</option><option>Partenariat</option><option>Autre</option></select></label>
+<label>Message<textarea name="message" rows="6"></textarea></label>
+<div class="row"><button class="btn plein" type="button">Envoyer le message</button></div>
+</form>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3100}}'>
+class Component extends DCLogic {
+renderVals() { return { zc: (this.props.zones ?? true) ? 'zones' : '' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compétitions et agenda (version précédente)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bcs.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="bcs {{zc}}">
+<dc-import name="Header" page="competitions" hint-size="100%,104px"></dc-import>
+
+<section class="sec phero" data-zone="Fixe · bandeau de page (modèle de page)">
+<div class="wrap">
+<p class="kicker">Compétitions &amp; agenda</p>
+<h1>Toute la saison, date par date</h1>
+<p class="lead">Formation, matchs par équipes, tournois individuels et vie du club : un seul agenda, toujours à jour.</p>
+</div>
+</section>
+
+<section class="sec" data-zone="Auto · Google Agenda (extension ICS, filtres par catégorie)">
+<div class="wrap">
+<div class="head"><p class="kicker">Agenda complet</p><h2>Les prochaines dates</h2><p class="muted">Alimenté par le Google Agenda public du club. Filtrez par type :</p></div>
+<div class="row" role="group" aria-label="Filtrer l'agenda par type">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button class="{{f.cls}}" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+</div>
+<ul class="dates">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="7"><li><div class="jour"><b>{{e.d}}</b><span>{{e.m}}</span></div><div class="quoi">{{e.t}}<small>{{e.lieu}}</small></div><span class="{{e.tagCls}}">{{e.typeLabel}}</span></li></sc-for>
+</ul>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p class="vide">Aucune date de ce type à venir pour le moment.</p></sc-if>
+<p class="muted">Les séances de formation des confirmés et les temps forts du club apparaissent dans la même liste, avec leur pastille.</p>
+</div>
+</section>
+
+<section class="sec gris" data-zone="Éditable · équipes (Colonnes, 1 fois par an)">
+<div class="wrap">
+<div class="head"><p class="kicker">Championnat par équipes</p><h2>Les équipes du club</h2></div>
+<div class="g3">
+<div class="card"><span class="num">D1</span><h3>Équipe D1</h3><p><span class="conf">Joueurs à confirmer</span></p><p class="muted">Matchs : voir l'agenda, catégorie « Matchs par équipes ».</p></div>
+<div class="card"><span class="num">D4</span><h3>Équipe D4</h3><p><span class="conf">Joueurs à confirmer</span></p><p class="muted">Matchs : voir l'agenda, catégorie « Matchs par équipes ».</p></div>
+<div class="card"><span class="num">D6</span><h3>Équipe D6</h3><p><span class="conf">Joueurs à confirmer</span></p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" data-zone="Éditable · résultats (Colonnes de liens externes)">
+<div class="wrap">
+<div class="head"><p class="kicker">Résultats</p><h2>Classements et résultats officiels</h2><p class="lead muted">Les résultats sont publiés par la fédération et la ligue : nous y renvoyons directement pour qu'ils soient toujours exacts.</p></div>
+<div class="g2">
+<a class="card" href="https://www.ffbillard.com"><h3>Fédération Française de Billard</h3><p>Compétitions nationales, classements et licences.</p><span class="suite">Ouvrir le site de la FFB</span></a>
+<a class="card" href="#ligue"><h3>Ligue de Normandie de Billard</h3><p>Championnats régionaux, par équipes et individuels.</p><span class="suite">Ouvrir le site de la Ligue</span></a>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"zones":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":3350}}'>
+class Component extends DCLogic {
+renderVals() {
+const cur = (this.state && this.state.f) || 'tous';
+const types = { form: ['Formation', 'tag t-form'], equipes: ['Match par équipes', 'tag'], indiv: ['Tournoi individuel', 'tag t-indiv'], vie: ['Vie du club', 'tag t-vie'] };
+const all = [
+['6', 'déc.', '2e tour de Libre R4', '', 'indiv'],
+['13', 'déc.', '2e tour de Libre N3', '', 'indiv'],
+['19', 'déc.', '1er tour 4 Billes R1', 'Cany-Barville', 'indiv'],
+['20', 'déc.', '1er tour 5 Quilles N1', 'Louviers', 'indiv'],
+['5', 'janv.', 'D1 à Cormelles-le-Royal', 'D4 contre Argences', 'equipes'],
+['19', 'janv.', 'La D1 reçoit Lisieux', 'Au club', 'equipes'],
+['16', 'févr.', 'La D1 reçoit Fécamp A', 'Au club', 'equipes']
+];
+const events = all.filter((e) => cur === 'tous' || e[4] === cur).map((e) => ({ d: e[0], m: e[1], t: e[2], lieu: e[3], typeLabel: types[e[4]][0], tagCls: types[e[4]][1] }));
+const defs = [['tous', 'Tout', 'tag t-vie'], ['form', 'Formation', 'tag t-form'], ['equipes', 'Matchs par équipes', 'tag'], ['indiv', 'Tournois individuels', 'tag t-indiv'], ['vie', 'Vie du club', 'tag t-vie']];
+const filters = defs.map((f) => ({ label: f[1], cls: f[2] + (f[0] === cur ? ' on' : ''), pressed: f[0] === cur ? 'true' : 'false', pick: () => this.setState({ f: f[0] }) }));
+return { zc: (this.props.zones ?? true) ? 'zones' : '', events: events, empty: events.length === 0, filters: filters };
+}
+}
+</script>
+</body>
+</html>
