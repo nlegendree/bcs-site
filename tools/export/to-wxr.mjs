@@ -13,7 +13,8 @@
  *   - les images restent sur le site d'origine : toute URL /wp-content/uploads/ du site
  *     (y compris l'ancienne adresse technique OVH) pointe vers https://www.billard-club-sottevillais.com ;
  *   - les liens internes ?page_id=N deviennent relatifs (/?page_id=N), pour naviguer dans l'aperçu ;
- *   - les pages structurelles reçoivent les adresses claires de tools/export/adresses.json.
+ *   - les pages structurelles reçoivent l'adresse (slug et page parente) de tools/export/adresses.json ;
+ *   - les pages à retirer (doublons) ne sont pas importées, et les liens vers elles pointent vers leur remplaçante.
  * Aucune image n'est téléchargée ni importée.
  *
  * Utilisation : node tools/export/to-wxr.mjs
@@ -45,7 +46,6 @@ const STRUCTURAL_IDS = {
 	15811: 'Vie du club : année 2024/2025',
 	7188: 'Archives animation',
 	5: 'La formation au BCS (rubrique)',
-	3455: 'La formation au BCS (page détaillée)',
 	75: 'Le BCS',
 	181: 'Le bureau directeur',
 	188: 'L\'histoire du club',
@@ -90,11 +90,12 @@ const xml = (text) => String(text ?? '').replace(/[<>&"']/g, (c) => `&#${c.charC
 const wpDate = (iso) => (iso ? iso.replace('T', ' ') : '0000-00-00 00:00:00');
 
 /** Adapte le HTML au contexte de l'aperçu (voir l'en-tête du fichier). */
-function adaptContent(content) {
+function adaptContent(content, retired) {
 	const hosts = SITE_HOSTS.map((host) => host.replaceAll('.', '\\.')).join('|');
 	return content
 		.replace(new RegExp(`https?://(?:${hosts})/+wp-content/uploads/`, 'g'), `${SITE}/wp-content/uploads/`)
-		.replace(new RegExp(`https?://(?:${hosts})/*(?:index\\.php)?\\?page_id=(\\d+)`, 'g'), '/?page_id=$1');
+		.replace(new RegExp(`https?://(?:${hosts})/*(?:index\\.php)?\\?page_id=(\\d+)`, 'g'), '/?page_id=$1')
+		.replace(/\/\?page_id=(\d+)/g, (link, id) => (retired[id] ? `/?page_id=${retired[id].vers}` : link));
 }
 
 function isResult(page, byId) {
@@ -110,7 +111,8 @@ function isResult(page, byId) {
 	return page.parent === 0 && DATED.test(title) && COMPETITION.test(title);
 }
 
-function itemXml(page, slugs) {
+function itemXml(page, plan) {
+	const target = plan.pages[page.id] ?? {};
 	return `
 	<item>
 		<title>${cdata(decode(page.title.rendered))}</title>
@@ -119,7 +121,7 @@ function itemXml(page, slugs) {
 		<dc:creator>${cdata('bcs')}</dc:creator>
 		<guid isPermaLink="false">${xml(page.guid?.rendered ?? page.link)}</guid>
 		<description></description>
-		<content:encoded>${cdata(adaptContent(page.content.rendered))}</content:encoded>
+		<content:encoded>${cdata(adaptContent(page.content.rendered, plan.retirer))}</content:encoded>
 		<excerpt:encoded>${cdata('')}</excerpt:encoded>
 		<wp:post_id>${page.id}</wp:post_id>
 		<wp:post_date>${cdata(wpDate(page.date))}</wp:post_date>
@@ -128,9 +130,9 @@ function itemXml(page, slugs) {
 		<wp:post_modified_gmt>${cdata(wpDate(page.modified_gmt))}</wp:post_modified_gmt>
 		<wp:comment_status>${cdata('closed')}</wp:comment_status>
 		<wp:ping_status>${cdata('closed')}</wp:ping_status>
-		<wp:post_name>${cdata(slugs[page.id] ?? decodeURIComponent(page.slug))}</wp:post_name>
+		<wp:post_name>${cdata(target.slug ?? decodeURIComponent(page.slug))}</wp:post_name>
 		<wp:status>${cdata('publish')}</wp:status>
-		<wp:post_parent>${page.parent}</wp:post_parent>
+		<wp:post_parent>${target.parent ?? page.parent}</wp:post_parent>
 		<wp:menu_order>${page.menu_order}</wp:menu_order>
 		<wp:post_type>${cdata('page')}</wp:post_type>
 		<wp:post_password>${cdata('')}</wp:post_password>
@@ -142,7 +144,8 @@ async function main() {
 	const pages = JSON.parse(await readFile(join(DATA_DIR, 'pages.json'), 'utf8'));
 	const summary = JSON.parse(await readFile(join(DATA_DIR, 'summary.json'), 'utf8'));
 	const byId = new Map(pages.map((page) => [page.id, page]));
-	const slugs = JSON.parse(await readFile(SLUGS_FILE, 'utf8'));
+	const plan = JSON.parse(await readFile(SLUGS_FILE, 'utf8'));
+	const parentOf = (page) => plan.pages[page.id]?.parent ?? page.parent;
 
 	const missing = Object.keys(STRUCTURAL_IDS).filter((id) => !byId.has(Number(id)));
 	if (missing.length) {
@@ -163,7 +166,7 @@ async function main() {
 	}
 	// Ajoute les pages parentes manquantes, pour que la hiérarchie reste valide.
 	for (const page of [...selected.values()]) {
-		for (let parent = page.parent; parent && !selected.has(parent); parent = byId.get(parent)?.parent ?? 0) {
+		for (let parent = parentOf(page); parent && !selected.has(parent); parent = byId.get(parent)?.parent ?? 0) {
 			if (byId.has(parent)) {
 				selected.set(parent, byId.get(parent));
 			}
@@ -171,7 +174,7 @@ async function main() {
 	}
 
 	// Les parents avant les enfants, puis par ID, pour une sortie stable.
-	const depth = (page) => (page.parent && selected.has(page.parent) ? 1 + depth(selected.get(page.parent)) : 0);
+	const depth = (page) => (parentOf(page) && selected.has(parentOf(page)) ? 1 + depth(selected.get(parentOf(page))) : 0);
 	const items = [...selected.values()].sort((a, b) => depth(a) - depth(b) || a.id - b.id);
 
 	const wxr = `<?xml version="1.0" encoding="UTF-8" ?>
@@ -201,7 +204,7 @@ async function main() {
 		<wp:author_first_name>${cdata('')}</wp:author_first_name>
 		<wp:author_last_name>${cdata('')}</wp:author_last_name>
 	</wp:author>
-${items.map((page) => itemXml(page, slugs)).join('\n')}
+${items.filter((page) => !plan.retirer[page.id]).map((page) => itemXml(page, plan)).join('\n')}
 </channel>
 </rss>
 `;

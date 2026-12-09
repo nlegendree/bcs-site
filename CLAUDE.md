@@ -62,8 +62,10 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   (failles de sécurité corrigées). L'aperçu tourne donc sur la dernière version de WordPress, et on n'utilise
   aucune fonction dépréciée.
 - Les anciennes URLs `?page_id=` doivent continuer à fonctionner : les IDs des pages existantes sont conservés,
-  aucune page n'est recréée. Les pages structurelles reçoivent des adresses claires (permaliens « Nom de l'article ») :
-  la liste fait foi dans `tools/export/adresses.json`, expliquée dans `docs/adresses-des-pages.md`.
+  aucune page n'est recréée. Les pages structurelles reçoivent des adresses claires (permaliens « Nom de l'article »),
+  selon une règle unique : libellé du menu, sinon libellé du bouton qui y mène, sous-pages sous leur rubrique,
+  ancres pour les parties de page. La liste fait foi dans `tools/export/adresses.json`,
+  la règle est détaillée dans `docs/adresses-des-pages.md`. Tout lien du thème suit ces adresses.
 - Préfixes obligatoires, pour ne jamais entrer en collision avec WordPress, le parent ou une extension :
   fonctions et hooks PHP `bcs_`, patterns et styles de blocs `bcs/`, classes CSS `bcs-`,
   domaines de traduction `bcs` (thème) et `bcs-core` (extension).
