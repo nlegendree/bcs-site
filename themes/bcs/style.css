@@ -617,6 +617,12 @@ mark.has-jaune-background-color {
 	min-height: 0;
 	overflow-y: auto;
 	overscroll-behavior: contain;
+	/* La liste défile toujours au doigt, à la molette et au clavier, mais sans barre de défilement visible. */
+	scrollbar-width: none;
+}
+
+.bcs-menu .is-menu-open .wp-block-navigation__responsive-close::-webkit-scrollbar {
+	display: none;
 }
 
 .bcs-menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
