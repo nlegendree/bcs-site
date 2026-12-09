@@ -106,6 +106,14 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   qui doit **toujours rester fonctionnel** sur la branche de travail.
 - Lien d'aperçu :
   `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/<branche>/playground/blueprint.json`
+- Le blueprint référence la branche de travail en trois endroits (thème, extension, `content.xml`) :
+  sur une nouvelle branche, lancer `node tools/playground/set-branch.mjs`, qui met aussi à jour le lien du README.
+- Avant chaque push qui touche au blueprint, au thème ou à l'extension, valider `playground/blueprint.json`
+  contre le schéma officiel (`https://playground.wordpress.net/blueprint-schema.json`), puis le faire tourner
+  après le push avec le CLI de Playground, hors du dépôt :
+  `NODE_USE_ENV_PROXY=1 npx @wp-playground/cli server --php=8.4 --blueprint=<blueprint téléchargé> --login`,
+  et vérifier l'accueil, les IDs des pages et les redirections `?page_id=`.
+  (Dans le cloud, l'environnement doit autoriser `downloads.w.org`.)
 - Les images du contenu restent sur leurs URLs d'origine (`www.billard-club-sottevillais.com/wp-content/uploads/...`) :
   on ne télécharge ni ne committe aucune image du site.
 - Les données brutes de l'export (`tools/export/data/`) ne sont jamais committées.
