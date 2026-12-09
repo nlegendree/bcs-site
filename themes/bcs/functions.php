@@ -141,6 +141,28 @@ function bcs_facebook_url(): string {
 }
 
 /**
+ * Adresse d'une photo de la médiathèque, repérée par son nom de fichier sans extension
+ * (« herve-famchon » pour herve-famchon.jpg), ou chaîne vide si elle n'a pas été téléversée.
+ *
+ * Sert aux compositions de contenu : la photo est prise au moment où la composition est insérée.
+ *
+ * @param string $nom Identifiant (slug) de la photo dans la médiathèque.
+ */
+function bcs_photo_url( string $nom ): string {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'name'           => sanitize_title( $nom ),
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+		)
+	);
+
+	return $ids ? (string) wp_get_attachment_image_url( $ids[0], 'large' ) : '';
+}
+
+/**
  * Balisage d'un lien du menu principal (bloc Lien de navigation) vers une page du site.
  *
  * L'ID de la page permet à WordPress de marquer la page en cours (aria-current).

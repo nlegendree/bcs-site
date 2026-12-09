@@ -2,7 +2,7 @@
 /**
  * Fait pointer playground/blueprint.json (et le lien d'aperçu du README) vers une branche du dépôt.
  *
- * Le blueprint charge le thème, l'extension et content.xml depuis GitHub : chaque branche
+ * Le blueprint charge le thème, l'extension, content.xml et les photos de playground/medias/ depuis GitHub : chaque branche
  * doit donc référencer sa propre branche pour que son aperçu montre son propre code.
  *
  * Utilisation : node tools/playground/set-branch.mjs <branche>
@@ -38,6 +38,12 @@ for (const step of blueprint.steps) {
 	}
 	if (step.step === 'importWxr' && step.file?.resource === 'url') {
 		step.file.url = `https://raw.githubusercontent.com/${REPO}/${branch}/playground/content.xml`;
+		changes++;
+	}
+	// Photos fournies par le club pour l'aperçu (playground/medias/).
+	const prefix = `https://raw.githubusercontent.com/${REPO}/`;
+	if (step.step === 'writeFile' && step.data?.resource === 'url' && step.data.url.startsWith(prefix) && step.data.url.includes('/playground/medias/')) {
+		step.data.url = `${prefix}${branch}/playground/medias/${step.data.url.split('/playground/medias/')[1]}`;
 		changes++;
 	}
 }

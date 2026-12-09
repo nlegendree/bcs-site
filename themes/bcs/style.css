@@ -833,6 +833,22 @@ mark.has-jaune-background-color {
 	}
 }
 
+/* Label « Club-école » : le diplôme posé comme une affiche, les faits clés en ligne. */
+.bcs-label-ecole img {
+	border-radius: 10px;
+	box-shadow: 0 18px 40px -18px rgba(10, 10, 11, 0.45);
+	filter: none;
+}
+
+.bcs-faits > * {
+	margin: 0;
+}
+
+.bcs-faits p {
+	margin: 0;
+	font-weight: 700;
+}
+
 /* Horaire d'un niveau de formation : gros chiffres bleus. */
 .bcs-horaire {
 	color: var(--wp--preset--color--accent-1);

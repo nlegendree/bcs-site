@@ -27,6 +27,7 @@ plugins/bcs-core/    Extension : type de contenu Résultat et ses taxonomies
 playground/          Aperçu WordPress Playground
   content.xml        Contenu importé dans l'aperçu (généré, ne pas modifier à la main)
   blueprint.json     Recette de l'aperçu (version de PHP et de WordPress, installations, réglages)
+  medias/            Photos fournies par le club pour l'aperçu (ajoutées à la médiathèque de l'aperçu)
 tools/playground/    set-branch.mjs : fait pointer le blueprint vers une branche
 tools/export/        Récupération du contenu du site actuel
   export.mjs         Lit l'API REST publique du site, écrit le JSON brut dans data/ (non committé)
@@ -123,6 +124,9 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    Le **bandeau** de chaque page se remplit seul : le surtitre est la rubrique de la page (ou de sa page
    parente), le grand titre est le titre de la page, le chapeau est son **extrait** (réglages de la page >
    Extrait ; sans extrait, pas de chapeau). Textes des extraits : `PREVIEW_CONTENT` dans `tools/export/to-wxr.mjs`.
+   **Formation** : avant d'insérer la composition, téléverser la photo d'Hervé Famchon dans la médiathèque
+   sous le nom `herve-famchon.jpg` (fichier dans `playground/medias/`) : la composition la reprend toute seule.
+   Sans elle, un emplacement « Photo à fournir » s'affiche, à remplacer dans l'éditeur.
    La page Contact affiche le formulaire Contact Form 7 existant (ID 12353) ; ses champs peuvent être
    alignés sur la maquette (Nom, E-mail, Objet, Message). Sans l'extension, un message invite à appeler le club.
 6. **Partenaires** : Apparence > Éditeur > Compositions > Parties de modèle > Partenaires (logos à fournir).

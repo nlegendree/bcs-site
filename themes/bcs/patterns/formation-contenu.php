@@ -3,7 +3,7 @@
  * Title: Formation : contenu de la page
  * Slug: bcs/formation-contenu
  * Categories: bcs
- * Description: Contenu modifiable de la page Formation : encadrant, niveaux, tarif, jeunes et scolaires, ressources.
+ * Description: Contenu modifiable de la page Formation : encadrant, label Club-école, niveaux, tarif, jeunes et scolaires, ressources. La photo de l'encadrant vient de la médiathèque (herve-famchon.jpg).
  * Keywords: formation, cours, niveaux, jeunes
  * Post Types: page
  * Block Types: core/post-content
@@ -14,12 +14,13 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
+<?php $bcs_photo = bcs_photo_url( 'herve-famchon' ); if ( $bcs_photo ) : ?>
 <!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
 <!-- wp:media-text {"mediaType":"image","verticalAlignment":"center","className":"bcs-media-texte"} -->
-<div class="wp-block-media-text is-stacked-on-mobile is-vertically-aligned-center bcs-media-texte"><figure class="wp-block-media-text__media"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Label-Ecole-1024x650.jpg" alt="<?php esc_attr_e( 'Label fédéral « Club-école de la Fédération Française de Billard », niveau 1 Initiation découverte, décerné au Billard Club Sottevillais', 'bcs' ); ?>"/></figure><div class="wp-block-media-text__content"><!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-media-text is-stacked-on-mobile is-vertically-aligned-center bcs-media-texte"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( $bcs_photo ); ?>" alt="<?php esc_attr_e( 'Hervé Famchon, entraîneur du club, joue un coup au billard', 'bcs' ); ?>"/></figure><div class="wp-block-media-text__content"><!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
@@ -42,18 +43,138 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:list-item -->
 <li><?php esc_html_e( 'Accompagnement par des initiateurs titulaires du certificat fédéral d\'animateur (CFA)', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Club-école labellisé par la Fédération Française de Billard', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
-<!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size"><mark class="bcs-a-confirmer"><?php esc_html_e( 'Portrait d\'Hervé Famchon à fournir', 'bcs' ); ?></mark></p>
-<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </div></div>
 <!-- /wp:media-text -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<?php else : ?>
+<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"56px"}}}} -->
+<div class="wp-block-columns">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"className":"bcs-photo-vide","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group bcs-photo-vide">
+<!-- wp:paragraph -->
+<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Photo d\'Hervé Famchon à fournir', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"verticalAlignment":"center"} -->
+<div class="wp-block-column is-vertically-aligned-center">
+<!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Encadrant principal', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Hervé Famchon', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph {"fontSize":"large"} -->
+<p class="has-large-font-size"><?php esc_html_e( 'Master et entraîneur fédéral, formateur rémunéré par le club.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul class="wp-block-list">
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Formateurs spécialisés en 5 quilles et en 3 bandes', 'bcs' ); ?></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Accompagnement par des initiateurs titulaires du certificat fédéral d\'animateur (CFA)', 'bcs' ); ?></li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<?php endif; ?>
+<!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-2","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section id="label" class="wp-block-group alignfull is-style-section-2" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"56px"}}}} -->
+<div class="wp-block-columns">
+<!-- wp:column {"verticalAlignment":"center","width":"58%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:58%">
+<!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Label fédéral', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Un club-école reconnu par la Fédération', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"fontSize":"large"} -->
+<p class="has-large-font-size"><?php esc_html_e( 'Le Billard Club Sottevillais est labellisé « Club-école » par la Fédération Française de Billard. Ce label reconnaît l\'école de billard du club : accueil des débutants, séances encadrées, formateurs diplômés.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Description du label à confirmer', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+<!-- wp:group {"className":"bcs-faits","style":{"spacing":{"blockGap":{"top":"16px","left":"40px"}}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group bcs-faits">
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Niveau', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( '1 : Initiation découverte', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Discipline', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Carambole', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Saison', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( '2025-2026', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'renouvellement 2026/2027 à confirmer', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"verticalAlignment":"center","width":"42%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-label-ecole"} -->
+<figure class="wp-block-image size-full bcs-label-ecole"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Label-Ecole-1024x650.jpg" alt="<?php esc_attr_e( 'Label fédéral « Club-école de la Fédération Française de Billard », niveau 1 Initiation découverte, carambole, attribué au Billard Club Sottevillais pour la saison 2025-2026', 'bcs' ); ?>"/></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
 </div>
 <!-- /wp:group -->
 </section>
