@@ -133,6 +133,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   (Dans le cloud, l'environnement doit autoriser `downloads.w.org`.)
 - Les images du contenu restent sur leurs URLs d'origine (`www.billard-club-sottevillais.com/wp-content/uploads/...`) :
   on ne télécharge ni ne committe aucune image du site.
+  Exception : les photos **fournies par le club** pour l'aperçu vont dans `playground/medias/` (jamais dans le thème) ;
+  le blueprint les ajoute à la médiathèque, et les compositions les retrouvent par leur nom (`bcs_photo_url()`).
 - Les données brutes de l'export (`tools/export/data/`) ne sont jamais committées.
 
 ## Méthode
