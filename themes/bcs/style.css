@@ -576,9 +576,9 @@ mark.has-jaune-background-color {
 	border-radius: var(--wp--custom--rayon--bouton);
 }
 
-/* Menu ouvert (téléphone, tablette) : grands liens sur fond noir, sous un en-tête identique à l'en-tête
-   fermé. Le menu couvre l'écran depuis le haut de l'en-tête (84 px de haut) ; le logo et le nom du club
-   restent visibles par-dessus, et la croix prend exactement la place du bouton du menu. */
+/* Menu ouvert (téléphone, tablette) : grands liens sur fond noir. Le menu couvre l'écran depuis le haut de
+   l'en-tête ; une bande vide de la hauteur de l'en-tête (84 px) reste en haut, et la croix prend exactement la
+   place du bouton du menu. Seule la liste défile (écran court), la croix ne bouge jamais. */
 .bcs-entete {
 	box-sizing: border-box;
 	min-height: 84px;
@@ -586,7 +586,8 @@ mark.has-jaune-background-color {
 
 .bcs-menu .wp-block-navigation__responsive-container.is-menu-open {
 	top: var(--wp-admin--admin-bar--height, 0px);
-	padding: calc(84px + 16px) clamp(20px, 5vw, 56px) clamp(24px, 5vw, 56px);
+	overflow: hidden;
+	padding: calc(84px + 16px) clamp(20px, 5vw, 56px) 0;
 	background-image: linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18));
 	background-position: 0 83px;
 	background-size: 100% 1px;
@@ -601,12 +602,16 @@ mark.has-jaune-background-color {
 	position: static;
 }
 
-.bcs-menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
-	padding-top: 0;
+.bcs-menu .is-menu-open .wp-block-navigation__responsive-close {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
 }
 
-.has-modal-open .bcs-marque {
-	z-index: 100001;
+.bcs-menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	padding-top: 0;
+	padding-bottom: clamp(24px, 5vw, 56px);
 }
 
 .bcs-menu .wp-block-navigation__responsive-container-close {
@@ -622,6 +627,86 @@ mark.has-jaune-background-color {
 .bcs-menu .is-menu-open .wp-block-navigation__responsive-container-close {
 	top: 16px;
 	right: clamp(20px, 4vw, 56px);
+}
+
+/* Burger et croix dessinés avec deux traits : à l'ouverture, les deux lignes du burger pivotent
+   et se croisent (0,45 s), pendant que le menu apparaît en fondu (0,3 s). */
+.bcs-menu :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close) svg {
+	display: none;
+}
+
+.bcs-menu .wp-block-navigation__responsive-container-open {
+	position: relative;
+}
+
+.bcs-menu :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close)::before,
+.bcs-menu :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close)::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 22px;
+	height: 2px;
+	margin: -1px 0 0 -11px;
+	border-radius: 2px;
+	background: currentColor;
+}
+
+.bcs-menu .wp-block-navigation__responsive-container-open::before {
+	transform: translateY(-4px);
+}
+
+.bcs-menu .wp-block-navigation__responsive-container-open::after {
+	transform: translateY(4px);
+}
+
+.bcs-menu .wp-block-navigation__responsive-container-close::before {
+	transform: rotate(45deg);
+}
+
+.bcs-menu .wp-block-navigation__responsive-container-close::after {
+	transform: rotate(-45deg);
+}
+
+/* Menu ouvert : les traits du burger, sous le fondu, laissent la place à ceux de la croix. */
+.has-modal-open .bcs-menu .wp-block-navigation__responsive-container-open::before,
+.has-modal-open .bcs-menu .wp-block-navigation__responsive-container-open::after {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.bcs-menu .wp-block-navigation__responsive-container.is-menu-open {
+		animation: bcs-menu-fondu 0.3s ease-out both;
+	}
+
+	.bcs-menu .is-menu-open .wp-block-navigation__responsive-container-close::before {
+		animation: bcs-croix-1 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+	}
+
+	.bcs-menu .is-menu-open .wp-block-navigation__responsive-container-close::after {
+		animation: bcs-croix-2 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+	}
+}
+
+@keyframes bcs-menu-fondu {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes bcs-croix-1 {
+	from { transform: translateY(-4px) rotate(0); }
+	to { transform: translateY(0) rotate(45deg); }
+}
+
+@keyframes bcs-croix-2 {
+	from { transform: translateY(4px) rotate(0); }
+	to { transform: translateY(0) rotate(-45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bcs-menu .wp-block-navigation__responsive-container.is-menu-open {
+		animation: none;
+	}
 }
 
 .bcs-menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__container {
