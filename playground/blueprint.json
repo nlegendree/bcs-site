@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Aperçu de la refonte du site du Billard Club Sottevillais",
-		"description": "Thème enfant BCS (Twenty Twenty-Five), extension BCS Core, ICS Calendar et contenu réel du site actuel.",
+		"description": "Thème enfant BCS (Twenty Twenty-Five), extension BCS Core, ICS Calendar, Contact Form 7 et contenu réel du site actuel.",
 		"author": "nlegendree",
 		"categories": [
 			"Thème"
@@ -101,6 +101,27 @@
 			"options": {
 				"activate": true
 			}
+		},
+		{
+			"step": "installPlugin",
+			"progress": {
+				"caption": "Installation de Contact Form 7"
+			},
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "contact-form-7"
+			},
+			"ifAlreadyInstalled": "overwrite",
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Formulaire de contact (même ID que sur le site)"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; $bcs_id = wp_insert_post( array( 'import_id' => 12353, 'post_type' => 'wpcf7_contact_form', 'post_status' => 'publish', 'post_title' => 'Formulaire de contact' ) ); $bcs_props = WPCF7_ContactForm::get_template()->get_properties(); $bcs_props['form'] = \"<label> Nom (obligatoire)\\n    [text* nom autocomplete:name] </label>\\n\\n<label> E-mail (obligatoire)\\n    [email* email autocomplete:email] </label>\\n\\n<label> Objet\\n    [select objet \\\"Essai\\\" \\\"Inscription\\\" \\\"Formation\\\" \\\"Partenariat\\\" \\\"Autre\\\"] </label>\\n\\n<label> Message (obligatoire)\\n    [textarea* message] </label>\\n\\n[submit \\\"Envoyer le message\\\"]\"; $bcs_props['mail']['subject'] = '[_site_title] : [objet]'; $bcs_props['mail']['body'] = \"De : [nom] <[email]>\\nObjet : [objet]\\n\\n[message]\"; $bcs_props['mail']['additional_headers'] = 'Reply-To: [email]'; $bcs_props['mail_2']['active'] = false; $bcs_form = wpcf7_contact_form( $bcs_id ); $bcs_form->set_properties( $bcs_props ); $bcs_form->save();"
 		},
 		{
 			"step": "setSiteLanguage",

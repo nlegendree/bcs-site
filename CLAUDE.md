@@ -40,6 +40,9 @@ Les maquettes dans `design/` font foi. Chaque zone y est étiquetée **FIXE**, *
 Dans une page, les zones FIXE et AUTO vivent dans le modèle (`templates/`, compositions appelées par
 `wp:pattern`), les zones ÉDITABLES dans le contenu de la page, fourni sous forme de composition à insérer
 (par exemple `bcs/accueil-contenu` pour la page d'accueil, ID 12321). En-tête et pied de page : `parts/`.
+Un modèle propre à une page porte son **ID** (`page-5.html`, pas `page-formation.html`) : les slugs changent
+à la mise en ligne, les IDs jamais. Le bandeau des pages intérieures (`bcs/page-bandeau`) ne contient aucun
+texte figé : rubrique, titre et extrait de la page, par liaisons de blocs (`bcs/rubrique`, `bcs/chapeau`).
 
 Les informations inconnues restent marquées **[À CONFIRMER]** dans le contenu.
 Les données des maquettes sont en partie fictives : le contenu réel vient de l'export du site (`tools/export`).

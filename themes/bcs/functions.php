@@ -27,6 +27,9 @@ add_action( 'wp_enqueue_scripts', 'bcs_enqueue_styles' );
  */
 function bcs_setup(): void {
 	add_editor_style( 'style.css' );
+
+	// L'extrait d'une page sert de chapeau dans son bandeau (voir bcs_chapeau()).
+	add_post_type_support( 'page', 'excerpt' );
 }
 add_action( 'after_setup_theme', 'bcs_setup' );
 
@@ -71,6 +74,12 @@ function bcs_pages(): array {
 		'contact'      => array( 520, '/contact/' ),
 		'resultats'    => array( 14916, '/resultats/' ),
 		'agenda'       => array( 140, '/agenda/' ),
+		'bureau'       => array( 181, '/le-club/bureau-directeur/' ),
+		'histoire'     => array( 188, '/le-club/histoire-du-club/' ),
+		'billard'      => array( 195, '/le-club/histoire-du-billard/' ),
+		'fiches'       => array( 39, '/formation/fiches-techniques/' ),
+		'calendriers'  => array( 14934, '/competitions/calendriers/' ),
+		'archives'     => array( 7193, '/competitions/archives/' ),
 	);
 
 	/**
@@ -261,3 +270,134 @@ function bcs_requete_resultats( array $query, WP_Block $block ): array {
 	return $query;
 }
 add_filter( 'query_loop_block_query_vars', 'bcs_requete_resultats', 10, 2 );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Bandeau des pages intérieures (zone FIXE, composition bcs/page-bandeau)
+ *
+ * Le bandeau ne contient aucun texte figé : le surtitre est le nom de la
+ * rubrique de la page, le titre est celui de la page, le chapeau est son
+ * extrait (champ « Extrait » de l'éditeur, facultatif). Ces deux textes
+ * passent par des liaisons de blocs (Block Bindings), lues à l'affichage.
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Rubriques du site : clé de bcs_pages() => surtitre affiché dans le bandeau.
+ *
+ * @return array<string, string>
+ */
+function bcs_rubriques(): array {
+	$rubriques = array(
+		'jouer'        => __( 'Jouer au BCS', 'bcs' ),
+		'formation'    => __( 'Formation', 'bcs' ),
+		'competitions' => __( 'Compétitions', 'bcs' ),
+		'club'         => __( 'Le club', 'bcs' ),
+		'vie'          => __( 'Vie du club', 'bcs' ),
+		'contact'      => __( 'Contact & accès', 'bcs' ),
+		'resultats'    => __( 'Résultats', 'bcs' ),
+		'agenda'       => __( 'Agenda', 'bcs' ),
+	);
+
+	/**
+	 * Filtre les rubriques du site.
+	 *
+	 * @param array $rubriques Clé de bcs_pages() => surtitre.
+	 */
+	return (array) apply_filters( 'bcs_rubriques', $rubriques );
+}
+
+/**
+ * Rubrique d'une page : celle de la page elle-même, sinon celle de son plus proche parent,
+ * sinon le nom du site (« Le bureau directeur » → « Le club »).
+ *
+ * @param int $page_id ID de la page.
+ */
+function bcs_rubrique( int $page_id ): string {
+	$ids = array_map( 'intval', array_merge( array( $page_id ), get_post_ancestors( $page_id ) ) );
+
+	foreach ( $ids as $id ) {
+		foreach ( bcs_rubriques() as $cle => $libelle ) {
+			if ( $id && bcs_page_id( $cle ) === $id ) {
+				return $libelle;
+			}
+		}
+	}
+
+	return get_bloginfo( 'name' );
+}
+
+/**
+ * Chapeau d'une page : son extrait saisi à la main, ou une chaîne vide.
+ *
+ * Un extrait automatique (début du texte) n'aurait pas sa place dans le bandeau.
+ *
+ * @param int $page_id ID de la page.
+ */
+function bcs_chapeau( int $page_id ): string {
+	return $page_id && has_excerpt( $page_id ) ? (string) get_post_field( 'post_excerpt', $page_id, 'raw' ) : '';
+}
+
+/**
+ * ID de la page affichée par un bloc : celle du contexte, sinon la page demandée.
+ *
+ * @param WP_Block $bloc Bloc lié.
+ */
+function bcs_page_du_bloc( WP_Block $bloc ): int {
+	return (int) ( $bloc->context['postId'] ?? get_queried_object_id() );
+}
+
+/**
+ * Sources de liaison du bandeau : « bcs/rubrique » (surtitre) et « bcs/chapeau » (chapeau).
+ */
+function bcs_register_block_bindings(): void {
+	register_block_bindings_source(
+		'bcs/rubrique',
+		array(
+			'label'              => __( 'Rubrique de la page', 'bcs' ),
+			'uses_context'       => array( 'postId' ),
+			'get_value_callback' => static function ( array $args, WP_Block $bloc ): string {
+				return esc_html( bcs_rubrique( bcs_page_du_bloc( $bloc ) ) );
+			},
+		)
+	);
+
+	register_block_bindings_source(
+		'bcs/chapeau',
+		array(
+			'label'              => __( 'Extrait de la page', 'bcs' ),
+			'uses_context'       => array( 'postId' ),
+			'get_value_callback' => static function ( array $args, WP_Block $bloc ): string {
+				return esc_html( bcs_chapeau( bcs_page_du_bloc( $bloc ) ) );
+			},
+		)
+	);
+}
+add_action( 'init', 'bcs_register_block_bindings' );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Formulaire de contact
+ *
+ * La page Contact affiche le formulaire de Contact Form 7 par un bloc Code court.
+ * Si l'extension est absente ou désactivée, un message de repli remplace le code
+ * court, au lieu d'afficher « [contact-form-7 ...] » tel quel.
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Remplace un formulaire Contact Form 7 indisponible par un message de repli.
+ *
+ * @param string $html Rendu du bloc Code court.
+ */
+function bcs_formulaire_de_repli( string $html ): string {
+	if ( false === strpos( $html, '[contact-form-7' ) || shortcode_exists( 'contact-form-7' ) ) {
+		return $html;
+	}
+
+	return sprintf(
+		'<p class="bcs-vide">%s <a href="tel:+33964441397">09 64 44 13 97</a></p>',
+		esc_html__( 'Le formulaire est momentanément indisponible. Appelez-nous ou passez au club :', 'bcs' )
+	);
+}
+add_filter( 'render_block_core/shortcode', 'bcs_formulaire_de_repli' );

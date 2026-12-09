@@ -3,7 +3,7 @@
  * Title: Design system du BCS
  * Slug: bcs/design-system
  * Categories: bcs
- * Description: Page de présentation du design system : couleurs, typographie, espacements, boutons, cartes, tableaux, photos, zones et pastilles.
+ * Description: Page de présentation du design system : couleurs, typographie, espacements, boutons, cartes, tableaux, photos, zones, pastilles et pages intérieures.
  * Keywords: design system, guide de style, couleurs
  * Inserter: no
  *
@@ -794,6 +794,165 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
+<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( '10 · Pages intérieures', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Un bandeau, puis des sections', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Chaque page commence par le même bandeau, rempli tout seul : la rubrique, le titre de la page et son extrait (champ « Extrait » de l\'éditeur). Viennent ensuite les sections de la page, faites des blocs ci-dessous.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-section-1 bcs-page-bandeau","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","right":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50"},"blockGap":"14px"},"border":{"radius":"12px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-section-1 bcs-page-bandeau" style="border-radius:12px;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Rubrique', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"className":"bcs-page-titre","fontSize":"xx-large"} -->
+<h2 class="wp-block-heading bcs-page-titre has-xx-large-font-size"><?php esc_html_e( 'Titre de la page', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"bcs-mesure","fontSize":"large"} -->
+<p class="bcs-mesure has-large-font-size"><?php esc_html_e( 'Chapeau : l\'extrait de la page, en une ou deux phrases.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:columns -->
+<div class="wp-block-columns">
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph -->
+<p><strong><?php esc_html_e( 'Questions fréquentes (bloc Détails)', 'bcs' ); ?></strong></p>
+<!-- /wp:paragraph -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:details {"showContent":true} -->
+<details class="wp-block-details" open><summary><?php esc_html_e( 'Faut-il savoir jouer ?', 'bcs' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'Non : le club accueille les débutants.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</details>
+<!-- /wp:details -->
+<!-- wp:details -->
+<details class="wp-block-details"><summary><?php esc_html_e( 'Peut-on venir à deux ?', 'bcs' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'Oui, et vous partagez le temps de jeu.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</details>
+<!-- /wp:details -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Toute la ligne est cliquable, la flèche bleue pivote à l\'ouverture.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph -->
+<p><strong><?php esc_html_e( 'Frise (groupes de classe « bcs-jalon »)', 'bcs' ); ?></strong></p>
+<!-- /wp:paragraph -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"grid","minimumColumnWidth":"10rem"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"className":"bcs-jalon","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-jalon">
+<!-- wp:paragraph {"className":"bcs-jalon-annee"} -->
+<p class="bcs-jalon-annee"><?php esc_html_e( '1973', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Création du club', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"bcs-jalon","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-jalon">
+<!-- wp:paragraph {"className":"bcs-jalon-annee"} -->
+<p class="bcs-jalon-annee"><?php esc_html_e( '1993', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Installation dans la salle actuelle', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une date en bleu sous un filet noir, puis une ligne de texte.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:columns -->
+<div class="wp-block-columns">
+<!-- wp:column {"className":"is-style-bcs-carte"} -->
+<div class="wp-block-column is-style-bcs-carte">
+<!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
+<p class="is-style-bcs-grand-chiffre">1</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Débutants', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"bcs-horaire"} -->
+<p class="bcs-horaire"><?php esc_html_e( '18h à 19h', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Carte « niveau » : l\'horaire en gros chiffres bleus (classe « bcs-horaire »).', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"is-style-bcs-carte bcs-membre"} -->
+<div class="wp-block-column is-style-bcs-carte bcs-membre">
+<!-- wp:image {"aspectRatio":"3/4","scale":"cover","width":"120px","sizeSlug":"full","linkDestination":"none","className":"bcs-portrait"} -->
+<figure class="wp-block-image size-full is-resized bcs-portrait"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/Pierrel-B.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover;width:120px"/></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">Bruno Pierrel</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Carte « membre du bureau » : petit portrait, nom, rôle.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"className":"is-style-bcs-carte"} -->
+<div class="wp-block-column is-style-bcs-carte">
+<!-- wp:group {"className":"bcs-photo-vide","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group bcs-photo-vide">
+<!-- wp:paragraph -->
+<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Photo à fournir', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Photo à fournir', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Emplacement d\'une photo pas encore fournie par le club, au format 4:3.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Formulaire de contact : celui de l\'extension Contact Form 7, mis aux couleurs du thème (champs de 54 px, libellés au-dessus, bouton bleu). Si l\'extension manque, un message invite à appeler le club.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
 <!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
@@ -801,7 +960,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
-<p class="is-style-bcs-surtitre"><?php esc_html_e( '10 · Pour tout le monde', 'bcs' ); ?></p>
+<p class="is-style-bcs-surtitre"><?php esc_html_e( '11 · Pour tout le monde', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Accessible et rapide, par construction', 'bcs' ); ?></h2>

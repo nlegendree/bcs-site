@@ -758,7 +758,307 @@ mark.has-jaune-background-color {
 }
 
 /* ---------------------------------------------------------------------------
- * 11. Mouvement réduit : toutes les animations et transitions sont coupées.
+ * 11. Pages intérieures
+ * ------------------------------------------------------------------------ */
+
+/* Bandeau de page (zone fixe) : gris clair, filet en bas, apparition douce. */
+.bcs-page-bandeau {
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.bcs-page-bandeau .bcs-page-titre {
+	max-width: 22ch;
+	margin: 0;
+}
+
+.bcs-page-bandeau .wp-block-group > * {
+	animation: bcs-apparition 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.bcs-page-bandeau .wp-block-group > :nth-child(2) {
+	animation-delay: 0.08s;
+}
+
+.bcs-page-bandeau .wp-block-group > :nth-child(n+3) {
+	animation-delay: 0.16s;
+}
+
+/* Pas d'extrait : pas de chapeau. */
+.bcs-page-chapeau:empty {
+	display: none;
+}
+
+/* Contenu de la page : de l'air autour d'un texte simple (anciennes pages),
+   mais les sections pleine largeur des compositions touchent le bandeau et le pied de page. */
+.bcs-contenu-page {
+	padding-top: var(--wp--preset--spacing--60);
+	padding-bottom: var(--wp--preset--spacing--70);
+}
+
+.bcs-contenu-page:has(> .alignfull:first-child) {
+	padding-top: 0;
+}
+
+.bcs-contenu-page:has(> .alignfull:last-child) {
+	padding-bottom: 0;
+}
+
+.bcs-contenu-page:empty {
+	display: none;
+}
+
+/* Une ancre (#tarifs, #acces...) ne se cache pas sous l'en-tête collant. */
+.wp-site-blocks [id] {
+	scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 0px) + 96px);
+}
+
+/* Média et texte : photo arrondie, texte bien séparé. */
+.bcs-media-texte .wp-block-media-text__media img {
+	border-radius: var(--wp--custom--rayon--carte);
+}
+
+.bcs-media-texte .wp-block-media-text__content {
+	padding-right: 0;
+}
+
+@media (min-width: 601px) {
+	.bcs-media-texte .wp-block-media-text__content {
+		padding-left: 56px;
+	}
+}
+
+@media (max-width: 600px) {
+	.bcs-media-texte .wp-block-media-text__content {
+		padding: 24px 0 0;
+	}
+}
+
+/* Horaire d'un niveau de formation : gros chiffres bleus. */
+.bcs-horaire {
+	color: var(--wp--preset--color--accent-1);
+	font-size: clamp(24px, 2.4vw, 30px);
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+}
+
+/* Carte en ligne (« 0 € | Gratuit pour les moins de 18 ans »). */
+.bcs-carte-ligne > * {
+	margin: 0;
+}
+
+.bcs-carte-ligne > .is-style-bcs-grand-chiffre {
+	flex: none;
+	white-space: nowrap;
+}
+
+/* Photo pas encore fournie : emplacement en pointillés, au format des autres photos. */
+.bcs-photo-vide {
+	aspect-ratio: 4 / 3;
+	padding: 16px;
+	border: 1.5px dashed #6B7480;
+	border-radius: var(--wp--custom--rayon--carte);
+	background: var(--wp--preset--color--accent-5);
+	text-align: center;
+}
+
+/* Questions fréquentes (bloc Détails) : grande zone cliquable, flèche qui pivote. */
+.wp-block-details summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 54px;
+	padding: 12px 0;
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 700;
+	list-style: none;
+	cursor: pointer;
+}
+
+.wp-block-details summary::-webkit-details-marker {
+	display: none;
+}
+
+.wp-block-details summary::after {
+	content: "";
+	flex: none;
+	width: 12px;
+	height: 12px;
+	margin-right: 6px;
+	border-right: 3px solid var(--wp--preset--color--accent-1);
+	border-bottom: 3px solid var(--wp--preset--color--accent-1);
+	transform: translateY(-3px) rotate(45deg);
+	transition: transform 0.2s ease;
+}
+
+.wp-block-details[open] summary::after {
+	transform: translateY(3px) rotate(-135deg);
+}
+
+.wp-block-details summary:hover {
+	color: var(--wp--preset--color--accent-1);
+}
+
+.wp-block-details > :not(summary) {
+	max-width: 70ch;
+}
+
+/* Frise de l'histoire du club : un filet noir au-dessus de chaque date. */
+.bcs-jalon {
+	padding-top: 18px;
+	border-top: 2px solid var(--wp--preset--color--contrast);
+}
+
+.bcs-jalon > * {
+	margin: 0;
+}
+
+.bcs-jalon-annee {
+	color: var(--wp--preset--color--accent-1);
+	font-size: 30px;
+	font-weight: 800;
+	line-height: 1.1;
+}
+
+/* Membres du bureau : petit portrait à gauche du nom (les photos d'origine font 135 px de large). */
+.bcs-portrait img {
+	border-radius: 10px;
+}
+
+.bcs-membre > .bcs-portrait {
+	flex: none;
+	margin: 0;
+}
+
+.bcs-membre :is(h3, p) {
+	margin: 0;
+}
+
+/* Logo de partenaire posé dans une carte : pas de second cadre. */
+.is-style-bcs-carte .bcs-partenaire {
+	padding: 0;
+	border: 0;
+}
+
+/* Téléphone de la page Contact : en grand, facile à toucher. */
+.bcs-telephone {
+	font-size: clamp(28px, 3vw, 34px);
+	font-weight: 800;
+	line-height: 1.2;
+}
+
+.bcs-telephone a {
+	display: inline-block;
+	padding-block: 6px;
+	text-decoration: none;
+}
+
+.bcs-telephone a:hover {
+	text-decoration: underline;
+}
+
+/* Liste de liens (comptes rendus) : une ligne aérée par lien. */
+.bcs-liste-liens {
+	display: grid;
+	gap: 12px;
+	padding-left: 22px;
+}
+
+.bcs-liens-officiels {
+	color: var(--wp--preset--color--accent-4);
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+/* Galerie : photos arrondies, deux par ligne sur téléphone. */
+.bcs-galerie.wp-block-gallery img {
+	border-radius: 10px;
+}
+
+/* Les cartes de la boucle des résultats ont la même hauteur dans la grille. */
+.bcs-derniers-resultats .wp-block-post-template.is-layout-grid > li {
+	display: flex;
+}
+
+.bcs-derniers-resultats .wp-block-post-template.is-layout-grid .bcs-carte-resultat {
+	flex: 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * 12. Formulaires (Contact Form 7 et formulaires natifs)
+ * ------------------------------------------------------------------------ */
+.wpcf7-form {
+	display: grid;
+	gap: 20px;
+}
+
+.wpcf7-form > p {
+	margin: 0;
+}
+
+.wpcf7-form label {
+	display: grid;
+	gap: 8px;
+	font-weight: 700;
+}
+
+.wpcf7-form-control-wrap {
+	display: block;
+}
+
+:where(.wpcf7-form, .wp-block-search) :is(input[type="text"], input[type="email"], input[type="tel"], input[type="search"], select, textarea) {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 54px;
+	padding: 12px 16px;
+	border: 1.5px solid #6B7480;
+	border-radius: 10px;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+	font-weight: 400;
+}
+
+.wpcf7-form textarea {
+	min-height: 180px;
+	resize: vertical;
+}
+
+.wpcf7-form :is(input, select, textarea):focus-visible {
+	border-color: var(--wp--preset--color--accent-1);
+}
+
+.wpcf7-form input[type="submit"] {
+	justify-self: start;
+	min-height: 54px;
+	padding: 14px 28px;
+	border: 0;
+	border-radius: var(--wp--custom--rayon--bouton, 999px);
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--base);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.wpcf7-form input[type="submit"]:hover {
+	background: var(--wp--preset--color--contrast);
+}
+
+.wpcf7-not-valid-tip {
+	margin-top: 6px;
+	color: #B42318;
+	font-weight: 600;
+}
+
+.wpcf7 form .wpcf7-response-output {
+	margin: 0;
+	padding: 14px 18px;
+	border-radius: 10px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 13. Mouvement réduit : toutes les animations et transitions sont coupées.
  * ------------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
 	*,

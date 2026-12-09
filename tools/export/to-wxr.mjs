@@ -16,7 +16,8 @@
  *   - les liens internes ?page_id=N deviennent relatifs (/?page_id=N), pour naviguer dans l'aperçu ;
  *   - les pages structurelles reçoivent l'adresse (slug et page parente) de tools/export/adresses.json ;
  *   - les pages à retirer (doublons) ne sont pas importées, et les liens vers elles pointent vers leur remplaçante ;
- *   - la page d'accueil reçoit la composition du thème bcs/accueil-contenu (PREVIEW_CONTENT).
+ *   - la page d'accueil et les pages des rubriques reçoivent les compositions de contenu du thème,
+ *     avec le titre et l'extrait (chapeau du bandeau) des maquettes (PREVIEW_CONTENT).
  * Aucune image n'est téléchargée ni importée.
  *
  * Utilisation : node tools/export/to-wxr.mjs
@@ -47,6 +48,11 @@ const STRUCTURAL_IDS = {
 	35: 'Vie du club',
 	15811: 'Vie du club : année 2024/2025',
 	7188: 'Archives animation',
+	16453: 'Vie du club : Soirée 5 Quilles 2026',
+	16234: 'Vie du club : Galette des rois 2026',
+	16005: 'Vie du club : Soirée Beaujolais 2025',
+	15818: 'Vie du club : Une rentrée vitaminée (2025)',
+	15761: 'Vie du club : Assemblée générale 2025',
 	5: 'La formation au BCS (rubrique)',
 	75: 'Le BCS',
 	181: 'Le bureau directeur',
@@ -82,12 +88,42 @@ const PREVIEW_PAGES = [
 	},
 ];
 
-// Contenu remplacé dans l'aperçu : la page d'accueil reçoit la composition du thème
-// « Accueil : contenu de la page » (infos pratiques, première visite, portes d'entrée).
-// En production, la même opération se fait à la main dans l'éditeur, le jour de la mise en ligne
-// (voir le README) : l'ancien contenu de la page reste en place jusque-là.
+// Contenu remplacé dans l'aperçu : la page d'accueil et les pages des rubriques reçoivent la composition
+// de contenu du thème (bcs/accueil-contenu, bcs/jouer-contenu...), le titre des maquettes (affiché en grand
+// dans le bandeau) et un extrait (chapeau du bandeau). En production, la même opération se fait à la main
+// dans l'éditeur, le jour de la mise en ligne (voir le README) : l'ancien contenu reste en place jusque-là.
 const PREVIEW_CONTENT = {
-	12321: '<!-- wp:pattern {"slug":"bcs/accueil-contenu"} /-->',
+	12321: { pattern: 'bcs/accueil-contenu' },
+	3510: {
+		pattern: 'bcs/jouer-contenu',
+		title: 'Tarifs, adhésion et horaires',
+		excerpt: 'Tout ce qu\'il faut savoir pour jouer au club, que vous veniez une heure de temps en temps ou tous les jours.',
+	},
+	5: {
+		pattern: 'bcs/formation-contenu',
+		title: 'Apprendre et progresser, à tout âge',
+		excerpt: 'Des séances encadrées chaque jeudi soir, du premier coup de queue au perfectionnement en compétition.',
+	},
+	43: {
+		pattern: 'bcs/competitions-contenu',
+		title: 'Toute la saison, date par date',
+		excerpt: 'Équipe et tournois individuels : les dates à venir et les résultats du club.',
+	},
+	75: {
+		pattern: 'bcs/club-contenu',
+		title: 'Une association, des bénévoles, une passion',
+		excerpt: 'Le Billard Club Sottevillais fait vivre le billard français à Sotteville-lès-Rouen, porté par ses membres.',
+	},
+	35: {
+		pattern: 'bcs/vie-contenu',
+		title: 'Au-delà du tapis, la convivialité',
+		excerpt: 'Tournois internes, soirées à thème, randonnées : le BCS, c\'est aussi des moments partagés toute l\'année.',
+	},
+	520: {
+		pattern: 'bcs/contact-contenu',
+		title: 'Passez nous voir',
+		excerpt: 'Le plus simple : venir au club. Sinon, un appel ou un message, et on vous répond.',
+	},
 };
 
 const MONTHS = 'janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre';
@@ -170,16 +206,18 @@ function previewItemXml(page, exportedAt) {
 
 function itemXml(page, plan) {
 	const target = plan.pages[page.id] ?? {};
+	const preview = PREVIEW_CONTENT[page.id];
+	const content = preview ? `<!-- wp:pattern {"slug":"${preview.pattern}"} /-->` : adaptContent(page.content.rendered, plan.retirer);
 	return `
 	<item>
-		<title>${cdata(decode(page.title.rendered))}</title>
+		<title>${cdata(preview?.title ?? decode(page.title.rendered))}</title>
 		<link>${xml(page.link)}</link>
 		<pubDate>${new Date(page.date_gmt + 'Z').toUTCString()}</pubDate>
 		<dc:creator>${cdata('bcs')}</dc:creator>
 		<guid isPermaLink="false">${xml(page.guid?.rendered ?? page.link)}</guid>
 		<description></description>
-		<content:encoded>${cdata(PREVIEW_CONTENT[page.id] ?? adaptContent(page.content.rendered, plan.retirer))}</content:encoded>
-		<excerpt:encoded>${cdata('')}</excerpt:encoded>
+		<content:encoded>${cdata(content)}</content:encoded>
+		<excerpt:encoded>${cdata(preview?.excerpt ?? '')}</excerpt:encoded>
 		<wp:post_id>${page.id}</wp:post_id>
 		<wp:post_date>${cdata(wpDate(page.date))}</wp:post_date>
 		<wp:post_date_gmt>${cdata(wpDate(page.date_gmt))}</wp:post_date_gmt>

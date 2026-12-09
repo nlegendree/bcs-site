@@ -15,11 +15,14 @@ themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
   theme.json         Réglages visuels : couleurs, polices, tailles, espacements, styles des blocs
   styles/            Styles de blocs (Carte, Surtitre, Étiquette, Grand chiffre, Lien de carte, Bandeau d'infos,
                      Blanc, Chiffres à droite) et de sections (fonds)
-  templates/         Modèle de la page d'accueil (front-page.html)
+  templates/         Modèles : accueil (front-page.html), pages (page.html), Formation (page-5.html),
+                     Compétitions (page-43.html), Vie du club (page-35.html) : IDs des pages, qui ne changent jamais
   parts/             Parties de modèle : en-tête, pied de page, partenaires
-  patterns/          Compositions de blocs : en-tête, pied de page, accueil, partenaires, page Design system
+  patterns/          Compositions de blocs : en-tête, pied de page, bandeau de page, accueil, contenus des pages
+                     (jouer, formation, compétitions, club, vie, contact), agendas, partenaires, Design system
   assets/            Police Manrope (WOFF2, licence OFL) et logo du club
-  functions.php      Chargement des styles, adresses des pages (par ID), menu, derniers résultats
+  functions.php      Chargement des styles, adresses des pages (par ID), menu, derniers résultats,
+                     rubrique et chapeau du bandeau de page, formulaire de repli
 plugins/bcs-core/    Extension : type de contenu Résultat et ses taxonomies
 playground/          Aperçu WordPress Playground
   content.xml        Contenu importé dans l'aperçu (généré, ne pas modifier à la main)
@@ -49,7 +52,7 @@ https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.co
 <!-- /apercu -->
 
 Le blueprint installe Twenty Twenty-Five, le thème BCS et l'extension BCS Core depuis ce dépôt, ICS Calendar
-depuis wordpress.org, importe `playground/content.xml`, passe le site en français, règle les permaliens sur
+et Contact Form 7 depuis wordpress.org (avec un formulaire de contact sous le même ID que sur le site, 12353), importe `playground/content.xml`, passe le site en français, règle les permaliens sur
 « Nom de l'article » et la page d'accueil statique. L'aperçu repart de zéro à chaque ouverture du lien :
 rien n'est enregistré. Il faut 1 à 2 minutes pour le premier chargement.
 
@@ -90,8 +93,10 @@ node tools/export/to-wxr.mjs
 Derrière un proxy (par exemple dans une session Claude Code dans le cloud), lancer l'export avec
 `NODE_USE_ENV_PROXY=1`. `content.xml` reprend les pages structurelles et les 30 pages de résultats les plus
 récentes, avec leurs IDs d'origine, plus la page Design system (ID 90001, propre à l'aperçu).
-Dans l'aperçu, la page d'accueil (ID 12321) reçoit la composition « Accueil : contenu de la page » à la place
-de son ancien contenu (voir ci-dessous pour la production).
+Dans l'aperçu, la page d'accueil et les pages des rubriques (Jouer au BCS, Formation, Compétitions, Le club,
+Vie du club, Contact) reçoivent la composition de contenu du thème à la place de leur ancien contenu, ainsi que
+le titre et l'extrait des maquettes (liste `PREVIEW_CONTENT` de `to-wxr.mjs` ; voir ci-dessous pour la production).
+Les cinq derniers comptes rendus de la Vie du club sont aussi importés, pour que leurs liens fonctionnent.
 Les images restent sur le site actuel : aucune n'est téléchargée.
 
 ## Installation sur le site de production (plus tard)
@@ -104,7 +109,23 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    Pages > accueil > tout sélectionner et supprimer l'ancien contenu > ajouter la composition
    **« Accueil : contenu de la page »** (catégorie Billard Club Sottevillais). Jusque-là, l'ancien contenu
    s'affiche entre le bandeau et l'agenda.
-5. **Partenaires** : Apparence > Éditeur > Compositions > Parties de modèle > Partenaires (logos à fournir).
-6. **À renseigner** : l'adresse de la page Facebook (filtre `bcs_facebook_url`), les pages « Mentions légales »
+5. **Pages des rubriques** : même opération pour chaque page, avec sa composition :
+
+   | Page (ID) | Composition à insérer | Titre (grand titre du bandeau) |
+   | --- | --- | --- |
+   | Les tarifs (3510) | Jouer au BCS : contenu de la page | Tarifs, adhésion et horaires |
+   | La formation au BCS (5) | Formation : contenu de la page | Apprendre et progresser, à tout âge |
+   | Compétitions (43) | Compétitions : contenu de la page | Toute la saison, date par date |
+   | Le BCS (75) | Le club : contenu de la page | Une association, des bénévoles, une passion |
+   | Vie du club (35) | Vie du club : contenu de la page | Au-delà du tapis, la convivialité |
+   | Contact (520) | Contact : contenu de la page | Passez nous voir |
+
+   Le **bandeau** de chaque page se remplit seul : le surtitre est la rubrique de la page (ou de sa page
+   parente), le grand titre est le titre de la page, le chapeau est son **extrait** (réglages de la page >
+   Extrait ; sans extrait, pas de chapeau). Textes des extraits : `PREVIEW_CONTENT` dans `tools/export/to-wxr.mjs`.
+   La page Contact affiche le formulaire Contact Form 7 existant (ID 12353) ; ses champs peuvent être
+   alignés sur la maquette (Nom, E-mail, Objet, Message). Sans l'extension, un message invite à appeler le club.
+6. **Partenaires** : Apparence > Éditeur > Compositions > Parties de modèle > Partenaires (logos à fournir).
+7. **À renseigner** : l'adresse de la page Facebook (filtre `bcs_facebook_url`), les pages « Mentions légales »
    (`/mentions-legales/`) et « Politique de cookies » (`/politique-de-cookies/`) : le pied de page les relie
    automatiquement dès qu'elles existent.

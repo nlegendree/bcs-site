@@ -1,0 +1,374 @@
+<?php
+/**
+ * Title: Le club : contenu de la page
+ * Slug: bcs/club-contenu
+ * Categories: bcs
+ * Description: Contenu modifiable de la page Le club : histoire, bureau directeur (une fois par an), partenaires, devenir partenaire.
+ * Keywords: club, histoire, bureau, partenaires
+ * Post Types: page
+ * Block Types: core/post-content
+ * Inserter: yes
+ *
+ * @package BCS
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section id="histoire" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Notre histoire', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Le BCS en quelques dates', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"grid","columnCount":5,"minimumColumnWidth":"11rem"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"className":"bcs-jalon","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-jalon">
+<!-- wp:paragraph {"className":"bcs-jalon-annee"} -->
+<p class="bcs-jalon-annee"><?php esc_html_e( '1973', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Création du club au café « la Française », à Sotteville', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"bcs-jalon","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-jalon">
+<!-- wp:paragraph {"className":"bcs-jalon-annee"} -->
+<p class="bcs-jalon-annee"><?php esc_html_e( '1993', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Installation dans la salle actuelle, une ancienne chemiserie de 180 m²', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"bcs-jalon","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-jalon">
+<!-- wp:paragraph {"className":"bcs-jalon-annee"} -->
+<p class="bcs-jalon-annee"><?php esc_html_e( '2025', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Label « Club-école » de la Fédération Française de Billard', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"bcs-jalon","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-jalon">
+<!-- wp:paragraph {"className":"bcs-jalon-annee"} -->
+<p class="bcs-jalon-annee"><?php esc_html_e( 'Aujourd\'hui', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Environ 70 adhérents', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'à confirmer', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"bcs-jalon","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-jalon">
+<!-- wp:paragraph {"className":"bcs-jalon-annee"} -->
+<p class="bcs-jalon-annee"><?php esc_html_e( '[Année]', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Date clé à préciser', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( bcs_url( 'histoire' ) ); ?>"><?php esc_html_e( 'Lire l\'histoire du club', 'bcs' ); ?></a> · <a href="<?php echo esc_url( bcs_url( 'billard' ) ); ?>"><?php esc_html_e( 'L\'histoire du billard', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section id="bureau" class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Saison 2026/2027', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'à confirmer (liste 2025/2026)', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Le bureau directeur', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"17rem"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"className":"is-style-bcs-carte bcs-membre","style":{"spacing":{"blockGap":"18px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-membre">
+<!-- wp:image {"aspectRatio":"3/4","scale":"cover","width":"96px","sizeSlug":"full","linkDestination":"none","className":"bcs-portrait"} -->
+<figure class="wp-block-image size-full is-resized bcs-portrait"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/Pierrel-B.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover;width:96px"/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">Bruno Pierrel</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Président', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte bcs-membre","style":{"spacing":{"blockGap":"18px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-membre">
+<!-- wp:image {"aspectRatio":"3/4","scale":"cover","width":"96px","sizeSlug":"full","linkDestination":"none","className":"bcs-portrait"} -->
+<figure class="wp-block-image size-full is-resized bcs-portrait"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2020/09/Sauvage-Xavier.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover;width:96px"/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">Xavier Sauvage</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Secrétaire', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte bcs-membre","style":{"spacing":{"blockGap":"18px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-membre">
+<!-- wp:image {"aspectRatio":"3/4","scale":"cover","width":"96px","sizeSlug":"full","linkDestination":"none","className":"bcs-portrait"} -->
+<figure class="wp-block-image size-full is-resized bcs-portrait"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/Pollet-D.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover;width:96px"/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">Didier Pollet</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Trésorier', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte bcs-membre","style":{"spacing":{"blockGap":"18px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-membre">
+<!-- wp:image {"aspectRatio":"3/4","scale":"cover","width":"96px","sizeSlug":"full","linkDestination":"none","className":"bcs-portrait"} -->
+<figure class="wp-block-image size-full is-resized bcs-portrait"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/eric.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover;width:96px"/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">Eric Violette</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Trésorier adjoint', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte bcs-membre","style":{"spacing":{"blockGap":"18px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-membre">
+<!-- wp:image {"aspectRatio":"3/4","scale":"cover","width":"96px","sizeSlug":"full","linkDestination":"none","className":"bcs-portrait"} -->
+<figure class="wp-block-image size-full is-resized bcs-portrait"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2023/06/C-Ponthieux00.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover;width:96px"/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">Christian Ponthieux</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Secrétaire sportif', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte bcs-membre","style":{"spacing":{"blockGap":"18px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-membre">
+<!-- wp:image {"aspectRatio":"3/4","scale":"cover","width":"96px","sizeSlug":"full","linkDestination":"none","className":"bcs-portrait"} -->
+<figure class="wp-block-image size-full is-resized bcs-portrait"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2022/07/JP-Megnan.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover;width:96px"/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">Jean-Pierre Megnan</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Commission sportive', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte bcs-membre","style":{"spacing":{"blockGap":"18px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-membre">
+<!-- wp:image {"aspectRatio":"3/4","scale":"cover","width":"96px","sizeSlug":"full","linkDestination":"none","className":"bcs-portrait"} -->
+<figure class="wp-block-image size-full is-resized bcs-portrait"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Cedric-web.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover;width:96px"/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">Cédric Legendre</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Sponsoring, formation et jeunesse', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte bcs-membre","style":{"spacing":{"blockGap":"18px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-membre">
+<!-- wp:image {"aspectRatio":"3/4","scale":"cover","width":"96px","sizeSlug":"full","linkDestination":"none","className":"bcs-portrait"} -->
+<figure class="wp-block-image size-full is-resized bcs-portrait"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2024/06/Guy-Grenu.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover;width:96px"/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">Guy Grenu</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Membre du bureau', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte bcs-membre","style":{"spacing":{"blockGap":"18px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
+<div class="wp-block-group is-style-bcs-carte bcs-membre">
+<!-- wp:image {"aspectRatio":"3/4","scale":"cover","width":"96px","sizeSlug":"full","linkDestination":"none","className":"bcs-portrait"} -->
+<figure class="wp-block-image size-full is-resized bcs-portrait"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/S-Hidee.jpg" alt="" style="aspect-ratio:3/4;object-fit:cover;width:96px"/></figure>
+<!-- /wp:image -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"4px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size">Sébastien Hidée</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Gestion du bar', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( bcs_url( 'bureau' ) ); ?>"><?php esc_html_e( 'Le bureau et ses commissions', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section id="partenaires" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Partenaires et institutions', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Ils accompagnent le club', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"9rem"}} -->
+<div class="wp-block-group">
+<!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
+<div class="wp-block-group is-style-bcs-carte">
+<!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group bcs-partenaire">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2013/11/mairie.png" alt="<?php esc_attr_e( 'Logo de la ville de Sotteville-lès-Rouen', 'bcs' ); ?>"/></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:group -->
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Mairie de Sotteville-lès-Rouen', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
+<div class="wp-block-group is-style-bcs-carte">
+<!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group bcs-partenaire">
+<!-- wp:paragraph -->
+<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Logo à fournir', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Fédération Française de Billard', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
+<div class="wp-block-group is-style-bcs-carte">
+<!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group bcs-partenaire">
+<!-- wp:paragraph -->
+<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Logo à fournir', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Ligue de Normandie de Billard', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
+<div class="wp-block-group is-style-bcs-carte">
+<!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group bcs-partenaire">
+<!-- wp:paragraph -->
+<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Logo à fournir', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Kozoom', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size"><mark class="bcs-a-confirmer"><?php esc_html_e( 'Partenariat à confirmer', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-4","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull is-style-section-4" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Devenir partenaire', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Soutenez un club associatif de votre ville', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"bcs-mesure","fontSize":"large"} -->
+<p class="bcs-mesure has-large-font-size"><?php esc_html_e( 'Formation des jeunes, compétitions, vie locale : parlons de ce que nous pouvons construire ensemble.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'contact' ) ); ?>"><?php esc_html_e( 'Contacter le club', 'bcs' ); ?></a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
