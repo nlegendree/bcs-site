@@ -42,13 +42,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
 <div class="wp-block-group is-style-bcs-carte">
-<!-- wp:group {"className":"bcs-photo-vide","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
-<div class="wp-block-group bcs-photo-vide">
-<!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Photo à fournir', 'bcs' ); ?></mark></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
+<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/DSCF6366.jpg" alt="<?php esc_attr_e( 'Des joueurs dans la salle du club, une coupe posée sur un billard', 'bcs' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
+<!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php esc_html_e( 'Grand Prix', 'bcs' ); ?></h3>
 <!-- /wp:heading -->

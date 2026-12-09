@@ -81,6 +81,7 @@ function bcs_pages(): array {
 		'bandes'       => array( 215, '/formation/fiches-techniques/3-bandes/' ),
 		'calendriers'  => array( 14934, '/competitions/calendriers/' ),
 		'archives'     => array( 7193, '/competitions/archives/' ),
+		'ancien-site'  => array( 127, '/competitions/archives/ancien-site/' ),
 		'animations'   => array( 7188, '/vie-du-club/archives/' ),
 		'plan'         => array( 142, '/plan-du-site/' ),
 	);

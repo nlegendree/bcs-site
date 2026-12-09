@@ -1,6 +1,6 @@
 {
 	"_regle": "Une entrée du menu = son libellé (/jouer-au-bcs/). Une page sans entrée de menu prend le libellé du bouton qui y mène (/resultats/, /agenda/). Une sous-page vit sous sa rubrique (/le-club/bureau-directeur/). Un bouton qui mène à une partie de page est une ancre, pas une page (/jouer-au-bcs/#tarifs). Voir docs/adresses-des-pages.md.",
-	"_format": "ID de page : slug, parent (ID, 0 = racine). parent absent = parent d'origine. \"retirer\": page dépubliée, redirigée (301) vers \"vers\", à l'ancre \"ancre\" si elle est donnée. Même liste dans plugins/bcs-core (bcs_core_redirections).",
+	"_format": "ID de page : slug, parent (ID, 0 = racine). parent absent = parent d'origine. \"retirer\": page ou article (\"type\": \"article\") dépublié, redirigé (301) vers \"vers\", à l'ancre \"ancre\" si elle est donnée. Même liste dans plugins/bcs-core (bcs_core_redirections).",
 	"pages": {
 		"12321": { "slug": "accueil", "parent": 0 },
 		"3510": { "slug": "jouer-au-bcs", "parent": 0 },
@@ -23,12 +23,32 @@
 		"520": { "slug": "contact", "parent": 0 },
 		"14916": { "slug": "resultats", "parent": 0 },
 		"140": { "slug": "agenda", "parent": 0 },
-		"142": { "slug": "plan-du-site", "parent": 0 }
+		"142": { "slug": "plan-du-site", "parent": 0 },
+		"127": { "slug": "ancien-site", "parent": 7193 }
 	},
 	"retirer": {
 		"3455": { "vers": 5, "raison": "Doublon exact de la page Formation (5)." },
 		"181": { "vers": 75, "ancre": "bureau", "raison": "La section « Le bureau directeur » de la page Le club reprend les membres, leurs rôles et leurs commissions." },
 		"1681": { "vers": 140, "raison": "Ancienne page d'agenda (calendrier 2019-2020), remplacée par l'Agenda (140)." },
-		"127": { "vers": 7193, "raison": "Page de 2011 qui renvoie vers l'ancien site (bcs76.free.fr), fermé : les archives sont dans Compétitions › Archives (7193)." }
+		"7099": { "vers": 12321, "type": "article", "raison": "Article publicitaire (casino en ligne), 2015." },
+		"6361": { "vers": 12321, "type": "article", "raison": "Article publicitaire (casino en ligne), 2014." },
+		"5967": { "vers": 12321, "type": "article", "raison": "Article publicitaire (casino en ligne), 2014." },
+		"5942": { "vers": 12321, "type": "article", "raison": "Article publicitaire (machines à sous), 2014." },
+		"1949": { "vers": 140, "type": "article", "raison": "Ancien mois d'agenda (juillet), presque vide." },
+		"1951": { "vers": 140, "type": "article", "raison": "Ancien mois d'agenda (août), vide." },
+		"1679": { "vers": 140, "type": "article", "raison": "Ancien mois d'agenda (septembre 2020)." },
+		"472": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"468": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"123": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"121": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"119": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"117": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"114": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"112": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"110": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"100": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"82": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"80": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." },
+		"78": { "vers": 75, "ancre": "salle", "type": "article", "raison": "Ancienne diapositive de 2011 : les photos sans texte incrusté sont reprises dans « La salle en images »." }
 	}
 }

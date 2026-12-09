@@ -21,10 +21,24 @@ Text Domain: bcs
 /* ---------------------------------------------------------------------------
  * 1. Accessibilité : focus clavier visible partout (anneau jaune de 3 px).
  * ------------------------------------------------------------------------ */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+/* Au clic ou au toucher, aucun contour : les contours « :focus » du thème parent
+ * et de WordPress sont retirés, l'anneau jaune reste réservé au clavier. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus:not(:focus-visible) {
+	outline: none;
+}
+
+:where(a, button, summary, [tabindex], input:is([type="submit"], [type="button"], [type="checkbox"], [type="radio"])):focus-visible {
 	outline: 3px solid var(--wp--preset--color--jaune);
 	outline-offset: 3px;
 	border-radius: 2px;
+}
+
+/* Champs de saisie : le navigateur les considère toujours « au clavier », même au clic.
+ * Pas d'anneau jaune, mais une bordure bleue épaissie, visible quand on y écrit. */
+:where(input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"]), select, textarea):focus {
+	outline: none;
+	border-color: var(--wp--preset--color--accent-1) !important;
+	box-shadow: 0 0 0 1px var(--wp--preset--color--accent-1);
 }
 
 a {

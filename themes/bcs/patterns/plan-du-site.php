@@ -79,6 +79,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:list-item -->
 <li><a href="<?php echo esc_url( bcs_url( 'archives' ) ); ?>"><?php esc_html_e( 'Archives des saisons passées', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="<?php echo esc_url( bcs_url( 'ancien-site' ) ); ?>"><?php esc_html_e( 'Archives de l\'ancien site (2010-2011)', 'bcs' ); ?></a></li>
+<!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
 </div>
@@ -92,6 +95,9 @@ defined( 'ABSPATH' ) || exit;
 <ul class="wp-block-list bcs-plan-liens">
 <!-- wp:list-item -->
 <li><a href="<?php echo esc_url( bcs_url( 'histoire' ) ); ?>"><?php esc_html_e( 'Notre histoire', 'bcs' ); ?></a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="<?php echo esc_url( bcs_url( 'club', 'salle' ) ); ?>"><?php esc_html_e( 'La salle en images', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><a href="<?php echo esc_url( bcs_url( 'club', 'bureau' ) ); ?>"><?php esc_html_e( 'Le bureau directeur', 'bcs' ); ?></a></li>
@@ -118,6 +124,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><a href="<?php echo esc_url( bcs_url( 'vie' ) ); ?>"><?php esc_html_e( 'Temps forts de l\'année', 'bcs' ); ?></a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="<?php echo esc_url( bcs_url( 'animations' ) ); ?>"><?php esc_html_e( 'Archives des animations', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->

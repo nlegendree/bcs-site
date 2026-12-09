@@ -17,7 +17,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Pages retirées (doublons) : ID de la page retirée => ID de la page qui la remplace, et ancre éventuelle.
+ * Pages et articles retirés : ID retiré => ID de la page qui le remplace, et ancre éventuelle.
  *
  * Même liste que la clé « retirer » de tools/export/adresses.json (voir docs/adresses-des-pages.md).
  * Les pages retirées sont dépubliées (brouillon ou corbeille) : leurs anciennes adresses, en particulier
@@ -30,8 +30,19 @@ function bcs_core_redirections(): array {
 		3455 => array( 5, '' ),        // La formation au BCS (doublon exact) : Formation.
 		181  => array( 75, 'bureau' ), // Le bureau directeur : section « Le bureau directeur » de Le club.
 		1681 => array( 140, '' ),      // Ancienne page d'agenda (2019-2020) : Agenda.
-		127  => array( 7193, '' ),     // Archives de 2011 (ancien site fermé) : Compétitions › Archives.
 	);
+
+	// Anciens articles de blog (2011-2015), tous retirés : diapositives de l'ancien thème, mois d'agenda vides,
+	// articles publicitaires. Leurs photos sont reprises dans « La salle en images » (Le club).
+	foreach ( array( 472, 468, 123, 121, 119, 117, 114, 112, 110, 100, 82, 80, 78 ) as $diapositive ) {
+		$redirections[ $diapositive ] = array( 75, 'salle' );
+	}
+	foreach ( array( 1949, 1951, 1679 ) as $mois_agenda ) {
+		$redirections[ $mois_agenda ] = array( 140, '' );
+	}
+	foreach ( array( 7099, 6361, 5967, 5942 ) as $publicite ) {
+		$redirections[ $publicite ] = array( 12321, '' );
+	}
 
 	/**
 	 * Filtre la liste des pages retirées et de leurs remplaçantes.
@@ -42,8 +53,8 @@ function bcs_core_redirections(): array {
 }
 
 /**
- * Redirige (301) une page retirée vers sa remplaçante, qu'on la demande par ?page_id=, ?p=
- * ou par son adresse, même si elle n'est plus publiée.
+ * Redirige (301) une page ou un article retiré vers sa remplaçante, qu'on le demande par ?page_id=, ?p=
+ * ou par son adresse, même s'il n'est plus publié.
  *
  * Passe avant la redirection canonique de WordPress (priorité 1).
  */

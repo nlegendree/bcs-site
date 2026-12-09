@@ -62,6 +62,7 @@ Le site actuel utilise les permaliens « simples » (`?page_id=43`). La refonte 
 | 195 | L’histoire du Billard | `/le-club/histoire-du-billard/` |
 | 15811 | Année 2024  / 2025 | `/vie-du-club/2024-2025/` |
 | 7188 | Archives Animation | `/vie-du-club/archives/` |
+| 127 | Archives (liens vers l'ancien site bcs76.free.fr, 2010-2011) | `/competitions/archives/ancien-site/` |
 
 ### Pied de page et divers
 
@@ -93,11 +94,19 @@ de fonctionner. La liste fait foi dans `tools/export/adresses.json` (clé `retir
 | 3455 | La formation au BCS | `/formation/` (5) | Doublon exact de la page Formation. |
 | 181 | Le Bureau Directeur | `/le-club/#bureau` (75) | La section « Le bureau directeur » de Le club reprend les membres, leurs rôles et leurs commissions. |
 | 1681 | L’AGENDA | `/agenda/` (140) | Ancienne page d'agenda (calendrier 2019-2020). |
-| 127 | Archives | `/competitions/archives/` (7193) | Page de 2011 qui renvoie vers l'ancien site bcs76.free.fr, fermé. |
 
-Les **articles de blog** (20, de 2011 à 2015) ne sont reliés à aucune page. Seize sont d'anciennes diapositives
-de l'ancien thème ou des mois d'agenda presque vides ; les quatre derniers (2014-2015) sont des textes
-publicitaires pleins de liens vers des casinos en ligne. Leur suppression est proposée au club.
+Les **20 articles de blog** (2011 à 2015), reliés à aucune page, sont tous retirés de la même façon :
+
+| Articles | Redirigés vers | Pourquoi |
+|---|---|---|
+| 78, 80, 82, 100, 110, 112, 114, 117, 119, 121, 123, 468, 472 | `/le-club/#salle` | Diapositives de l'ancien thème (2011) : leurs photos sans texte incrusté sont reprises dans « La salle en images ». |
+| 1679, 1949, 1951 | `/agenda/` (140) | Mois d'agenda de 2020, vides ou dépassés. |
+| 5942, 5967, 6361, 7099 | `/` (accueil) | Articles publicitaires (casinos en ligne, machines à sous). |
+
+**Rien de ce qui compte n'est retiré** : calendriers, résultats (519 pages), comptes rendus de la vie du club,
+fiches techniques, archives restent publiés, avec leur ID et leur contenu, et s'affichent dans le style du site.
+La page **Archives (127)** est gardée (sous Compétitions › Archives) : elle seule mène aux résultats et
+animations de 2010-2011 de l'ancien site bcs76.free.fr, à vérifier.
 
 ## À faire sur le site de production, le jour de la mise en ligne
 

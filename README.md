@@ -93,14 +93,13 @@ node tools/export/to-wxr.mjs
 ```
 
 Derrière un proxy (par exemple dans une session Claude Code dans le cloud), lancer l'export avec
-`NODE_USE_ENV_PROXY=1`. `content.xml` reprend les pages structurelles et les 30 pages de résultats les plus
-récentes, avec leurs IDs d'origine, plus la page Design system (ID 90001, propre à l'aperçu).
+`NODE_USE_ENV_PROXY=1`. `content.xml` reprend **toutes les pages publiées du site** (résultats, comptes rendus,
+archives, fiches techniques...), avec leurs IDs d'origine, plus la page Design system (ID 90001, propre à l'aperçu).
 Dans l'aperçu, la page d'accueil et les pages des rubriques (Jouer au BCS, Formation, Compétitions, Le club,
 Vie du club, Contact) reçoivent la composition de contenu du thème à la place de leur ancien contenu, ainsi que
 le titre et l'extrait des maquettes (liste `PREVIEW_CONTENT` de `to-wxr.mjs` ; voir ci-dessous pour la production).
-Les cinq derniers comptes rendus de la Vie du club sont aussi importés, pour que leurs liens fonctionnent,
-ainsi qu'un ancien article de blog (modèle des articles). Les pages retirées (doublons, voir
-`docs/adresses-des-pages.md`) ne sont pas importées : leurs liens mènent à la page qui les remplace.
+Les pages et articles retirés (doublons, anciens articles : voir `docs/adresses-des-pages.md`) ne sont pas
+importés : leurs liens mènent à la page qui les remplace.
 Les images restent sur le site actuel : aucune n'est téléchargée.
 
 ## Installation sur le site de production (plus tard)
@@ -137,9 +136,9 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    (`logo-ffb.png`, `logo-ligue-normandie.png`, `logo-kozoom.png`) : le bandeau des partenaires et la page
    Le club les reprennent tout seuls, reliés aux sites officiels. Le bandeau se modifie dans Apparence > Éditeur >
    Compositions > Parties de modèle > Partenaires.
-7. **Doublons** : passer en brouillon les pages retirées (3455, 181, 1681, 127, liste dans
-   `docs/adresses-des-pages.md`) ; BCS Core redirige leurs anciennes adresses. Proposé au club : supprimer les
-   20 anciens articles de blog (diapositives vides et textes publicitaires pour des casinos en ligne).
+7. **Doublons et anciens articles** : passer en brouillon les pages retirées (3455, 181, 1681) et les
+   20 anciens articles de blog (liste dans `docs/adresses-des-pages.md`) ; BCS Core redirige leurs anciennes
+   adresses. Ranger la page Archives (127) sous Compétitions › Archives, avec l'identifiant `ancien-site`.
 8. **À renseigner** : l'adresse de la page Facebook (filtre `bcs_facebook_url`), les pages « Mentions légales »
    (`/mentions-legales/`) et « Politique de cookies » (`/politique-de-cookies/`) : le pied de page les relie
    automatiquement dès qu'elles existent.

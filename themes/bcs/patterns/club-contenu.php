@@ -3,8 +3,8 @@
  * Title: Le club : contenu de la page
  * Slug: bcs/club-contenu
  * Categories: bcs
- * Description: Contenu modifiable de la page Le club : histoire, bureau directeur (une fois par an), partenaires, devenir partenaire.
- * Keywords: club, histoire, bureau, partenaires
+ * Description: Contenu modifiable de la page Le club : histoire, la salle en images, bureau directeur (une fois par an), partenaires, devenir partenaire.
+ * Keywords: club, histoire, salle, photos, bureau, partenaires
  * Post Types: page
  * Block Types: core/post-content
  * Inserter: yes
@@ -85,6 +85,48 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph -->
 <p><a href="<?php echo esc_url( bcs_url( 'histoire' ) ); ?>"><?php esc_html_e( 'Lire l\'histoire du club', 'bcs' ); ?></a> · <a href="<?php echo esc_url( bcs_url( 'billard' ) ); ?>"><?php esc_html_e( 'L\'histoire du billard', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section id="salle" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Photos d\'archives', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'La salle en images', 'bcs' ); ?></h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'La salle de la rue Pierre-Jean de Béranger, une ancienne chemiserie, et ceux qui la font vivre : quelques photos tirées des archives du site.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:gallery {"columns":3,"linkTo":"none","className":"bcs-galerie"} -->
+<figure class="wp-block-gallery has-nested-images columns-3 is-cropped bcs-galerie"><!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/DSCF0460.jpg" alt="<?php esc_attr_e( 'Les billards de la salle, des joueurs en pleine partie', 'bcs' ); ?>"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/DSCF0431.jpg" alt="<?php esc_attr_e( 'Un joueur prépare son coup, d\'autres parties en arrière-plan', 'bcs' ); ?>"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/DSCF6340.jpg" alt="<?php esc_attr_e( 'Une partie suivie par plusieurs membres du club', 'bcs' ); ?>"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/DSCF0455.jpg" alt="<?php esc_attr_e( 'Des membres assis autour d\'un billard', 'bcs' ); ?>"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/DSCF0452.jpg" alt="<?php esc_attr_e( 'Des membres du club discutent près du bar', 'bcs' ); ?>"/></figure>
+<!-- /wp:image -->
+<!-- wp:image {"sizeSlug":"large","linkDestination":"none"} -->
+<figure class="wp-block-image size-large"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/DSCF0414.jpg" alt="<?php esc_attr_e( 'Un repas entre membres du club', 'bcs' ); ?>"/></figure>
+<!-- /wp:image -->
+</figure>
+<!-- /wp:gallery -->
 </div>
 <!-- /wp:group -->
 </section>
