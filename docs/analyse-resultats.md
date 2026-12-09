@@ -207,7 +207,7 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 
 ### Comptes rendus de la vie du club : les Articles de WordPress
 
-Les comptes rendus (galette, Beaujolais, assemblée générale, soirées : environ 5 par an, 110 pages depuis 2011)
+Les comptes rendus (galette, Beaujolais, assemblée générale, soirées : environ 5 par an, une centaine de pages depuis 2011)
 sont exactement ce pour quoi WordPress a prévu les **Articles** : un contenu daté, avec photos, listé
 automatiquement du plus récent au plus ancien. Le club les écrit aujourd'hui comme des pages, et la page
 Vie du club affiche des cartes « temps forts » choisies à la main.
