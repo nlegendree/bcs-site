@@ -21,6 +21,11 @@ installés sur le site existant. Le contenu actuel du site reste en place et doi
   (`templates/`, `parts/`, `patterns/`, `styles/`).
 - Réglages visuels **d'abord dans `theme.json`** (palette, typographies, tailles, espacements, styles de blocs),
   CSS ensuite seulement, pour ce que `theme.json` ne sait pas exprimer.
+- Styles de blocs dans `themes/bcs/styles/blocks/*.json` (styles `bcs-...`) et styles de sections dans
+  `themes/bcs/styles/sections/section-1.json` à `section-5.json` (mêmes noms que le parent, qu'ils remplacent).
+  Les interactions (survol, transitions, focus, mouvement réduit) sont dans `style.css`.
+- La page **Design system** (`/design-system/`, aperçu uniquement) affiche la composition `bcs/design-system` :
+  tout nouvel élément du design system y est ajouté, pour pouvoir le montrer au club.
 
 ## Maquettes et zones
 
@@ -67,7 +72,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   ancres pour les parties de page. La liste fait foi dans `tools/export/adresses.json`,
   la règle est détaillée dans `docs/adresses-des-pages.md`. Tout lien du thème suit ces adresses.
 - Préfixes obligatoires, pour ne jamais entrer en collision avec WordPress, le parent ou une extension :
-  fonctions et hooks PHP `bcs_`, patterns et styles de blocs `bcs/`, classes CSS `bcs-`,
+  fonctions et hooks PHP `bcs_`, patterns `bcs/`, styles de blocs `bcs-` (le nom devient la classe
+  `is-style-bcs-...`), classes CSS `bcs-`,
   domaines de traduction `bcs` (thème) et `bcs-core` (extension).
 - PHP propre : `defined( 'ABSPATH' ) || exit;` en tête des fichiers, sorties échappées (`esc_html`, `esc_attr`,
   `esc_url`, `wp_kses_post`), textes traduisibles (`__()`, `esc_html__()`), aucune requête SQL directe.

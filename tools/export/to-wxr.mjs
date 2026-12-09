@@ -6,7 +6,8 @@
  * Contenu retenu :
  *   - les pages structurelles (liste STRUCTURAL_IDS ci-dessous), avec leurs IDs d'origine ;
  *   - les RESULTS_COUNT pages de résultats les plus récentes, avec leurs IDs d'origine
- *     (et leurs pages parentes si besoin, pour garder la hiérarchie).
+ *     (et leurs pages parentes si besoin, pour garder la hiérarchie) ;
+ *   - les pages propres à l'aperçu (PREVIEW_PAGES), qui n'existent pas en production.
  *
  * Le contenu est le HTML affiché par le site (champ content.rendered de l'API publique).
  * Transformations, pour l'aperçu uniquement (le site de production n'est pas touché) :
@@ -66,6 +67,20 @@ const STRUCTURAL_IDS = {
 /** Pages parentes dont tous les descendants sont des résultats sportifs. */
 const RESULT_PARENTS = [43, 7193];
 
+// Pages propres à l'aperçu : elles n'existent pas sur le site de production.
+// Leurs IDs (90001 et suivants) sont loin au-dessus de ceux du site, pour ne jamais en prendre un.
+// La page « Design system » affiche la composition bcs/design-system du thème : elle suit donc
+// toujours l'état du thème, sans avoir à régénérer ce fichier.
+const PREVIEW_PAGES = [
+	{
+		id: 90001,
+		title: 'Design system',
+		slug: 'design-system',
+		template: 'page-no-title',
+		content: '<!-- wp:pattern {"slug":"bcs/design-system"} /-->',
+	},
+];
+
 const MONTHS = 'janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre';
 const DATED = new RegExp(`\\b\\d{1,2}(er)?\\s+(${MONTHS})\\b|\\b(${MONTHS})\\s+\\d{4}\\b|\\b20\\d\\d\\b`, 'i');
 const COMPETITION = /\b(R[1-5]|N[1-3]|D[1-6]|T[1-3]|F[1-4]|PL|DN|libre|bandes?|cadre|quilles|billes|équipe|equipe|national|régional|ligue|finale|coupe|championnat|tournoi)\b/i;
@@ -109,6 +124,39 @@ function isResult(page, byId) {
 		}
 	}
 	return page.parent === 0 && DATED.test(title) && COMPETITION.test(title);
+}
+
+function previewItemXml(page, exportedAt) {
+	const date = wpDate(exportedAt.slice(0, 19));
+	return `
+	<item>
+		<title>${cdata(page.title)}</title>
+		<link>${xml(`${SITE}/${page.slug}/`)}</link>
+		<pubDate>${new Date(exportedAt).toUTCString()}</pubDate>
+		<dc:creator>${cdata('bcs')}</dc:creator>
+		<guid isPermaLink="false">${xml(`${SITE}/?page_id=${page.id}`)}</guid>
+		<description></description>
+		<content:encoded>${cdata(page.content)}</content:encoded>
+		<excerpt:encoded>${cdata('')}</excerpt:encoded>
+		<wp:post_id>${page.id}</wp:post_id>
+		<wp:post_date>${cdata(date)}</wp:post_date>
+		<wp:post_date_gmt>${cdata(date)}</wp:post_date_gmt>
+		<wp:post_modified>${cdata(date)}</wp:post_modified>
+		<wp:post_modified_gmt>${cdata(date)}</wp:post_modified_gmt>
+		<wp:comment_status>${cdata('closed')}</wp:comment_status>
+		<wp:ping_status>${cdata('closed')}</wp:ping_status>
+		<wp:post_name>${cdata(page.slug)}</wp:post_name>
+		<wp:status>${cdata('publish')}</wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type>${cdata('page')}</wp:post_type>
+		<wp:post_password>${cdata('')}</wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key>${cdata('_wp_page_template')}</wp:meta_key>
+			<wp:meta_value>${cdata(page.template)}</wp:meta_value>
+		</wp:postmeta>
+	</item>`;
 }
 
 function itemXml(page, plan) {
@@ -205,6 +253,7 @@ async function main() {
 		<wp:author_last_name>${cdata('')}</wp:author_last_name>
 	</wp:author>
 ${items.filter((page) => !plan.retirer[page.id]).map((page) => itemXml(page, plan)).join('\n')}
+${PREVIEW_PAGES.map((page) => previewItemXml(page, summary.exported_at)).join('\n')}
 </channel>
 </rss>
 `;
@@ -215,7 +264,8 @@ ${items.filter((page) => !plan.retirer[page.id]).map((page) => itemXml(page, pla
 	console.log(`${OUTPUT}`);
 	console.log(`  ${Object.keys(STRUCTURAL_IDS).length} pages structurelles`);
 	console.log(`  ${latest.length} pages de résultats (sur ${results.length} repérées), du ${latest.at(-1)?.date.slice(0, 10)} au ${latest[0]?.date.slice(0, 10)}`);
-	console.log(`  ${items.length} pages au total`);
+	console.log(`  ${PREVIEW_PAGES.length} page(s) propre(s) à l'aperçu : ${PREVIEW_PAGES.map((page) => `/${page.slug}/`).join(', ')}`);
+	console.log(`  ${items.length + PREVIEW_PAGES.length} pages au total`);
 }
 
 main().catch((error) => {

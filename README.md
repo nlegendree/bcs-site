@@ -11,8 +11,11 @@ WordPress existant. Le contenu actuel du site reste en place. Les règles du pro
 docs/                Documentation : adresses des pages (anciennes et nouvelles)
 design/              Maquettes qui font foi : PNG, sources HTML, logo (voir design/README.md)
 themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
-  style.css          En-tête du thème et CSS complémentaire
-  theme.json         Réglages visuels : couleurs, polices, tailles, espacements, styles de blocs
+  style.css          En-tête du thème et CSS complémentaire (survols, focus, pastilles, mouvement réduit)
+  theme.json         Réglages visuels : couleurs, polices, tailles, espacements, styles des blocs
+  styles/            Styles de blocs (Carte, Surtitre, Blanc, Chiffres à droite) et de sections (fonds)
+  patterns/          Compositions de blocs, dont la page Design system
+  assets/            Police Manrope (WOFF2, licence OFL) et logo du club
   functions.php      Chargement des styles et réglages du thème
 plugins/bcs-core/    Extension : type de contenu Résultat et ses taxonomies
 playground/          Aperçu WordPress Playground
@@ -47,11 +50,17 @@ depuis wordpress.org, importe `playground/content.xml`, passe le site en frança
 « Nom de l'article » et la page d'accueil statique. L'aperçu repart de zéro à chaque ouverture du lien :
 rien n'est enregistré. Il faut 1 à 2 minutes pour le premier chargement.
 
+Le **design system** (couleurs, polices, boutons, cartes, tableaux, pastilles) se voit sur la page
+`/design-system/` de l'aperçu : dans Playground, taper `/design-system/` dans la barre d'adresse de WordPress.
+Cette page n'existe que dans l'aperçu.
+
 **Si l'aperçu plante** (« WordPress bridge did not start » ou « Could not download required files ») :
-le navigateur n'arrive pas à joindre les serveurs de Playground (`playground.wordpress.net`,
-`wpsandbox.wordpress.net`, `wordpress-playground-cors-proxy.net`). Essayer dans une fenêtre normale
-(pas de navigation privée) de Chrome, Edge ou Firefox, en désactivant les bloqueurs de publicité ou de
-pisteurs pour ces sites, et sur un autre réseau si celui-ci filtre (réseau d'entreprise, VPN).
+le navigateur n'arrive pas à installer ou à joindre Playground. Essayer d'abord dans une fenêtre de
+navigation privée. Si ça marche, une extension du navigateur ou d'anciennes données de Playground bloquent :
+désactiver les extensions une à une, ou supprimer les données des sites `playground.wordpress.net` et
+`wpsandbox.wordpress.net` (Paramètres > Confidentialité > Données des sites). Sinon, vérifier qu'un
+antivirus ou un réseau filtrant (entreprise, VPN) ne bloque pas `playground.wordpress.net`,
+`wpsandbox.wordpress.net` et `wordpress-playground-cors-proxy.net`.
 Après un push, GitHub peut servir l'ancienne version des fichiers pendant 5 minutes.
 
 Le blueprint pointe vers une branche précise du dépôt. Sur une nouvelle branche, le mettre à jour avec :
@@ -74,7 +83,8 @@ node tools/export/to-wxr.mjs
 
 Derrière un proxy (par exemple dans une session Claude Code dans le cloud), lancer l'export avec
 `NODE_USE_ENV_PROXY=1`. `content.xml` reprend les pages structurelles et les 30 pages de résultats les plus
-récentes, avec leurs IDs d'origine. Les images restent sur le site actuel : aucune n'est téléchargée.
+récentes, avec leurs IDs d'origine, plus la page Design system (ID 90001, propre à l'aperçu).
+Les images restent sur le site actuel : aucune n'est téléchargée.
 
 ## Installation sur le site de production (plus tard)
 

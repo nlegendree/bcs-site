@@ -29,3 +29,17 @@ function bcs_setup(): void {
 	add_editor_style( 'style.css' );
 }
 add_action( 'after_setup_theme', 'bcs_setup' );
+
+/**
+ * Catégorie « Billard Club Sottevillais » pour les compositions du thème.
+ */
+function bcs_register_pattern_categories(): void {
+	register_block_pattern_category(
+		'bcs',
+		array(
+			'label'       => __( 'Billard Club Sottevillais', 'bcs' ),
+			'description' => __( 'Compositions du thème BCS.', 'bcs' ),
+		)
+	);
+}
+add_action( 'init', 'bcs_register_pattern_categories' );

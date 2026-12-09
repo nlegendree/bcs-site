@@ -17,3 +17,346 @@ Text Domain: bcs
  * Les réglages visuels se font d'abord dans theme.json.
  * Ce fichier ne contient que ce que theme.json ne sait pas exprimer.
  */
+
+/* ---------------------------------------------------------------------------
+ * 1. Accessibilité : focus clavier visible partout (anneau jaune de 3 px).
+ * ------------------------------------------------------------------------ */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--wp--preset--color--jaune);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+a {
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+/* Texte de longueur confortable dans une zone large (chapeaux, introductions). */
+.bcs-mesure {
+	max-width: 62ch;
+}
+
+/* Le logo garde ses couleurs (pas de filtre photo). */
+.bcs-logo {
+	margin: 0;
+}
+
+.bcs-logo img {
+	filter: none !important;
+	border-radius: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Boutons : cible tactile de 54 px, léger soulèvement au survol,
+ *    pleine largeur sur mobile.
+ * ------------------------------------------------------------------------ */
+.wp-element-button,
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: var(--wp--custom--cible);
+	text-align: center;
+	transition: transform var(--wp--custom--duree), background-color var(--wp--custom--duree), border-color var(--wp--custom--duree), color var(--wp--custom--duree);
+}
+
+.wp-element-button:hover,
+.wp-block-button__link:hover {
+	transform: translateY(var(--wp--custom--soulevement--bouton));
+}
+
+@media (max-width: 700px) {
+	.wp-block-buttons > .wp-block-button {
+		flex: 1 1 100%;
+	}
+
+	.wp-block-buttons > .wp-block-button > .wp-block-button__link {
+		width: 100%;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Cartes (style « Carte » du bloc Groupe) : la bordure passe au bleu
+ *    et la carte se soulève de 3 px au survol.
+ * ------------------------------------------------------------------------ */
+.is-style-bcs-carte {
+	transition: transform var(--wp--custom--duree), box-shadow var(--wp--custom--duree), border-color var(--wp--custom--duree);
+}
+
+.is-style-bcs-carte:hover {
+	transform: translateY(var(--wp--custom--soulevement--carte));
+	border-color: var(--wp--preset--color--accent-1) !important;
+	box-shadow: var(--wp--preset--shadow--carte);
+}
+
+/* Le dernier lien d'une carte (« Tarifs et horaires ») se cale en bas. */
+.is-style-bcs-carte > .bcs-carte-suite {
+	margin-top: auto;
+	font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Tableaux : en-tête encre, lignes aérées, ligne survolée teintée,
+ *    cadre arrondi ; sur mobile, le tableau défile dans son cadre.
+ *    (Les sélecteurs doivent l'emporter sur la feuille de style du bloc.)
+ * ------------------------------------------------------------------------ */
+.wp-block-table > table th,
+.wp-block-table > table td {
+	padding: 16px 20px;
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+	text-align: left;
+	vertical-align: top;
+}
+
+.wp-block-table > table thead {
+	border-bottom: 0;
+}
+
+.wp-block-table > table thead th {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-weight: 700;
+}
+
+.wp-block-table > table tbody th {
+	font-weight: 700;
+}
+
+.wp-block-table > table tbody tr:last-child > * {
+	border-bottom: 0;
+}
+
+.wp-block-table > table tbody tr:hover {
+	background: var(--wp--preset--color--accent-5);
+}
+
+.wp-block-table > table tfoot {
+	border-top: 2px solid var(--wp--preset--color--contrast);
+}
+
+.wp-block-table.is-style-bcs-chiffres > table th:not(:first-child),
+.wp-block-table.is-style-bcs-chiffres > table td:not(:first-child) {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* Trois colonnes ou plus : largeur minimale, le tableau défile au lieu
+   d'écraser ses colonnes sur téléphone. */
+.wp-block-table > table:has(th:nth-child(3), td:nth-child(3)) {
+	min-width: 34rem;
+}
+
+@media (max-width: 700px) {
+	.wp-block-table > table th,
+	.wp-block-table > table td {
+		padding: 14px 16px;
+	}
+}
+
+.wp-block-table {
+	overflow-x: auto;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--carte);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-table > table {
+	margin: 0;
+	border-collapse: collapse;
+}
+
+.wp-block-table > table small {
+	display: block;
+	font-weight: 400;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--accent-4);
+}
+
+.wp-block-table figcaption {
+	margin: 0;
+	padding: 12px 20px;
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. Sections sombres et bleues (styles de section 3 à 5) : surtitre en cyan,
+ *    texte secondaire éclairci ; les cartes posées dessus gardent leurs couleurs.
+ * ------------------------------------------------------------------------ */
+.is-style-section-4 .is-style-bcs-surtitre,
+.is-style-section-5 .is-style-bcs-surtitre {
+	color: var(--wp--preset--color--accent-2);
+}
+
+.is-style-section-3 .is-style-bcs-surtitre {
+	color: var(--wp--preset--color--base);
+}
+
+.is-style-section-4 .has-accent-4-color,
+.is-style-section-5 .has-accent-4-color {
+	color: var(--wp--preset--color--gris-sur-sombre) !important;
+}
+
+:is(.is-style-section-3, .is-style-section-4, .is-style-section-5) .is-style-bcs-carte .is-style-bcs-surtitre {
+	color: var(--wp--preset--color--accent-1);
+}
+
+:is(.is-style-section-4, .is-style-section-5) .is-style-bcs-carte .has-accent-4-color {
+	color: var(--wp--preset--color--accent-4) !important;
+}
+
+:is(.is-style-section-3, .is-style-section-4, .is-style-section-5) .is-style-bcs-carte :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--wp--preset--color--contrast);
+}
+
+:is(.is-style-section-3, .is-style-section-4, .is-style-section-5) .is-style-bcs-carte a:where(:not(.wp-element-button)) {
+	color: var(--wp--preset--color--accent-1);
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. Photos : même arrondi, filtre très léger pour harmoniser
+ *    des photos prises au téléphone sous des éclairages différents.
+ * ------------------------------------------------------------------------ */
+.wp-block-image img,
+.wp-block-gallery img,
+.wp-block-media-text__media img,
+.wp-block-cover__image-background {
+	filter: saturate(0.9) contrast(1.03);
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. Pastilles de catégorie (agenda, résultats) : la catégorie est toujours
+ *    écrite en toutes lettres, le carré de couleur n'est qu'un renfort.
+ * ------------------------------------------------------------------------ */
+.bcs-pastille {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	width: fit-content;
+	min-height: 36px;
+	margin: 0;
+	padding: 6px 14px;
+	border: 1.5px solid var(--wp--preset--color--contrast);
+	border-radius: var(--wp--custom--rayon--pastille);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.bcs-pastille::before {
+	content: "";
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	background: var(--wp--preset--color--accent-1);
+}
+
+.bcs-pastille--formation::before {
+	background: var(--wp--preset--color--accent-2);
+	box-shadow: 0 0 0 1px var(--wp--preset--color--contrast);
+}
+
+.bcs-pastille--individuel::before {
+	background: var(--wp--preset--color--contrast);
+}
+
+.bcs-pastille--vie::before {
+	background: var(--wp--preset--color--base);
+	box-shadow: 0 0 0 1.5px var(--wp--preset--color--contrast);
+}
+
+/* Pastille active (filtre sélectionné). */
+.bcs-pastille--active {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+/* Badge de niveau (R4, D1, N3...) : encre pleine. */
+.bcs-niveau {
+	display: inline-flex;
+	align-items: center;
+	width: fit-content;
+	min-height: 30px;
+	margin: 0;
+	padding: 2px 10px;
+	border-radius: 6px;
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+/* État d'un match : victoire (plein bleu), nul (contour), défaite (gris). */
+.bcs-etat {
+	display: inline-flex;
+	align-items: center;
+	width: fit-content;
+	min-height: 30px;
+	margin: 0;
+	padding: 2px 12px;
+	border: 1.5px solid var(--wp--preset--color--contrast);
+	border-radius: 999px;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.bcs-etat--victoire {
+	border-color: var(--wp--preset--color--accent-1);
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--base);
+}
+
+.bcs-etat--defaite {
+	border-color: #E3E7EC;
+	background: #E3E7EC;
+}
+
+/* Mention à confirmer avec le club (surlignage jaune). */
+.bcs-a-confirmer,
+mark.has-jaune-background-color {
+	padding: 1px 6px;
+	border-radius: 4px;
+	background: var(--wp--preset--color--jaune);
+	color: var(--wp--preset--color--contrast);
+	font-weight: 700;
+}
+
+/* État vide d'une liste automatique (« Aucune date à venir pour le moment. »). */
+.bcs-vide {
+	padding: 20px;
+	border: 1.5px dashed #6B7480;
+	border-radius: var(--wp--custom--rayon--carte);
+	color: var(--wp--preset--color--accent-4);
+}
+
+/* ---------------------------------------------------------------------------
+ * 8. Mouvement réduit : toutes les animations et transitions sont coupées.
+ * ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.wp-element-button:hover,
+	.wp-block-button__link:hover,
+	.is-style-bcs-carte:hover {
+		transform: none;
+	}
+}
