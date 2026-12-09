@@ -1189,6 +1189,12 @@ mark.has-jaune-background-color {
 	padding-bottom: 0;
 }
 
+/* Le pied de page est noir : une page dont le contenu finit par une bande sombre (Noir, Encre)
+   garde un espace blanc avant lui, pour que les deux ne se confondent pas. */
+.bcs-contenu-page:has(> .alignfull:last-child:is(.is-style-section-4, .is-style-section-5, .has-accent-3-background-color, .has-contrast-background-color)) {
+	padding-bottom: var(--wp--preset--spacing--70);
+}
+
 .bcs-contenu-page:empty {
 	display: none;
 }

@@ -103,7 +103,7 @@ defined( 'ABSPATH' ) || exit;
 <p><strong><?php esc_html_e( 'Encre · #111318', 'bcs' ); ?></strong></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Texte, en-têtes de tableau, sections sombres. Contraste 18:1 sur blanc.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Texte, en-têtes de tableau, sections sombres (jamais en fin de page : le pied de page est noir). Contraste 18:1 sur blanc.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
