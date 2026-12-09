@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"slug": "bcs-blanc",
-	"title": "Blanc (Facebook)",
+	"slug": "bcs-bouton-google-maps",
+	"title": "Google Maps",
 	"blockTypes": [
 		"core/button"
 	],
@@ -15,7 +15,6 @@
 			"color": "var:preset|color|contrast",
 			"width": "2px",
 			"style": "solid"
-		},
-		"css": "&:hover, &:focus { background-color: var(--wp--preset--color--accent-5); color: var(--wp--preset--color--contrast); }"
+		}
 	}
 }

@@ -35,8 +35,8 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:group -->
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-bcs-blanc"} -->
-<div class="wp-block-button is-style-bcs-blanc"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_facebook_url() ? bcs_facebook_url() : '#facebook' ); ?>"><?php esc_html_e( 'Suivre le club sur Facebook', 'bcs' ); ?></a></div>
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-bcs-bouton-facebook"} -->
+<div class="wp-block-button is-style-bcs-bouton-facebook"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_facebook_url() ? bcs_facebook_url() : '#facebook' ); ?>"><?php esc_html_e( 'Suivre le club sur Facebook', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

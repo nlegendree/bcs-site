@@ -353,7 +353,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group is-style-bcs-carte">
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-partenaire-logo"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-partenaire-logo"} -->
 <figure class="wp-block-image size-full bcs-partenaire-logo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2013/11/mairie.png" alt=""/></figure>
 <!-- /wp:image -->
 </div>
@@ -374,7 +374,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
 <?php $bcs_logo = bcs_photo_url( 'logo-ffb' ); if ( $bcs_logo ) : ?>
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-partenaire-logo"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-partenaire-logo"} -->
 <figure class="wp-block-image size-full bcs-partenaire-logo"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt=""/></figure>
 <!-- /wp:image -->
 <?php else : ?>
@@ -400,7 +400,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
 <?php $bcs_logo = bcs_photo_url( 'logo-ligue-normandie' ); if ( $bcs_logo ) : ?>
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-partenaire-logo"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-partenaire-logo"} -->
 <figure class="wp-block-image size-full bcs-partenaire-logo"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt=""/></figure>
 <!-- /wp:image -->
 <?php else : ?>
@@ -426,7 +426,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
 <?php $bcs_logo = bcs_photo_url( 'logo-kozoom' ); if ( $bcs_logo ) : ?>
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-partenaire-logo"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-partenaire-logo"} -->
 <figure class="wp-block-image size-full bcs-partenaire-logo"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt=""/></figure>
 <!-- /wp:image -->
 <?php else : ?>

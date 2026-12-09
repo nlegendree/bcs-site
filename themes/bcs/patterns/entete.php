@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group alignfull bcs-entete has-base-color has-text-color has-accent-3-background-color has-background" style="padding-top:12px;padding-right:clamp(20px, 4vw, 56px);padding-bottom:12px;padding-left:clamp(20px, 4vw, 56px)">
 <!-- wp:group {"className":"bcs-marque","style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-marque">
-<!-- wp:image {"width":"64px","sizeSlug":"full","linkDestination":"none","className":"bcs-logo bcs-marque-logo"} -->
+<!-- wp:image {"width":"64px","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-logo bcs-marque-logo"} -->
 <figure class="wp-block-image size-full is-resized bcs-logo bcs-marque-logo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-bcs.jpg' ) ); ?>" alt="" style="width:64px"/></figure>
 <!-- /wp:image -->
 <!-- wp:site-title {"level":0,"className":"bcs-marque-nom"} /-->

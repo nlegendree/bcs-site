@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group">
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q01.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Bricole par 2 bandes avant »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -45,7 +45,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_dep.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Le point de départ »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -68,7 +68,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q04.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Bricole par 2 bandes avant sans effet »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -88,7 +88,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q05.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Billes dans les angles opposés »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -108,7 +108,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q06.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Lo striscio »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -131,7 +131,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q07.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Il traversino »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -154,7 +154,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q08.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « L\'angle direct »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -177,7 +177,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q09.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « La candela »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -200,7 +200,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q10.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Il traversino, méthode II »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -223,7 +223,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q11.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Il traversino, méthode III »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -246,7 +246,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q12.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Le filotto dans la longueur »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -269,7 +269,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q13.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « 3 bandes avant dans la longueur sans effet »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -292,7 +292,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q14.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Bricole par 2 bandes avant avec effet »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -312,7 +312,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_garu.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « La petite Garuffa »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
@@ -335,7 +335,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q15.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « La grande Garuffa »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->

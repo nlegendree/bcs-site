@@ -450,9 +450,10 @@ mark.has-jaune-background-color {
 }
 
 @media (max-width: 600px) {
-	/* La barre d'administration ne suit pas le défilement sur téléphone. */
-	.admin-bar .bcs-entete-site {
-		top: 0;
+	/* Connecté, sur téléphone : la barre d'administration reste en haut de l'écran, comme sur ordinateur,
+	   pour que l'en-tête (et le menu ouvert) soit toujours au même endroit. Sans effet pour les visiteurs. */
+	#wpadminbar {
+		position: fixed;
 	}
 }
 
@@ -575,9 +576,37 @@ mark.has-jaune-background-color {
 	border-radius: var(--wp--custom--rayon--bouton);
 }
 
-/* Menu ouvert (téléphone, tablette) : grands liens sur fond noir. */
+/* Menu ouvert (téléphone, tablette) : grands liens sur fond noir, sous un en-tête identique à l'en-tête
+   fermé. Le menu couvre l'écran depuis le haut de l'en-tête (84 px de haut) ; le logo et le nom du club
+   restent visibles par-dessus, et la croix prend exactement la place du bouton du menu. */
+.bcs-entete {
+	box-sizing: border-box;
+	min-height: 84px;
+}
+
 .bcs-menu .wp-block-navigation__responsive-container.is-menu-open {
-	padding: clamp(20px, 5vw, 56px);
+	top: var(--wp-admin--admin-bar--height, 0px);
+	padding: calc(84px + 16px) clamp(20px, 5vw, 56px) clamp(24px, 5vw, 56px);
+	background-image: linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18));
+	background-position: 0 83px;
+	background-size: 100% 1px;
+	background-repeat: no-repeat;
+}
+
+.has-modal-open .admin-bar .bcs-menu .is-menu-open .wp-block-navigation__responsive-dialog {
+	margin-top: 0;
+}
+
+.bcs-menu .is-menu-open :is(.wp-block-navigation__responsive-dialog, .wp-block-navigation__responsive-close) {
+	position: static;
+}
+
+.bcs-menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	padding-top: 0;
+}
+
+.has-modal-open .bcs-marque {
+	z-index: 100001;
 }
 
 .bcs-menu .wp-block-navigation__responsive-container-close {
@@ -590,7 +619,12 @@ mark.has-jaune-background-color {
 	border-radius: var(--wp--custom--rayon--bouton);
 }
 
-.bcs-menu .is-menu-open .wp-block-navigation__container {
+.bcs-menu .is-menu-open .wp-block-navigation__responsive-container-close {
+	top: 16px;
+	right: clamp(20px, 4vw, 56px);
+}
+
+.bcs-menu .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__container {
 	gap: 4px;
 	width: 100%;
 }
@@ -720,6 +754,22 @@ mark.has-jaune-background-color {
 	margin-right: auto;
 }
 
+/* Téléphone : les quatre liens en deux colonnes alignées, le copyright seul en dessous. */
+@media (max-width: 781px) {
+	.bcs-pied-legal.is-layout-flex {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 16px;
+		row-gap: 0;
+	}
+
+	.bcs-pied-legal .bcs-pied-copyright {
+		grid-column: 1 / -1;
+		order: 1;
+		margin: 8px 0 0;
+	}
+}
+
 /* ---------------------------------------------------------------------------
  * 10. Accueil
  * ------------------------------------------------------------------------ */
@@ -841,6 +891,43 @@ mark.has-jaune-background-color {
 	text-decoration: underline;
 }
 
+/* Boutons « Suivre le club sur Facebook » (style Facebook) et « Ouvrir le plan dans Google Maps »
+   (style Google Maps) : le logo du service devant le texte, pour qu'on le reconnaisse d'un coup d'œil.
+   Couleurs dans styles/blocks/bcs-bouton-*.json, logo et survol ici. */
+/* En bloc de texte centré (et non en flex) : le logo suit le premier mot, même sur deux lignes. */
+.wp-block-button:is(.is-style-bcs-bouton-facebook, .is-style-bcs-bouton-google-maps) > .wp-block-button__link {
+	display: inline-block;
+}
+
+/* Logo dans le fil du texte : si le libellé passe sur deux lignes, il reste devant le premier mot. */
+:is(.is-style-bcs-bouton-facebook, .is-style-bcs-bouton-google-maps) > .wp-block-button__link::before {
+	content: "";
+	display: inline-block;
+	width: 26px;
+	height: 26px;
+	margin-right: 10px;
+	vertical-align: -6px;
+	background: center / contain no-repeat;
+}
+
+.is-style-bcs-bouton-facebook > .wp-block-button__link::before {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFFFFF' d='M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z'/%3E%3C/svg%3E");
+}
+
+.is-style-bcs-bouton-facebook > .wp-block-button__link:hover {
+	border-color: #0654CC;
+	background-color: #0654CC;
+}
+
+.is-style-bcs-bouton-google-maps > .wp-block-button__link::before {
+	width: 22px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2334A853' d='M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799z'/%3E%3Cpath fill='%23FBBC04' d='M8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007z'/%3E%3Cpath fill='%234285F4' d='M5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035z'/%3E%3Cpath fill='%23EA4335' d='M14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003z'/%3E%3Cpath fill='%231A73E8' d='M9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z'/%3E%3C/svg%3E");
+}
+
+.is-style-bcs-bouton-google-maps > .wp-block-button__link:hover {
+	background-color: var(--wp--preset--color--accent-5);
+}
+
 /* Contenus tiers (fil Facebook, carte Google Maps) : un cadre en pointillés et un bouton d'accord
    tant que l'internaute n'a rien accepté (module consentement.js), puis le contenu lui-même. */
 .bcs-carte-google {
@@ -865,6 +952,12 @@ mark.has-jaune-background-color {
 	min-height: 0;
 }
 
+@media (max-width: 599px) {
+	.bcs-facebook.is-charge {
+		padding: 12px 8px;
+	}
+}
+
 .bcs-tiers-cadre iframe {
 	display: block;
 	width: 100%;
@@ -873,8 +966,8 @@ mark.has-jaune-background-color {
 }
 
 .bcs-tiers-cadre--facebook iframe {
-	max-width: 500px;
-	height: 640px;
+	max-width: 100%;
+	height: 640px; /* Largeur et hauteur exactes posées par consentement.js. */
 	margin-inline: auto;
 }
 

@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-column" style="flex-basis:34%">
 <!-- wp:group {"className":"bcs-marque bcs-marque--pied","style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-marque bcs-marque--pied">
-<!-- wp:image {"width":"64px","sizeSlug":"full","linkDestination":"none","className":"bcs-logo bcs-marque-logo"} -->
+<!-- wp:image {"width":"64px","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-logo bcs-marque-logo"} -->
 <figure class="wp-block-image size-full is-resized bcs-logo bcs-marque-logo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-bcs.jpg' ) ); ?>" alt="" style="width:64px"/></figure>
 <!-- /wp:image -->
 <!-- wp:site-title {"level":0,"className":"bcs-marque-nom"} /-->

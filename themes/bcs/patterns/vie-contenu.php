@@ -35,7 +35,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group">
 <!-- wp:group {"className":"is-style-bcs-carte bcs-carte-recit","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-carte-recit">
-<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/03/Ph-080-1024x576.jpg" alt="<?php esc_attr_e( 'Une partie de billard pendant la soirée 5 Quilles', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
@@ -54,7 +54,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-carte-recit","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-carte-recit">
-<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/01/Galet-11-1.jpg" alt="<?php esc_attr_e( 'Des membres du club autour d\'un billard, à la galette des rois', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
@@ -73,7 +73,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-carte-recit","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-carte-recit">
-<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2019/11/Buffet.jpg" alt="<?php esc_attr_e( 'Le buffet dressé dans la salle pour la soirée Beaujolais', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
@@ -92,7 +92,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-carte-recit","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-carte-recit">
-<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2025/09/Porte-ouverteW-1024x576.jpg" alt="<?php esc_attr_e( 'Des visiteurs essaient les billards pendant les portes ouvertes', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
@@ -111,7 +111,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-carte-recit","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-carte-recit">
-<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2025/06/Salle.jpg" alt="<?php esc_attr_e( 'Les adhérents réunis pour l\'assemblée générale', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
@@ -130,7 +130,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:group {"className":"is-style-bcs-carte bcs-carte-recit","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-carte-recit">
-<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2023/10/Bruno.jpg" alt="<?php esc_attr_e( 'Prise de parole au micro, devant la présentation « Le BCS a 50 ans »', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->

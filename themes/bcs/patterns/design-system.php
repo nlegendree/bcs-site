@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group alignwide">
 <!-- wp:group {"style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"}} -->
 <div class="wp-block-group">
-<!-- wp:image {"width":"120px","sizeSlug":"full","linkDestination":"none","className":"bcs-logo"} -->
+<!-- wp:image {"width":"120px","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-logo"} -->
 <figure class="wp-block-image size-full is-resized bcs-logo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/logo-bcs.jpg' ) ); ?>" alt="<?php esc_attr_e( 'Logo du Billard Club Sottevillais', 'bcs' ); ?>" style="width:120px"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"default"}} -->
@@ -381,13 +381,16 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:buttons -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-bcs-blanc"} -->
-<div class="wp-block-button is-style-bcs-blanc"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Suivre le club sur Facebook', 'bcs' ); ?></a></div>
+<!-- wp:button {"className":"is-style-bcs-bouton-facebook"} -->
+<div class="wp-block-button is-style-bcs-bouton-facebook"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Suivre le club sur Facebook', 'bcs' ); ?></a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-bcs-bouton-google-maps"} -->
+<div class="wp-block-button is-style-bcs-bouton-google-maps"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Ouvrir le plan dans Google Maps', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Sur fond clair : plein bleu pour l\'action principale, contour pour la secondaire, blanc neutre pour Facebook.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Sur fond clair : plein bleu pour l\'action principale, contour pour la secondaire, et les boutons Facebook et Google Maps, avec le logo du service (styles « Facebook » et « Google Maps »).', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -587,7 +590,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:column -->
 <div class="wp-block-column">
 <!-- wp:paragraph -->
-<p><strong><?php esc_html_e( 'Trois règles, appliquées par le thème :', 'bcs' ); ?></strong></p>
+<p><strong><?php esc_html_e( 'Quatre règles, appliquées par le thème :', 'bcs' ); ?></strong></p>
 <!-- /wp:paragraph -->
 <!-- wp:list -->
 <ul class="wp-block-list">
@@ -599,6 +602,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><?php esc_html_e( 'Arrondi de 12 px, aucun cadre ni effet.', 'bcs' ); ?></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Un clic (ou un toucher) agrandit la photo en plein écran (réglage « Agrandir au clic » du bloc Image, actif partout). Exceptions : logos, et photos des cartes cliquables, qui ouvrent leur page.', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
@@ -1148,7 +1154,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-column">
 <!-- wp:group {"className":"is-style-bcs-carte bcs-carte-recit","style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-carte-recit">
-<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/03/Ph-080-1024x576.jpg" alt="<?php esc_attr_e( 'Une partie de billard pendant la soirée 5 Quilles', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
@@ -1181,8 +1187,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="https://www.google.com/maps/search/?api=1&amp;query=123%20rue%20Pierre-Jean%20de%20B%C3%A9ranger%2C%2076300%20Sotteville-l%C3%A8s-Rouen"><?php esc_html_e( 'Ouvrir le plan dans Google Maps', 'bcs' ); ?></a></div>
+<!-- wp:button {"className":"is-style-bcs-bouton-google-maps"} -->
+<div class="wp-block-button is-style-bcs-bouton-google-maps"><a class="wp-block-button__link wp-element-button" href="https://www.google.com/maps/search/?api=1&amp;query=123%20rue%20Pierre-Jean%20de%20B%C3%A9ranger%2C%2076300%20Sotteville-l%C3%A8s-Rouen"><?php esc_html_e( 'Ouvrir le plan dans Google Maps', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -1209,7 +1215,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-column" style="flex-basis:60%">
 <!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-fiche-vignette"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_5q15.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « La grande Garuffa »', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->

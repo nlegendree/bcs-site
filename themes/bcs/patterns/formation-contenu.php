@@ -168,7 +168,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:column -->
 <!-- wp:column {"verticalAlignment":"center","width":"42%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"bcs-label-ecole"} -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-label-ecole"} -->
 <figure class="wp-block-image size-full bcs-label-ecole"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Label-Ecole-1024x650.jpg" alt="<?php esc_attr_e( 'Label fédéral « Club-école de la Fédération Française de Billard », niveau 1 Initiation découverte, carambole, attribué au Billard Club Sottevillais, valable pour les saisons 2025-2026 et 2026-2027', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 </div>

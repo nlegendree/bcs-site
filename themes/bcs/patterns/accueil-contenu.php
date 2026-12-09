@@ -159,7 +159,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-columns">
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
-<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/01/Galet-19-1.jpg" alt="<?php esc_attr_e( 'Une partie de billard entre membres du club', 'bcs' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
@@ -175,7 +175,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:column -->
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
-<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/03/Ph-052.jpg" alt="<?php esc_attr_e( 'Des joueurs échangent autour d\'un billard', 'bcs' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:heading {"level":3} -->
@@ -191,7 +191,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:column -->
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
-<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
+<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/05/20260518_075909-scaled.jpg" alt="<?php esc_attr_e( 'Une équipe du club en polo, autour d\'un billard', 'bcs' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:heading {"level":3} -->

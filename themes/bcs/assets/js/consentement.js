@@ -61,6 +61,44 @@ const tous = ( valeur ) => Object.fromEntries( Object.keys( services ).map( ( s 
 
 /* ------------------------------------------------------------------ contenus tiers */
 
+/**
+ * Le fil Facebook est dessiné à la largeur demandée dans son adresse (180 à 500 px) : on lui donne celle
+ * du bloc, sinon il déborde et se coupe sur téléphone. Il défile à l'intérieur de son cadre : on le garde
+ * moins haut que l'écran, pour qu'il reste toujours de la page autour où faire défiler.
+ */
+function adresseFacebook( bloc ) {
+	const adresse = new URL( bloc.dataset.bcsSrc );
+	const place = bloc.querySelector( '.bcs-tiers-cadre' )?.clientWidth || bloc.clientWidth;
+	const largeur = Math.max( 180, Math.min( 500, Math.floor( place ) ) );
+	const hauteur = Math.max( 360, Math.min( 640, Math.floor( window.innerHeight * 0.6 ) ) );
+	adresse.searchParams.set( 'width', String( largeur ) );
+	adresse.searchParams.set( 'height', String( hauteur ) );
+	return { src: adresse.href, largeur, hauteur };
+}
+
+function dimensionner( bloc, cadre ) {
+	const { src, largeur, hauteur } = adresseFacebook( bloc );
+	cadre.style.width = `${ largeur }px`;
+	cadre.style.height = `${ hauteur }px`;
+	if ( cadre.src !== src ) {
+		cadre.src = src;
+	}
+}
+
+// Rotation de l'écran, fenêtre redimensionnée : le fil est redessiné à la nouvelle largeur.
+let attente;
+window.addEventListener( 'resize', () => {
+	clearTimeout( attente );
+	attente = setTimeout( () => {
+		document.querySelectorAll( '.is-charge[data-bcs-service="facebook"]' ).forEach( ( bloc ) => {
+			const cadre = bloc.querySelector( 'iframe' );
+			if ( cadre && Math.abs( cadre.offsetWidth - adresseFacebook( bloc ).largeur ) > 24 ) {
+				dimensionner( bloc, cadre );
+			}
+		} );
+	}, 400 );
+} );
+
 /** Affiche le cadre du service sous le titre du bloc. */
 function charger( bloc ) {
 	if ( bloc.classList.contains( 'is-charge' ) ) {
@@ -83,6 +121,9 @@ function charger( bloc ) {
 		titre.after( enveloppe );
 	} else {
 		bloc.append( enveloppe );
+	}
+	if ( 'facebook' === bloc.dataset.bcsService ) {
+		dimensionner( bloc, cadre ); // Une fois en place, pour connaître la largeur du bloc.
 	}
 }
 
