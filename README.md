@@ -102,6 +102,25 @@ Les pages et articles retirés (doublons, anciens articles : voir `docs/adresses
 importés : leurs liens mènent à la page qui les remplace.
 Les images restent sur le site actuel : aucune n'est téléchargée.
 
+## Créer le Google Agenda du club
+
+Les zones « Agenda » de l'accueil et des rubriques attendent un Google Agenda public, lu par l'extension
+ICS Calendar. Pour le créer (une fois, avec le compte Google du club) :
+
+1. Sur [calendar.google.com](https://calendar.google.com), menu « Autres agendas » > « + » > **Créer un agenda** :
+   nom « Billard Club Sottevillais », fuseau horaire « Heure d'Europe centrale - Paris ».
+2. Dans les paramètres de cet agenda, « Autorisations d'accès aux événements » : cocher
+   **Rendre disponible publiquement** et choisir « Afficher tous les détails des événements ».
+3. Toujours dans les paramètres, rubrique « Intégrer l'agenda » : copier l'**adresse publique au format iCal**
+   (elle se termine par `basic.ics`) et la transmettre pour le branchement sur le site.
+4. Saisir les rendez-vous comme des événements : un titre court (« Formation débutants », « D1 à La Saussaye »),
+   le lieu, et les détails dans la description (joueurs convoqués, horaires). Les séances qui reviennent chaque
+   semaine se créent une fois, avec « Se répète ».
+
+Plusieurs membres du bureau peuvent le tenir à jour : « Partager avec des personnes spécifiques » >
+« Apporter des modifications aux événements ». Une fois l'agenda branché, la page Agenda (140), tenue à la main
+aujourd'hui, pourra afficher l'agenda complet.
+
 ## Installation sur le site de production (plus tard)
 
 1. Vérifier que le thème **Twenty Twenty-Five** est installé (il n'a pas besoin d'être activé).
@@ -150,6 +169,8 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    remplacer son contenu par celui de l'aperçu (étape « Formulaire de contact » de `playground/blueprint.json`) :
    Nom, E-mail, Objet, Message, astérisque `<span class="bcs-requis" aria-hidden="true">*</span>` après chaque
    libellé obligatoire et légende `<p class="bcs-obligatoire" aria-hidden="true">* obligatoire</p>` avant le bouton.
+   Champ facultatif « Pièce jointe » (`<span class="bcs-facultatif">(facultatif)</span>`, aide `bcs-aide`) :
+   `[file fichier limit:10mb filetypes:pdf|jpg|jpeg|png|doc|docx|odt]`, et `[fichier]` dans « Fichiers joints ».
    La liste « objet » porte l'option `default:get` et les choix Essai, Inscription, Formation,
    Proposer une fiche technique, Partenariat, Autre : chaque bouton du site ouvre le formulaire avec le bon objet
    (`bcs_url_contact()`, par exemple `/contact/?objet=Formation#formulaire`).
@@ -167,5 +188,11 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
    cookies » (identifiant `politique-de-cookies`), y insérer les compositions du même nom, et reprendre leur
    extrait (liste `PREVIEW_PAGES` de `tools/export/to-wxr.mjs`).
    Le pied de page les relie automatiquement dès qu'elles existent. Compléter les numéros RNA et SIRET.
-9. **Facebook et Google Maps** : le fil Facebook (page du club, filtre `bcs_facebook_url`) et le plan Google Maps
-   ne se chargent qu'après l'accord de l'internaute (module `assets/js/consentement.js`) : rien à régler.
+9. **Cookies, Facebook et Google Maps** : à la première visite, une bannière propose « Tout refuser »,
+   « Personnaliser » et « Tout accepter » (module `assets/js/consentement.js`). Le fil Facebook (page du club,
+   filtre `bcs_facebook_url`) et le plan Google Maps ne se chargent qu'après accord ; le choix est gardé six mois,
+   et le lien « Gérer les cookies » du pied de page rouvre la bannière. Rien à régler, aucune extension de cookies
+   à installer.
+10. **Pièce jointe du formulaire** : le champ `[file fichier ...]` (10 Mo au plus) envoie le fichier avec l'e-mail
+   (onglet E-mail de Contact Form 7, champ « Fichiers joints » : `[fichier]`). Vérifier auprès d'OVH que la taille
+   maximale d'envoi de PHP (`upload_max_filesize`) dépasse 10 Mo.

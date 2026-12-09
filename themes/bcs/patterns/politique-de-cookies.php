@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"style":{"spacing":{"blockGap":"22px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"bcs-chapeau","fontSize":"x-large"} -->
-<p class="bcs-chapeau has-x-large-font-size"><?php esc_html_e( 'Ce site ne vous suit pas : aucun cookie de mesure d\'audience, aucun cookie publicitaire. Les seuls contenus qui déposent des cookies, le fil Facebook et la carte Google Maps, ne se chargent que si vous le demandez.', 'bcs' ); ?></p>
+<p class="bcs-chapeau has-x-large-font-size"><?php esc_html_e( 'Ce site ne vous suit pas : aucun cookie de mesure d\'audience, aucun cookie publicitaire. Les seuls contenus qui déposent des cookies, le fil Facebook et la carte Google Maps, ne se chargent que si vous les acceptez.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Ce que le site dépose sans vous demander', 'bcs' ); ?></h2>
@@ -41,7 +41,7 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading"><?php esc_html_e( 'Les contenus tiers, chargés avec votre accord', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Deux services extérieurs déposent leurs propres cookies quand ils s\'affichent. Ils restent remplacés par un bouton tant que vous ne les avez pas autorisés :', 'bcs' ); ?></p>
+<p><?php esc_html_e( 'Deux services extérieurs déposent leurs propres cookies quand ils s\'affichent. Ils restent masqués tant que vous ne les avez pas acceptés, dans la bannière qui s\'affiche à votre première visite :', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:list -->
 <ul class="wp-block-list">
@@ -54,7 +54,7 @@ defined( 'ABSPATH' ) || exit;
 </ul>
 <!-- /wp:list -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Votre choix est gardé dans votre navigateur (et non dans un cookie) pendant six mois, puis la question vous est reposée. Sans accord, les liens « Suivre le club sur Facebook » et « Ouvrir le plan dans Google Maps » restent toujours disponibles.', 'bcs' ); ?></p>
+<p><?php esc_html_e( 'Votre choix, accord ou refus, est gardé dans votre navigateur (et non dans un cookie) pendant six mois, puis la question vous est reposée. Refuser est aussi simple qu\'accepter, et ne vous prive de rien : les liens « Suivre le club sur Facebook » et « Ouvrir le plan dans Google Maps » restent toujours disponibles.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Modifier vos choix', 'bcs' ); ?></h2>
@@ -62,7 +62,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"className":"is-style-bcs-carte bcs-consentements","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-consentements">
 <!-- wp:paragraph {"textColor":"accent-4"} -->
-<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Vos choix pour ce site s\'affichent ici, avec un bouton pour les modifier. Si rien n\'apparaît, JavaScript est désactivé : aucun contenu tiers ne peut alors se charger, et il n\'y a rien à retirer.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Vos choix pour ce site s\'affichent ici, avec un bouton pour les modifier ; le lien « Gérer les cookies », en bas de chaque page, fait de même. Si rien n\'apparaît, JavaScript est désactivé : aucun contenu tiers ne peut alors se charger, et il n\'y a rien à retirer.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

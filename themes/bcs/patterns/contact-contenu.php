@@ -103,7 +103,7 @@ defined( 'ABSPATH' ) || exit;
 <p><strong><?php esc_html_e( 'Le club sur la carte', 'bcs' ); ?></strong></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bcs-consentement-texte","textColor":"accent-4","fontSize":"small"} -->
-<p class="bcs-consentement-texte has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'La carte est fournie par Google Maps, qui dépose ses propres cookies : elle ne s\'affiche qu\'avec votre accord.', 'bcs' ); ?></p>
+<p class="bcs-consentement-texte has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'La carte s\'affiche ici si vous acceptez les cookies de Google Maps.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">

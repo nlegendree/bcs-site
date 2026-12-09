@@ -95,6 +95,9 @@ defined( 'ABSPATH' ) || exit;
 <p><?php $bcs_url = bcs_url_par_chemin( 'politique-de-cookies' ); if ( $bcs_url ) : ?><a href="<?php echo esc_url( $bcs_url ); ?>"><?php esc_html_e( 'Politique de cookies', 'bcs' ); ?></a><?php else : ?><?php esc_html_e( 'Politique de cookies', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'page à créer', 'bcs' ); ?></mark><?php endif; ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
+<p><a class="bcs-gerer-cookies" href="<?php echo esc_url( bcs_url_par_chemin( 'politique-de-cookies' ) ? bcs_url_par_chemin( 'politique-de-cookies' ) : home_url( '/politique-de-cookies/' ) ); ?>"><?php esc_html_e( 'Gérer les cookies', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
 <p><a href="<?php echo esc_url( bcs_url( 'plan' ) ); ?>"><?php esc_html_e( 'Plan du site', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>

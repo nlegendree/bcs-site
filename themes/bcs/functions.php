@@ -23,8 +23,8 @@ function bcs_enqueue_styles(): void {
 add_action( 'wp_enqueue_scripts', 'bcs_enqueue_styles' );
 
 /**
- * Module de consentement : charge le fil Facebook et la carte Google Maps seulement après accord
- * (voir bcs_contenus_tiers()). Petit module natif, sans bibliothèque ; sans JavaScript, les liens restent.
+ * Bannière de cookies et contenus tiers (module consentement.js) : le fil Facebook et la carte Google Maps
+ * ne se chargent qu'après accord. Petit module natif, sans bibliothèque ; sans JavaScript, les liens restent.
  */
 function bcs_enqueue_consentement(): void {
 	wp_enqueue_script_module(
@@ -594,6 +594,10 @@ function bcs_messages_formulaire(): array {
 		'invalid_url'       => __( 'Cette adresse web n\'est pas valide. Exemple : https://www.exemple.fr', 'bcs' ),
 		'invalid_date'      => __( 'Cette date n\'est pas valide. Exemple : 14/03/2027', 'bcs' ),
 		'invalid_number'    => __( 'Indiquez un nombre.', 'bcs' ),
+		'upload_failed'            => __( 'La pièce jointe n\'a pas pu être envoyée. Réessayez, ou envoyez-la par e-mail au club.', 'bcs' ),
+		'upload_failed_php_error'  => __( 'La pièce jointe n\'a pas pu être envoyée. Réessayez, ou envoyez-la par e-mail au club.', 'bcs' ),
+		'upload_file_type_invalid' => __( 'Ce type de fichier n\'est pas accepté : joignez un PDF, une image (JPG, PNG) ou un document (Word, LibreOffice).', 'bcs' ),
+		'upload_file_too_large'    => __( 'Ce fichier est trop lourd : 10 Mo au plus. Réduisez-le, ou envoyez-le par e-mail au club.', 'bcs' ),
 	);
 
 	/**
@@ -626,7 +630,7 @@ add_filter( 'wpcf7_display_message', 'bcs_message_formulaire', 10, 2 );
 /**
  * Contenus tiers : classe du bloc qui les accueille => service, nom affiché et adresse du cadre (iframe).
  *
- * @return array<string, array{service: string, nom: string, src: string, titre: string}>
+ * @return array<string, array{service: string, nom: string, description: string, src: string, titre: string}>
  */
 function bcs_contenus_tiers(): array {
 	$tiers    = array();
@@ -634,10 +638,11 @@ function bcs_contenus_tiers(): array {
 
 	if ( '' !== $facebook ) {
 		$tiers['bcs-facebook'] = array(
-			'service' => 'facebook',
-			'nom'     => 'Facebook',
-			'titre'   => __( 'Fil Facebook du Billard Club Sottevillais', 'bcs' ),
-			'src'     => add_query_arg(
+			'service'     => 'facebook',
+			'nom'         => 'Facebook',
+			'description' => __( 'Le fil des publications du club, sur l\'accueil et la page Vie du club.', 'bcs' ),
+			'titre'       => __( 'Fil Facebook du Billard Club Sottevillais', 'bcs' ),
+			'src'         => add_query_arg(
 				array(
 					'href'                  => rawurlencode( $facebook ),
 					'tabs'                  => 'timeline',
@@ -655,10 +660,11 @@ function bcs_contenus_tiers(): array {
 	}
 
 	$tiers['bcs-carte-google'] = array(
-		'service' => 'google-maps',
-		'nom'     => 'Google Maps',
-		'titre'   => __( 'Plan d\'accès au Billard Club Sottevillais', 'bcs' ),
-		'src'     => 'https://www.google.com/maps?q=' . rawurlencode( '123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen' ) . '&z=16&output=embed',
+		'service'     => 'google-maps',
+		'nom'         => 'Google Maps',
+		'description' => __( 'Le plan d\'accès au club, sur la page Contact.', 'bcs' ),
+		'titre'       => __( 'Plan d\'accès au Billard Club Sottevillais', 'bcs' ),
+		'src'         => 'https://www.google.com/maps?q=' . rawurlencode( '123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen' ) . '&z=16&output=embed',
 	);
 
 	/**
@@ -705,25 +711,32 @@ add_filter( 'render_block_core/group', 'bcs_marquer_contenu_tiers' );
 function bcs_donnees_consentement( array $donnees ): array {
 	$services = array();
 	foreach ( bcs_contenus_tiers() as $tiers ) {
-		$services[ $tiers['service'] ] = $tiers['nom'];
+		$services[ $tiers['service'] ] = array(
+			'nom'         => $tiers['nom'],
+			'description' => $tiers['description'] ?? '',
+		);
 	}
+
+	$politique = bcs_url_par_chemin( 'politique-de-cookies' );
 
 	return array_merge(
 		$donnees,
 		array(
-			'services' => $services,
-			'textes'   => array(
-				/* translators: %s: nom du service (Facebook, Google Maps) */
-				'afficher' => __( 'Afficher (j\'accepte les cookies de %s)', 'bcs' ),
-				/* translators: %s: noms des services (Facebook, Google Maps) */
-				'tout'     => __( 'Tout autoriser (%s)', 'bcs' ),
-				'toutOui'  => __( 'Tout autoriser', 'bcs' ),
-				'toutNon'  => __( 'Tout refuser', 'bcs' ),
-				'retirer'  => __( 'Retirer mon accord', 'bcs' ),
-				'accorder' => __( 'Autoriser', 'bcs' ),
-				'autorise' => __( 'Autorisé', 'bcs' ),
-				'refuse'   => __( 'Non autorisé', 'bcs' ),
-				'memoire'  => __( 'Votre choix est gardé six mois dans ce navigateur. Vous pouvez le modifier à tout moment dans la politique de cookies.', 'bcs' ),
+			'services'  => $services,
+			'politique' => $politique,
+			'textes'    => array(
+				'titre'         => __( 'Vos choix sur les cookies', 'bcs' ),
+				'texte'         => __( 'Le site du club ne dépose aucun cookie de mesure d\'audience ni de publicité. Seuls le fil Facebook et la carte Google Maps déposent leurs propres cookies, et ne s\'affichent que si vous les acceptez. Votre choix est gardé six mois.', 'bcs' ),
+				'plus'          => __( 'En savoir plus', 'bcs' ),
+				'refuser'       => __( 'Tout refuser', 'bcs' ),
+				'accepter'      => __( 'Tout accepter', 'bcs' ),
+				'personnaliser' => __( 'Personnaliser', 'bcs' ),
+				'enregistrer'   => __( 'Enregistrer mes choix', 'bcs' ),
+				'gerer'         => __( 'Gérer les cookies', 'bcs' ),
+				'modifier'      => __( 'Modifier mes choix', 'bcs' ),
+				'autorise'      => __( 'Accepté', 'bcs' ),
+				'refuse'        => __( 'Refusé', 'bcs' ),
+				'attente'       => __( 'Pas encore choisi', 'bcs' ),
 			),
 		)
 	);

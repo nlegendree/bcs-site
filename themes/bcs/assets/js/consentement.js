@@ -1,73 +1,67 @@
 /**
- * Consentement aux contenus tiers (fil Facebook, carte Google Maps).
+ * Cookies : bannière de consentement et contenus tiers (fil Facebook, carte Google Maps).
+ *
+ * À la première visite, une bannière propose « Tout refuser », « Personnaliser » et « Tout accepter »
+ * (refuser est aussi simple qu'accepter, comme le demande la CNIL). Le choix, accord ou refus, est gardé
+ * six mois dans le navigateur (localStorage, pas de cookie), puis la question est reposée.
+ * Le lien « Gérer les cookies » du pied de page (classe bcs-gerer-cookies) rouvre les réglages à tout moment ;
+ * la page Politique de cookies (bloc .bcs-consentements) affiche l'état de chaque service.
  *
  * Les blocs qui accueillent un contenu tiers portent data-bcs-service, data-bcs-src, etc.
- * (voir bcs_marquer_contenu_tiers() dans functions.php). Tant que l'internaute n'a pas donné son accord,
- * le cadre n'est pas chargé : aucune requête vers Facebook ou Google. Un bouton « Afficher » demande l'accord
- * pour ce service, un second « Tout autoriser » pour tous les services du site d'un coup ; l'accord est gardé
- * six mois dans le navigateur (localStorage, pas de cookie).
- * Sur la page Politique de cookies, le bloc .bcs-consentements liste les services et permet de changer d'avis.
- *
- * Sans JavaScript, rien ne se charge et les liens « Suivre le club sur Facebook »,
- * « Ouvrir le plan dans Google Maps » restent disponibles.
+ * (voir bcs_marquer_contenu_tiers() dans functions.php). Sans accord, le cadre n'est pas chargé : aucune
+ * requête vers Facebook ou Google, et les liens « Suivre le club sur Facebook », « Ouvrir le plan dans
+ * Google Maps » restent là. Sans JavaScript, il n'y a ni bannière ni contenu tiers.
  */
 
-const CLE = 'bcs-consentement';
+const CLE = 'bcs-cookies';
 const DUREE = 183 * 24 * 60 * 60 * 1000; // Six mois, comme le recommande la CNIL.
 
-const donnees = (() => {
+const donnees = ( () => {
 	try {
 		return JSON.parse( document.getElementById( 'wp-script-module-data-bcs-consentement' )?.textContent || '{}' );
 	} catch {
 		return {};
 	}
-})();
+} )();
 const textes = donnees.textes || {};
-const services = donnees.services || {};
+const services = donnees.services || {}; // service => { nom, description }
+const t = ( cle, defaut, valeur = '' ) => ( textes[ cle ] || defaut ).replace( '%s', valeur );
 
+/* ------------------------------------------------------------------ mémoire du choix */
+
+/** Choix enregistré { date, choix: { service: true|false } }, ou null s'il n'y en a pas (ou plus). */
 function lire() {
 	try {
-		const choix = JSON.parse( localStorage.getItem( CLE ) || '{}' );
-		const maintenant = Date.now();
-		for ( const [ service, date ] of Object.entries( choix ) ) {
-			if ( typeof date !== 'number' || maintenant - date > DUREE ) {
-				delete choix[ service ];
-			}
+		const enregistre = JSON.parse( localStorage.getItem( CLE ) || 'null' );
+		if ( enregistre && typeof enregistre.date === 'number' && Date.now() - enregistre.date < DUREE ) {
+			return enregistre;
 		}
-		return choix;
 	} catch {
-		return {};
+		// Stockage illisible : la question est reposée.
 	}
+	return null;
 }
+
+let memoire = lire(); // Si le stockage est bloqué, le choix vaut au moins pour cette page.
 
 function ecrire( choix ) {
+	memoire = { date: Date.now(), choix };
 	try {
-		localStorage.setItem( CLE, JSON.stringify( choix ) );
+		localStorage.setItem( CLE, JSON.stringify( memoire ) );
+		localStorage.removeItem( 'bcs-consentement' ); // Ancien format (un accord par service).
 	} catch {
-		// Stockage indisponible (navigation privée stricte) : l'accord vaut pour cette page seulement.
+		// Navigation privée stricte : rien n'est gardé.
 	}
+	appliquer();
+	document.dispatchEvent( new CustomEvent( 'bcs-cookies' ) );
 }
 
-const accorde = ( service ) => Boolean( lire()[ service ] );
+const accepte = ( service ) => memoire?.choix?.[ service ] === true;
+const tous = ( valeur ) => Object.fromEntries( Object.keys( services ).map( ( s ) => [ s, valeur ] ) );
 
-function accorder( service ) {
-	ecrire( { ...lire(), [ service ]: Date.now() } );
-}
+/* ------------------------------------------------------------------ contenus tiers */
 
-function retirer( service ) {
-	const choix = lire();
-	delete choix[ service ];
-	ecrire( choix );
-}
-
-/** Accord pour tous les services, et chargement de tous les cadres de la page. */
-function toutAccorder() {
-	const maintenant = Date.now();
-	ecrire( { ...lire(), ...Object.fromEntries( Object.keys( services ).map( ( s ) => [ s, maintenant ] ) ) } );
-	document.querySelectorAll( '[data-bcs-service][data-bcs-src]' ).forEach( charger );
-}
-
-/** Remplace la demande d'accord par le cadre du service. */
+/** Affiche le cadre du service sous le titre du bloc. */
 function charger( bloc ) {
 	if ( bloc.classList.contains( 'is-charge' ) ) {
 		return;
@@ -83,7 +77,6 @@ function charger( bloc ) {
 	enveloppe.className = `bcs-tiers-cadre bcs-tiers-cadre--${ bloc.dataset.bcsService }`;
 	enveloppe.append( cadre );
 
-	bloc.querySelector( '.bcs-consentement-demande' )?.remove();
 	bloc.classList.add( 'is-charge' );
 	const titre = bloc.firstElementChild;
 	if ( titre ) {
@@ -93,125 +86,212 @@ function charger( bloc ) {
 	}
 }
 
-/** Ajoute au bloc le bouton qui demande l'accord. */
-function demander( bloc ) {
-	const service = bloc.dataset.bcsService;
-	const demande = document.createElement( 'div' );
-	demande.className = 'bcs-consentement-demande';
+/** Retire le cadre (accord retiré) : le bloc revient à son explication et à ses liens. */
+function decharger( bloc ) {
+	bloc.querySelector( '.bcs-tiers-cadre' )?.remove();
+	bloc.classList.remove( 'is-charge' );
+}
 
+/** Au bout de l'explication du bloc, un simple lien « Gérer les cookies ». */
+function proposerReglages( bloc ) {
+	if ( bloc.querySelector( '.bcs-gerer-cookies' ) ) {
+		return;
+	}
 	const bouton = document.createElement( 'button' );
 	bouton.type = 'button';
-	bouton.className = 'wp-element-button bcs-consentement-bouton';
-	bouton.textContent = ( textes.afficher || 'Afficher (%s)' ).replace( '%s', bloc.dataset.bcsNom || service );
-	bouton.addEventListener( 'click', () => {
-		accorder( service );
-		document.querySelectorAll( `[data-bcs-service="${ service }"]` ).forEach( charger );
-		// Le bouton disparaît : le focus va au cadre, pour ne pas le perdre au clavier.
-		bloc.querySelector( 'iframe' )?.focus();
-	} );
-
-	const boutons = document.createElement( 'div' );
-	boutons.className = 'bcs-consentement-boutons';
-	boutons.append( bouton );
-
-	// Un seul clic pour tous les contenus externes du site (Facebook et Google Maps), plutôt qu'un par service.
-	const autres = Object.keys( services ).filter( ( s ) => s !== service );
-	if ( autres.length ) {
-		const tout = document.createElement( 'button' );
-		tout.type = 'button';
-		tout.className = 'wp-element-button bcs-bouton-secondaire bcs-consentement-tout';
-		tout.textContent = ( textes.tout || 'Tout autoriser (%s)' ).replace( '%s', Object.values( services ).join( ', ' ) );
-		tout.addEventListener( 'click', () => {
-			toutAccorder();
-			bloc.querySelector( 'iframe' )?.focus();
-		} );
-		boutons.append( tout );
-	}
-
-	const note = document.createElement( 'p' );
-	note.className = 'bcs-consentement-note';
-	note.textContent = textes.memoire || '';
-
-	demande.append( boutons, note );
-	// Le bouton d'accord passe avant le lien vers le service (« Ouvrir le plan dans Google Maps »).
-	const liens = bloc.querySelector( ':scope > .wp-block-buttons' );
-	if ( liens ) {
-		liens.before( demande );
+	bouton.className = 'bcs-gerer-cookies bcs-lien-bouton';
+	bouton.textContent = t( 'gerer', 'Gérer les cookies' );
+	const explication = bloc.querySelector( '.bcs-consentement-texte' );
+	if ( explication ) {
+		explication.append( ' ', bouton );
 	} else {
-		bloc.append( demande );
+		const p = document.createElement( 'p' );
+		p.className = 'bcs-consentement-texte';
+		p.append( bouton );
+		bloc.append( p );
 	}
 }
 
-/** Page Politique de cookies : l'état de chaque service, avec un bouton pour changer d'avis. */
-function gerer( conteneur ) {
-	const liste = document.createElement( 'ul' );
-	liste.className = 'bcs-consentements-liste';
+function appliquer() {
+	document.querySelectorAll( '[data-bcs-service][data-bcs-src]' ).forEach( ( bloc ) => {
+		proposerReglages( bloc );
+		if ( accepte( bloc.dataset.bcsService ) ) {
+			charger( bloc );
+		} else {
+			decharger( bloc );
+		}
+	} );
+}
+
+/* ------------------------------------------------------------------ bannière */
+
+let banniere;
+let declencheur; // Élément qui a ouvert les réglages, pour y rendre le focus.
+
+function element( balise, classe, texte ) {
+	const e = document.createElement( balise );
+	if ( classe ) {
+		e.className = classe;
+	}
+	if ( texte ) {
+		e.textContent = texte;
+	}
+	return e;
+}
+
+function construireBanniere() {
+	const section = element( 'section', 'bcs-cookies' );
+	section.setAttribute( 'aria-labelledby', 'bcs-cookies-titre' );
+	section.hidden = true;
+
+	const boite = element( 'div', 'bcs-cookies-boite' );
+	const titre = element( 'h2', 'bcs-cookies-titre', t( 'titre', 'Vos choix sur les cookies' ) );
+	titre.id = 'bcs-cookies-titre';
+	titre.tabIndex = -1;
+
+	const texte = element( 'p', 'bcs-cookies-texte', t( 'texte', '' ) + ' ' );
+	if ( donnees.politique ) {
+		const lien = element( 'a', '', t( 'plus', 'En savoir plus' ) );
+		lien.href = donnees.politique;
+		texte.append( lien );
+	}
+
+	// Réglages service par service (« Personnaliser »).
+	const reglages = element( 'div', 'bcs-cookies-reglages' );
+	reglages.hidden = true;
+	const liste = element( 'ul', 'bcs-cookies-services' );
+	for ( const [ service, infos ] of Object.entries( services ) ) {
+		const li = element( 'li' );
+		const label = element( 'label', 'bcs-interrupteur' );
+		const caseACocher = element( 'input' );
+		caseACocher.type = 'checkbox';
+		caseACocher.setAttribute( 'role', 'switch' );
+		caseACocher.name = service;
+		const libelle = element( 'span', 'bcs-interrupteur-texte' );
+		libelle.append( element( 'strong', '', infos.nom ), element( 'span', 'bcs-interrupteur-aide', infos.description || '' ) );
+		label.append( caseACocher, element( 'span', 'bcs-interrupteur-curseur' ), libelle );
+		li.append( label );
+		liste.append( li );
+	}
+	reglages.append( liste );
+
+	const actions = element( 'div', 'bcs-cookies-actions' );
+	const personnaliser = element( 'button', 'bcs-lien-bouton bcs-cookies-personnaliser', t( 'personnaliser', 'Personnaliser' ) );
+	const refuser = element( 'button', 'wp-element-button bcs-cookies-refuser', t( 'refuser', 'Tout refuser' ) );
+	const enregistrer = element( 'button', 'wp-element-button bcs-cookies-enregistrer', t( 'enregistrer', 'Enregistrer mes choix' ) );
+	const accepter = element( 'button', 'wp-element-button bcs-cookies-accepter', t( 'accepter', 'Tout accepter' ) );
+	[ personnaliser, refuser, enregistrer, accepter ].forEach( ( b ) => ( b.type = 'button' ) );
+	personnaliser.setAttribute( 'aria-expanded', 'false' );
+	actions.append( personnaliser, refuser, enregistrer, accepter );
+
+	refuser.addEventListener( 'click', () => fermer( tous( false ) ) );
+	accepter.addEventListener( 'click', () => fermer( tous( true ) ) );
+	enregistrer.addEventListener( 'click', () => {
+		const choix = {};
+		reglages.querySelectorAll( 'input' ).forEach( ( c ) => ( choix[ c.name ] = c.checked ) );
+		fermer( choix );
+	} );
+	personnaliser.addEventListener( 'click', () => montrerReglages( true, true ) );
+
+	boite.append( titre, texte, reglages, actions );
+	section.append( boite );
+	// En tête de page pour le clavier et les lecteurs d'écran, en bas de l'écran pour les yeux.
+	document.body.prepend( section );
+	return section;
+}
+
+function montrerReglages( oui, focus = false ) {
+	const reglages = banniere.querySelector( '.bcs-cookies-reglages' );
+	const personnaliser = banniere.querySelector( '.bcs-cookies-personnaliser' );
+	reglages.hidden = ! oui;
+	banniere.querySelector( '.bcs-cookies-enregistrer' ).hidden = ! oui;
+	personnaliser.hidden = oui;
+	personnaliser.setAttribute( 'aria-expanded', String( oui ) );
+	banniere.classList.toggle( 'is-reglages', oui );
+	if ( oui ) {
+		reglages.querySelectorAll( 'input' ).forEach( ( c ) => ( c.checked = accepte( c.name ) ) );
+		if ( focus ) {
+			reglages.querySelector( 'input' )?.focus();
+		}
+	}
+}
+
+/** Ouvre la bannière ; avec reglages, directement sur le détail des services. */
+function ouvrir( { reglages = false, focus = false } = {} ) {
+	banniere ||= construireBanniere();
+	banniere.hidden = false;
+	montrerReglages( reglages, focus );
+}
+
+/** Rend le focus à ce qui a ouvert les réglages ; si ce lien a disparu (contenu chargé), à son bloc. */
+function rendreFocus() {
+	let cible = declencheur;
+	if ( cible && ( ! cible.isConnected || ! cible.checkVisibility() ) ) {
+		cible = cible.closest( '[data-bcs-service]' );
+		cible?.setAttribute( 'tabindex', '-1' );
+	}
+	cible?.focus();
+	declencheur = null;
+}
+
+function fermer( choix ) {
+	ecrire( choix );
+	banniere.hidden = true;
+	rendreFocus();
+}
+
+// « Gérer les cookies » (pied de page, blocs, politique de cookies) : rouvre les réglages.
+document.addEventListener( 'click', ( e ) => {
+	const lien = e.target.closest( '.bcs-gerer-cookies' );
+	if ( ! lien ) {
+		return;
+	}
+	e.preventDefault();
+	declencheur = lien;
+	ouvrir( { reglages: true, focus: true } );
+} );
+
+// Échap referme les réglages rouverts sans rien changer (à la première visite, un choix est attendu).
+document.addEventListener( 'keydown', ( e ) => {
+	if ( e.key !== 'Escape' || ! banniere || banniere.hidden || ! memoire || ! banniere.contains( document.activeElement ) ) {
+		return;
+	}
+	banniere.hidden = true;
+	rendreFocus();
+} );
+
+/* ------------------------------------------------------------------ politique de cookies */
+
+function etat( conteneur ) {
+	const liste = element( 'ul', 'bcs-consentements-liste' );
+	const bouton = element( 'button', 'wp-element-button bcs-gerer-cookies', t( 'modifier', 'Modifier mes choix' ) );
+	bouton.type = 'button';
 
 	const afficher = () => {
 		liste.replaceChildren(
-			...Object.entries( services ).map( ( [ service, nom ] ) => {
-				const ligne = document.createElement( 'li' );
-				const libelle = document.createElement( 'span' );
-				const etat = document.createElement( 'span' );
-				const bouton = document.createElement( 'button' );
-				const oui = accorde( service );
-
-				libelle.className = 'bcs-consentements-service';
-				libelle.textContent = nom;
-				etat.className = `bcs-consentements-etat ${ oui ? 'is-autorise' : 'is-refuse' }`;
-				etat.textContent = oui ? textes.autorise : textes.refuse;
-				bouton.type = 'button';
-				bouton.className = 'wp-element-button' + ( oui ? ' bcs-bouton-secondaire' : '' );
-				bouton.textContent = oui ? textes.retirer : textes.accorder;
-				bouton.setAttribute( 'aria-label', `${ bouton.textContent } : ${ nom }` );
-				bouton.addEventListener( 'click', () => {
-					if ( accorde( service ) ) {
-						retirer( service );
-					} else {
-						accorder( service );
-					}
-					afficher();
-					liste.querySelectorAll( 'button' )[ Object.keys( services ).indexOf( service ) ]?.focus();
-				} );
-
-				ligne.append( libelle, etat, bouton );
-				return ligne;
+			...Object.entries( services ).map( ( [ service, infos ] ) => {
+				const li = element( 'li' );
+				const oui = accepte( service );
+				const statut = memoire ? ( oui ? t( 'autorise', 'Accepté' ) : t( 'refuse', 'Refusé' ) ) : t( 'attente', 'Pas encore choisi' );
+				li.append(
+					element( 'span', 'bcs-consentements-service', infos.nom ),
+					element( 'span', `bcs-consentements-etat ${ oui ? 'is-autorise' : 'is-refuse' }`, statut )
+				);
+				return li;
 			} )
 		);
 	};
 
-	// « Tout autoriser » et « Tout refuser », sous la liste.
-	const actions = document.createElement( 'div' );
-	actions.className = 'bcs-consentements-actions';
-	const toutOui = document.createElement( 'button' );
-	toutOui.type = 'button';
-	toutOui.className = 'wp-element-button';
-	toutOui.textContent = textes.toutOui || 'Tout autoriser';
-	toutOui.addEventListener( 'click', () => {
-		toutAccorder();
-		afficher();
-	} );
-	const toutNon = document.createElement( 'button' );
-	toutNon.type = 'button';
-	toutNon.className = 'wp-element-button bcs-bouton-secondaire';
-	toutNon.textContent = textes.toutNon || 'Tout refuser';
-	toutNon.addEventListener( 'click', () => {
-		Object.keys( services ).forEach( retirer );
-		afficher();
-	} );
-	actions.append( toutOui, toutNon );
-
 	afficher();
-	conteneur.replaceChildren( liste, actions );
+	document.addEventListener( 'bcs-cookies', afficher );
+	conteneur.replaceChildren( liste, bouton );
 	conteneur.setAttribute( 'aria-live', 'polite' );
 }
 
-document.querySelectorAll( '[data-bcs-service][data-bcs-src]' ).forEach( ( bloc ) => {
-	if ( accorde( bloc.dataset.bcsService ) ) {
-		charger( bloc );
-	} else {
-		demander( bloc );
-	}
-} );
+/* ------------------------------------------------------------------ démarrage */
 
-document.querySelectorAll( '.bcs-consentements' ).forEach( gerer );
+appliquer();
+document.querySelectorAll( '.bcs-consentements' ).forEach( etat );
+if ( ! memoire && Object.keys( services ).length ) {
+	ouvrir();
+}

@@ -1177,7 +1177,7 @@ defined( 'ABSPATH' ) || exit;
 <p><strong><?php esc_html_e( 'Le club sur la carte', 'bcs' ); ?></strong></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bcs-consentement-texte","textColor":"accent-4","fontSize":"small"} -->
-<p class="bcs-consentement-texte has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'La carte est fournie par Google Maps, qui dépose ses propres cookies : elle ne s\'affiche qu\'avec votre accord.', 'bcs' ); ?></p>
+<p class="bcs-consentement-texte has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'La carte s\'affiche ici si vous acceptez les cookies de Google Maps.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
@@ -1189,7 +1189,13 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:group -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Contenu tiers (classes « bcs-carte-google » et « bcs-facebook ») : un bouton demande l\'accord pour ce service, un second « Tout autoriser » vaut pour Facebook et Google Maps d\'un coup. L\'accord est gardé six mois dans le navigateur et se modifie dans la politique de cookies. Sans accord, le lien vers le service reste.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Contenu tiers (classes « bcs-carte-google » et « bcs-facebook ») : il ne se charge qu\'une fois les cookies du service acceptés. Sinon, le bloc garde son explication, le lien « Gérer les cookies » et le lien vers le service.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size"><?php esc_html_e( 'Bannière de cookies : en bas de l\'écran à la première visite, « Tout refuser » et « Tout accepter » de même poids, « Personnaliser » pour choisir service par service avec des interrupteurs. Le choix est gardé six mois ; le lien « Gérer les cookies » du pied de page la rouvre.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a class="bcs-gerer-cookies" href="#"><?php esc_html_e( 'Ouvrir la bannière de cookies', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

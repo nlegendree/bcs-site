@@ -850,38 +850,6 @@ mark.has-jaune-background-color {
 	background: var(--wp--preset--color--accent-5);
 }
 
-.bcs-consentement-demande {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 10px;
-}
-
-.bcs-facebook .bcs-consentement-demande {
-	align-items: center;
-}
-
-.bcs-consentement-boutons,
-.bcs-consentements-actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px 12px;
-}
-
-.bcs-facebook .bcs-consentement-boutons {
-	justify-content: center;
-}
-
-.bcs-consentements-actions {
-	margin-top: 24px;
-}
-
-.bcs-consentement-note {
-	margin: 0;
-	color: var(--wp--preset--color--accent-4);
-	font-size: var(--wp--preset--font-size--small);
-}
-
 .is-charge .bcs-consentement-texte {
 	display: none;
 }
@@ -913,13 +881,6 @@ mark.has-jaune-background-color {
 .bcs-tiers-cadre--google-maps iframe {
 	aspect-ratio: 16 / 9;
 	min-height: 320px;
-}
-
-/* Bouton secondaire créé par le module (politique de cookies) : contour, sans fond. */
-.wp-element-button.bcs-bouton-secondaire {
-	border: 2px solid currentColor;
-	background: transparent;
-	color: var(--wp--preset--color--contrast);
 }
 
 /* Cadre du fil Facebook : vide tant que l'internaute n'a pas accepté les cookies. */
@@ -1321,6 +1282,235 @@ mark.has-jaune-background-color {
 	font-style: normal;
 }
 
+/* Bouton qui a l'air d'un lien (« Gérer les cookies », « Personnaliser »). */
+.bcs-lien-bouton {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--accent-1);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 0.18em;
+	cursor: pointer;
+}
+
+.bcs-lien-bouton:hover {
+	text-decoration-thickness: 2px;
+}
+
+/* Bannière de cookies (module consentement.js) : une carte blanche posée en bas de l'écran,
+ * « Tout refuser » et « Tout accepter » côte à côte et de même poids, « Personnaliser » en lien. */
+.bcs-cookies {
+	position: fixed;
+	z-index: 1000;
+	right: 16px;
+	bottom: 16px;
+	left: 16px;
+	display: flex;
+	justify-content: center;
+	pointer-events: none;
+}
+
+.bcs-cookies[hidden] {
+	display: none;
+}
+
+.bcs-cookies-boite {
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 8px 40px;
+	align-items: center;
+	width: 100%;
+	max-width: 1120px;
+	max-height: calc(100vh - 32px);
+	padding: 24px 28px;
+	overflow-y: auto;
+	border: 1px solid #D3D8DF;
+	border-radius: 16px;
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	box-shadow: 0 18px 48px rgba(17, 24, 39, 0.22);
+	pointer-events: auto;
+	animation: bcs-cookies-entree 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.bcs-cookies-titre {
+	grid-column: 1;
+	margin: 0;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.2;
+}
+
+.bcs-cookies-titre:focus {
+	outline: none;
+}
+
+.bcs-cookies-texte {
+	grid-column: 1;
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.55;
+}
+
+.bcs-cookies-texte a {
+	color: var(--wp--preset--color--accent-1);
+	font-weight: 600;
+}
+
+.bcs-cookies-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 12px;
+	align-items: center;
+	justify-content: flex-end;
+	grid-column: 2;
+	grid-row: 1 / span 2;
+}
+
+.bcs-cookies-actions .wp-element-button {
+	min-height: 48px;
+	margin: 0;
+	white-space: nowrap;
+}
+
+.bcs-cookies-actions .bcs-lien-bouton {
+	min-height: 44px;
+	padding: 0 6px;
+}
+
+.bcs-cookies-actions [hidden] {
+	display: none;
+}
+
+/* Réglages ouverts : une seule colonne, la liste des services puis les boutons. */
+.bcs-cookies.is-reglages .bcs-cookies-boite {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 760px;
+}
+
+.bcs-cookies.is-reglages .bcs-cookies-actions {
+	grid-column: 1;
+	grid-row: auto;
+	margin-top: 8px;
+}
+
+.bcs-cookies-services {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bcs-cookies-services li {
+	margin: 0;
+	padding: 14px 0;
+	border-top: 1px solid #E5E7EB;
+}
+
+/* Interrupteur : une vraie case à cocher (rôle « switch »), dessinée en curseur. */
+.bcs-interrupteur {
+	position: relative;
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	cursor: pointer;
+}
+
+.bcs-interrupteur input {
+	position: absolute;
+	width: 52px;
+	height: 30px;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.bcs-interrupteur-curseur {
+	position: relative;
+	flex: none;
+	width: 52px;
+	height: 30px;
+	border-radius: 999px;
+	background: #9AA1AC;
+	transition: background-color 0.2s ease;
+}
+
+.bcs-interrupteur-curseur::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+	transition: transform 0.2s ease;
+}
+
+.bcs-interrupteur input:checked + .bcs-interrupteur-curseur {
+	background: var(--wp--preset--color--accent-1);
+}
+
+.bcs-interrupteur input:checked + .bcs-interrupteur-curseur::after {
+	transform: translateX(22px);
+}
+
+.bcs-interrupteur input:focus-visible + .bcs-interrupteur-curseur {
+	outline: 3px solid var(--wp--preset--color--jaune);
+	outline-offset: 3px;
+}
+
+.bcs-interrupteur-texte {
+	display: grid;
+	gap: 2px;
+}
+
+.bcs-interrupteur-aide {
+	color: #4A5260;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+@keyframes bcs-cookies-entree {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Téléphone : boutons pleine largeur, « Tout accepter » et « Tout refuser » en premier. */
+@media (max-width: 781px) {
+	.bcs-cookies {
+		right: 8px;
+		bottom: 8px;
+		left: 8px;
+	}
+
+	.bcs-cookies-boite {
+		grid-template-columns: minmax(0, 1fr);
+		max-height: calc(100vh - 16px);
+		padding: 20px;
+	}
+
+	.bcs-cookies-actions {
+		flex-direction: column-reverse;
+		align-items: stretch;
+		grid-column: 1;
+		grid-row: auto;
+		margin-top: 8px;
+	}
+
+	.bcs-cookies-actions .wp-element-button {
+		width: 100%;
+	}
+}
+
 /* Politique de cookies : un service par ligne, son état et le bouton pour changer d'avis. */
 .bcs-consentements-liste {
 	display: grid;
@@ -1349,6 +1539,10 @@ mark.has-jaune-background-color {
 .bcs-consentements-etat.is-autorise {
 	color: #1F7A3A;
 	font-weight: 600;
+}
+
+.bcs-consentements > .wp-element-button {
+	margin-top: 20px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1904,6 +2098,56 @@ mark.has-jaune-background-color {
 	height: 18px;
 	margin-top: -9px;
 	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B63CE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Pièce jointe : une zone pointillée, le bouton « Choisir un fichier » aux couleurs du site. */
+.wpcf7-form .bcs-facultatif {
+	color: #4A5260;
+	font-weight: 400;
+}
+
+.wpcf7-form .bcs-aide {
+	display: block;
+	margin-top: 4px;
+	color: #4A5260;
+	font-size: var(--wp--preset--font-size--small, 16px);
+	font-weight: 400;
+}
+
+.wpcf7-form input[type="file"] {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 12px;
+	border: 1.5px dashed #6B7480;
+	border-radius: 10px;
+	background: var(--wp--preset--color--accent-5, #F3F4F6);
+	color: var(--wp--preset--color--contrast);
+	font: inherit;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.wpcf7-form input[type="file"]::file-selector-button {
+	min-height: 44px;
+	margin-right: 14px;
+	padding: 10px 20px;
+	border: 1.5px solid var(--wp--preset--color--accent-1);
+	border-radius: var(--wp--custom--rayon--bouton, 999px);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--accent-1);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wpcf7-form input[type="file"]:hover::file-selector-button {
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--base);
+}
+
+.wpcf7-form input[type="file"]:focus-visible {
+	border-style: solid;
 }
 
 /* Champs obligatoires : astérisque après le libellé, légende « * obligatoire » en bas.
