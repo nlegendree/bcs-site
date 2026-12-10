@@ -113,6 +113,9 @@ Le blueprint lance ensuite la migration de la phase 3 (`wp bcs resultats migrer`
 `wp bcs agenda importer`) : l'aperçu montre donc les anciennes pages de résultats devenues des fiches Résultat,
 les comptes rendus devenus des articles et les dates de l'agenda (page 140) importées, avec les mêmes IDs.
 L'aperçu ne contient aucun résultat, aucune date ni aucun compte rendu fictif : tout vient des anciennes pages.
+Comme en production, où la composition s'insère sous forme de blocs, le blueprint remplace ensuite, dans ces
+pages, le renvoi à la composition (`<!-- wp:pattern … /-->`) par ses blocs : l'éditeur montre alors la page
+telle que le club la modifiera, avec ses sections verrouillées.
 
 ## Créer le Google Agenda du club
 
@@ -174,7 +177,8 @@ aujourd'hui, pourra afficher l'agenda complet.
    **Calendriers** (14934) : à chaque saison, remplacer dans l'éditeur le lien du calendrier de la Ligue, la date
    de sa version et les trois captures du championnat Pierre Lescaut.
    **Fiches techniques** (213, 215, 219, 222) : les fiches reprennent les PDF et les schémas déjà en ligne. Pour en
-   ajouter une, dupliquer une carte de fiche dans l'éditeur et changer son schéma, son titre et son lien.
+   ajouter une, cliquer sur une fiche, puis sur « Fiche » en bas de l'éditeur, « ⋮ » et « Dupliquer », et changer
+   le schéma, le titre et le lien de la copie (ou insérer la composition « Une fiche technique » dans la liste).
    Deux liens faux de l'ancien site sont corrigés (5 quilles : fiches 3 et 13 inversées ; Jean-Noël Mary :
    fiche n° 3 jamais proposée, n° 4 en double).
    La page Contact affiche le formulaire Contact Form 7 existant (ID 12353). Dans Contact > Formulaires,
@@ -205,7 +209,15 @@ aujourd'hui, pourra afficher l'agenda complet.
    à installer.
    Le pied de page affiche les logos Facebook et Instagram du club (filtres `bcs_facebook_url` et
    `bcs_instagram_url` pour changer les adresses).
-10. **Migration des anciennes pages** (après une sauvegarde complète, et seulement une fois l'aperçu validé) :
+10. **Administration simplifiée** (rien à régler) : les comptes Éditeur, Auteur ou Contributeur (tout compte qui
+    n'est pas administrateur) voient le tableau de bord « Que voulez-vous faire ? », un menu réduit (Tableau de
+    bord, Résultats, Agenda, Comptes rendus, Pages du site, Médias, Contact, Profil) et la liste « Pages du site »
+    (les pages du menu, dans son ordre). Les sections des pages insérées à l'étape 5 sont verrouillées : textes,
+    images et lignes de tableaux se modifient, la mise en page non. Ces comptes ne peuvent ni mettre ces pages à
+    la corbeille, ni changer leur adresse, leur page parente, leur état ou leur modèle. Les administrateurs gardent
+    l'administration complète. Une page dont l'ancien contenu n'a pas été remplacé par sa composition reste
+    modifiable sans verrou : il suffit d'insérer la composition pour le poser.
+11. **Migration des anciennes pages** (après une sauvegarde complète, et seulement une fois l'aperçu validé) :
     chaque commande s'essaie d'abord avec `--dry-run` (rien n'est écrit, un rapport `--rapport=fichier.csv`
     liste ce qui serait fait) et s'annule avec `--annuler` (mêmes IDs, état d'origine gardé dans `bcs_origine`).
 

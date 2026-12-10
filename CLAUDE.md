@@ -91,6 +91,17 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   `tools/export/adresses.json`). Toute page, même non maquettée, s'affiche dans le style du site
   (modèles `page`, `single`, `archive`, `search`, `404` du thème enfant).
 
+## Administration simplifiée
+
+- Tout compte connecté qui n'est pas administrateur (`manage_options`) a l'administration simplifiée de BCS Core
+  (`plugins/bcs-core/includes/simplification.php`, tableau de bord dans `tableau-de-bord.php`) ; les administrateurs
+  gardent tout. On masque, on ne supprime pas.
+- Toute composition ÉDITABLE de page pose `"templateLock":"contentOnly"` sur ses sections de premier niveau.
+  Une liste qui doit s'allonger (fiches techniques) : conteneur `templateLock: false` avec `allowedBlocks`, chaque
+  élément en `contentOnly` et nommé (`metadata.name`), plus une composition insérable pour un élément.
+- Une nouvelle page structurelle s'ajoute à `bcs_core_noms_pages_du_site()` (liste « Pages du site », protégée
+  contre la corbeille et les changements d'adresse).
+
 ## Compatibilité WordPress
 
 - Compatibilité **WordPress 7.1** et **PHP 8.1** minimum (en-têtes `Requires at least: 7.1` et `Requires PHP: 8.1`),

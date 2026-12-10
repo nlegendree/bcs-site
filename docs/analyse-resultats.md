@@ -483,3 +483,60 @@ wp bcs agenda importer
   d'agenda, feuilles de match d'exemple) est retiré : l'aperçu ne montre que le contenu réel migré
   (validé le 10 décembre 2026).
 
+
+## 15. Phase 4 : administration simplifiée (10 décembre 2026)
+
+Pour tout compte connecté qui n'est pas administrateur (Éditeur et inférieurs ; fonction
+`bcs_core_admin_simplifiee()`, filtre du même nom). Les administrateurs gardent l'administration complète.
+Code : `plugins/bcs-core/includes/simplification.php` et `tableau-de-bord.php`. Rien n'est supprimé : les écrans
+masqués restent en place pour les administrateurs.
+
+### Tableau de bord « Que voulez-vous faire ? »
+
+- Un seul panneau, pleine largeur, sans les autres boîtes ni le panneau de bienvenue de WordPress.
+- Grosses tuiles : Ajouter un résultat, Compléter une feuille en attente (avec le nombre ; inactive s'il n'y en a
+  aucune), Ajouter une date à l'agenda, Écrire un compte rendu, Modifier une page du site, Voir le site.
+- Listes : feuilles de match à déposer (résultats des deux dernières saisons dont une feuille n'a pas de fichier),
+  résultats à saisir et comptes rendus à écrire (dates passées de l'agenda, 60 derniers jours, sans contenu lié),
+  cinq derniers résultats (Modifier · Voir).
+- Une feuille en attente se dépose depuis le tableau de bord : choisir le fichier, « Déposer » (formulaire
+  `admin-post.php?action=bcs_deposer_feuille`, jeton par résultat). Trois clics, sans ouvrir le résultat.
+
+### Menu et barre d'administration
+
+- Menu : Tableau de bord, Résultats, Agenda, Comptes rendus (les articles, renommés pour tout le monde), Pages du
+  site, Médias, Contact (Contact Form 7), Profil. Articles (catégories, étiquettes), Liens, Commentaires, Outils
+  et les listes techniques (disciplines, niveaux) sont masqués.
+- Barre d'administration : « + Créer » mène à « Ajouter un résultat » ; le sous-menu propose Résultat, Date de
+  l'agenda, Compte rendu.
+
+### Pages du site
+
+- La liste ne montre que les pages structurelles (`bcs_core_pages_du_site()`, filtre du même nom), dans l'ordre du
+  menu du site, sous le nom du menu ; ni résultats, ni pages retirées, ni filtres ou colonnes inutiles.
+- Ces pages, plus Résultats (14916) et Agenda (140), ne peuvent être ni mises à la corbeille, ni changées d'adresse,
+  de page parente, d'état ou de modèle (`map_meta_cap`, `wp_insert_post_data`, métadonnée `_wp_page_template`).
+
+### Éditeur
+
+- Les sections des compositions ÉDITABLES des pages portent `"templateLock":"contentOnly"` : textes, images, liens
+  et cases de tableaux se modifient, pas la structure. La racine des pages est verrouillée (`templateLock: all`)
+  et le bouton « Modifier la composition », qui déverrouillerait une section, est masqué.
+- Listes qui s'allongent (fiches techniques 213, 215, 219, 222) : la grille « Liste des fiches » est ouverte à
+  l'ajout (`templateLock: false`, `allowedBlocks: core/group`), chaque « Fiche » est en `contentOnly`. Ajouter une
+  fiche : la dupliquer, ou insérer la composition `bcs/fiche-technique` (« Une fiche technique »), seule
+  composition proposée à ces comptes.
+- Blocs proposés réduits (`bcs_core_blocs_simplifies`) ; pas d'éditeur de code, pas de verrouillage, pas de
+  bibliothèques extérieures, pas de guide de bienvenue ; un rappel en tête de l'éditeur dit ce qui se modifie.
+- Les anciennes pages au contenu « classique » restent modifiables (bloc Classique).
+
+### Formulaires Résultat et Agenda
+
+- Un texte d'aide court, en français simple, sous les champs qui en ont besoin (date, discipline, niveau, tour,
+  distinction, nombre de joueurs, petit mot…). Les champs évidents (points, victoires) n'en ont pas, pour ne pas
+  alourdir les lignes de joueurs.
+
+### Aperçu
+
+- Le blueprint remplace, dans les pages qui renvoient à une composition, le renvoi par ses blocs, comme en
+  production après l'insertion de la composition : le verrouillage s'y voit tel quel.
