@@ -1,27 +1,147 @@
 # Mise en production
 
-Marche à suivre pour installer le thème **BCS** et l'extension **BCS Core** sur le site du club
-(WordPress chez OVH), puis convertir les anciennes pages. **Rien ne se lance sur la production sans avoir été
-validé dans l'aperçu Playground.** Chaque étape se défait (section 7), et une sauvegarde complète est faite avant
+Marche à suivre pour reprendre la main sur le site du club (WordPress chez OVH), y installer le thème **BCS** et
+l'extension **BCS Core**, puis convertir les anciennes pages. **Rien ne se lance sur la production sans avoir été
+validé dans l'aperçu Playground.** Chaque étape se défait (section 10), et une sauvegarde complète est faite avant
 de toucher à quoi que ce soit.
 
-Durée à prévoir : une demi-journée, un jour calme (pas un lendemain de compétition). Prévenir le bureau
-qu'il ne faut rien publier pendant l'opération.
+Trois temps, dans cet ordre :
 
-## 0. Avant de commencer
+| Temps | Sections | Qui |
+|---|---|---|
+| **Reprendre les accès** : OVH au nom du club, comptes WordPress | 1 et 2 | Le propriétaire actuel du compte OVH, le président, le webmestre |
+| **Installer et migrer** | 3 à 10 | Le webmestre, une demi-journée |
+| **Réduire le coût** de l'hébergement | 12 | Le bureau, une fois le site en ligne |
+
+Les libellés des écrans OVH changent souvent : ceux donnés ici sont ceux de décembre 2026. En cas de doute, les
+guides officiels cités font foi.
+
+## 1. Reprendre les accès OVH
+
+Aujourd'hui, le site est sur le compte OVH d'une connaissance d'un membre du bureau. Le but : que **tout ce qui
+fait vivre le site** (hébergement, nom de domaine, adresses e-mail, factures) soit rattaché à un compte OVH
+**du club**, avec l'adresse e-mail du club ou du président, sans coupure du site.
+
+### 1.1 Faire l'inventaire, avec le propriétaire actuel
+
+Lui demander de se connecter à son espace client OVH et de noter (une capture d'écran suffit) :
+
+- [ ] **L'hébergement** : son nom (le site répond aussi à l'adresse technique `billardcf.cluster010.ovh.net`,
+      qui donne une idée du nom), son **offre** (Perso, Pro, Performance…), sa **date d'expiration**, le
+      renouvellement automatique, et l'onglet **Multisite** : l'hébergement ne doit porter **que** le site du club.
+      S'il porte aussi d'autres sites du propriétaire, le dire tout de suite : il faudra alors déplacer le site du
+      club sur un hébergement à lui plutôt que reprendre celui-ci.
+- [ ] **Le nom de domaine** `billard-club-sottevillais.com` : chez qui il est enregistré (OVH ou ailleurs), sa
+      date d'expiration, et surtout son **titulaire** (le propriétaire légal : une personne ou l'association).
+- [ ] **Les adresses e-mail** en `@billard-club-sottevillais.com` (onglet E-mails du domaine), s'il y en a :
+      lesquelles servent encore, et qui en a les mots de passe.
+- [ ] **Les factures** des douze derniers mois (Facturation > Mes factures) : elles disent ce que couvrent les
+      150 € par an environ (section 12).
+- [ ] Les **contacts** de chaque service : administrateur, technique, facturation.
+
+### 1.2 Créer le compte OVH du club
+
+Sur ovhcloud.com, « Créer un compte » :
+
+- type **Association** (raison sociale exacte, adresse du siège, numéro RNA ou SIRET) ;
+- adresse e-mail **du club** de préférence (elle survit aux changements de président), sinon celle du président ;
+- **double authentification** activée dès la création (espace client > mon compte > Sécurité) ;
+- noter l'**identifiant client** (de la forme `xx12345-ovh`) : le propriétaire actuel en a besoin.
+
+Le mot de passe va dans un endroit sûr connu de deux membres du bureau (gestionnaire de mots de passe, ou une
+enveloppe au club), jamais dans un e-mail ou un message.
+
+### 1.3 Le propriétaire actuel transfère les services
+
+C'est lui qui lance les demandes, depuis son espace client : un contact ne peut pas être repris sans l'accord du
+contact administrateur actuel. Chaque demande se valide **par e-mail des deux côtés** ; elle est refusée si l'un
+des deux comptes a une facture impayée.
+
+1. **Titulaire du nom de domaine**, si c'est une personne et pas le club : changement de titulaire vers
+   l'association (guide OVH « [Nom de domaine – Comment changer le titulaire ?](https://docs.ovhcloud.com/fr/guides/web-cloud/domains/trade-domain) »).
+   Les deux parties ont **14 jours** pour valider, sinon la demande est annulée. **À faire avant** le changement
+   de contacts du domaine. Si le domaine n'est pas chez OVH, la démarche se fait chez son registrar actuel.
+2. **Contacts administrateur, technique et facturation** vers l'identifiant client du club, pour **chacun** des
+   services : hébergement, nom de domaine, zone DNS, e-mails, base de données s'il apparaît à part
+   (guide OVH « [Gérer les contacts de ses services](https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/managing-contacts) »).
+   Le contact administrateur a la main sur tout ; le contact facturation reçoit et paie les factures.
+3. Vérifier ensuite, **sur le compte du club**, que tous les services apparaissent, avec leurs dates
+   d'expiration. Un changement de contacts ne coupe ni le site ni les e-mails.
+
+Si le propriétaire actuel ne répond plus : passer par le support OVH, avec les statuts de l'association et
+le procès-verbal qui désigne le président. C'est plus long : mieux vaut tout faire tant qu'il est disponible.
+
+### 1.4 Changer les mots de passe et les adresses
+
+Une fois les services sur le compte du club :
+
+- [ ] **Paiement** : moyen de paiement du club, renouvellement automatique de l'hébergement **et** du domaine.
+      Un domaine qui expire, c'est le site et les e-mails qui s'arrêtent.
+- [ ] **FTP et SSH** (Hébergements > le site > FTP-SSH) : changer le mot de passe de l'utilisateur principal.
+      Noter au même endroit le **serveur SSH** et l'offre (le SSH n'existe qu'à partir de l'offre Pro, voir
+      section 3).
+- [ ] **Base de données** (onglet Bases de données > « ⋯ » > Changer le mot de passe) : **attention**, WordPress
+      s'arrête aussitôt (« Erreur lors de la connexion à la base de données ») tant que le nouveau mot de passe
+      n'est pas recopié dans `wp-config.php` (ligne `DB_PASSWORD`, par FTP). Faire les deux à la suite, après une
+      sauvegarde (section 4) ; ou ne pas le changer si personne d'autre n'a eu ce mot de passe.
+- [ ] **E-mails du domaine** encore utilisés : changer leurs mots de passe.
+- [ ] Le compte OVH du club a deux personnes qui en connaissent l'accès (président et webmestre, par exemple).
+
+## 2. Comptes WordPress
+
+### 2.1 Reprendre l'administration
+
+Avec le compte administrateur actuel (le propriétaire actuel le transmet, ou fait ces étapes lui-même) :
+
+1. **Comptes** (ou Utilisateurs) > **Ajouter** : un compte **Administrateur** « club » avec l'e-mail du club,
+   et un pour le webmestre. Cocher l'envoi de la notification : chacun choisit son mot de passe.
+2. Se reconnecter avec le nouveau compte, puis **Réglages > Général > Adresse e-mail d'administration** :
+   l'adresse du club. WordPress envoie un lien de confirmation à la nouvelle adresse : le changement ne compte
+   qu'une fois le lien ouvert. C'est elle qui reçoit les alertes de sécurité et de mises à jour.
+3. **Contact > Formulaires** (Contact Form 7) > le formulaire > onglet **E-mail** : le destinataire est l'adresse
+   du club. Faire un essai d'envoi.
+4. **Wordfence** : adresse des alertes = celle du club (réglages des alertes de Wordfence), et
+   **double authentification** pour chaque administrateur (menu « Login Security » de Wordfence).
+5. **Comptes existants** : passer la liste en revue.
+   - Les personnes qui ne participent plus : passer leur rôle à **Abonné** (le compte ne peut plus rien
+     modifier, ses contenus restent signés de son nom). Ou le supprimer : WordPress demande alors à qui
+     **attribuer** ses contenus, choisir le compte « club » (sinon ils sont supprimés avec lui).
+   - L'ancien administrateur : même chose, une fois que tout marche avec le compte « club ».
+   - Les autres comptes administrateurs : n'en garder que deux ou trois.
+
+### 2.2 Le président et les contributeurs
+
+Les comptes se créent dans **Comptes > Ajouter** (seul un administrateur peut le faire), un par personne, jamais
+de compte partagé : chacun reçoit un e-mail pour choisir son mot de passe. Tout compte qui n'est pas
+administrateur voit l'**administration simplifiée** (tableau de bord « Que voulez-vous faire ? », menu réduit) ;
+le guide à leur transmettre est `docs/guide-contribution.md`.
+
+| Rôle | Pour qui | Ce qu'il peut faire |
+|---|---|---|
+| **Administrateur** | Compte « club », webmestre (2 ou 3 au plus) | Tout : thème, extensions, réglages, comptes. Administration complète. |
+| **Éditeur** | Le **président**, les membres du bureau de confiance | Publier et modifier tous les résultats, dates, comptes rendus ; modifier les pages du site (textes, tarifs, horaires, sans pouvoir casser la mise en page) ; tenir les listes des joueurs, équipes, disciplines et niveaux. Ni thème, ni extensions, ni réglages, ni comptes. |
+| **Auteur** | Capitaines d'équipe, personnes qui saisissent des résultats | Publier **ses** résultats, **ses** dates d'agenda et **ses** comptes rendus, y déposer feuilles de match et photos. Ne modifie ni les pages du site, ni ce que les autres ont publié ; ne voit dans le tableau de bord que ses propres feuilles à déposer. Un joueur ou une équipe absents des listes : il écrit le nom, un Éditeur l'ajoutera à la liste. |
+| **Contributeur** | Une personne à l'essai | Écrire, sans publier : un Éditeur relit et publie. Ne peut **pas** déposer de fichiers (ni feuilles, ni photos). Peu adapté aux résultats. |
+
+Pour le président : rôle **Éditeur**. C'est le rôle du compte de test `president-test` de l'aperçu (lien
+« président » du README) : ce qu'il voit là, il le verra en production.
+
+## 3. Avant l'installation
 
 - [ ] L'aperçu de la branche à installer est validé par le club (liens dans le README).
-- [ ] Accès : un compte **administrateur** WordPress, l'espace client **OVH**, l'accès **FTP/SFTP**, et un accès
-      **SSH** avec **WP-CLI** pour la migration (section 4). Sur les hébergements mutualisés OVH, le SSH dépend
-      de l'offre : à vérifier dans l'espace client (Hébergements > FTP-SSH). Si la commande `wp` n'existe pas,
-      déposer `wp-cli.phar` (téléchargé depuis le site officiel de WP-CLI) à la racine du site et lancer
-      `php wp-cli.phar …` à la place de `wp …`.
+- [ ] Accès : un compte **administrateur** WordPress (section 2), l'espace client **OVH** et l'accès **FTP/SFTP**
+      (section 1).
+- [ ] **SSH** pour la migration (section 7) : OVH ne l'ouvre qu'**à partir de l'offre Pro**
+      ([guide OVH sur le SSH](https://docs.ovhcloud.com/fr/guides/web-cloud/web-hosting/ssh-on-webhosting)).
+      L'adresse du serveur et l'identifiant sont dans Hébergements > le site > FTP-SSH. Une fois connecté,
+      `cd www` (dossier du site, en général), puis `wp --info`. Si la commande `wp` n'existe pas, déposer
+      `wp-cli.phar` (téléchargé depuis le site officiel de WP-CLI) dans ce dossier et lancer `php wp-cli.phar …`
+      à la place de `wp …`. Sans SSH : voir section 7.4.
 - [ ] Versions : WordPress **7.1** ou plus, PHP **8.1** ou plus (le 9 décembre 2026 : WordPress 7.1.5, PHP 8.4).
       Mettre WordPress à jour d'abord si une version de sécurité est sortie, puis vérifier que le site s'affiche.
-- [ ] Récupérer les fichiers à installer : sur GitHub, branche validée, « Code > Download ZIP ».
-      On n'envoie que deux dossiers : `themes/bcs` et `plugins/bcs-core`.
+- [ ] Les deux fichiers ZIP à installer (section 5).
 
-## 1. Sauvegarde complète
+## 4. Sauvegarde complète
 
 Les deux moitiés sont nécessaires : la base de données (pages, réglages, comptes) **et** les fichiers
 (médias, extensions, thèmes).
@@ -29,8 +149,8 @@ Les deux moitiés sont nécessaires : la base de données (pages, réglages, com
 1. **Base de données** : espace client OVH > Hébergements > le site > onglet **Bases de données** > « ⋯ » >
    **Créer une sauvegarde**, puis **Télécharger la sauvegarde** une fois prête. Garder le fichier hors d'OVH
    (ordinateur et clé USB, par exemple).
-2. **Fichiers** : par FTP/SFTP, copier tout le dossier `wp-content` (médias compris) et le fichier
-   `wp-config.php` sur l'ordinateur.
+2. **Fichiers** : par FTP/SFTP (FileZilla, par exemple), copier tout le dossier `wp-content` (médias compris) et
+   le fichier `wp-config.php` sur l'ordinateur.
 3. **En plus** (lisible sans OVH) : Outils > Exporter > Tout le contenu, dans WordPress.
 4. **Vérifier** la sauvegarde : le fichier de la base n'est pas vide (plusieurs dizaines de Mo), le dossier
    `wp-content/uploads` copié a la taille annoncée par OVH.
@@ -41,18 +161,52 @@ Avec SSH, la base peut aussi se sauvegarder en une commande, depuis le dossier d
 wp db export sauvegarde-avant-bcs.sql
 ```
 
-## 2. Installation du thème et de l'extension
+## 5. Installer le thème et l'extension
 
-1. Vérifier que **Twenty Twenty-Five** est installé (Apparence > Thèmes ; l'installer sans l'activer s'il manque).
-2. Par FTP/SFTP : envoyer `themes/bcs` dans `wp-content/themes/` et `plugins/bcs-core` dans `wp-content/plugins/`.
-3. Extensions > activer **BCS Core**. Puis Apparence > Thèmes > activer **BCS**.
+Le code s'installe **depuis l'administration de WordPress**, comme n'importe quel thème ou extension : deux
+fichiers ZIP à téléverser, pas besoin de FTP.
+
+### 5.1 Fabriquer les deux fichiers ZIP
+
+Depuis le dépôt, sur la branche validée :
+
+```bash
+tools/paquets.sh
+```
+
+Le script crée `paquets/bcs.zip` (le thème) et `paquets/bcs-core.zip` (l'extension), à partir du dernier commit
+(jamais des fichiers modifiés mais pas encore enregistrés), et affiche la version de l'extension. Le dossier
+`paquets/` n'est pas versionné.
+
+> Le bouton « Code > Download ZIP » de GitHub ne convient pas tel quel : il contient tout le dépôt, et WordPress
+> attend un ZIP par thème ou par extension, avec un seul dossier (`bcs/`, `bcs-core/`) à l'intérieur.
+
+### 5.2 Les téléverser
+
+1. Vérifier que **Twenty Twenty-Five** est installé (Apparence > Thèmes ; l'installer sans l'activer s'il manque :
+   BCS est son thème enfant).
+2. **Extensions > Ajouter une extension > Téléverser une extension** > `bcs-core.zip` > Installer, puis
+   **Activer**.
+3. **Apparence > Thèmes > Ajouter un thème > Téléverser un thème** > `bcs.zip` > Installer. Ne pas l'activer
+   tout de suite si l'on veut d'abord le regarder : **Aperçu en direct** le montre sans rien changer pour les
+   visiteurs. Puis **Activer**.
 4. Ouvrir le site : l'en-tête, le pied de page et le style sont les nouveaux, l'ancien contenu s'affiche encore
    dans les pages (c'est normal). Les extensions Contact Form 7, FooGallery et Wordfence restent en place.
 
 Le thème ne dépend d'aucune extension : si une étape échoue, le site s'affiche quand même.
-Pour revenir en arrière à ce stade : réactiver Twenty Seventeen (section 7).
+Pour revenir en arrière à ce stade : réactiver Twenty Seventeen (section 10).
 
-## 3. Réglages, adresses et pages
+Autre voie, équivalente : par FTP/SFTP, envoyer `themes/bcs` dans `wp-content/themes/` et `plugins/bcs-core`
+dans `wp-content/plugins/`, puis activer.
+
+### 5.3 Mettre à jour plus tard
+
+Même geste, avec les nouveaux ZIP : WordPress voit que le thème ou l'extension existe déjà et propose de
+**remplacer la version installée par la version téléversée** (il affiche les deux numéros de version). Les
+contenus, réglages, résultats et comptes ne sont pas touchés. Toujours valider la nouvelle version dans l'aperçu
+avant, et faire une sauvegarde de la base juste avant.
+
+## 6. Réglages, adresses et pages
 
 Toutes les opérations sont décrites pas à pas dans le README, section
 « Installation sur le site de production », et dans `docs/adresses-des-pages.md`. Dans l'ordre :
@@ -65,10 +219,10 @@ Toutes les opérations sont décrites pas à pas dans le README, section
    club (`playground/medias/`, sous leur nom).
 4. Formulaire de contact, partenaires, pages retirées, pages légales (README, étapes 5 à 8).
 
-## 4. Migration des anciennes pages
+## 7. Migration des anciennes pages
 
-Cinq commandes WP-CLI, **dans cet ordre** (celui du blueprint de l'aperçu), lancées depuis le dossier du site.
-Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande dit ce qu'elle ferait.
+Cinq commandes WP-CLI, **dans cet ordre** (celui du blueprint de l'aperçu), lancées en SSH depuis le dossier du
+site. Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande dit ce qu'elle ferait.
 
 | Ordre | Commande | Ce qu'elle fait |
 |---|---|---|
@@ -78,7 +232,7 @@ Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande dit c
 | 4 | `wp bcs comptes-rendus migrer` | Pages de la vie du club → comptes rendus, sous le même ID |
 | 5 | `wp bcs agenda importer` | Dates à venir de l'ancienne page Agenda (140) |
 
-### 4.1 Essai à blanc et rapports
+### 7.1 Essai à blanc et rapports
 
 ```bash
 wp bcs joueurs importer --dry-run --rapport=joueurs.csv
@@ -105,7 +259,10 @@ wp bcs agenda importer --dry-run
 > d'abord les commandes 1 et 2 pour de bon (elles ne touchent à aucune page et s'annulent), puis l'essai des
 > résultats.
 
-### 4.2 Lire les rapports
+Les rapports CSV s'écrivent dans le dossier du site : les récupérer par FTP (ou `scp`), puis les **supprimer du
+serveur** une fois lus (ils seraient sinon lisibles par tout le monde à leur adresse).
+
+### 7.2 Lire les rapports
 
 Les fichiers CSV s'ouvrent dans un tableur (séparateur point-virgule). Le rapport des résultats a une ligne par
 page : `id`, ancien titre, nouveau `titre`, `date`, `type` (individuel ou équipe), `lieu`, `adversaire`, `scores`,
@@ -126,7 +283,7 @@ nombre de `feuilles`, `medias` (feuilles trouvées dans la médiathèque), `joue
 - [ ] Les **résultats de la saison en cours** ont leurs joueurs, leurs places et leurs feuilles (filtrer la
       colonne `date`). Ce qui manque se complète ensuite depuis l'administration, en quelques clics.
 
-### 4.3 Migration réelle
+### 7.3 Migration réelle
 
 Les mêmes commandes, sans `--dry-run` :
 
@@ -156,7 +313,19 @@ a été fait, page par page.
 Avant d'écrire, la migration copie l'état d'origine de chaque page dans sa méta `bcs_origine` (type, parent,
 titre, adresse, contenu, extrait, ordre, dates, modèle, image). Les IDs ne changent pas.
 
-## 5. Vérifications
+### 7.4 Sans accès SSH
+
+Si l'offre n'a pas de SSH (offre Perso), trois possibilités, de la plus simple à la moins recommandée :
+
+1. **Passer à l'offre Pro** le temps de la migration (changement d'offre dans l'espace client OVH), puis revenir
+   à la section 12 pour décider de l'offre à garder.
+2. **Un écran de migration dans BCS Core** (Outils > Migration BCS) : mêmes étapes, essai à blanc, rapport à
+   télécharger et annulation, lancés par lots depuis l'administration. **Il n'existe pas encore** : à demander
+   s'il le faut, il se testerait dans l'aperçu comme le reste.
+3. Migrer une copie du site sur un ordinateur, puis remplacer la base d'OVH par la copie migrée. Déconseillé :
+   tout ce qui a été publié entre-temps sur le site serait perdu.
+
+## 8. Vérifications
 
 Dans un navigateur en navigation privée (sans être connecté) :
 
@@ -170,19 +339,21 @@ Dans un navigateur en navigation privée (sans être connecté) :
       légère de 2013) : titre, date, lieu, joueurs, feuilles qui s'ouvrent.
 - [ ] `/agenda/` : les dates à venir, avec leurs horaires de formation.
 - [ ] La page **Vie du club** et deux comptes rendus anciens (photos visibles).
-- [ ] Le **formulaire de contact** envoie bien un message (en faire un essai).
+- [ ] Le **formulaire de contact** envoie bien un message, à l'adresse du club (en faire un essai).
 - [ ] Sur **téléphone** : accueil, menu, une fiche résultat, l'agenda.
 - [ ] Avec le compte du président (rôle Éditeur) : le tableau de bord « Que voulez-vous faire ? », puis publier
       un vrai résultat en suivant `docs/guide-contribution.md`.
 
-## 6. Après la mise en ligne
+## 9. Après la mise en ligne
 
-- Transmettre `docs/guide-contribution.md` au président et au bureau.
+- Transmettre `docs/guide-contribution.md` au président et aux contributeurs, et créer leurs comptes (section 2.2).
 - Le tableau de bord liste ce qui reste à compléter : feuilles de match à déposer, résultats à saisir.
-- Quand l'accès au serveur OVH sera ouvert, remettre les médias retrouvés dans les comptes rendus
-  (photos des anciennes galeries, couvertures) : voir `docs/analyse-resultats.md`, section 16.
+- Remettre les médias retrouvés dans les comptes rendus (photos des anciennes galeries, couvertures) : voir
+  `docs/analyse-resultats.md`, section 16 ; l'accès FTP le permet désormais.
+- Mises à jour : WordPress et les extensions se mettent à jour depuis l'administration (Tableau de bord >
+  Mises à jour), après une sauvegarde ; le thème et BCS Core comme à la section 5.3.
 
-## 7. Annuler
+## 10. Annuler
 
 Du plus léger au plus radical. Chaque commande d'annulation accepte aussi `--dry-run`.
 
@@ -216,12 +387,61 @@ Un résultat **saisi après** la migration n'est pas touché par l'annulation.
 
 **Revenir à l'ancien thème** : Apparence > Thèmes > activer **Twenty Seventeen**, puis désactiver BCS Core.
 Le contenu des pages n'est pas supprimé ; les menus et widgets de Twenty Seventeen reviennent avec lui.
-Les pages dont le contenu a été remplacé par une composition (section 3) gardent leurs anciennes versions dans
+Les pages dont le contenu a été remplacé par une composition (section 6) gardent leurs anciennes versions dans
 **Révisions** (panneau Page de l'éditeur) : rétablir celle d'avant la mise en ligne.
 
 **Restaurer la sauvegarde** (dernier recours) : espace client OVH > Bases de données > « ⋯ » > **Restaurer une
-sauvegarde** (celle de la section 1), et renvoyer par FTP le dossier `wp-content` sauvegardé. Ou, avec SSH :
+sauvegarde** (celle de la section 4), et renvoyer par FTP le dossier `wp-content` sauvegardé. Ou, avec SSH :
 
 ```bash
 wp db import sauvegarde-avant-bcs.sql
 ```
+
+## 11. Et un serveur MCP WordPress ?
+
+Un serveur MCP relie un assistant comme Claude à un site WordPress, au moyen d'une extension installée sur le
+site et d'un compte avec un mot de passe d'application. Il ne simplifie pas cette mise en production :
+
+- il passe par l'API de WordPress, qui **ne sait pas installer un thème ou une extension à partir d'un ZIP**
+  (seulement depuis le répertoire officiel de wordpress.org) : il faut de toute façon la section 5 ;
+- il ne lance pas WP-CLI, donc pas la migration (section 7) ;
+- il agirait **directement sur la production**, alors que la règle du projet est que tout se prépare et se
+  teste dans l'aperçu Playground, et que toute transformation a un essai à blanc et une annulation.
+
+Il pourrait servir **plus tard**, une fois le site en ligne, pour des vérifications en lecture seule (repérer les
+résultats sans feuille, les liens cassés…), avec un compte dédié aux droits limités et un mot de passe
+d'application révocable à tout moment (Comptes > Profil). À décider ensemble à ce moment-là.
+
+## 12. Réduire le coût de l'hébergement (dernière étape)
+
+À faire **après** la mise en ligne : ne rien changer à l'hébergement pendant la migration.
+
+### 12.1 Savoir ce que couvrent les 150 € par an
+
+Sur les factures (section 1.1), trois lignes possibles : l'**hébergement**, le **nom de domaine**, et des
+**e-mails** en option. Ordres de grandeur affichés par OVH en décembre 2026, **à revérifier** (la grille des
+offres a changé en mai 2026, et les prix d'appel de première année ne valent pas pour un renouvellement) :
+
+| Offre OVH | Renouvellement affiché, engagement 12 mois | Par an, TVA comprise (environ) | SSH |
+|---|---|---|---|
+| Perso | 5,99 € HT par mois | 86 € | Non |
+| Pro | 9,99 € HT par mois | 144 € | Oui |
+
+Un domaine en `.com` coûte en plus une quinzaine d'euros par an. 150 € par an correspond donc probablement à
+l'offre Pro, ou à une ancienne offre au prix voisin. Sources : [offres d'hébergement OVHcloud](https://www.ovhcloud.com/fr/web-hosting/),
+[annonce de la grille 2026](https://blog.ovhcloud.com/en-webhosting-2026/).
+
+### 12.2 Les pistes, de la plus simple à la plus lourde
+
+1. **S'engager plus longtemps** : OVH affiche un prix mensuel plus bas sur 24 ou 36 mois, payé d'avance.
+2. **Passer à l'offre Perso** une fois la migration faite : le SSH ne sert plus (les mises à jour du thème et
+   de l'extension se font par téléversement, section 5.3). À vérifier avant : l'espace disque utilisé par le
+   site (médias compris) tient dans l'offre, et les adresses e-mail du club y sont incluses. Une économie de
+   l'ordre de 60 € par an, aux prix ci-dessus.
+3. **Supprimer les options inutiles** : adresses e-mail que personne ne lit, options ajoutées au fil des ans.
+4. **Changer d'hébergeur** : possible (le nom de domaine peut rester chez OVH), mais c'est un déménagement complet
+   du site (fichiers, base, e-mails), avec une coupure possible. À n'envisager que si l'écart de prix le justifie,
+   et à préparer comme la mise en production : sauvegarde, essai, annulation possible.
+
+Une association ne récupère en général pas la TVA : comparer les prix **TVA comprise**, et au prix de
+renouvellement, pas au prix de la première année.

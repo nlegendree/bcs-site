@@ -9,7 +9,7 @@ WordPress existant. Le contenu actuel du site reste en place. Les règles du pro
 
 ```
 docs/                Documentation : adresses des pages, analyse des résultats, guide de contribution (président),
-                     mise en production (OVH)
+                     mise en production (reprise des accès OVH et WordPress, installation, migration, coût)
 design/              Maquettes qui font foi : PNG, sources HTML, logo (voir design/README.md)
 themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
   style.css          En-tête du thème et CSS complémentaire (survols, focus, pastilles, mouvement réduit)
@@ -31,6 +31,7 @@ playground/          Aperçu WordPress Playground
   blueprint.json     Recette de l'aperçu (version de PHP et de WordPress, installations, réglages)
   medias/            Photos et logos fournis par le club pour l'aperçu (ajoutés à la médiathèque de l'aperçu)
 tools/playground/    set-branch.mjs : fait pointer le blueprint vers une branche
+tools/paquets.sh     Fabrique bcs.zip et bcs-core.zip, à téléverser dans WordPress (mise en production)
 tools/export/        Récupération du contenu du site actuel
   export.mjs         Lit l'API REST publique du site, écrit le JSON brut dans data/ (non committé)
   to-wxr.mjs         Construit playground/content.xml à partir de data/
@@ -147,8 +148,13 @@ aujourd'hui, pourra afficher l'agenda complet.
 
 ## Installation sur le site de production (plus tard)
 
+Avant tout : reprise des accès OVH et WordPress, comptes du président et des contributeurs, sauvegarde
+(`docs/mise-en-production.md`, sections 1 à 4).
+
 1. Vérifier que le thème **Twenty Twenty-Five** est installé (il n'a pas besoin d'être activé).
-2. Envoyer le dossier `themes/bcs` dans `wp-content/themes/` et le dossier `plugins/bcs-core` dans `wp-content/plugins/`.
+2. Fabriquer les deux ZIP (`tools/paquets.sh`), puis les téléverser : Extensions > Ajouter une extension >
+   Téléverser (`bcs-core.zip`), Apparence > Thèmes > Ajouter un thème > Téléverser (`bcs.zip`).
+   Ou, par FTP : `themes/bcs` dans `wp-content/themes/`, `plugins/bcs-core` dans `wp-content/plugins/`.
 3. Activer l'extension **BCS Core**, puis le thème **BCS**.
 4. **Page d'accueil** : le modèle du thème affiche le bandeau, l'agenda, les résultats, les actualités et les
    partenaires. Le reste vient du contenu de la page « accueil » (ID 12321), à remplacer une fois :

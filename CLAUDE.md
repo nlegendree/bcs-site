@@ -117,7 +117,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Saisie rapide (formulaires Résultat et Agenda) : une ligne de joueur vide s'ajoute dès qu'un joueur est nommé,
   la poule passe au joueur suivant, « B » s'écrit « Poule B » (`bcs_core_libelle_poule()`), chaque poule ou match
   crée sa ligne de feuille. Objectifs mesurés en phase 5 (`docs/analyse-resultats.md`, section 17) : à garder.
-- Guide du président : `docs/guide-contribution.md` ; installation : `docs/mise-en-production.md`.
+- Guide du président : `docs/guide-contribution.md` ; reprise des accès, installation et migration :
+  `docs/mise-en-production.md`. Le code s'installe par deux ZIP téléversés dans WordPress (`tools/paquets.sh`).
 - L'aperçu « président » (`playground/apercu-president.json`, généré par `set-branch.mjs`, jamais modifié à la main)
   ouvre l'administration simplifiée avec le compte de test `president-test` (rôle Éditeur).
 
