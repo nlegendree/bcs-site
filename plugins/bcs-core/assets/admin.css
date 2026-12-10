@@ -49,7 +49,7 @@
 }
 
 .bcs-champ .bcs-aide {
-	margin: 4px 0 0;
+	margin: -2px 0 6px;
 	font-size: 13px;
 }
 
@@ -72,6 +72,7 @@
 	display: grid;
 	grid-template-columns: 1fr;
 	gap: 14px 20px;
+	align-items: end; /* Champs d'une même rangée alignés par le bas, quelle que soit la longueur des libellés. */
 }
 
 .bcs-champ {
@@ -108,6 +109,12 @@
 	padding-right: 28px;
 }
 
+/* En bloc : pas de ligne de texte sous le champ, les champs voisins s'alignent au pixel. */
+.bcs-champ > input,
+.bcs-champ > select {
+	display: block;
+}
+
 .bcs-case {
 	display: inline-flex;
 	gap: 8px;
@@ -120,6 +127,18 @@
 
 .bcs-case input {
 	margin: 0;
+}
+
+/* Boutons radio d'un groupe (« Où ? », « Quel genre de séance ? ») : côte à côte. */
+.bcs-champ:not(.bcs-champ--case) > label.bcs-case {
+	display: inline-flex;
+	margin: 0 28px 0 0;
+	font-size: 15px;
+}
+
+/* Écran Listes : les lieux, un seul champ chacun, en colonnes. */
+[data-bcs-lignes="lieux"] {
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 
 .bcs-domicile {
@@ -179,7 +198,10 @@
 .bcs-form:not(:has([data-bcs-choix] input:is([value="individuel"], [value="equipe"]):checked)) .bcs-pour-competition,
 .bcs-form:not(:has([data-bcs-choix] input[value="formation"]:checked)) .bcs-pour-formation,
 .bcs-form:not(:has([data-bcs-choix] input[value="vie-du-club"]:checked)) .bcs-pour-vie-du-club,
-.bcs-form:has([data-bcs-choix] input[value="formation"]:checked) .bcs-sauf-formation,
+.bcs-form:has([data-bcs-choix] input[value="formation"]:checked):not(:has(input[name="bcs[seance]"][value="stage"]:checked)) .bcs-sauf-formation,
+.bcs-form:not(:has(input[name="bcs[seance]"][value="stage"]:checked)) .bcs-pour-stage:not(.bcs-sauf-formation),
+.bcs-form:has(input[name="bcs[seance]"][value="stage"]:checked) .bcs-pour-groupes,
+.bcs-form:not(:has(select[data-bcs-modele] option[value="jeu"]:checked)) .bcs-pour-jeu,
 .bcs-form:not(:has([data-bcs-equipe] option[value="__nouvelle"]:checked)) .bcs-nouvelle-equipe {
 	display: none;
 }
@@ -205,6 +227,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 12px;
+	align-items: flex-end; /* Voir .bcs-grille. */
 	margin: 0;
 	padding: 14px;
 	border: 1px solid #dcdcde;
@@ -228,6 +251,12 @@
 
 .bcs-ligne > .bcs-champ--court {
 	flex: 1 1 calc(50% - 6px);
+}
+
+.bcs-ligne__saut {
+	flex: 0 0 100%;
+	height: 0;
+	margin: -6px 0;
 }
 
 .bcs-ligne > .bcs-champ[hidden] {
@@ -293,19 +322,30 @@
 /* ---------- Fichiers (feuilles de match, photo) ---------- */
 
 .bcs-fichier {
+	display: grid;
+	gap: 10px;
+	align-self: stretch;
+}
+
+.bcs-fichier__tete,
+.bcs-fichier__actions {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px 14px;
+	gap: 8px 16px;
 	align-items: center;
+	min-width: 0;
+}
+
+.bcs-fichier__actions {
+	align-items: flex-end;
 }
 
 .bcs-fichier__titre {
-	flex: 1 1 100%;
+	margin: 0;
 }
 
 .bcs-fichier__apercu {
 	display: flex;
-	flex: 1 1 100%;
 	gap: 10px;
 	align-items: center;
 	min-width: 0;
@@ -344,6 +384,7 @@
 	display: grid;
 	gap: 4px;
 	flex: 1 1 100%;
+	font-size: 14px;
 	font-weight: 600;
 }
 
@@ -369,6 +410,11 @@
 .bcs-form .button-link.bcs-fichier__mediatheque {
 	min-height: 44px;
 	font-size: 14px;
+}
+
+.wp-core-ui .bcs-form.bcs-js-actif .bcs-fichier__mediatheque.bcs-js {
+	display: inline-flex;
+	align-items: center;
 }
 
 .bcs-etat {
@@ -412,7 +458,8 @@
 }
 
 .bcs-champ--case .bcs-case {
-	margin-right: 0;
+	display: flex; /* Pas de ligne de texte autour de la case : elle s'aligne au pixel sur les champs voisins. */
+	margin: 0;
 	font-weight: 600;
 }
 
@@ -422,10 +469,14 @@
 }
 
 .bcs-champ--etoile .bcs-case {
-	padding: 0 12px;
+	box-sizing: border-box;
+	width: 100%;
+	gap: 10px;
+	padding: 6px 14px;
 	border: 1px dashed #c9a227;
-	border-radius: 6px;
+	border-radius: 4px;
 	background: #fffbea;
+	line-height: 1.3;
 }
 
 .bcs-champ--etoile:has(input:checked) .bcs-case {
@@ -496,6 +547,14 @@
 .bcs-qui__mode {
 	color: #50575e;
 	font-size: 13px;
+}
+
+.bcs-seance {
+	margin: 0 0 14px;
+}
+
+.bcs-seance .bcs-aide {
+	margin: 2px 0 0;
 }
 
 .bcs-groupes {
@@ -592,9 +651,16 @@
 		flex: 1 1 140px;
 	}
 
-	.bcs-fichier__apercu,
 	.bcs-fichier__deposer {
 		flex: 0 1 auto;
+	}
+
+	.bcs-ligne > .bcs-champ--etoile {
+		flex: 0 0 auto;
+	}
+
+	.bcs-ligne > .bcs-fichier {
+		flex-basis: 100%;
 	}
 
 	[data-bcs-formulaire="agenda"] .bcs-choix__options {

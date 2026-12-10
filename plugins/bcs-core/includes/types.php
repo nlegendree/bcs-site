@@ -262,7 +262,7 @@ function bcs_core_enregistrer_metas(): void {
 	$tour   = array(
 		'type'              => 'string',
 		'default'           => '',
-		'sanitize_callback' => static fn( $v ) => array_key_exists( (string) $v, bcs_core_tours() ) ? (string) $v : '',
+		'sanitize_callback' => 'bcs_core_tour',
 	);
 
 	$liste = static function ( array $proprietes, callable $nettoyage ): array {
@@ -368,6 +368,16 @@ function bcs_core_enregistrer_metas(): void {
 		),
 		'post'         => array(
 			'bcs_agenda_id' => $entier,
+			'bcs_modele_cr' => array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => 'bcs_core_modele_cr',
+			),
+			'bcs_jeu'       => array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => static fn( $v ) => bcs_core_parmi( $v, array_keys( bcs_core_jeux() ) ),
+			),
 		),
 		'bcs_agenda'   => array(
 			'bcs_date'            => $date,
@@ -400,10 +410,20 @@ function bcs_core_enregistrer_metas(): void {
 				'bcs_core_nettoyer_groupes'
 			),
 			'bcs_animateur'       => $texte,
+			'bcs_seance'          => array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => static fn( $v ) => 'stage' === $v ? 'stage' : '',
+			),
 			'bcs_modele_cr'       => array(
 				'type'              => 'string',
 				'default'           => '',
-				'sanitize_callback' => static fn( $v ) => bcs_core_parmi( $v, array_keys( bcs_core_modeles_compte_rendu() ) ),
+				'sanitize_callback' => 'bcs_core_modele_cr',
+			),
+			'bcs_jeu'             => array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => static fn( $v ) => bcs_core_parmi( $v, array_keys( bcs_core_jeux() ) ),
 			),
 			'bcs_note'            => $texte,
 			'bcs_resultat_id'     => $entier,

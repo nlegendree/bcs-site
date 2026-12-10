@@ -324,3 +324,77 @@ function bcs_core_variantes( string $a, string $b ): bool {
 	$permis = $longueur >= 8 ? 2 : 1;
 	return levenshtein( $na, $nb ) + $ecart_prenom <= $permis;
 }
+
+/**
+ * Forme comparable d'un lieu : sans accents, en minuscules, « St » écrit « saint », tirets comme espaces.
+ *
+ * @param string $lieu Lieu.
+ */
+function bcs_core_cle_lieu( string $lieu ): string {
+	$cle = trim( (string) preg_replace( '/[\s\-]+/u', ' ', bcs_core_replier( $lieu ) ), " .,;:'" );
+	return (string) preg_replace( '/^ste? /', 'saint ', $cle );
+}
+
+/**
+ * Nom propre d'un lieu cité (« St Nicolas d’Alermont » => « Saint-Nicolas-d’Aliermont », « Sotteville » =>
+ * « Sotteville-lès-Rouen »), ou chaîne vide si ce n'est pas un lieu (« à Sébastien »).
+ *
+ * @param string $mention Texte qui suit « à », « salle de »…
+ */
+function bcs_core_lieu_canonique( string $mention ): string {
+	$cle    = bcs_core_cle_lieu( $mention );
+	$villes = array();
+	foreach ( bcs_core_villes_clubs() as $debut => $club ) {
+		$villes[ bcs_core_cle_lieu( $debut ) ] = 'Billard Club Sottevillais' === $club ? 'Sotteville-lès-Rouen' : $club;
+	}
+	uksort( $villes, static fn( $a, $b ) => strlen( $b ) <=> strlen( $a ) );
+	foreach ( $villes as $debut => $lieu ) {
+		if ( $cle === $debut || str_starts_with( $cle, $debut . ' ' ) ) {
+			return $lieu;
+		}
+	}
+	$mots    = explode( ' ', $cle );
+	$premier = 'saint' === $mots[0] ? (string) ( $mots[1] ?? '' ) : $mots[0];
+	if ( '' === $premier || count( $mots ) > 4 || isset( bcs_core_prenoms()[ $premier ] ) || ( 'saint' !== $mots[0] && isset( bcs_core_faux_noms()[ $premier ] ) ) ) {
+		return '';
+	}
+	// Ville inconnue (finale de France à Romans-sur-Isère…) : mots reliés par des tirets, à la française.
+	$lieu = bcs_core_mot_propre( (string) preg_replace( '/\s+/u', '-', trim( $mention ) ) );
+	$lieu = (string) preg_replace_callback( '/(?<=-)(Sur|Lès|Les|En|Le|La|De|Du|Sous)(?=-)/u', static fn( $m ) => mb_strtolower( $m[1] ), $lieu );
+	return (string) preg_replace( '/^Ste?-/u', 'Saint-', $lieu );
+}
+
+/**
+ * Lieux cités dans les résultats (« à Cany-Barville », « salle de Louviers », « au club de Rouen »).
+ *
+ * @param array $contenus Contenus : clés html et resultat (seuls les résultats sont lus).
+ * @return array<string, int> Lieu => nombre de citations, du plus cité au moins cité.
+ */
+function bcs_core_extraire_lieux( array $contenus ): array {
+	$mot    = '\p{Lu}[\p{L}’\'-]+';
+	$motif  = '/(?<![\p{L}])(?:à|au club de|à la salle de|salle de|chez|club d[\'’]|club de)\s+((?:(?:Le|La|Les|Saint|St|Ste|Sainte)[ -])?' . $mot . '(?:[ -](?:sur|lès|les|en|le|la|de|d[\'’]|du|sous)[ -]?' . $mot . ')*)/u';
+	$comptes = array();
+	$formes  = array();
+	foreach ( $contenus as $contenu ) {
+		if ( empty( $contenu['resultat'] ) ) {
+			continue;
+		}
+		preg_match_all( $motif, bcs_core_texte_brut( (string) ( $contenu['html'] ?? '' ) ), $trouves );
+		foreach ( $trouves[1] as $mention ) {
+			$lieu = bcs_core_lieu_canonique( $mention );
+			if ( '' === $lieu ) {
+				continue;
+			}
+			$cle                       = bcs_core_cle_lieu( $lieu );
+			$comptes[ $cle ]           = ( $comptes[ $cle ] ?? 0 ) + 1;
+			$formes[ $cle ][ $lieu ]   = ( $formes[ $cle ][ $lieu ] ?? 0 ) + 1;
+		}
+	}
+	$lieux = array();
+	foreach ( $comptes as $cle => $nombre ) {
+		arsort( $formes[ $cle ] );
+		$lieux[ (string) array_key_first( $formes[ $cle ] ) ] = $nombre;
+	}
+	arsort( $lieux );
+	return $lieux;
+}

@@ -217,18 +217,21 @@ séance de formation, vie du club.
 | Méta | Type | Contenu |
 |---|---|---|
 | `bcs_date` | chaîne `AAAA-MM-JJ` | Jour |
-| `bcs_heure` | chaîne | Horaire libre et facultatif (« 14 h »), sauf formation |
+| `bcs_heure` | chaîne | Horaire libre et facultatif (« 14 h »), sauf séance de formation par groupes |
 | `bcs_tour`, `bcs_lieu`, `bcs_adversaire`, `bcs_domicile` | comme les résultats | Pour les compétitions |
 | `bcs_poules` | tableau d'objets | Compétition individuelle : `nom` (« Poule B »), `lieu`, `joueurs` (nombre) |
 | `bcs_engages` | tableau d'objets | Joueurs du BCS engagés : `joueur` (ID), `nom`, `poule` |
-| `bcs_groupes` | tableau d'objets | Formation : groupes de la séance (`debutants`, `inities`, `confirmes`) et leur `horaire` (pré-rempli : 18 h – 19 h, 19 h – 20 h, 18 h – 20 h) |
+| `bcs_groupes` | tableau d'objets | Formation : groupes de la séance (`debutants`, `inities`, `confirmes`…, clé tirée du nom) et leur `horaire` (pré-rempli : horaire habituel du groupe, écran Agenda › Listes) |
+| `bcs_seance` | chaîne | Formation : vide pour une séance par groupes, `stage` pour un stage ou une journée ponctuelle (intitulé et horaire libres, pas de groupes) |
 | `bcs_animateur` | chaîne | Formation : « Animée par » (Hervé par défaut, puis le dernier saisi) |
-| `bcs_modele_cr` | chaîne (liste) | Vie du club : mise en page du futur compte rendu (`tournoi`, `galette`, `evenement`, `autre`), devinée d'après le titre |
+| `bcs_modele_cr` | chaîne (liste) | Vie du club : type d'évènement, qui donne la mise en page du futur compte rendu (`jeu`, `festive`, `galette`, `assemblee`, `autre`), deviné d'après le titre ; les anciennes valeurs `tournoi` et `evenement` sont reprises en `jeu` et `festive` |
+| `bcs_jeu` | chaîne (liste) | Tournoi ou soirée de jeu : `5-quilles`, `tac-tac`, `petanque`, `casin`, `4-billes`, `3-bandes`, `autre` |
 | `bcs_note` | chaîne | Une phrase facultative (« poules A et D sans sottevillais ») |
 | `bcs_resultat_id` | entier | Lien vers le résultat saisi (rempli automatiquement) |
 | `bcs_compte_rendu_id` | entier | Lien vers le compte rendu écrit depuis cette date (rempli automatiquement) |
 
-Le titre est généré (« 2e tour de Libre R4 », « La D1 reçoit Lisieux », « Formation débutants et initiés »).
+Le titre est généré (« 2e tour de Libre R4 », « La D1 reçoit Lisieux », « Formation débutants et initiés ») ;
+pour la vie du club et les stages, l'intitulé est écrit à la main (« Galette des rois », « Stage 3 bandes »).
 Formation : **« Répéter chaque semaine jusqu'au… »** crée à la publication une séance identique chaque semaine,
 chacune modifiable ensuite (vacances, horaire).
 
@@ -243,12 +246,23 @@ n'est jamais « Formation » ou « Vie du club ».
 ### Comptes rendus : les Articles
 
 - Les Articles de WordPress, renommés « Comptes rendus » dans l'admin (« Ajouter un compte rendu »).
-- Quatre mises en page prêtes à remplir, compositions du thème proposées à la création d'un article :
-  **Tournoi interne** (accueil et tirage au sort, poules, classement, repas, consolante, finales et podium, photos),
-  **Galette des rois** (le tournoi en images, ses résultats, vœux et galette, tombola, photos),
-  **Évènement** (déroulement, moments forts, photos) et **Autre** (libre, rien de verrouillé). Les parties ne se
-  déplacent pas mais se suppriment ; leurs paragraphes portent un texte d'aide, jamais de faux texte ; **une partie
-  laissée vide n'apparaît pas sur le site**.
+- **Cinq formats**, choisis d'après le déroulé de l'évènement et non son nom (114 comptes rendus de 2011 à 2026
+  analysés : voir plus bas), compositions du thème proposées à la création d'un article :
+
+  | Format | Parties | Évènements (comptes rendus depuis 2011) |
+  |---|---|---|
+  | **Tournoi ou soirée de jeu** | la soirée, les sets en images, le podium, pour finir | 5 quilles (17), Tac-Tac (11), casin (8), pétanque (4), 3 bandes, fléchettes, cartes : 43 |
+  | **Soirée festive** | en attendant…, le mot du président, le repas, merci | Beaujolais (14), anniversaires du club, pot d'accueil : 18 |
+  | **Galette des rois** | le tournoi en images, le podium, les vœux, la galette | 13 |
+  | **Assemblée générale** | l'accueil, l'ouverture de la séance, les rapports et les votes, les élections, diplômes et récompenses, le pot de l'amitié, le repas | 15 |
+  | **Autre** | libre, rien de verrouillé | Soirée des sportifs, Carrefour des associations, formation, portes ouvertes, visites, randonnées, AG extraordinaire : 25 |
+
+  Chaque partie commence par une phrase d'aide, jamais de faux texte ; les parties ne se déplacent pas mais se
+  suppriment ; **une partie laissée vide n'apparaît pas sur le site**.
+- Le type d'évènement est choisi une fois, sur la date de l'agenda (deviné d'après le titre). Pour un tournoi ou
+  une soirée de jeu, le **jeu** est aussi choisi : le titre du compte rendu porte alors la date complète
+  (« Soirée 5 quilles – 20 février 2026 »), ces soirées revenant plusieurs fois par saison. Le format et le jeu
+  sont recopiés sur l'article (`bcs_modele_cr`, `bcs_jeu`), pour regrouper les comptes rendus sur la page Vie du club.
 - **« Écrire le compte rendu »** depuis une date de vie du club ou de formation : l'article s'ouvre avec le titre de la
   date (« Soirée Beaujolais 2026 ») et la mise en page choisie ; publié, il prend la date de l'évènement et l'agenda
   affiche « Modifier le compte rendu ».
@@ -310,3 +324,16 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 - Agenda : groupes et horaires de la formation, « Animée par », répétition chaque semaine ; dates d'exemple de la
   vie du club dans Playground seulement (marquées « Exemple fictif »).
 - Comptes rendus : Tournoi interne, Galette des rois, Évènement, Autre ; écrits depuis la date de l'agenda.
+
+## 10. Décisions (10 décembre 2026, fin de la phase 1 bis)
+
+- Comptes rendus : cinq formats, Tournoi ou soirée de jeu (avec le jeu), Soirée festive, Galette des rois,
+  Assemblée générale, Autre.
+- Formulaires : libellé, aide, puis champ ; les champs d'une même rangée s'alignent par le bas.
+- Écran **Agenda › Listes** (éditeurs et administrateurs) : tours et journées (avec leur abréviation pour le titre),
+  groupes de formation et leur horaire habituel, lieux. Un tour retiré reste affiché sur les résultats déjà saisis.
+  Lien « Modifier la liste » à côté des champs concernés.
+- Lieux remplis d'après les anciens résultats : `wp bcs lieux importer [--dry-run] [--annuler]` (une vingtaine de
+  lieux, écritures unifiées : « St Nicolas » => Saint-Nicolas-d'Aliermont).
+- Formation : « Stage ou journée ponctuelle » à côté de la séance par groupes ; intitulé et horaire libres, sans
+  répétition obligatoire.

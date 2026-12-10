@@ -67,7 +67,7 @@ function bcs_core_suggestions(): array {
 		'joueurs'     => $joueurs,
 		'variantes'   => bcs_core_variantes_joueurs(),
 		'clubs'       => array_values( array_unique( $clubs ) ),
-		'lieux'       => $trier( array_merge( array( 'Sotteville-lès-Rouen' ), $lieux ) ),
+		'lieux'       => $trier( array_merge( array( 'Sotteville-lès-Rouen' ), bcs_core_lieux(), $lieux ) ),
 		'adversaires' => $trier( $adversaires ),
 	);
 	set_transient( 'bcs_core_suggestions', $suggestions, DAY_IN_SECONDS );
@@ -218,6 +218,8 @@ function bcs_core_valeurs_agenda( WP_Post $post ): array {
 			),
 			'animateur'       => '' === $animateur ? 'Hervé' : $animateur,
 			'modele_cr'       => '',
+			'jeu'             => '',
+			'seance'          => '',
 			'note'            => '',
 			'resultat_id'     => 0,
 			'compte_rendu_id' => 0,
@@ -240,7 +242,9 @@ function bcs_core_valeurs_agenda( WP_Post $post ): array {
 		'engages'         => (array) get_post_meta( $id, 'bcs_engages', true ),
 		'groupes'         => (array) get_post_meta( $id, 'bcs_groupes', true ),
 		'animateur'       => (string) get_post_meta( $id, 'bcs_animateur', true ),
-		'modele_cr'       => (string) get_post_meta( $id, 'bcs_modele_cr', true ),
+		'modele_cr'       => bcs_core_modele_cr( get_post_meta( $id, 'bcs_modele_cr', true ) ),
+		'jeu'             => (string) get_post_meta( $id, 'bcs_jeu', true ),
+		'seance'          => (string) get_post_meta( $id, 'bcs_seance', true ),
 		'note'            => (string) get_post_meta( $id, 'bcs_note', true ),
 		'resultat_id'     => (int) get_post_meta( $id, 'bcs_resultat_id', true ),
 		'compte_rendu_id' => (int) get_post_meta( $id, 'bcs_compte_rendu_id', true ),
@@ -252,7 +256,8 @@ function bcs_core_valeurs_agenda( WP_Post $post ): array {
  * Affiche un champ avec son étiquette.
  *
  * @param array $c id, nom, libelle, type (text, date, number, decimal, select, case), valeur, options (select),
- *                 liste (datalist), classe, aide, attributs.
+ *                 liste (datalist), classe, aide, attributs, modifier (partie de l'écran Listes où la liste
+ *                 proposée se modifie : tours, lieux).
  */
 function bcs_core_champ( array $c ): void {
 	$c = array_merge(
@@ -264,6 +269,7 @@ function bcs_core_champ( array $c ): void {
 			'liste'     => '',
 			'options'   => array(),
 			'attributs' => array(),
+			'modifier'  => '',
 		),
 		$c
 	);
@@ -286,7 +292,7 @@ function bcs_core_champ( array $c ): void {
 		$attributs['list']         = $c['liste'];
 		$attributs['autocomplete'] = 'off';
 	}
-	if ( $c['aide'] ) {
+	if ( $c['aide'] || $c['modifier'] ) {
 		$attributs['aria-describedby'] = $c['id'] . '-aide';
 	}
 	$html_attributs = '';
@@ -304,8 +310,18 @@ function bcs_core_champ( array $c ): void {
 		return;
 	}
 
+	// Libellé, aide, puis champ : les champs d'une même ligne s'alignent par le bas, même si un libellé
+	// ou une aide tient sur deux lignes.
 	echo '<p class="bcs-champ ' . esc_attr( $c['classe'] ) . '">';
 	echo '<label for="' . esc_attr( $c['id'] ) . '">' . esc_html( $c['libelle'] ) . '</label>';
+	$modifier = $c['modifier'] && function_exists( 'bcs_core_url_listes' ) && current_user_can( bcs_core_droit_listes() );
+	if ( $c['aide'] || $modifier ) {
+		echo '<span class="bcs-aide" id="' . esc_attr( $c['id'] ) . '-aide">' . esc_html( $c['aide'] );
+		if ( $modifier ) {
+			echo ( $c['aide'] ? ' ' : '' ) . '<a href="' . esc_url( bcs_core_url_listes( $c['modifier'] ) ) . '">' . esc_html__( 'Modifier la liste', 'bcs-core' ) . '</a>';
+		}
+		echo '</span>';
+	}
 	if ( 'select' === $c['type'] ) {
 		echo '<select id="' . esc_attr( $c['id'] ) . '" name="' . esc_attr( $c['nom'] ) . '"' . $html_attributs . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributs échappés plus haut.
 		foreach ( $c['options'] as $valeur => $libelle ) {
@@ -314,9 +330,6 @@ function bcs_core_champ( array $c ): void {
 		echo '</select>';
 	} else {
 		echo '<input type="' . esc_attr( $c['type'] ) . '" id="' . esc_attr( $c['id'] ) . '" name="' . esc_attr( $c['nom'] ) . '" value="' . esc_attr( (string) $c['valeur'] ) . '"' . $html_attributs . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributs échappés plus haut.
-	}
-	if ( $c['aide'] ) {
-		echo '<span class="bcs-aide" id="' . esc_attr( $c['id'] ) . '-aide">' . esc_html( $c['aide'] ) . '</span>';
 	}
 	echo '</p>';
 }
@@ -816,8 +829,8 @@ function bcs_core_ligne_feuille( string $i, array $f ): void {
 			'libelle' => __( 'Poule ou match', 'bcs-core' ),
 			'valeur'  => $f['libelle'] ?? '',
 			'liste'   => 'bcs-libelles',
-			'aide'    => __( '« Poule B », « Match aller »… Facultatif s’il n’y en a qu’une.', 'bcs-core' ),
-			'classe'  => 'bcs-champ--moyen',
+			'aide'    => __( '« Poule B », « Match aller »… Facultatif.', 'bcs-core' ),
+			'classe'  => 'bcs-champ--large',
 		)
 	);
 	bcs_core_champ(
@@ -842,6 +855,7 @@ function bcs_core_ligne_feuille( string $i, array $f ): void {
 	);
 	$vainqueur = (int) ( $f['vainqueur'] ?? 0 );
 	$club      = $vainqueur ? (string) get_term_meta( $vainqueur, 'bcs_club', true ) : '';
+	echo '<span class="bcs-ligne__saut bcs-pour-individuel" aria-hidden="true"></span>'; // Le vainqueur et son club : rangée à part.
 	bcs_core_champ(
 		array(
 			'id'        => $p . '-vainqueur',
@@ -850,7 +864,7 @@ function bcs_core_ligne_feuille( string $i, array $f ): void {
 			'valeur'    => $f['vainqueur_nom'] ?? '',
 			'liste'     => 'bcs-joueurs',
 			'aide'      => __( 'Si un joueur du BCS gagne la poule, sa place suffit.', 'bcs-core' ),
-			'classe'    => 'bcs-champ--moyen bcs-pour-individuel',
+			'classe'    => 'bcs-champ--large bcs-pour-individuel',
 			'attributs' => array( 'data-bcs-joueur' => 'club' ),
 		)
 	);
@@ -861,16 +875,17 @@ function bcs_core_ligne_feuille( string $i, array $f ): void {
 			'libelle'   => __( 'Son club', 'bcs-core' ),
 			'valeur'    => $club,
 			'liste'     => 'bcs-clubs',
-			'classe'    => 'bcs-champ--moyen bcs-pour-individuel',
+			'classe'    => 'bcs-champ--large bcs-pour-individuel',
 			'attributs' => array( 'data-bcs-club' => '' ),
 		)
 	);
 	echo '<div class="bcs-champ bcs-champ--large bcs-fichier" data-bcs-fichier>';
-	echo '<span class="bcs-fichier__titre" id="' . esc_attr( $p . '-titre' ) . '">' . esc_html__( 'Feuille de match', 'bcs-core' ) . '</span>';
+	echo '<span class="bcs-fichier__tete"><span class="bcs-fichier__titre" id="' . esc_attr( $p . '-titre' ) . '">' . esc_html__( 'Feuille de match', 'bcs-core' ) . '</span>';
 	bcs_core_apercu_fichier( $media, $url );
+	echo '</span><span class="bcs-fichier__actions">';
 	echo '<label class="bcs-fichier__deposer"><span>' . esc_html( $existe ? __( 'Remplacer par une photo ou un PDF', 'bcs-core' ) : __( 'Déposer la photo ou le PDF', 'bcs-core' ) ) . '</span>';
 	echo '<input type="file" name="bcs_feuille_' . esc_attr( $i ) . '" accept="image/*,application/pdf" data-bcs-depot></label>';
-	echo '<button type="button" class="button-link bcs-js bcs-fichier__mediatheque" data-bcs-media="feuille">' . esc_html__( 'ou choisir dans la médiathèque', 'bcs-core' ) . '</button>';
+	echo '<button type="button" class="button-link bcs-js bcs-fichier__mediatheque" data-bcs-media="feuille">' . esc_html__( 'ou choisir dans la médiathèque', 'bcs-core' ) . '</button></span>';
 	if ( $existe ) {
 		echo '<label class="bcs-case"><input type="checkbox" name="' . esc_attr( $n . '[retirer]' ) . '" value="1"> ' . esc_html__( 'Retirer ce fichier (la feuille repasse « en attente »)', 'bcs-core' ) . '</label>';
 	}
@@ -1002,8 +1017,9 @@ function bcs_core_champs_competition( string $prefixe, array $v ): void {
 			'libelle' => __( 'Tour ou journée', 'bcs-core' ),
 			'type'    => 'select',
 			'valeur'  => $v['tour'],
-			'options' => array( '' => '—' ) + array_combine( array_keys( bcs_core_tours() ), array_keys( bcs_core_tours() ) ),
-			'classe'  => 'bcs-pour-competition',
+			'options'  => bcs_core_options_tours( (string) $v['tour'] ),
+			'classe'   => 'bcs-pour-competition',
+			'modifier' => 'tours',
 		)
 	);
 	bcs_core_champ(
@@ -1136,8 +1152,9 @@ function bcs_core_formulaire_resultat( WP_Post $post ): void {
 			'nom'     => 'bcs[lieu]',
 			'libelle' => __( 'Lieu', 'bcs-core' ),
 			'valeur'  => $v['lieu'],
-			'liste'   => 'bcs-lieux',
-			'aide'    => __( 'Ville ou salle. Facultatif.', 'bcs-core' ),
+			'liste'    => 'bcs-lieux',
+			'aide'     => __( 'Ville ou salle. Facultatif.', 'bcs-core' ),
+			'modifier' => 'lieux',
 		)
 	);
 	echo '</div></div>';
@@ -1218,9 +1235,9 @@ function bcs_core_formulaire_resultat( WP_Post $post ): void {
 	} else {
 		echo '<span class="bcs-fichier__apercu" data-bcs-apercu></span>';
 	}
-	echo '<label class="bcs-fichier__deposer"><span>' . esc_html( $v['photo'] ? __( 'Remplacer la photo', 'bcs-core' ) : __( 'Déposer une photo', 'bcs-core' ) ) . '</span>';
+	echo '<span class="bcs-fichier__actions"><label class="bcs-fichier__deposer"><span>' . esc_html( $v['photo'] ? __( 'Remplacer la photo', 'bcs-core' ) : __( 'Déposer une photo', 'bcs-core' ) ) . '</span>';
 	echo '<input type="file" name="bcs_photo_fichier" accept="image/*" data-bcs-depot></label>';
-	echo '<button type="button" class="button-link bcs-js bcs-fichier__mediatheque" data-bcs-media="photo">' . esc_html__( 'ou choisir dans la médiathèque', 'bcs-core' ) . '</button>';
+	echo '<button type="button" class="button-link bcs-js bcs-fichier__mediatheque" data-bcs-media="photo">' . esc_html__( 'ou choisir dans la médiathèque', 'bcs-core' ) . '</button></span>';
 	if ( $v['photo'] ) {
 		echo '<label class="bcs-case"><input type="checkbox" name="bcs[photo_retirer]" value="1"> ' . esc_html__( 'Retirer la photo', 'bcs-core' ) . '</label>';
 	}
@@ -1286,8 +1303,8 @@ function bcs_core_formulaire_agenda( WP_Post $post ): void {
 			'nom'     => 'bcs[heure]',
 			'libelle' => __( 'Horaire (facultatif)', 'bcs-core' ),
 			'valeur'  => $v['heure'],
-			'aide'    => __( 'Texte libre : « 14 h », « 18 h – 20 h ».', 'bcs-core' ),
-			'classe'  => 'bcs-sauf-formation',
+			'aide'    => __( 'Texte libre : « 14 h », « 9 h – 17 h ».', 'bcs-core' ),
+			'classe'  => 'bcs-sauf-formation bcs-pour-stage',
 		)
 	);
 	bcs_core_champs_competition( 'agenda', $v );
@@ -1297,8 +1314,9 @@ function bcs_core_formulaire_agenda( WP_Post $post ): void {
 			'nom'     => 'bcs[lieu]',
 			'libelle' => __( 'Lieu', 'bcs-core' ),
 			'valeur'  => $v['lieu'],
-			'liste'   => 'bcs-lieux',
-			'aide'    => __( 'Ville ou salle. « Au club » si c’est à Sotteville.', 'bcs-core' ),
+			'liste'    => 'bcs-lieux',
+			'aide'     => __( 'Ville ou salle. « Au club » si c’est à Sotteville.', 'bcs-core' ),
+			'modifier' => 'lieux',
 		)
 	);
 	echo '</div></div>';
@@ -1318,7 +1336,16 @@ function bcs_core_formulaire_agenda( WP_Post $post ): void {
 		$coches[ (string) ( $groupe['groupe'] ?? '' ) ] = (string) ( $groupe['horaire'] ?? '' );
 	}
 	echo '<div class="bcs-bloc bcs-pour-formation"><h2 class="bcs-bloc__titre">' . esc_html__( 'La séance', 'bcs-core' ) . '</h2>';
-	echo '<fieldset class="bcs-groupes"><legend class="bcs-aide">' . esc_html__( 'Cochez les groupes de la séance ; l’horaire habituel est pré-rempli.', 'bcs-core' ) . '</legend>';
+	echo '<fieldset class="bcs-champ bcs-seance"><legend>' . esc_html__( 'Quel genre de séance ?', 'bcs-core' ) . '</legend>';
+	echo '<label class="bcs-case"><input type="radio" name="bcs[seance]" value=""' . checked( 'stage' !== $v['seance'], true, false ) . '> ' . esc_html__( 'Séance de formation, par groupes', 'bcs-core' ) . '</label>';
+	echo '<label class="bcs-case"><input type="radio" name="bcs[seance]" value="stage"' . checked( $v['seance'], 'stage', false ) . '> ' . esc_html__( 'Stage ou journée ponctuelle', 'bcs-core' ) . '</label>';
+	echo '<span class="bcs-aide bcs-pour-stage">' . esc_html__( 'Écrivez l’intitulé dans le titre (« Stage 3 bandes ») et l’horaire en haut du formulaire (« 9 h – 17 h »). Le public, les places ou le tarif vont dans la précision.', 'bcs-core' ) . '</span>';
+	echo '</fieldset>';
+	echo '<fieldset class="bcs-groupes bcs-pour-groupes"><legend class="bcs-aide">' . esc_html__( 'Cochez les groupes de la séance ; l’horaire habituel est pré-rempli.', 'bcs-core' );
+	if ( function_exists( 'bcs_core_url_listes' ) && current_user_can( bcs_core_droit_listes() ) ) {
+		echo ' <a href="' . esc_url( bcs_core_url_listes( 'groupes' ) ) . '">' . esc_html__( 'Modifier les groupes', 'bcs-core' ) . '</a>';
+	}
+	echo '</legend>';
 	foreach ( bcs_core_groupes_formation() as $cle => $groupe ) {
 		$coche = array_key_exists( $cle, $coches );
 		echo '<div class="bcs-ligne bcs-ligne--groupe">';
@@ -1361,7 +1388,7 @@ function bcs_core_formulaire_agenda( WP_Post $post ): void {
 			'nom'     => 'bcs[repeter]',
 			'libelle' => __( 'Répéter chaque semaine jusqu’au (facultatif)', 'bcs-core' ),
 			'type'    => 'date',
-			'aide'    => __( 'À la publication, une séance identique est ajoutée chaque semaine jusqu’à cette date. Chacune reste modifiable (vacances, horaire).', 'bcs-core' ),
+			'aide'    => __( 'Une séance identique est ajoutée chaque semaine, chacune modifiable.', 'bcs-core' ),
 		)
 	);
 	echo '</div></div>';
@@ -1372,12 +1399,24 @@ function bcs_core_formulaire_agenda( WP_Post $post ): void {
 		array(
 			'id'        => 'bcs-agenda-modele',
 			'nom'       => 'bcs[modele_cr]',
-			'libelle'   => __( 'Mise en page du compte rendu', 'bcs-core' ),
+			'libelle'   => __( 'Type d’évènement', 'bcs-core' ),
 			'type'      => 'select',
-			'valeur'    => '' === $v['modele_cr'] ? 'evenement' : $v['modele_cr'],
+			'valeur'    => '' === $v['modele_cr'] ? 'autre' : $v['modele_cr'],
 			'options'   => bcs_core_modeles_compte_rendu(),
-			'aide'      => __( 'Proposée d’après le titre. « Écrire le compte rendu » ouvrira un article déjà mis en page : il n’y aura qu’à remplir.', 'bcs-core' ),
+			'aide'      => __( 'Proposé d’après le titre. « Écrire le compte rendu » ouvrira un article déjà mis en page pour ce type d’évènement : il n’y aura qu’à remplir.', 'bcs-core' ),
 			'attributs' => array( 'data-bcs-modele' => $v['modele_cr'] ? 'choisi' : '' ),
+		)
+	);
+	bcs_core_champ(
+		array(
+			'id'        => 'bcs-agenda-jeu',
+			'nom'       => 'bcs[jeu]',
+			'libelle'   => __( 'Jeu (tournoi ou soirée de jeu)', 'bcs-core' ),
+			'type'      => 'select',
+			'valeur'    => $v['jeu'],
+			'options'   => array( '' => __( '— Choisir —', 'bcs-core' ) ) + bcs_core_jeux(),
+			'classe'    => 'bcs-pour-jeu',
+			'attributs' => array( 'data-bcs-jeu' => $v['jeu'] ? 'choisi' : '' ),
 		)
 	);
 	echo '</div></div>';
@@ -1395,7 +1434,7 @@ function bcs_core_formulaire_agenda( WP_Post $post ): void {
 	);
 	echo '</div></div>';
 
-	bcs_core_champ_titre( $v['titre'], __( 'Compétitions et formation : rempli automatiquement (« 2e tour de Libre R4 », « La D1 reçoit Lisieux », « Formation débutants et initiés »). Vie du club : écrivez l’intitulé (« Galette des rois »).', 'bcs-core' ) );
+	bcs_core_champ_titre( $v['titre'], __( 'Compétitions et formation : rempli automatiquement (« 2e tour de Libre R4 », « La D1 reçoit Lisieux », « Formation débutants et initiés »). Vie du club et stage : écrivez l’intitulé (« Galette des rois », « Stage 3 bandes »).', 'bcs-core' ) );
 	echo '</div>';
 }
 

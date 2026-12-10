@@ -9,26 +9,92 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
+ * Listes modifiables par le club (écran Agenda › Listes) : tours et journées, groupes de formation, lieux.
+ * Valeurs d'origine tant que rien n'a été enregistré, ou si une liste a été vidée.
+ *
+ * @return array{tours: array<int, array{libelle: string, abrege: string}>, groupes: array<int, array{libelle: string, horaire: string}>, lieux: string[]}
+ */
+function bcs_core_listes(): array {
+	$defaut = array(
+		'tours'   => array(
+			array( 'libelle' => '1er tour', 'abrege' => 'T1' ),
+			array( 'libelle' => '2e tour', 'abrege' => 'T2' ),
+			array( 'libelle' => '3e tour', 'abrege' => 'T3' ),
+			array( 'libelle' => '4e tour', 'abrege' => 'T4' ),
+			array( 'libelle' => 'Prologue', 'abrege' => 'Prologue' ),
+			array( 'libelle' => 'Journée 1', 'abrege' => 'J1' ),
+			array( 'libelle' => 'Journée 2', 'abrege' => 'J2' ),
+			array( 'libelle' => 'Journée 3', 'abrege' => 'J3' ),
+			array( 'libelle' => 'Finale départementale', 'abrege' => 'Finale départementale' ),
+			array( 'libelle' => 'Finale de ligue', 'abrege' => 'Finale de ligue' ),
+			array( 'libelle' => 'Finale de France', 'abrege' => 'Finale de France' ),
+		),
+		// Groupes et horaires habituels (agenda du club, décembre 2026).
+		'groupes' => array(
+			array( 'libelle' => 'Débutants', 'horaire' => '18 h – 19 h' ),
+			array( 'libelle' => 'Initiés', 'horaire' => '19 h – 20 h' ),
+			array( 'libelle' => 'Confirmés', 'horaire' => '18 h – 20 h' ),
+		),
+		'lieux'   => array(),
+	);
+	$listes = get_option( 'bcs_core_listes', array() );
+	$listes = is_array( $listes ) ? $listes : array();
+	foreach ( $defaut as $cle => $valeurs ) {
+		if ( empty( $listes[ $cle ] ) || ! is_array( $listes[ $cle ] ) ) {
+			$listes[ $cle ] = $valeurs;
+		}
+	}
+	return $listes;
+}
+
+/**
  * Tours et journées proposés dans les formulaires : libellé => abréviation utilisée dans le titre enregistré
- * (« Libre R4 T2 – 6 décembre 2026 », au format des titres existants).
+ * (« Libre R4 T2 – 6 décembre 2026 », au format des titres existants). « Autre » est toujours proposé.
  *
  * @return array<string, string>
  */
 function bcs_core_tours(): array {
-	return array(
-		'1er tour'              => 'T1',
-		'2e tour'               => 'T2',
-		'3e tour'               => 'T3',
-		'4e tour'               => 'T4',
-		'Prologue'              => 'Prologue',
-		'Journée 1'             => 'J1',
-		'Journée 2'             => 'J2',
-		'Journée 3'             => 'J3',
-		'Finale départementale' => 'Finale départementale',
-		'Finale de ligue'       => 'Finale de ligue',
-		'Finale de France'      => 'Finale de France',
-		'Autre'                 => '',
-	);
+	$tours = array();
+	foreach ( bcs_core_listes()['tours'] as $tour ) {
+		$tours[ (string) $tour['libelle'] ] = (string) $tour['abrege'];
+	}
+	unset( $tours['Autre'] );
+	return $tours + array( 'Autre' => '' );
+}
+
+/**
+ * Tour envoyé par un formulaire : un libellé de la liste, ou un ancien libellé retiré de la liste depuis
+ * (le résultat garde son tour). « Autre » ne s'enregistre pas.
+ *
+ * @param mixed $valeur Valeur envoyée.
+ */
+function bcs_core_tour( $valeur ): string {
+	$valeur = mb_substr( bcs_core_texte( $valeur ), 0, 60 );
+	return 'Autre' === $valeur ? '' : $valeur;
+}
+
+/**
+ * Abréviation d'un tour pour les titres (« 2e tour » => T2) ; un tour retiré de la liste garde son libellé.
+ *
+ * @param string $tour Libellé.
+ */
+function bcs_core_abreviation_tour( string $tour ): string {
+	return bcs_core_tours()[ $tour ] ?? $tour;
+}
+
+/**
+ * Options de la liste « Tour ou journée », avec le tour déjà enregistré s'il a été retiré de la liste.
+ *
+ * @param string $courant Tour enregistré.
+ * @return array<string, string>
+ */
+function bcs_core_options_tours( string $courant = '' ): array {
+	$libelles = array_keys( bcs_core_tours() );
+	$options  = array( '' => '—' ) + array_combine( $libelles, $libelles );
+	if ( '' !== $courant && ! isset( $options[ $courant ] ) ) {
+		$options[ $courant ] = $courant;
+	}
+	return $options;
 }
 
 /**
@@ -87,38 +153,76 @@ function bcs_core_distinctions_equipe(): array {
 }
 
 /**
- * Groupes de la formation et horaires habituels (agenda du club, décembre 2026).
+ * Groupes de la formation et horaires habituels (liste modifiable, voir bcs_core_listes()).
+ * La clé est tirée du libellé : « Débutants » => debutants.
  *
  * @return array<string, array{libelle: string, horaire: string}>
  */
 function bcs_core_groupes_formation(): array {
-	return array(
-		'debutants' => array(
-			'libelle' => __( 'Débutants', 'bcs-core' ),
-			'horaire' => '18 h – 19 h',
-		),
-		'inities'   => array(
-			'libelle' => __( 'Initiés', 'bcs-core' ),
-			'horaire' => '19 h – 20 h',
-		),
-		'confirmes' => array(
-			'libelle' => __( 'Confirmés', 'bcs-core' ),
-			'horaire' => '18 h – 20 h',
-		),
-	);
+	$groupes = array();
+	foreach ( bcs_core_listes()['groupes'] as $groupe ) {
+		$groupes[ sanitize_title( (string) $groupe['libelle'] ) ] = array(
+			'libelle' => (string) $groupe['libelle'],
+			'horaire' => (string) $groupe['horaire'],
+		);
+	}
+	return $groupes;
+}
+
+/**
+ * Lieux proposés à la saisie (liste modifiable, remplie d'après les anciens résultats).
+ *
+ * @return string[]
+ */
+function bcs_core_lieux(): array {
+	return array_values( array_map( 'strval', bcs_core_listes()['lieux'] ) );
 }
 
 /**
  * Mises en page proposées pour un compte rendu (compositions bcs/compte-rendu-… du thème).
+ * Elles suivent le déroulé de l'évènement, pas son nom : 5 formats couvrent les comptes rendus du site
+ * depuis 2011 (voir docs/analyse-resultats.md).
  *
  * @return array<string, string>
  */
 function bcs_core_modeles_compte_rendu(): array {
 	return array(
-		'tournoi'   => __( 'Tournoi interne', 'bcs-core' ),
+		'jeu'       => __( 'Tournoi ou soirée de jeu', 'bcs-core' ),
+		'festive'   => __( 'Soirée festive', 'bcs-core' ),
 		'galette'   => __( 'Galette des rois', 'bcs-core' ),
-		'evenement' => __( 'Évènement', 'bcs-core' ),
+		'assemblee' => __( 'Assemblée générale', 'bcs-core' ),
 		'autre'     => __( 'Autre', 'bcs-core' ),
+	);
+}
+
+/**
+ * Mise en page de compte rendu reconnue ; les anciens noms (tournoi, evenement) sont repris.
+ *
+ * @param mixed $valeur Valeur envoyée ou enregistrée.
+ */
+function bcs_core_modele_cr( $valeur ): string {
+	$anciens = array(
+		'tournoi'   => 'jeu',
+		'evenement' => 'festive',
+	);
+	$valeur  = bcs_core_texte( $valeur );
+	return bcs_core_parmi( $anciens[ $valeur ] ?? $valeur, array_keys( bcs_core_modeles_compte_rendu() ) );
+}
+
+/**
+ * Jeux des tournois et soirées de jeu de la vie du club.
+ *
+ * @return array<string, string>
+ */
+function bcs_core_jeux(): array {
+	return array(
+		'5-quilles' => __( '5 quilles', 'bcs-core' ),
+		'tac-tac'   => __( 'Tac-Tac', 'bcs-core' ),
+		'petanque'  => __( 'Pétanque', 'bcs-core' ),
+		'casin'     => __( 'Casin', 'bcs-core' ),
+		'4-billes'  => __( '4 billes', 'bcs-core' ),
+		'3-bandes'  => __( '3 bandes', 'bcs-core' ),
+		'autre'     => __( 'Autre jeu', 'bcs-core' ),
 	);
 }
 
@@ -292,9 +396,7 @@ function bcs_core_titre_resultat( array $d ): string {
 	if ( 'equipe' === ( $d['type'] ?? '' ) ) {
 		$debut = trim( 'Équipe ' . ( $d['equipe'] ?? '' ) );
 	} else {
-		$tours = bcs_core_tours();
-		$tour  = (string) ( $d['tour'] ?? '' );
-		$debut = implode( ' ', array_filter( array( $d['discipline'] ?? '', $d['niveau'] ?? '', $tours[ $tour ] ?? '' ) ) );
+		$debut = implode( ' ', array_filter( array( $d['discipline'] ?? '', $d['niveau'] ?? '', bcs_core_abreviation_tour( (string) ( $d['tour'] ?? '' ) ) ) ) );
 	}
 	return implode( ' – ', array_filter( array( trim( $debut ), $date ) ) );
 }
@@ -307,6 +409,9 @@ function bcs_core_titre_resultat( array $d ): string {
  */
 function bcs_core_titre_agenda( array $d ): string {
 	$genre = (string) ( $d['genre'] ?? '' );
+	if ( 'formation' === $genre && 'stage' === ( $d['seance'] ?? '' ) ) {
+		return 'Stage de formation';
+	}
 	if ( 'formation' === $genre ) {
 		$groupes = bcs_core_groupes_formation();
 		$noms    = array();

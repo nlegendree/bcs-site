@@ -24,7 +24,7 @@ function bcs_core_scripts_admin( string $ecran ): void {
 		return;
 	}
 	$formulaire = in_array( $ecran, array( 'post.php', 'post-new.php' ), true );
-	$plusieurs  = 'bcs_agenda_page_bcs-plusieurs-dates' === $courant->id;
+	$plusieurs  = in_array( $courant->id, array( 'bcs_agenda_page_bcs-plusieurs-dates', 'bcs_agenda_page_bcs-listes' ), true );
 	if ( ! $formulaire && ! $plusieurs && 'edit.php' !== $ecran ) {
 		return;
 	}
@@ -362,7 +362,7 @@ function bcs_core_dupliquer(): void {
 		$termes = get_the_terms( $source, $taxonomie );
 		wp_set_object_terms( $copie, is_array( $termes ) ? wp_list_pluck( $termes, 'term_id' ) : array(), $taxonomie );
 	}
-	foreach ( array( 'bcs_date', 'bcs_heure', 'bcs_tour', 'bcs_lieu', 'bcs_adversaire', 'bcs_domicile', 'bcs_poules', 'bcs_engages', 'bcs_groupes', 'bcs_animateur', 'bcs_modele_cr', 'bcs_note' ) as $cle ) {
+	foreach ( array( 'bcs_date', 'bcs_heure', 'bcs_tour', 'bcs_lieu', 'bcs_adversaire', 'bcs_domicile', 'bcs_poules', 'bcs_engages', 'bcs_groupes', 'bcs_seance', 'bcs_animateur', 'bcs_modele_cr', 'bcs_jeu', 'bcs_note' ) as $cle ) {
 		update_post_meta( $copie, $cle, get_post_meta( $source, $cle, true ) );
 	}
 
@@ -423,7 +423,7 @@ add_action( 'admin_menu', 'bcs_core_menu_plusieurs_dates' );
 function bcs_core_page_plusieurs_dates(): void {
 	$lignes = 8;
 	$genres = bcs_core_termes_par_defaut()['bcs_genre'];
-	$tours  = array( '' => '—' ) + array_combine( array_keys( bcs_core_tours() ), array_keys( bcs_core_tours() ) );
+	$tours  = bcs_core_options_tours();
 
 	echo '<div class="wrap bcs-plusieurs">';
 	echo '<h1>' . esc_html__( 'Ajouter plusieurs dates', 'bcs-core' ) . '</h1>';

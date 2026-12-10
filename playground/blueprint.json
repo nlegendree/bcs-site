@@ -217,11 +217,18 @@
 			"command": "wp bcs joueurs importer"
 		},
 		{
+			"step": "wp-cli",
+			"progress": {
+				"caption": "Liste des lieux, d'après les anciens résultats"
+			},
+			"command": "wp bcs lieux importer"
+		},
+		{
 			"step": "runPHP",
 			"progress": {
 				"caption": "Dates d'exemple de la vie du club (fictives)"
 			},
-			"code": "<?php require '/wordpress/wp-load.php'; wp_set_current_user( 1 ); $bcs_dates = array( array( 'Soirée Beaujolais', '2026-11-20', '19 h', 'evenement' ), array( 'Tournoi de casin', '2026-12-12', '14 h', 'tournoi' ), array( 'Galette des rois', '2027-01-09', '14 h', 'galette' ), array( 'Tournoi interne de 5 quilles', '2027-02-06', '9 h', 'tournoi' ), array( 'Soirée 5 quilles', '2027-02-19', '19 h', 'evenement' ), array( 'Assemblée générale', '2027-06-19', '10 h', 'evenement' ) ); foreach ( $bcs_dates as $bcs_d ) { $bcs_brut = array( 'type' => 'vie-du-club', 'date' => $bcs_d[1], 'heure' => $bcs_d[2], 'lieu' => 'Au club', 'modele_cr' => $bcs_d[3], 'note' => 'Exemple fictif, pour l’aperçu' ); $bcs_id = wp_insert_post( array( 'post_type' => 'bcs_agenda', 'post_status' => 'publish', 'post_title' => $bcs_d[0], 'bcs' => $bcs_brut ) ); if ( $bcs_id && ! is_wp_error( $bcs_id ) ) { bcs_core_enregistrer_date_agenda( (int) $bcs_id, $bcs_brut ); } }"
+			"code": "<?php require '/wordpress/wp-load.php'; wp_set_current_user( 1 ); $bcs_dates = array( array( 'Soirée Beaujolais', '2026-11-20', '19 h', 'festive', '' ), array( 'Soirée 5 quilles', '2026-12-11', '18 h 30', 'jeu', '5-quilles' ), array( 'Galette des rois', '2027-01-09', '14 h', 'galette', '' ), array( 'Soirée 5 quilles', '2027-02-19', '18 h 30', 'jeu', '5-quilles' ), array( 'Visite du Pacific Vapeur Club', '2027-03-20', '14 h', 'autre', '' ), array( 'Soirée Tac-Tac', '2027-04-16', '18 h 30', 'jeu', 'tac-tac' ), array( 'Soirée pétanque', '2027-05-21', '18 h 30', 'jeu', 'petanque' ), array( 'Assemblée générale', '2027-06-19', '9 h 30', 'assemblee', '' ) ); foreach ( $bcs_dates as $bcs_d ) { $bcs_brut = array( 'type' => 'vie-du-club', 'date' => $bcs_d[1], 'heure' => $bcs_d[2], 'lieu' => 'Au club', 'modele_cr' => $bcs_d[3], 'jeu' => $bcs_d[4], 'note' => 'Exemple fictif, pour l’aperçu' ); $bcs_id = wp_insert_post( array( 'post_type' => 'bcs_agenda', 'post_status' => 'publish', 'post_title' => $bcs_d[0], 'bcs' => $bcs_brut ) ); if ( $bcs_id && ! is_wp_error( $bcs_id ) ) { bcs_core_enregistrer_date_agenda( (int) $bcs_id, $bcs_brut ); } }"
 		}
 	]
 }

@@ -69,11 +69,12 @@ function bcs_core_normaliser( array $brut, string $type ): array {
 		'discipline'      => '',
 		'niveau'          => '',
 		'equipe'          => '',
-		'tour'            => array_key_exists( (string) ( $brut['tour'] ?? '' ), bcs_core_tours() ) ? (string) $brut['tour'] : '',
+		'tour'            => bcs_core_tour( $brut['tour'] ?? '' ),
 		'lieu'            => bcs_core_texte( $brut['lieu'] ?? '' ),
 		'adversaire'      => '',
 		'domicile'        => false,
 		'groupes'         => array(),
+		'seance'          => '',
 	);
 
 	if ( 'individuel' === $genre ) {
@@ -92,7 +93,9 @@ function bcs_core_normaliser( array $brut, string $type ): array {
 	} else {
 		$d['tour'] = '';
 		if ( 'formation' === $genre ) {
-			$d['groupes'] = bcs_core_nettoyer_groupes( $brut['groupes'] ?? array() );
+			// Séance de groupe (groupes et horaires habituels) ou stage ponctuel (intitulé et horaire libres).
+			$d['seance']  = 'stage' === ( $brut['seance'] ?? '' ) ? 'stage' : '';
+			$d['groupes'] = 'stage' === $d['seance'] ? array() : bcs_core_nettoyer_groupes( $brut['groupes'] ?? array() );
 		}
 	}
 
@@ -162,7 +165,7 @@ function bcs_core_base_fichier( array $d ): string {
 	if ( 'equipe' === $d['type'] ) {
 		$parties = array( $d['equipe'], $d['adversaire'] );
 	} else {
-		$parties = array( $d['discipline'], $d['niveau'], bcs_core_tours()[ $d['tour'] ] ?? '' );
+		$parties = array( $d['discipline'], $d['niveau'], bcs_core_abreviation_tour( $d['tour'] ) );
 	}
 	return sanitize_title( implode( ' ', array_merge( array( $d['date'] ), array_filter( $parties ) ) ) );
 }
@@ -506,8 +509,11 @@ function bcs_core_enregistrer_date_agenda( int $post_id, array $brut ): void {
 	update_post_meta( $post_id, 'bcs_poules', $individuel ? bcs_core_nettoyer_poules( $brut['poules'] ?? array() ) : array() );
 	update_post_meta( $post_id, 'bcs_engages', $engages );
 	update_post_meta( $post_id, 'bcs_groupes', $d['groupes'] );
+	update_post_meta( $post_id, 'bcs_seance', $d['seance'] );
 	update_post_meta( $post_id, 'bcs_animateur', $animateur );
-	update_post_meta( $post_id, 'bcs_modele_cr', 'vie-du-club' === $d['genre'] ? bcs_core_parmi( $brut['modele_cr'] ?? '', array_keys( bcs_core_modeles_compte_rendu() ) ) : ( 'formation' === $d['genre'] ? 'autre' : '' ) );
+	$modele_cr  = 'vie-du-club' === $d['genre'] ? bcs_core_modele_cr( $brut['modele_cr'] ?? '' ) : ( 'formation' === $d['genre'] ? 'autre' : '' );
+	update_post_meta( $post_id, 'bcs_modele_cr', $modele_cr );
+	update_post_meta( $post_id, 'bcs_jeu', 'jeu' === $modele_cr ? bcs_core_parmi( $brut['jeu'] ?? '', array_keys( bcs_core_jeux() ) ) : '' );
 	update_post_meta( $post_id, 'bcs_note', bcs_core_texte( $brut['note'] ?? '' ) );
 	wp_set_object_terms( $post_id, array_values( array_filter( array_column( $engages, 'joueur' ) ) ), 'bcs_joueur' );
 	if ( $animateur ) {

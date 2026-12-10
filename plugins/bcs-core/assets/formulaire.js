@@ -69,12 +69,15 @@ const titreGenere = ( form, donnees ) => {
 		const debut =
 			type === 'equipe'
 				? `Équipe ${ equipe( form ) }`.trim()
-				: [ texteChoisi( form, 'bcs[discipline]' ), texteChoisi( form, 'bcs[niveau]' ), donnees.tours[ tour ] || '' ]
+				: [ texteChoisi( form, 'bcs[discipline]' ), texteChoisi( form, 'bcs[niveau]' ), tour in donnees.tours ? donnees.tours[ tour ] : tour ]
 						.filter( Boolean )
 						.join( ' ' );
 		return [ debut, dateLongue( valeur( form, 'bcs[date]' ), donnees.mois ) ].filter( Boolean ).join( ' – ' );
 	}
 
+	if ( type === 'formation' && coche( form, 'bcs[seance]' ) === 'stage' ) {
+		return ''; // Stage : intitulé écrit à la main (« Stage 3 bandes »).
+	}
 	if ( type === 'formation' ) {
 		const groupes = [ ...form.querySelectorAll( 'input[data-bcs-groupe]:checked' ) ].map( ( c ) => ( donnees.groupes[ c.dataset.bcsGroupe ] || '' ).toLowerCase() ).filter( Boolean );
 		if ( ! groupes.length ) {
@@ -334,23 +337,39 @@ const basculerJoueur = ( form, caseJoueur ) => {
 	}
 };
 
-/** Mise en page du compte rendu devinée d'après le titre (tant qu'elle n'a pas été choisie à la main). */
+/** Type d'évènement (et jeu) devinés d'après le titre, tant qu'ils n'ont pas été choisis à la main. */
+// Le titre est replié par replier() : sans accents, en minuscules, mots séparés par des tirets.
+const TYPES_EVENEMENT = [
+	[ 'autre', /extraordinaire|sportifs|carrefour|forum|portes?-ouvertes?|visite|randonnee|bowling|formation|arbitrage/ ],
+	[ 'galette', /galette/ ],
+	[ 'assemblee', /assemblee|\bag\b/ ],
+	[ 'jeu', /tournoi|quilles|tac-?tac|petanque|casin|billes|bandes|flechettes|cartes|belote|tarot/ ],
+	[ 'festive', /beaujolais|anniversaire|\bans\b|\bpot\b|fete|repas|barbecue|soiree/ ],
+];
+const JEUX = [
+	[ '5-quilles', /quilles/ ],
+	[ 'tac-tac', /tac-?tac/ ],
+	[ 'petanque', /petanque/ ],
+	[ 'casin', /casin/ ],
+	[ '4-billes', /(4|quatre)-billes/ ],
+	[ '3-bandes', /(3|trois)-bandes/ ],
+];
 const devinerModele = ( form ) => {
 	const liste = form.querySelector( 'select[data-bcs-modele]' );
+	const jeu = form.querySelector( 'select[data-bcs-jeu]' );
 	const titre = form.querySelector( '[data-bcs-titre]' );
-	if ( ! liste || ! titre || liste.dataset.bcsModele === 'choisi' || coche( form, 'bcs[type]' ) !== 'vie-du-club' ) {
+	if ( ! liste || ! titre || coche( form, 'bcs[type]' ) !== 'vie-du-club' ) {
 		return;
 	}
 	const texte = replier( titre.value );
 	if ( ! texte ) {
 		return;
 	}
-	if ( texte.includes( 'galette' ) ) {
-		liste.value = 'galette';
-	} else if ( texte.includes( 'tournoi' ) ) {
-		liste.value = 'tournoi';
-	} else {
-		liste.value = 'evenement';
+	if ( liste.dataset.bcsModele !== 'choisi' ) {
+		liste.value = ( TYPES_EVENEMENT.find( ( [ , motif ] ) => motif.test( texte ) ) || [ 'autre' ] )[ 0 ];
+	}
+	if ( jeu && jeu.dataset.bcsJeu !== 'choisi' && liste.value === 'jeu' ) {
+		jeu.value = ( JEUX.find( ( [ , motif ] ) => motif.test( texte ) ) || [ 'autre' ] )[ 0 ];
 	}
 };
 
@@ -411,6 +430,9 @@ formulaires.forEach( ( form ) => {
 		}
 		if ( e.target.matches( 'select[data-bcs-modele]' ) ) {
 			e.target.dataset.bcsModele = 'choisi';
+		}
+		if ( e.target.matches( 'select[data-bcs-jeu]' ) ) {
+			e.target.dataset.bcsJeu = 'choisi';
 		}
 		if ( e.target.matches( 'input[data-bcs-joue]' ) ) {
 			basculerJoueur( form, e.target );
