@@ -144,6 +144,26 @@ function bcs_core_relier_joueurs( array $lignes, string $champ = 'nom', string $
 }
 
 /**
+ * Joueurs du club, pour reconnaître leurs noms dans un texte : clé du nom (bcs_core_cle_nom) => nom de la liste.
+ * Les variantes d'écriture connues (« Pascal Ipolitto ») mènent au même nom.
+ *
+ * @return array<string, string>
+ */
+function bcs_core_joueurs_du_club(): array {
+	$club = array();
+	foreach ( bcs_core_tous_les_joueurs() as $id => $j ) {
+		if ( bcs_core_club_defaut() !== $j['club'] ) {
+			continue;
+		}
+		$club[ bcs_core_cle_nom( $j['nom'] ) ] = $j['nom'];
+		foreach ( (array) get_term_meta( $id, 'bcs_variante' ) as $variante ) {
+			$club[ bcs_core_cle_nom( (string) $variante ) ] = $j['nom'];
+		}
+	}
+	return $club;
+}
+
+/**
  * Tous les joueurs, avec leur club : pour les suggestions et le module JavaScript.
  *
  * @return array<int, array{nom: string, club: string}> Indexé par identifiant.

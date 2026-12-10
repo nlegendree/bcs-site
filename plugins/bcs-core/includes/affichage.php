@@ -874,14 +874,7 @@ function bcs_core_bloc_resultat_feuilles( $attributs, $contenu, $bloc ): string 
 	}
 	$r          = bcs_core_resultat( $id );
 	$individuel = 'individuel' === $r['type'];
-	// Ce qui n'est pas renseigné ne s'affiche pas : une feuille sans fichier disparaît,
-	// sauf la poule d'une compétition individuelle dont on connaît le lieu ou les joueurs.
-	$r['feuilles'] = array_values(
-		array_filter(
-			$r['feuilles'],
-			static fn( $f ) => '' !== bcs_core_fichier_feuille( $f )['url'] || ( $individuel && ( '' !== (string) ( $f['lieu'] ?? '' ) || (int) ( $f['joueurs'] ?? 0 ) > 0 ) )
-		)
-	);
+	// Une feuille sans fichier garde sa carte : « pas encore déposée », avec le lien vers les feuilles de la Ligue.
 	if ( ! $r['feuilles'] ) {
 		return '';
 	}
@@ -905,6 +898,18 @@ function bcs_core_bloc_resultat_feuilles( $attributs, $contenu, $bloc ): string 
 		}
 		if ( $infos ) {
 			$html .= '<p class="bcs-feuille__infos">' . esc_html( implode( ' · ', $infos ) ) . '</p>';
+		}
+		$vainqueur = $individuel ? bcs_core_joueur_affiche( (int) ( $f['vainqueur'] ?? 0 ), (string) ( $f['vainqueur_nom'] ?? '' ) ) : array( 'nom' => '' );
+		if ( '' !== $vainqueur['nom'] ) {
+			$html .= '<p class="bcs-feuille__vainqueur">' . esc_html__( 'Vainqueur :', 'bcs-core' ) . ' <strong>' . esc_html( $vainqueur['nom'] ) . '</strong>' . ( '' !== (string) ( $vainqueur['club'] ?? '' ) ? ' (' . esc_html( $vainqueur['club'] ) . ')' : '' ) . '</p>';
+		}
+		if ( '' === $fichier['url'] ) {
+			$ligue = bcs_core_lien_feuilles_ligue();
+			$html .= '<div class="bcs-feuille__attente"><p>' . esc_html__( 'La feuille de match n’a pas encore été déposée sur le site.', 'bcs-core' ) . '</p>';
+			if ( '' !== $ligue ) {
+				$html .= '<p><a href="' . esc_url( $ligue ) . '" target="_blank" rel="noopener">' . esc_html__( 'Voir les feuilles de match de la Ligue de Normandie', 'bcs-core' ) . '<span class="screen-reader-text"> ' . esc_html__( '(nouvel onglet)', 'bcs-core' ) . '</span></a></p>';
+			}
+			$html .= '</div>';
 		}
 		$html .= bcs_core_visuel_feuille( $f, $intitule, $fichier );
 		if ( '' !== $fichier['url'] ) {

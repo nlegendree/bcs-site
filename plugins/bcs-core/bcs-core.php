@@ -3,7 +3,7 @@
  * Plugin Name:       BCS Core
  * Plugin URI:        https://www.billard-club-sottevillais.com/
  * Description:       Fonctions du Billard Club Sottevillais indépendantes du thème : résultats et agenda du club (types de contenu, taxonomies, formulaires de saisie), liste des joueurs, comptes rendus écrits depuis l’agenda, redirection des pages retirées.
- * Version:           0.10.0
+ * Version:           0.11.0
  * Requires at least: 7.1
  * Requires PHP:      8.1
  * Author:            Billard Club Sottevillais
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BCS_CORE_VERSION', '0.10.0' );
+define( 'BCS_CORE_VERSION', '0.11.0' );
 define( 'BCS_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BCS_CORE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -26,6 +26,7 @@ require_once BCS_CORE_DIR . 'includes/enregistrement.php';
 require_once BCS_CORE_DIR . 'includes/joueurs.php';
 require_once BCS_CORE_DIR . 'includes/comptes-rendus.php';
 require_once BCS_CORE_DIR . 'includes/affichage.php';
+require_once BCS_CORE_DIR . 'includes/anciens-contenus.php';
 require_once BCS_CORE_DIR . 'includes/simplification.php';
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	require_once BCS_CORE_DIR . 'includes/cli.php';

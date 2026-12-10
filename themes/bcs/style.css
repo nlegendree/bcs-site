@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.5.0
+Version: 0.5.1
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -581,12 +581,17 @@ mark.has-jaune-background-color {
 	gap: 4px;
 }
 
-/* Bouton du menu repliable : carré de 52 px, bordé de blanc. */
-.bcs-menu .wp-block-navigation__responsive-container-open {
+/* Bouton du menu repliable : carré de 52 px, bordé de blanc. Sélecteur renforcé : dans l'éditeur, le bouton
+   porte aussi les styles des boutons de l'administration (hauteur automatique), qui l'aplatissaient. */
+.bcs-menu .wp-block-navigation__responsive-container-open.wp-block-navigation__responsive-container-open {
+	box-sizing: border-box;
 	align-items: center;
 	justify-content: center;
 	width: 52px;
+	min-width: 52px;
 	height: 52px;
+	min-height: 52px;
+	padding: 0;
 	border: 2px solid currentColor;
 	border-radius: var(--wp--custom--rayon--bouton);
 }
@@ -776,7 +781,7 @@ mark.has-jaune-background-color {
 
 /* À partir de 1 200 px : le menu s'affiche en entier, sans bouton. */
 @media (min-width: 1200px) {
-	.bcs-menu .wp-block-navigation__responsive-container-open {
+	.bcs-menu .wp-block-navigation__responsive-container-open.wp-block-navigation__responsive-container-open {
 		display: none;
 	}
 
@@ -3074,6 +3079,38 @@ mark.has-jaune-background-color {
 .bcs-feuille__format-texte {
 	color: var(--wp--preset--color--accent-4);
 	font-size: 16px;
+}
+
+/* Feuille pas encore déposée : la carte garde sa place, avec le lien vers les feuilles de la Ligue. */
+.bcs-feuille__vainqueur {
+	font-size: 16px;
+}
+
+.bcs-feuille__attente {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: center;
+	gap: 6px;
+	min-height: 160px;
+	padding: 20px;
+	border: 1px dashed var(--wp--preset--color--accent-4);
+	border-radius: 6px;
+	background: var(--wp--preset--color--base);
+	text-align: center;
+}
+
+.bcs-feuille__attente p {
+	margin: 0;
+}
+
+.bcs-feuille__attente a {
+	display: inline-block;
+	padding: 10px 0;
+	color: var(--wp--preset--color--contrast);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 3px;
 }
 
 .bcs-feuille__image {

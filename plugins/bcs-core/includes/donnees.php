@@ -237,6 +237,14 @@ function bcs_core_club_defaut(): string {
 }
 
 /**
+ * Dossier en ligne de la Ligue de Normandie de Billard, où sont publiées toutes les feuilles de match :
+ * proposé quand une feuille n'a pas encore été déposée sur le site. Filtre « bcs_core_lien_feuilles_ligue ».
+ */
+function bcs_core_lien_feuilles_ligue(): string {
+	return (string) apply_filters( 'bcs_core_lien_feuilles_ligue', 'https://drive.google.com/drive/folders/1KDvKAubY0ZIYtU3E8UT1RYxdpnpHAay4' );
+}
+
+/**
  * Clubs proposés pendant la frappe (en plus de ceux déjà saisis dans la liste des joueurs).
  *
  * @return string[]

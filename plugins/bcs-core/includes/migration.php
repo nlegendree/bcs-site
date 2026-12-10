@@ -130,7 +130,7 @@ function bcs_core_nom_equipe_depuis_slug( string $slug ): string {
  * Analyse une page de résultats et prépare tout ce que la migration écrira, sans rien écrire.
  *
  * @param WP_Post $page Page d'origine.
- * @return array{brut: array, titre: string, slug: string, contenu: string, date: string, date_publication: bool, equipe_a_creer: array, joueurs_cites: int[], joueurs_absents: string[], notes: string[], analyse: array}
+ * @return array{brut: array, titre: string, slug: string, contenu: string, date: string, date_publication: bool, equipe_a_creer: array, joueurs_cites: int[], joueurs_absents: string[], vainqueurs: array<string, string>, notes: string[], analyse: array}
  */
 function bcs_core_preparer_migration_resultat( WP_Post $page ): array {
 	$html     = (string) $page->post_content;
@@ -223,14 +223,42 @@ function bcs_core_preparer_migration_resultat( WP_Post $page ): array {
 		}
 	}
 
+	// Classement des joueurs du club et vainqueurs des poules, lus dans le texte (« Serge Petit remporte la poule
+	// avec 3 victoires », « Laurent Miga de Oissel remporte cette poule »).
+	$classement = $equipe ? array(
+		'joueurs'    => array(),
+		'vainqueurs' => array(),
+	) : bcs_core_analyser_classement( $html, bcs_core_joueurs_du_club(), $feuilles );
+	$libelles   = array_filter( array_column( $feuilles, 'libelle' ) );
+	$precision  = str_starts_with( (string) $t['tour'], 'Finale' ) ? 'de la finale' : ( count( $feuilles ) > 1 || preg_grep( '/^Poule /', $libelles ) ? 'de poule' : 'du tour' );
+	$joueurs    = array();
+	foreach ( $classement['joueurs'] as $j ) {
+		$joueurs[] = array( 'precision' => $precision ) + $j;
+	}
+	if ( $joueurs ) {
+		$notes[] = sprintf( 'classement lu dans le texte : %d joueur(s), %d place(s)', count( $joueurs ), count( array_filter( array_column( $joueurs, 'place' ) ) ) );
+	}
+
 	// Feuilles : média de ce site s'il existe, sinon adresse du fichier sur le site du club.
-	$lignes = array();
+	$lignes    = array();
+	$nouveaux  = array();
 	foreach ( $feuilles as $f ) {
 		$ligne = array(
 			'libelle' => $f['libelle'],
 			'lieu'    => $equipe ? '' : $f['lieu'],
 			'joueurs' => $equipe ? 0 : $f['joueurs'],
 		);
+		// Vainqueur de la poule venu d'un autre club. Un joueur déjà connu garde le club de sa fiche :
+		// un ancien texte ne doit pas le faire changer de club.
+		$vainqueur = $classement['vainqueurs'][ $f['libelle'] ] ?? ( 1 === count( $feuilles ) ? ( $classement['vainqueurs'][''] ?? null ) : null );
+		$connu     = $vainqueur ? bcs_core_trouver_joueur( $vainqueur['nom'] ) : null;
+		if ( $vainqueur && ( $connu || '' !== $vainqueur['club'] ) ) {
+			$ligne['vainqueur_nom']  = $connu ? $connu->name : bcs_core_nom_propre( $vainqueur['nom'] );
+			$ligne['vainqueur_club'] = '';
+			if ( ! $connu ) {
+				$nouveaux[ $ligne['vainqueur_nom'] ] = $vainqueur['club'];
+			}
+		}
 		$image = bcs_core_adresse_publique( (string) $f['image'] );
 		$pdf   = bcs_core_adresse_publique( (string) $f['pdf'] );
 		$id_im = '' === $image ? 0 : bcs_core_media_existant( $image, (int) $f['image_id'] );
@@ -270,6 +298,7 @@ function bcs_core_preparer_migration_resultat( WP_Post $page ): array {
 		'domicile'       => true === $rencontre['domicile'] ? 1 : 0,
 		'matchs'         => $matchs,
 		'joueurs_equipe' => $joueurs_equipe,
+		'joueurs'        => $joueurs,
 		'feuilles'       => $lignes,
 		'photo'          => (int) get_post_thumbnail_id( $page ),
 	);
@@ -292,12 +321,13 @@ function bcs_core_preparer_migration_resultat( WP_Post $page ): array {
 		'brut'             => $brut,
 		'titre'            => $titre,
 		'slug'             => sanitize_title( $titre . ' ' . bcs_core_date_longue( $date ) ),
-		'contenu'          => bcs_core_nettoyer_contenu_resultat( $html ),
+		'contenu'          => bcs_core_nettoyer_contenu_resultat( $html, array_column( $joueurs, 'nom' ) ),
 		'date'             => $date,
 		'date_publication' => $date_publication,
 		'equipe_a_creer'   => $equipe_a_creer,
 		'joueurs_cites'    => $joueurs_cites,
 		'joueurs_absents'  => $absents,
+		'vainqueurs'       => $nouveaux,
 		'notes'            => $notes,
 		'analyse'          => $t,
 	);
@@ -372,7 +402,8 @@ function bcs_core_migrer_page_resultat( int $id, bool $essai ): array {
 		'scores'      => implode( ' ; ', array_map( static fn( $m ) => trim( $m['libelle'] . ' ' . $m['bcs'] . '-' . $m['adverse'] ), $p['brut']['matchs'] ) ),
 		'feuilles'    => count( $p['brut']['feuilles'] ),
 		'medias'      => count( array_filter( $p['brut']['feuilles'], static fn( $f ) => ! empty( $f['fichier'] ) || ! empty( $f['apercu'] ) ) ),
-		'joueurs'     => count( $p['brut']['joueurs_equipe'] ) + count( $p['joueurs_cites'] ),
+		'joueurs'     => count( $p['brut']['joueurs_equipe'] ) + count( $p['brut']['joueurs'] ),
+		'places'      => count( array_filter( array_column( $p['brut']['joueurs'], 'place' ) ) ),
 		'notes'       => implode( ' ; ', $p['notes'] ),
 		'etat'        => $essai ? 'serait migrée' : 'migrée',
 	);
@@ -392,10 +423,11 @@ function bcs_core_migrer_page_resultat( int $id, bool $essai ): array {
 	}
 
 	// Joueurs ajoutés à la liste : retenus, pour être retirés à l'annulation s'ils ne servent plus.
-	if ( $p['joueurs_absents'] ) {
+	// Les vainqueurs de poule inconnus rejoignent la liste avec leur club.
+	if ( $p['joueurs_absents'] || $p['vainqueurs'] ) {
 		$ajoutes = array();
-		foreach ( $p['joueurs_absents'] as $nom ) {
-			$joueur = bcs_core_joueur( $nom );
+		foreach ( array_fill_keys( $p['joueurs_absents'], null ) + $p['vainqueurs'] as $nom => $club ) {
+			$joueur = bcs_core_joueur( (string) $nom, $club );
 			if ( $joueur ) {
 				update_term_meta( $joueur, 'bcs_import', true );
 				$ajoutes[] = $joueur;

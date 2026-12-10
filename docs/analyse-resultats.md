@@ -155,7 +155,7 @@ Communs :
 | `bcs_date` | chaîne `AAAA-MM-JJ` | Date de la compétition (date du jour par défaut) |
 | `bcs_tour` | chaîne (liste) | 1er tour, 2e tour, 3e tour, 4e tour, Prologue, Journée 1 à 3, Finale départementale, Finale de ligue, Finale de France, Autre |
 | `bcs_lieu` | chaîne | Ville ou salle (« Cany-Barville, Fécamp, Oissel et Rouen » permis) |
-| `bcs_feuilles` | tableau d'objets | « Poules et feuilles de match » : une ligne par poule ou par match : `libelle` (« Poule B », « Match aller »), et pour une compétition individuelle `lieu` de la poule, `joueurs` (nombre de joueurs), `vainqueur` (ID du joueur) et `vainqueur_nom` quand la poule est gagnée par un joueur d'un autre club ; `fichier` (ID média : PDF ou image), `apercu` (ID média image, facultatif), `url` / `apercu_url` (anciennes adresses, pour les résultats migrés), `attente` (booléen). Une feuille sans fichier est « à déposer » : signalée dans l'administration, elle n'apparaît pas sur le site (seule la poule d'une compétition individuelle reste, si son lieu ou ses joueurs sont connus). |
+| `bcs_feuilles` | tableau d'objets | « Poules et feuilles de match » : une ligne par poule ou par match : `libelle` (« Poule B », « Match aller »), et pour une compétition individuelle `lieu` de la poule, `joueurs` (nombre de joueurs), `vainqueur` (ID du joueur) et `vainqueur_nom` quand la poule est gagnée par un joueur d'un autre club ; `fichier` (ID média : PDF ou image), `apercu` (ID média image, facultatif), `url` / `apercu_url` (anciennes adresses, pour les résultats migrés), `attente` (booléen). Une feuille sans fichier est « à déposer » : signalée dans l'administration ; sur le site, sa carte dit « La feuille de match n'a pas encore été déposée sur le site » et mène aux feuilles de la Ligue de Normandie. |
 | Image mise en avant | ID média | Photo de la journée, facultative (image mise en avant de WordPress, reprise telle quelle par les listes du site) |
 | `bcs_origine` | objet | Rempli par la migration : type et parent d'origine, contenu HTML d'origine. Sert à `--annuler`, jamais affiché. |
 
@@ -290,7 +290,7 @@ n'est jamais « Formation » ou « Vie du club ».
 | Feuilles de match (image + PDF + libellé, « en attente ») | Toutes : 742 images et 597 PDF, avec leur ID de média |
 | Lieu | Partiel (souvent dans le texte : « à Cany-Barville ») |
 | Score par équipes | Environ la moitié, d'après des phrases comme « s'incline 10 à 8 » ou « s'impose 10 à 8 » |
-| Joueurs et classements | Non automatisé (phrases libres trop variées) : le texte reste dans le commentaire du club |
+| Joueurs et classements | Lus dans le texte depuis le 10 décembre 2026 (section 16) : 318 compétitions individuelles sur 322 |
 
 Aucune perte : le texte du compte rendu, débarrassé de l'intro et des feuilles reprises dans les champs,
 devient le commentaire du club, et le HTML d'origine est conservé dans `bcs_origine`.
@@ -554,3 +554,61 @@ masqués restent en place pour les administrateurs.
   production après l'insertion de la composition : le verrouillage s'y voit tel quel.
 - Il crée aussi le compte de test `president-test` (mot de passe `president-test`, rôle Éditeur) ;
   `playground/apercu-president.json` (généré par `set-branch.mjs`) ouvre l'aperçu connecté avec ce compte.
+
+## 16. Retours du 10 décembre 2026 : champs lus dans le texte, galeries, en-tête
+
+### Résultats individuels : le classement lu dans le texte
+
+`bcs_core_analyser_classement()` (extension, `extraction-resultats.php`) lit le récit des anciennes pages,
+phrase par phrase, et remplit les lignes « Joueurs » de la fiche :
+
+- les joueurs **du club** (liste des joueurs, club BCS, variantes d'écriture comprises), cités en entier ou par
+  leur prénom (s'il est porté par un seul joueur du club nommé sur la page, ou dans tout le club) ; un joueur
+  suivi d'un autre club (« Cédric Legendre de Rouen », « joueur de La Saussaye ») n'est pas compté ;
+- la **poule** : en-tête « – Poule B – Fécamp (5 joueurs) », « Dans la poule A, … », « A Cany, … » ;
+- la **place** (« termine 4ème », « la 1ʳᵉ place », « remporte la poule », « termine dernier »),
+  le **bilan** (« 3 victoires », « un match nul », « remporte ses 5 matchs », « perd ses 5 matchs »),
+  la **distinction** (« champion départemental », « champion de Normandie », « qualifié pour la finale… »),
+  le **forfait** ;
+- « Il termine 2ème » parle du joueur de la phrase précédente ; « respectivement 2e et 3e » est réparti ;
+- le **vainqueur** de la poule quand il vient d'un autre club (« Laurent Miga de Oissel remporte cette poule ») :
+  affiché sur la carte de la poule (« Vainqueur : … (Oissel) ») ; un joueur déjà connu garde le club de sa fiche.
+
+Précision de la place : « de la finale » pour une finale, « de poule » s'il y a plusieurs poules, sinon « du tour ».
+Les poules gagnent aussi leur lieu et leur taille décrits en phrase (« dans la poule C à Sotteville (6 joueurs) »,
+« pour un tour à 4 joueurs », « finale à 6 joueurs »), et les feuilles d'anciennes pages leur lieu (« A Cany, »
+au-dessus de l'image). La deuxième page d'une même feuille (« …-20221.jpg », « …-20222.jpg », « …-Oissel-2.jpg »,
+ou « …-20221-1.jpg » quand WordPress a ajouté « -1 » à un fichier envoyé deux fois) ne fait plus une deuxième carte.
+Un lien collé à un autre (« …2023</a><a href="autre.pdf">&nbsp;</a> », reste de copier-coller de l'ancien site,
+qui menait souvent à la feuille d'une autre compétition) et un même PDF lié deux fois sont ignorés. Deux feuilles
+d'une rencontre « aller/retour » prennent « Aller » et « Retour », et celles des finales de ligue jouées le même jour
+leur catégorie (« Régionale », « Promotion »). Il ne reste qu'une page dont deux feuilles n'ont pas d'intitulé
+(modules 5 Quilles de 2017), contre 24 avant.
+
+Sur l'export : 318 compétitions individuelles sur 322 ont leurs joueurs, 537 places sur 591 lignes. Les cas
+restants sont des prénoms seuls portés par plusieurs joueurs du club, et les modules 5 Quilles (liste de joueurs
+sans place).
+
+Le **mot du club** ne garde que le récit : les listes « un joueur par ligne » et les en-têtes de poule, repris
+dans les champs, sont retirés ; les photos prises pendant la compétition (« 20250427_175645.jpg », « IMG_… »)
+restent dans le texte, au lieu d'être prises pour des feuilles. Le HTML d'origine reste dans `bcs_origine`.
+
+### Feuille pas encore déposée
+
+Exception à la règle « ce qui n'est pas renseigné ne s'affiche pas » : la carte d'une feuille sans fichier reste,
+avec « La feuille de match n'a pas encore été déposée sur le site » et le lien vers le dossier des feuilles de la
+Ligue de Normandie (filtre `bcs_core_lien_feuilles_ligue`).
+
+### Galeries Flash Gallery
+
+Le masquage annoncé plus haut est en place (`includes/anciens-contenus.php`) : le code court `[flgallery]` ne
+s'affiche plus, et les cadres centrés restés vides (`<center>`, `<div align="center">`) disparaissent.
+Les photos de ces 253 galeries ne sont pas dans la médiathèque : elles ne peuvent revenir que si leurs fichiers
+existent encore sur l'hébergement OVH (dossier de l'ancienne extension).
+
+### Divers
+
+- Rubrique des comptes rendus : le nom donné aux articles par le site (« Comptes rendus »), et non « Articles ».
+- En-tête dans l'éditeur : le bouton du menu (écran de moins de 1 200 px) gardait les styles des boutons de
+  l'administration et s'aplatissait ; son carré de 52 px est maintenant imposé.
+

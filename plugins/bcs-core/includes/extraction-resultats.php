@@ -198,6 +198,9 @@ function bcs_core_base_feuille( string $url ): string {
 	$nom = strtolower( (string) pathinfo( (string) parse_url( $url, PHP_URL_PATH ), PATHINFO_FILENAME ) );
 	$nom = (string) preg_replace( '/-(?:\d+x\d+|rotated|scaled|e\d{10,})$/', '', $nom );
 	$nom = (string) preg_replace( '/-(?:\d+x\d+|rotated|scaled)$/', '', $nom );
+	// Numéro de page ou « -1 » ajouté par WordPress à un fichier envoyé deux fois (« …-Oissel-2.jpg », « …-20221-1.jpg »).
+	$nom = (string) preg_replace( '/(?<=[a-z0-9])-[1-9]\d?$/', '', $nom );
+	$nom = (string) preg_replace( '/(?<=[a-z0-9])-[1-9]$/', '', $nom );
 	return (string) preg_replace( '/[^a-z0-9]+/', '', bcs_core_replier( rawurldecode( $nom ) ) );
 }
 
@@ -217,6 +220,12 @@ function bcs_core_libelle_feuille( string $texte ): string {
 	if ( preg_match( '/\bretour\b/u', $texte ) ) {
 		return 'Retour';
 	}
+	// Finales de ligue jouées le même jour dans deux catégories (5 Quilles « Régionale » et « Promotion »).
+	foreach ( array( 'regionale' => 'Régionale', 'promotion' => 'Promotion', 'honneur' => 'Honneur', 'excellence' => 'Excellence' ) as $mot => $libelle ) {
+		if ( preg_match( '/\b' . $mot . '\b/u', $texte ) ) {
+			return $libelle;
+		}
+	}
 	return '';
 }
 
@@ -227,6 +236,17 @@ function bcs_core_libelle_feuille( string $texte ): string {
  */
 function bcs_core_image_decor( string $src ): bool {
 	return (bool) preg_match( '#/2011/07/(?:sport|res-sport)[^/]*$#i', $src );
+}
+
+/**
+ * Photo prise pendant la compétition (« 20250427_175645.jpg », « IMG_6057.jpg », « Les-finalistes-et-arbitres.jpg »),
+ * pas une feuille de match : elle reste dans « Le mot du club ».
+ *
+ * @param string $src Adresse de l'image.
+ */
+function bcs_core_image_photo( string $src ): bool {
+	$nom = (string) pathinfo( (string) parse_url( $src, PHP_URL_PATH ), PATHINFO_FILENAME );
+	return (bool) preg_match( '/^(?:(?:IMG|DSC|DSCN|PXL|SAM|WP|P)_?\d|\d{8}_\d{6}|\d{4}-\d{2}-\d{2}-\d{2}\.\d{2})|finalistes|podium|remise|arbitres|photo/i', $nom );
 }
 
 /**
@@ -243,10 +263,21 @@ function bcs_core_analyser_feuilles( string $html ): array {
 	preg_match_all( '#<img\b[^>]*>|<a\b[^>]*href=["\']([^"\']+\.(?:pdf|xlsx?|ods))["\'][^>]*>(.*?)</a>#is', $html, $trouves, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
 	$fin = 0;
 	foreach ( $trouves as $t ) {
+		$colle = $t[0][1] === $fin && $elements && 'fichier' === end( $elements )['genre'];
 		$avant = bcs_core_texte_brut( substr( $html, $fin, $t[0][1] - $fin ) );
 		$fin   = $t[0][1] + strlen( $t[0][0] );
+		// Lien collé au précédent (« …2023</a><a href="autre.pdf">&nbsp;</a> ») : reste d'un copier-coller
+		// dans l'ancien site, qui mène souvent à la feuille d'une autre compétition.
+		// Des deux, on garde celui qui porte le texte du lien.
+		if ( $colle && ! str_starts_with( strtolower( $t[0][0] ), '<img' ) ) {
+			if ( mb_strlen( bcs_core_texte_brut( $t[2][0] ) ) <= mb_strlen( end( $elements )['texte'] ) ) {
+				continue;
+			}
+			$avant = end( $elements )['avant'];
+			array_pop( $elements );
+		}
 		if ( str_starts_with( strtolower( $t[0][0] ), '<img' ) ) {
-			if ( ! preg_match( '/\bsrc=["\']([^"\']+)["\']/i', $t[0][0], $src ) || bcs_core_image_decor( $src[1] ) ) {
+			if ( ! preg_match( '/\bsrc=["\']([^"\']+)["\']/i', $t[0][0], $src ) || bcs_core_image_decor( $src[1] ) || bcs_core_image_photo( $src[1] ) ) {
 				continue;
 			}
 			$id         = preg_match( '/\bwp-image-(\d+)\b/', $t[0][0], $m ) ? (int) $m[1] : 0;
@@ -257,9 +288,13 @@ function bcs_core_analyser_feuilles( string $html ): array {
 				'avant' => $avant,
 			);
 		} else {
+			$url = html_entity_decode( $t[1][0], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			if ( in_array( $url, array_column( $elements, 'url' ), true ) ) {
+				continue;
+			}
 			$elements[] = array(
 				'genre' => 'fichier',
-				'url'   => html_entity_decode( $t[1][0], ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
+				'url'   => $url,
 				'id'    => 0,
 				'avant' => $avant,
 				'texte' => bcs_core_texte_brut( $t[2][0] ),
@@ -272,8 +307,19 @@ function bcs_core_analyser_feuilles( string $html ): array {
 	$feuilles = array();
 	$pris     = array();
 
-	// Une image et son PDF : même nom de fichier.
+	// Une image et son PDF : même nom de fichier, au chiffre final près (l'image d'une feuille de plusieurs pages
+	// finit par son numéro : « …-20231.jpg », « …-20232.jpg » pour « …-2023.pdf »).
+	$court   = static fn( string $nom ): string => ctype_digit( substr( $nom, -1 ) ) ? substr( $nom, 0, -1 ) : $nom;
+	$proches = static fn( string $a, string $b ): bool => '' !== $a && '' !== $b && ( $court( $a ) === $court( $b ) || $court( $a ) === $b || $a === $court( $b ) );
+	$bases   = array_map( static fn( $f ) => bcs_core_base_feuille( $f['url'] ), $fichiers );
+	$suite   = '';
 	foreach ( $images as $image ) {
+		$base = bcs_core_base_feuille( $image['url'] );
+		// Deuxième page d'une même feuille, collée à la première, sans PDF à elle.
+		if ( '' !== $suite && '' === trim( $image['avant'] ) && $proches( $base, $suite ) && ! in_array( $base, array_diff_key( $bases, $pris ), true ) ) {
+			continue;
+		}
+		$suite   = $base;
 		$feuille = array(
 			'libelle'  => '',
 			'image_id' => $image['id'],
@@ -282,15 +328,21 @@ function bcs_core_analyser_feuilles( string $html ): array {
 			'lieu'     => '',
 			'joueurs'  => 0,
 		);
-		$base    = bcs_core_base_feuille( $image['url'] );
-		foreach ( $fichiers as $k => $fichier ) {
-			if ( ! isset( $pris[ $k ] ) && '' !== $base && bcs_core_base_feuille( $fichier['url'] ) === $base ) {
-				$feuille['pdf'] = $fichier['url'];
-				$pris[ $k ]     = true;
-				break;
+		foreach ( array( true, false ) as $exact ) {
+			foreach ( $bases as $k => $autre ) {
+				if ( ! isset( $pris[ $k ] ) && ( $exact ? $base === $autre : $proches( $base, $autre ) ) ) {
+					$feuille['pdf'] = $fichiers[ $k ]['url'];
+					$pris[ $k ]     = true;
+					break 2;
+				}
 			}
 		}
 		$feuille['libelle'] = bcs_core_libelle_feuille( bcs_core_derniere_ligne( $image['avant'] ) );
+		// « A Cany, » écrit au-dessus de la feuille : la poule jouée dans ce lieu.
+		if ( '' === $feuille['libelle'] && preg_match( '/^(?:A|À|Au)\s+([^,:]{2,40}?)\s*[,:]?$/u', bcs_core_derniere_ligne( $image['avant'] ), $m ) ) {
+			$feuille['lieu']    = bcs_core_lieu_canonique( $m[1] );
+			$feuille['libelle'] = $feuille['lieu'];
+		}
 		if ( '' === $feuille['libelle'] ) {
 			$feuille['libelle'] = bcs_core_libelle_feuille( rawurldecode( (string) pathinfo( $feuille['pdf'] ? $feuille['pdf'] : $image['url'], PATHINFO_FILENAME ) ) );
 		}
@@ -343,6 +395,52 @@ function bcs_core_analyser_feuilles( string $html ): array {
 		$feuilles[ $index[ $libelle ] ]['lieu']    = '' !== $lieu ? $lieu : trim( $p[2] );
 		$feuilles[ $index[ $libelle ] ]['joueurs'] = (int) $p[3];
 	}
+	// Lieu et taille d'une poule décrits dans une phrase : « dans la poule C à Sotteville (6 joueurs) »,
+	// « Dans la poule A, composée de cinq joueurs », « Poule B – Sotteville-lès-Rouen ».
+	foreach ( preg_split( '/(?<=[.!?;])\s+|\n/u', $texte ) as $phrase ) {
+		if ( ! preg_match_all( '/\bpoule\s+([A-H])\b(?!\s+et\b)/iu', $phrase, $citees, PREG_OFFSET_CAPTURE ) ) {
+			continue;
+		}
+		foreach ( $citees[1] as $i => $c ) {
+			$libelle = 'Poule ' . strtoupper( $c[0] );
+			if ( ! isset( $index[ $libelle ] ) ) {
+				continue;
+			}
+			$debut = $c[1] + 1;
+			$bout  = substr( $phrase, $debut, isset( $citees[1][ $i + 1 ] ) ? $citees[1][ $i + 1 ][1] - $debut : strlen( $phrase ) );
+			$k     = $index[ $libelle ];
+			if ( '' === $feuilles[ $k ]['lieu'] && preg_match( '/^\s*(?:[–:-]\s*|\s+)(?:à\s+)?(\p{Lu}[\p{L}’\' -]{1,40}?)\s*(?:\(|,|\.|$)/u', $bout, $m ) ) {
+				$feuilles[ $k ]['lieu'] = bcs_core_lieu_canonique( $m[1] );
+			}
+			if ( ! $feuilles[ $k ]['joueurs'] && preg_match( '/\b(\d{1,2}|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\s+(?:joueurs|compétiteurs|participants)\b/iu', $bout, $m ) ) {
+				$feuilles[ $k ]['joueurs'] = bcs_core_nombre_ecrit( bcs_core_replier( $m[1] ) );
+			}
+		}
+	}
+
+	// Taille d'une poule décrite autrement : « à Fécamp pour un tour à 4 joueurs », « finale à 6 joueurs ».
+	$taille = '(?:à|de|réunissant|regroupant|rassemblant)\s+(\d{1,2})\s+joueurs';
+	if ( preg_match_all( '/\bà\s+([\p{Lu}][\p{L}’\' -]{1,40}?)\s+(?:pour|dans)\s+(?:un|une)\s+(?:tour|poule|finale)\s+' . $taille . '/u', $texte, $tailles, PREG_SET_ORDER ) ) {
+		foreach ( $tailles as $t ) {
+			$cle = bcs_core_cle_lieu( bcs_core_lieu_canonique( $t[1] ) );
+			foreach ( $feuilles as $k => $f ) {
+				if ( '' !== $cle && ! $f['joueurs'] && bcs_core_cle_lieu( $f['lieu'] ) === $cle ) {
+					$feuilles[ $k ]['joueurs'] = (int) $t[2];
+				}
+			}
+		}
+	}
+	if ( 1 === count( $feuilles ) && ! $feuilles[0]['joueurs'] && preg_match( '/\b(?:finale|tour|poule|compétition|tournoi)\s+(?:de\s+\S+\s+)?' . $taille . '|\b(?:réunissant|regroupant|rassemblant)\s+(\d{1,2})\s+joueurs/iu', $texte, $t ) ) {
+		$feuilles[0]['joueurs'] = (int) ( '' !== ( $t[1] ?? '' ) ? $t[1] : $t[2] );
+	}
+
+	// Deux feuilles sans intitulé d'une rencontre « aller-retour » : l'aller, puis le retour.
+	// Seule l'une des deux a reçu « Aller » (ou « Retour ») : l'autre est son pendant.
+	if ( 2 === count( $feuilles ) && preg_match( '/\baller\s*(?:[\/-]|et)\s*retour\b/iu', $texte ) && ( array( 'Aller', '' ) === array_column( $feuilles, 'libelle' ) || array( '', 'Retour' ) === array_column( $feuilles, 'libelle' ) || array( '', '' ) === array_column( $feuilles, 'libelle' ) ) ) {
+		$feuilles[0]['libelle'] = 'Aller';
+		$feuilles[1]['libelle'] = 'Retour';
+	}
+
 	preg_match_all( '/\bpoule\s+([A-H])\b[^\n]{0,30}?en attente/iu', $texte, $attentes, PREG_SET_ORDER );
 	foreach ( $attentes as $a ) {
 		$libelle = 'Poule ' . strtoupper( $a[1] );
@@ -586,17 +684,57 @@ function bcs_core_analyser_composition( string $html ): array {
  * Le reste (comptes rendus, joueurs et places) devient « Le mot du club ». Fonctionne sur le HTML de l'éditeur
  * classique comme sur les blocs.
  *
- * @param string $html Contenu d'origine.
+ * @param string   $html Contenu d'origine.
+ * @param string[] $noms Joueurs du club dont le classement a été lu dans le texte.
  */
-function bcs_core_nettoyer_contenu_resultat( string $html ): string {
+function bcs_core_nettoyer_contenu_resultat( string $html, array $noms = array() ): string {
 	$propre = str_replace( '<!--more-->', '', $html );
+	$propre = (string) preg_replace( '/\s+data-(?:start|end)="\d*"/', '', $propre );
 	$bloc   = '(?:p|h[1-6]|div|figure)';
+
+	// Classement lu dans le texte (bcs_core_analyser_classement) : les listes « un joueur par ligne » et les en-têtes
+	// de poule (« – Poule B – Fécamp (5 joueurs) ») sont repris dans les champs ; le récit reste.
+	if ( $noms ) {
+		$cles   = array_map( static fn( $n ) => bcs_core_cle_nom( $n ), $noms );
+		$propre = (string) preg_replace_callback(
+			'#<(ul|ol)\b[^>]*>(.*?)</\1>#is',
+			static function ( $m ) use ( $cles ) {
+				preg_match_all( '#<li\b[^>]*>(.*?)</li>#is', $m[2], $items );
+				foreach ( $items[1] as $item ) {
+					$debut = bcs_core_cle_nom( mb_substr( trim( html_entity_decode( bcs_core_sans_balises( $item ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ), 0, 40 ) );
+					if ( ! str_starts_with( $debut, 'aucun-sottevillais' ) && ! array_filter( $cles, static fn( $c ) => str_starts_with( $debut, $c ) ) ) {
+						return $m[0];
+					}
+				}
+				return $items[1] ? '<!--bcs-retire-->' : $m[0];
+			},
+			$propre
+		);
+		$propre = (string) preg_replace_callback(
+			'#<(p|h[1-6])\b[^>]*>(.*?)</\1>#isu',
+			static function ( $m ) {
+				$texte = trim( (string) preg_replace( '/\s+/u', ' ', html_entity_decode( bcs_core_sans_balises( $m[2] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ), " \t\n\r\0\x0B\u{00A0}" );
+				if ( preg_match( '/^[–-]?\s*poule\s+[A-H]\b.{0,50}\(\s*\d{1,2}\s+joueurs?\s*\)\s*:?$/iu', $texte ) || preg_match( '/^aucun\s+(?:joueur\s+)?sottevillais\b.{0,30}$/iu', $texte ) ) {
+					return '<!--bcs-retire-->';
+				}
+				return $m[0];
+			},
+			$propre
+		);
+		// Phrase d'annonce restée seule devant une liste retirée (« Nos trois représentants ont bien bataillé : »).
+		$propre = (string) preg_replace( '#<p\b[^>]*>[^<]{0,120}:\s*</p>\s*(?=<!--bcs-retire-->)#iu', '', $propre );
+		$propre = str_replace( '<!--bcs-retire-->', '', $propre );
+	}
 
 	// Introduction recopiée sur chaque page.
 	$propre = (string) preg_replace( '#<p\b[^>]*>(?:(?!</p>).)*' . preg_quote( bcs_core_intro_resultats(), '#' ) . '.*?</p>#isu', '', $propre );
 
-	// Images (décor et feuilles, reprises dans les champs), avec leur lien éventuel.
-	$propre = (string) preg_replace( '#(?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*</a>)?#is', '', $propre );
+	// Images (décor et feuilles, reprises dans les champs), avec leur lien éventuel ; les photos restent.
+	$propre = (string) preg_replace_callback(
+		'#(?:<a\b[^>]*>\s*)?<img\b[^>]*>(?:\s*</a>)?#is',
+		static fn( $m ) => preg_match( '/\bsrc=["\']([^"\']+)["\']/i', $m[0], $src ) && bcs_core_image_photo( $src[1] ) ? $m[0] : '',
+		$propre
+	);
 
 	// « Le pdf ici : … » et liens vers les feuilles, libellés seuls (« Poule B, », « Poule C, En attente »).
 	$propre = (string) preg_replace_callback(
@@ -618,6 +756,9 @@ function bcs_core_nettoyer_contenu_resultat( string $html ): string {
 		$propre
 	);
 
+	// « Le pdf ici : … » dans un titre mal refermé (« <h4>Le pdf ici : <a …>…</a></p> »).
+	$propre = (string) preg_replace( '#<(p|h[1-6])\b[^>]*>\s*le pdf ici\b.*?</(?:p|h[1-6])>#isu', '', $propre );
+
 	// Blocs devenus vides (image retirée, paragraphe vide).
 	do {
 		$avant  = $propre;
@@ -626,4 +767,373 @@ function bcs_core_nettoyer_contenu_resultat( string $html ): string {
 	} while ( $avant !== $propre );
 
 	return trim( (string) preg_replace( "/\n{3,}/", "\n\n", $propre ) );
+}
+
+/**
+ * Nombre écrit en chiffres ou en lettres (« 3 », « trois », « une »), 0 si inconnu.
+ *
+ * @param string $mot Mot replié.
+ */
+function bcs_core_nombre_ecrit( string $mot ): int {
+	$mots = array( 'un', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix' );
+	$rang = array_search( $mot, $mots, true );
+	if ( false !== $rang ) {
+		return max( 1, (int) $rang );
+	}
+	return ctype_digit( $mot ) ? (int) $mot : 0;
+}
+
+/**
+ * Ce qu'un bout de phrase dit d'un joueur (« termine 4ᵉ avec 1 victoire », « remporte ses 5 matchs »,
+ * « décroche le titre de champion départemental ») : place, bilan, distinction, forfait.
+ *
+ * @param string $texte Bout de phrase replié (bcs_core_replier), ordinaux déjà ramenés à « 4e », « 1er », « 1re ».
+ * @param int    $taille Nombre de joueurs de la poule, s'il est connu (« termine dernier »).
+ * @return array{place: int, places: int[], victoires: int, nuls: int, defaites: int, distinction: string, forfait: bool}
+ */
+function bcs_core_analyser_performance( string $texte, int $taille = 0 ): array {
+	$n       = '(\d{1,2}|une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)';
+	$matchs  = '(?:matche?s?|rencontres?|parties?)';
+	$infos   = array(
+		'place'       => 0,
+		'places'      => array(),
+		'victoires'   => 0,
+		'nuls'        => 0,
+		'defaites'    => 0,
+		'distinction' => '',
+		'forfait'     => (bool) preg_match( '/\bforfait\b/u', $texte ),
+	);
+	$apres   = '(?!\s*(?:tour|journee|edition|division|serie|annee|saison|janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre|manche|reprise|match|rencontre|joueur|poule|bande|categorie|ligue)\b)';
+	$ordres  = array(
+		'premier'   => 1,
+		'premiere'  => 1,
+		'deuxieme'  => 2,
+		'second'    => 2,
+		'seconde'   => 2,
+		'troisieme' => 3,
+		'quatrieme' => 4,
+		'cinquieme' => 5,
+		'sixieme'   => 6,
+		'septieme'  => 7,
+		'huitieme'  => 8,
+		'neuvieme'  => 9,
+		'dixieme'   => 10,
+	);
+
+	// Places : « 4e », « 1er », « 1re place », « premier », « termine dernier », « remporte la poule ».
+	preg_match_all( '/\b(?:(\d{1,2})(?:er|re|e)|(' . implode( '|', array_keys( $ordres ) ) . '))\b' . $apres . '/u', $texte, $trouves, PREG_SET_ORDER );
+	foreach ( $trouves as $t ) {
+		$infos['places'][] = '' !== $t[1] ? (int) $t[1] : $ordres[ $t[2] ];
+	}
+	if ( ! $infos['places'] && $taille > 1 && preg_match( '/\b(?:termine|finit|fini|prend|est|se classe)\w*\s+(?:a\s+la\s+)?(?:la\s+)?derniere?\b/u', $texte ) ) {
+		$infos['places'][] = $taille;
+	}
+	if ( ! $infos['places'] && preg_match( '/\b(?:remporte|gagne|remportant|gagnant)\s+(?:\w+ment\s+)?(?:la|le|ce|cette|sa)\s+(?:\d+(?:er|re|e)\s+)?(?:poule|tour|tournoi|finale|competition|journee)\b/u', $texte ) ) {
+		$infos['places'][] = 1;
+	}
+	$infos['place'] = $infos['places'][0] ?? 0;
+
+	// Bilan.
+	if ( preg_match( '/\b(?:remporte|gagne|remportant|gagnant|s.impos\w*\s+(?:lors\s+de|dans|a))\s+(?:tous\s+)?(?:ses|les|ces)\s+' . $n . '\s+' . $matchs . '\b/u', $texte, $m ) ) {
+		$infos['victoires'] = bcs_core_nombre_ecrit( $m[1] );
+	} elseif ( preg_match( '/\b' . $n . '\s+victoires?\b/u', $texte, $m ) ) {
+		$infos['victoires'] = bcs_core_nombre_ecrit( $m[1] );
+	} elseif ( preg_match( '/\b(?:remporte|gagne|remportant|gagnant)\s+' . $n . '\s+' . $matchs . '(?!\s+nuls?)\b/u', $texte, $m ) ) {
+		$infos['victoires'] = bcs_core_nombre_ecrit( $m[1] );
+	}
+	if ( preg_match( '/\b' . $n . '\s+(?:matchs?\s+|parties?\s+)?nuls?\b/u', $texte, $m ) ) {
+		$infos['nuls'] = bcs_core_nombre_ecrit( $m[1] );
+	}
+	if ( preg_match( '/\bperd\w*\s+(?:tous\s+)?(?:ses|les|ces)?\s*' . $n . '\s+' . $matchs . '\b/u', $texte, $m ) || preg_match( '/\b' . $n . '\s+defaites?\b/u', $texte, $m ) ) {
+		$infos['defaites'] = bcs_core_nombre_ecrit( $m[1] );
+	}
+
+	// Titres et qualifications.
+	$niveau = static function ( string $suite ): string {
+		if ( preg_match( '/^\s*(?:de\s+|du\s+)?(?:la\s+)?france\b/u', $suite ) ) {
+			return 'france';
+		}
+		if ( preg_match( '/^\s*(?:de\s+|du\s+)?(?:la\s+)?(?:ligue|normandie|region)/u', $suite ) || preg_match( '/^\s*regional/u', $suite ) ) {
+			return 'normandie';
+		}
+		if ( preg_match( '/^\s*(?:departement|du\s+district|de\s+district|de\s+l.eure|de\s+seine)/u', $suite ) ) {
+			return 'departemental';
+		}
+		return '';
+	};
+	if ( preg_match( '/\bvice[- ]?champion(?:ne)?\b(.{0,30})/u', $texte, $m ) ) {
+		$cle = $niveau( $m[1] );
+		if ( in_array( $cle, array( 'normandie', 'france' ), true ) ) {
+			$infos['distinction'] = 'vice-champion-' . $cle;
+		}
+		$infos['place'] = $infos['place'] ? $infos['place'] : 2;
+	} elseif ( preg_match( '/(?<!vice-)(?<!vice )\bchampion(?:ne)?\b(.{0,30})/u', $texte, $m ) && ! preg_match( '/\bchampionnat\b/u', $m[0] ) ) {
+		$cle = $niveau( $m[1] );
+		if ( '' !== $cle ) {
+			$infos['distinction'] = 'champion-' . $cle;
+			$infos['place']       = $infos['place'] ? $infos['place'] : 1;
+		}
+	}
+	if ( '' === $infos['distinction'] && preg_match( '/\b(?:qualifi\w*|represent\w*|participera|disputera|ira|jouera)\b.{0,60}?\bfinale\s+(.{0,30})/u', $texte, $m ) ) {
+		$cle = $niveau( $m[1] );
+		if ( '' !== $cle ) {
+			$infos['distinction'] = 'qualifie-' . ( 'departemental' === $cle ? 'departementale' : $cle );
+		}
+	}
+	return $infos;
+}
+
+/**
+ * Classement d'une compétition individuelle décrit dans le texte d'une ancienne page : pour chaque joueur du club
+ * cité, sa poule, sa place, son bilan et sa distinction (« Serge Petit remporte la poule avec 3 victoires »,
+ * « A Fécamp, Sébastien termine 4ème, Serge 2ème et Michel 1er ») ; et le vainqueur de chaque poule venu
+ * d'un autre club (« Sébastien Cadinot de Oissel finit 1er »).
+ *
+ * Un joueur peut être cité par son prénom seul s'il a été nommé en entier ailleurs sur la page.
+ * Une phrase qui commence par « Il » ou « Elle » parle du dernier joueur cité.
+ *
+ * @param string                $html     Contenu.
+ * @param array<string, string> $club     Joueurs du club : clé (bcs_core_cle_nom) => nom tel qu'affiché.
+ * @param array                 $feuilles Feuilles (bcs_core_analyser_feuilles) : libellés, lieux et tailles des poules.
+ * @return array{joueurs: array<int, array>, vainqueurs: array<string, array{nom: string, club: string}>}
+ */
+function bcs_core_analyser_classement( string $html, array $club, array $feuilles ): array {
+	$prenoms = bcs_core_prenoms();
+	$faux    = bcs_core_faux_noms();
+	$bcs     = 'Billard Club Sottevillais';
+
+	// Texte d'une ligne par paragraphe, sans les balises de mise en forme (« 2<strong>ᵉ</strong> »).
+	$html  = (string) preg_replace( '#</?(?:strong|b|em|i|span|a|sup|u|font)\b[^>]*>#i', '', $html );
+	$texte = str_replace( bcs_core_intro_resultats(), '', bcs_core_texte_brut( $html ) );
+	$texte = (string) preg_replace(
+		array( '/(\d)\s?(?:ʳᵉ|ère|ere)(?![\p{L}])/u', '/(\d)\s?ᵉʳ/u', '/(\d)\s?(?:ᵉ|ème|eme|éme|ième|ieme|è|em|nde?)(?![\p{L}])/u' ),
+		array( '$1re', '$1er', '$1e' ),
+		$texte
+	);
+
+	// Poules connues : libellé => lieu replié, nombre de joueurs.
+	$poules = array();
+	foreach ( $feuilles as $f ) {
+		if ( '' !== (string) $f['libelle'] ) {
+			$poules[ (string) $f['libelle'] ] = array(
+				'lieu'    => bcs_core_cle_lieu( (string) $f['lieu'] ),
+				'joueurs' => (int) $f['joueurs'],
+			);
+		}
+	}
+	$poule_du_lieu = static function ( string $mention ) use ( $poules ): string {
+		$cle = bcs_core_cle_lieu( bcs_core_lieu_canonique( $mention ) );
+		if ( '' === $cle ) {
+			return '';
+		}
+		$trouvees = array();
+		foreach ( $poules as $libelle => $p ) {
+			if ( '' !== $p['lieu'] && ( $p['lieu'] === $cle || str_starts_with( $p['lieu'], $cle ) || str_starts_with( $cle, $p['lieu'] ) ) ) {
+				$trouvees[] = $libelle;
+			}
+		}
+		return 1 === count( $trouvees ) ? $trouvees[0] : '';
+	};
+	$poule_citee = static fn( string $replie ): string => 1 === preg_match_all( '/\bpoules?\s+([a-h])\b(?!\s+et\b)/u', $replie, $m ) ? 'Poule ' . strtoupper( $m[1][0] ) : '';
+
+	// Noms complets : « Prénom Nom », suivi éventuellement de son club (« de Oissel », « (Rouen) », « joueur de La Saussaye »).
+	$prenom = '\p{Lu}\p{Ll}+(?:-\p{L}\p{Ll}+)?';
+	$nom    = '(?:(?:Le|La|De|Du|Van|Von)\s)?\p{Lu}[\p{L}’\'-]*\p{L}';
+	$ville  = '\p{Lu}[\p{L}’\'-]+(?:[\s-](?:le|la|les|sur|sous|en|de|du|d[’\']\p{Lu}[\p{L}’\'-]+|\p{Lu}[\p{L}’\'-]+))*';
+	$motif  = '/(?<![\p{L}-])(' . $prenom . ')\s+(' . $nom . ')(?![\p{L}])(?:\s*\(([^)]{2,30})\)|,?\s+(?:(?:joueur|joueuse)\s+(?:du\s+club\s+)?(?:de|d’|d\'|du)\s*|du club de |du club d’|du club d\'|du BC |de |d’|d\'|du )(' . $ville . '))?/u';
+
+	// Prénoms seuls : ceux des joueurs du club nommés en entier sur la page, sinon un prénom porté par un seul joueur du club.
+	$par_prenom = array();
+	foreach ( array_unique( $club ) as $nom_club ) {
+		$par_prenom[ bcs_core_replier( (string) strtok( $nom_club, ' ' ) ) ][ $nom_club ] = true;
+	}
+	$sur_la_page = array();
+	if ( preg_match_all( $motif, $texte, $tous, PREG_SET_ORDER ) ) {
+		foreach ( $tous as $m ) {
+			$cle = bcs_core_cle_nom( $m[1] . ' ' . $m[2] );
+			if ( isset( $club[ $cle ] ) ) {
+				$sur_la_page[ bcs_core_replier( $m[1] ) ][ $club[ $cle ] ] = true;
+			}
+		}
+	}
+	$prenom_seul = static function ( string $mot ) use ( $sur_la_page, $par_prenom ): string {
+		$cle = bcs_core_replier( $mot );
+		$qui = array_keys( $sur_la_page[ $cle ] ?? $par_prenom[ $cle ] ?? array() );
+		return 1 === count( $qui ) ? (string) $qui[0] : '';
+	};
+
+	$lignes     = array();
+	$vainqueurs = array();
+	$contexte   = '';
+	$sujet      = '';
+	foreach ( explode( "\n", $texte ) as $ligne ) {
+		$ligne = trim( $ligne );
+		if ( '' === $ligne ) {
+			continue;
+		}
+		// En-tête de poule : « – Poule B – Fécamp (5 joueurs) ».
+		if ( preg_match( '/^\W*poule\s+([a-h])\b/iu', $ligne, $m ) ) {
+			$contexte = 'Poule ' . strtoupper( $m[1] );
+			if ( mb_strlen( $ligne ) < 60 ) {
+				continue;
+			}
+		}
+		foreach ( preg_split( '/(?<=[.!?;])\s+/u', $ligne ) as $phrase ) {
+			// « A Cany, … » : la poule jouée dans ce lieu.
+			if ( preg_match( '/^(?:A|À|Au)\s+(' . $ville . ')\s*[,:]/u', $phrase, $m ) ) {
+				$p        = $poule_du_lieu( $m[1] );
+				$contexte = '' !== $p ? $p : $contexte;
+			}
+
+			// Citations de la phrase, dans l'ordre.
+			$citations = array();
+			$pris      = array();
+			if ( preg_match_all( $motif, $phrase, $trouves, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+				foreach ( $trouves as $m ) {
+					$cle     = bcs_core_cle_nom( $m[1][0] . ' ' . $m[2][0] );
+					$mention = (string) ( '' !== ( $m[3][0] ?? '' ) ? $m[3][0] : ( $m[4][0] ?? '' ) );
+					$autre   = '' !== $mention ? bcs_core_club_mentionne( $mention ) : '';
+					$debut   = $m[0][1];
+					$fin     = $m[0][1] + strlen( $m[0][0] );
+					if ( isset( $club[ $cle ] ) && ( '' === $autre || $bcs === $autre ) ) {
+						$citations[] = array( $debut, $fin, $club[ $cle ], true, '' );
+					} elseif ( isset( $prenoms[ bcs_core_replier( $m[1][0] ) ] ) && ! isset( $faux[ bcs_core_replier( $m[2][0] ) ] ) ) {
+						$citations[] = array( $debut, $fin, isset( $club[ $cle ] ) ? $club[ $cle ] : bcs_core_mot_propre( $m[1][0] . ' ' . $m[2][0] ), false, $autre );
+					} else {
+						continue;
+					}
+					$pris[] = array( $debut, $fin );
+				}
+			}
+			if ( preg_match_all( '/(?<![\p{L}-])(' . $prenom . ')(?![\p{L}-])(?!\s+\p{Lu})/u', $phrase, $seuls, PREG_OFFSET_CAPTURE ) ) {
+				foreach ( $seuls[1] as $s ) {
+					$qui = $prenom_seul( $s[0] );
+					if ( '' === $qui ) {
+						continue;
+					}
+					foreach ( $pris as $p ) {
+						if ( $s[1] >= $p[0] && $s[1] < $p[1] ) {
+							continue 2;
+						}
+					}
+					$citations[] = array( $s[1], $s[1] + strlen( $s[0] ), $qui, true, '' );
+				}
+			}
+			usort( $citations, static fn( $a, $b ) => $a[0] <=> $b[0] );
+
+			// « Il termine 4e derrière Jérôme » : le début de la phrase parle du joueur de la phrase précédente.
+			$debut_phrase = bcs_core_replier( substr( $phrase, 0, $citations ? $citations[0][0] : strlen( $phrase ) ) );
+			if ( '' !== $sujet && preg_match( '/(?:^|[\s,])(?:il|elle)\s/u', $debut_phrase . ' ' ) ) {
+				array_unshift( $citations, array( 0, 0, $sujet, true, '' ) );
+			}
+			if ( ! $citations ) {
+				$p        = $poule_citee( $debut_phrase );
+				$contexte = '' !== $p ? $p : $contexte;
+				continue;
+			}
+			// « Dans la poule A, Bruno gagne… » : la poule citée avant le premier joueur.
+			$p        = $poule_citee( bcs_core_replier( substr( $phrase, 0, $citations[0][1] > 0 ? $citations[0][0] : 0 ) ) );
+			$contexte = '' !== $p ? $p : $contexte;
+
+			// Chaque citation reçoit le bout de phrase qui la suit, jusqu'à la citation suivante.
+			$bouts = array();
+			foreach ( $citations as $i => $c ) {
+				$fin    = isset( $citations[ $i + 1 ] ) ? $citations[ $i + 1 ][0] : strlen( $phrase );
+				$brut   = substr( $phrase, $c[1], max( 0, $fin - $c[1] ) );
+				$bout   = bcs_core_replier( $brut );
+				$poule  = $poule_citee( $bout );
+				$poule  = '' !== $poule ? $poule : $contexte;
+				if ( preg_match( '/\b(?:à|au)\s+(' . $ville . ')/u', $brut, $m ) ) {
+					$p     = $poule_du_lieu( $m[1] );
+					$poule = '' !== $p ? $p : $poule;
+				}
+				$bouts[] = array(
+					'qui'   => $c,
+					'poule' => $poule,
+					'infos' => bcs_core_analyser_performance( $bout, (int) ( $poules[ $poule ]['joueurs'] ?? 0 ) ),
+				);
+			}
+
+			// « Serge et Sébastien terminent respectivement 2e et 3e ».
+			foreach ( $bouts as $i => $b ) {
+				if ( count( $b['infos']['places'] ) < 2 || ! str_contains( bcs_core_replier( $phrase ), 'respectivement' ) ) {
+					continue;
+				}
+				$groupe = array( $i );
+				for ( $j = $i - 1; $j >= 0 && ! $bouts[ $j ]['infos']['places']; $j-- ) {
+					array_unshift( $groupe, $j );
+				}
+				if ( count( $groupe ) === count( $b['infos']['places'] ) ) {
+					foreach ( $groupe as $k => $j ) {
+						$bouts[ $j ]['infos']['place'] = $b['infos']['places'][ $k ];
+					}
+				}
+			}
+
+			$sujet_phrase = '';
+			foreach ( $bouts as $b ) {
+				list( , , $qui, $du_club, $club_adverse ) = $b['qui'];
+				$infos = $b['infos'];
+				if ( ! $du_club ) {
+					if ( 1 === $infos['place'] && ! isset( $vainqueurs[ $b['poule'] ] ) ) {
+						$vainqueurs[ $b['poule'] ] = array(
+							'nom'  => $qui,
+							'club' => $club_adverse,
+						);
+					}
+					continue;
+				}
+				$sujet_phrase = '' !== $sujet_phrase ? $sujet_phrase : $qui;
+				if ( ! isset( $lignes[ $qui ] ) ) {
+					$lignes[ $qui ] = array(
+						'nom'         => $qui,
+						'poule'       => '',
+						'place'       => 0,
+						'victoires'   => 0,
+						'nuls'        => 0,
+						'defaites'    => 0,
+						'distinction' => '',
+						'forfait'     => false,
+					);
+				}
+				$l      = &$lignes[ $qui ];
+				$a_dire = $infos['place'] || $infos['victoires'] || $infos['nuls'] || $infos['defaites'] || $infos['forfait'];
+				if ( '' === $l['poule'] && '' !== $b['poule'] && $a_dire ) {
+					$l['poule'] = $b['poule'];
+				}
+				foreach ( array( 'place', 'victoires', 'nuls', 'defaites' ) as $champ ) {
+					if ( ! $l[ $champ ] && $infos[ $champ ] ) {
+						$l[ $champ ] = $infos[ $champ ];
+					}
+				}
+				$l['forfait'] = $l['forfait'] || $infos['forfait'];
+				// La distinction la plus haute : un titre l'emporte sur une qualification.
+				if ( '' !== $infos['distinction'] && ( '' === $l['distinction'] || str_starts_with( $l['distinction'], 'qualifie' ) ) ) {
+					$l['distinction'] = $infos['distinction'];
+				}
+				unset( $l );
+			}
+			$sujet = '' !== $sujet_phrase ? $sujet_phrase : $sujet;
+		}
+	}
+
+	// Un joueur cité sans rien sur sa compétition, alors que d'autres ont leur place : cité pour une autre raison.
+	$renseigne = static fn( $l ) => $l['place'] || $l['victoires'] || $l['nuls'] || $l['defaites'] || $l['forfait'];
+	if ( array_filter( $lignes, $renseigne ) ) {
+		$lignes = array_filter( $lignes, $renseigne );
+	}
+
+	return array(
+		'joueurs'    => array_values( $lignes ),
+		'vainqueurs' => $vainqueurs,
+	);
+}
+
+/**
+ * Clé d'un nom de personne, sans accents ni majuscules (« Frédéric Tedd » => « frederic-tedd »).
+ *
+ * @param string $nom Nom.
+ */
+function bcs_core_cle_nom( string $nom ): string {
+	return trim( (string) preg_replace( '/[^a-z0-9]+/', '-', bcs_core_replier( $nom ) ), '-' );
 }

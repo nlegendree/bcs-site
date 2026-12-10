@@ -491,6 +491,14 @@ function bcs_rubriques(): array {
 }
 
 /**
+ * Rubrique des articles : le nom que leur donne le site (« Comptes rendus » avec BCS Core, « Articles » sinon).
+ */
+function bcs_libelle_articles(): string {
+	$type = get_post_type_object( 'post' );
+	return $type ? (string) $type->labels->name : __( 'Articles', 'bcs' );
+}
+
+/**
  * Rubrique d'une page : celle de la page elle-même, sinon celle de son plus proche parent,
  * sinon le nom du site (« Le bureau directeur » → « Le club »).
  *
@@ -498,7 +506,7 @@ function bcs_rubriques(): array {
  */
 function bcs_rubrique( int $page_id ): string {
 	if ( 'post' === get_post_type( $page_id ) ) {
-		return __( 'Articles', 'bcs' );
+		return bcs_libelle_articles();
 	}
 
 	$ids = array_map( 'intval', array_merge( array( $page_id ), get_post_ancestors( $page_id ) ) );
@@ -1029,7 +1037,7 @@ function bcs_liaisons_editeur(): void {
 		'window.bcsLiaisons = ' . wp_json_encode(
 			array(
 				'rubriques' => (object) $rubriques,
-				'articles'  => __( 'Articles', 'bcs' ),
+				'articles'  => bcs_libelle_articles(),
 				'site'      => get_bloginfo( 'name' ),
 			)
 		) . ';',
