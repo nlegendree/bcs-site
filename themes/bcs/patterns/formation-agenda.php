@@ -3,7 +3,7 @@
  * Title: Formation : prochaines séances
  * Slug: bcs/formation-agenda
  * Categories: bcs
- * Description: Prochaines dates, tirées du Google Agenda du club. Zone automatique.
+ * Description: Prochaines séances de formation et stages, tirés de l'agenda du club. Zone automatique.
  * Inserter: no
  *
  * @package BCS
@@ -24,12 +24,13 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading"><?php esc_html_e( 'Prochaines séances', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
-<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Les dates des séances, dont celles des confirmés, viennent du Google Agenda du club.', 'bcs' ); ?></p>
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Les prochaines séances et les stages, avec l\'horaire de chaque groupe.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"bcs-vide"} -->
-<p class="bcs-vide"><?php esc_html_e( 'Les prochaines séances de formation s\'afficheront ici automatiquement. S\'il n\'y en a aucune : « Pas de séance programmée pour le moment. Contactez le club. »', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Adresse du calendrier à confirmer', 'bcs' ); ?></mark></p>
+<!-- wp:bcs/agenda {"genres":"formation","nombre":4} /-->
+<!-- wp:paragraph {"className":"bcs-vide bcs-repli-agenda"} -->
+<p class="bcs-vide bcs-repli-agenda"><?php esc_html_e( 'Les prochaines séances de formation s\'afficheront ici automatiquement.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">

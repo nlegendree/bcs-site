@@ -3,7 +3,7 @@
  * Title: Accueil : agenda et résultats
  * Slug: bcs/accueil-agenda-resultats
  * Categories: bcs
- * Description: Prochaines dates (Google Agenda) et derniers résultats. Zone automatique.
+ * Description: Prochaines dates de l'agenda du club et derniers résultats. Zone automatique.
  * Inserter: no
  *
  * @package BCS
@@ -31,8 +31,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"bcs-vide"} -->
-<p class="bcs-vide"><?php esc_html_e( 'Les prochaines dates du club s\'afficheront ici automatiquement, à partir de son Google Agenda.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Adresse du calendrier à confirmer', 'bcs' ); ?></mark></p>
+<!-- wp:bcs/agenda {"nombre":4} /-->
+<!-- wp:paragraph {"className":"bcs-vide bcs-repli-agenda"} -->
+<p class="bcs-vide bcs-repli-agenda"><?php esc_html_e( 'Les prochaines dates du club s\'afficheront ici automatiquement.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">

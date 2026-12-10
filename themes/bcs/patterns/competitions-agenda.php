@@ -3,7 +3,7 @@
  * Title: Compétitions : prochaines dates
  * Slug: bcs/competitions-agenda
  * Categories: bcs
- * Description: Prochaines dates, tirées du Google Agenda du club. Zone automatique.
+ * Description: Prochaines compétitions de l'agenda du club, par équipe et en individuel. Zone automatique.
  * Inserter: no
  *
  * @package BCS
@@ -28,8 +28,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"bcs-vide"} -->
-<p class="bcs-vide"><?php esc_html_e( 'Les prochaines compétitions s\'afficheront ici automatiquement, avec un filtre Équipe / Individuel.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Adresse du calendrier à confirmer', 'bcs' ); ?></mark></p>
+<!-- wp:bcs/agenda {"genres":"individuel,equipe","nombre":6,"filtres":true} /-->
+<!-- wp:paragraph {"className":"bcs-vide bcs-repli-agenda"} -->
+<p class="bcs-vide bcs-repli-agenda"><?php esc_html_e( 'Les prochaines compétitions s\'afficheront ici automatiquement.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">

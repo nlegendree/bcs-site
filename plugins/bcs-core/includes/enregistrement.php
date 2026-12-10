@@ -313,6 +313,18 @@ function bcs_core_enregistrer_resultat( int $post_id ): void {
 	if ( ! $brut ) {
 		return;
 	}
+	bcs_core_enregistrer_donnees_resultat( $post_id, $brut );
+}
+add_action( 'save_post_bcs_resultat', 'bcs_core_enregistrer_resultat' );
+
+/**
+ * Enregistre les champs, termes, feuilles et photo d'un résultat, à partir des données du formulaire
+ * (formulaire de l'administration, migration ou exemples de l'aperçu).
+ *
+ * @param int   $post_id Résultat.
+ * @param array $brut    Données au format du formulaire (tableau « bcs »).
+ */
+function bcs_core_enregistrer_donnees_resultat( int $post_id, array $brut ): void {
 	$d = bcs_core_normaliser( $brut, 'bcs_resultat' );
 	bcs_core_attacher_termes( $post_id, $d );
 
@@ -389,7 +401,6 @@ function bcs_core_enregistrer_resultat( int $post_id ): void {
 
 	delete_transient( 'bcs_core_suggestions' );
 }
-add_action( 'save_post_bcs_resultat', 'bcs_core_enregistrer_resultat' );
 
 /**
  * Enregistre le formulaire d'une date d'agenda.

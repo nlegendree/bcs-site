@@ -847,3 +847,57 @@ function bcs_masquer_partie_vide( string $html, array $block ): string {
 	return $html;
 }
 add_filter( 'render_block_core/group', 'bcs_masquer_partie_vide', 5, 2 );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Résultats et agenda (affichés par l'extension BCS Core)
+ *
+ * Les modèles placent les blocs « bcs/… » de l'extension dans des sections du thème.
+ * Une section marquée bcs-si-rempli disparaît quand son bloc n'a rien affiché
+ * (pas de score pour un résultat individuel, pas de mot du club…). Sans l'extension,
+ * les zones Agenda gardent leur texte de repli (classe bcs-repli-agenda).
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Retire une section automatique restée vide.
+ *
+ * @param string $html  Rendu du groupe.
+ * @param array  $block Bloc.
+ */
+function bcs_masquer_section_vide( string $html, array $block ): string {
+	if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'bcs-si-rempli' ) ) {
+		return $html;
+	}
+	return str_contains( $html, 'bcs-auto' ) ? $html : '';
+}
+add_filter( 'render_block_core/group', 'bcs_masquer_section_vide', 20, 2 );
+
+/**
+ * Le texte de repli d'une zone Agenda (et l'ancien agenda rédigé à la main, page 140)
+ * s'efface dès que l'agenda de l'extension BCS Core est là.
+ *
+ * @param string $html  Rendu du bloc.
+ * @param array  $block Bloc.
+ */
+function bcs_repli_agenda( string $html, array $block ): string {
+	if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'bcs-repli-agenda' ) ) {
+		return $html;
+	}
+	return WP_Block_Type_Registry::get_instance()->is_registered( 'bcs/agenda' ) ? '' : $html;
+}
+add_filter( 'render_block', 'bcs_repli_agenda', 10, 2 );
+
+/**
+ * Les archives d'une saison, d'une discipline, d'un niveau ou d'une équipe reprennent le modèle
+ * de l'archive des résultats (bandeau, filtres, liste par mois).
+ *
+ * @param string[] $modeles Modèles possibles, du plus précis au plus général.
+ */
+function bcs_modele_archives_resultats( array $modeles ): array {
+	if ( is_tax( array( 'bcs_type', 'bcs_discipline', 'bcs_niveau', 'bcs_equipe', 'bcs_saison' ) ) ) {
+		array_unshift( $modeles, 'archive-bcs_resultat.php' );
+	}
+	return $modeles;
+}
+add_filter( 'taxonomy_template_hierarchy', 'bcs_modele_archives_resultats' );

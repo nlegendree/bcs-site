@@ -77,8 +77,8 @@ ces adresses (le pied de page les trouve par leur chemin, puisque leur ID n'est 
 
 Les **pages de résultats** gardent leur nom actuel, déjà lisible (`/libre-r4-t2-6-decembre-2026/`).
 Elles passeront dans le type de contenu Résultat de l'extension BCS Core, sous `/resultats/` :
-l'archive des résultats remplacera alors la page `/resultats/` (14916), et les filtres seront des adresses
-du type `/resultats/discipline/libre/` (à définir avec BCS Core).
+l'archive des résultats remplace la page `/resultats/` (14916). Ses filtres sont un petit formulaire
+(`/resultats/?bcs_saison=2026-2027&bcs_discipline=libre`) ; les archives `/resultats/discipline/libre/` existent aussi.
 
 ## Cas particuliers
 

@@ -3,7 +3,7 @@
  * Title: Vie du club : prochains rendez-vous
  * Slug: bcs/vie-agenda
  * Categories: bcs
- * Description: Prochaines dates, tirées du Google Agenda du club. Zone automatique.
+ * Description: Prochains rendez-vous de la vie du club, tirés de l'agenda du club. Zone automatique.
  * Inserter: no
  *
  * @package BCS
@@ -24,12 +24,13 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading"><?php esc_html_e( 'Prochains rendez-vous du club', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
-<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Tournois internes, soirées, assemblée générale : les dates viennent du Google Agenda du club.', 'bcs' ); ?></p>
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Tournois internes, soirées, galette, assemblée générale : les prochains rendez-vous du club.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"bcs-vide"} -->
-<p class="bcs-vide"><?php esc_html_e( 'Les prochains rendez-vous de la vie du club s\'afficheront ici automatiquement.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Adresse du calendrier à confirmer', 'bcs' ); ?></mark></p>
+<!-- wp:bcs/agenda {"genres":"vie-du-club","nombre":4} /-->
+<!-- wp:paragraph {"className":"bcs-vide bcs-repli-agenda"} -->
+<p class="bcs-vide bcs-repli-agenda"><?php esc_html_e( 'Les prochains rendez-vous de la vie du club s\'afficheront ici automatiquement.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">

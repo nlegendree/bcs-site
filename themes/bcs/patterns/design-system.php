@@ -790,6 +790,22 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Victoire : plein bleu. Nul : contour. Défaite : gris. L\'état est toujours écrit en toutes lettres.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group">
+<!-- wp:html -->
+<span class="bcs-distinction"><svg class="bcs-icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><?php esc_html_e( 'Champion de Normandie', 'bcs' ); ?></span>
+<!-- /wp:html -->
+<!-- wp:html -->
+<span class="bcs-etoile"><svg class="bcs-icone" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><?php esc_html_e( 'Belle performance', 'bcs' ); ?></span>
+<!-- /wp:html -->
+<!-- wp:paragraph {"className":"bcs-etat bcs-etat--bonus"} -->
+<p class="bcs-etat bcs-etat--bonus"><?php esc_html_e( 'Bonus', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Distinction (coupe), belle performance (étoile) et point de bonus : posés automatiquement par les fiches résultats.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bcs-vide"} -->
 <p class="bcs-vide"><?php esc_html_e( 'Aucune date à venir pour le moment.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->

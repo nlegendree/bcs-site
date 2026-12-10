@@ -127,7 +127,7 @@ Tout vit dans `plugins/bcs-core` (le contenu survit à un changement de thème).
 - Saisie dans un **formulaire** (pas l'éditeur de blocs). Le commentaire du club est le contenu de la fiche
   (`post_content`), saisi dans un éditeur de texte minimal (« Le mot du club », pour dire un petit mot en plus) : il reste cherchable par la recherche du site.
 
-### Taxonomies (filtres de l'archive = liens vers leurs archives)
+### Taxonomies (filtres de l'archive)
 
 | Taxonomie | Adresse | Valeurs pré-remplies | Saisie |
 |---|---|---|---|
@@ -136,6 +136,12 @@ Tout vit dans `plugins/bcs-core` (le contenu survit à un changement de thème).
 | `bcs_niveau` | `/resultats/niveau/r4/` | R1, R2, R3, R4, R (régional), N1, N2, N3, Promotion | Liste (individuel seulement) |
 | `bcs_equipe` | `/resultats/equipe/d1/` | Deux familles (taxonomie hiérarchique) : **Championnat Pierre Lescaut** (Ligue de Normandie) → D1 à D7 ; **Championnats de France par équipes** (FFB, qualificatifs pour la finale de France) → JDS F3, JDS F4, 3 Bandes D4. Équipes 2026/2027 : D1, D4, D6, JDS F3. | Liste groupée par famille (équipes seulement). Les noms FFB changent : le président peut ajouter une équipe à la volée. |
 | `bcs_saison` | `/resultats/saison/2026-2027/` | 2012/2013 à 2026/2027 | **Calculée** depuis la date (saison du 1er septembre au 31 août), jamais saisie |
+
+**Filtres de l'archive (phase 2).** Les rangées de pastilles cliquables de la maquette 08 étaient trop longues
+(15 saisons, 6 disciplines, 10 équipes) et peu pratiques sur téléphone. Elles sont remplacées par un formulaire sans
+JavaScript : quatre listes déroulantes (Saison, Type, Discipline, Équipe), deux par ligne sur téléphone, et un bouton
+« Afficher ». Il envoie les paramètres des taxonomies (`/resultats/?bcs_saison=2026-2027&bcs_type=equipe`) ; un filtre
+laissé sur « Toutes » disparaît de l'adresse. Les filtres choisis sont surlignés en bleu, avec un lien « Effacer les filtres ».
 
 Le type est une taxonomie, et non un simple champ, pour que le filtre « Type » de la maquette 08 soit lui aussi un
 lien vers une archive, sans JavaScript.

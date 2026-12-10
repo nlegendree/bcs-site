@@ -35,7 +35,7 @@ Les maquettes dans `design/` font foi. Chaque zone y est étiquetée **FIXE**, *
 - **FIXE** : template parts ou patterns verrouillés (`templateLock`, `lock`). Effets travaillés autorisés.
 - **ÉDITABLE** : blocs natifs modifiables dans l'éditeur. Les effets se font uniquement en CSS, sur des classes
   ou des styles de blocs (`register_block_style`, variations de styles dans `theme.json`), **jamais de HTML figé**.
-- **AUTO** : Query Loop, extension ICS Calendar (Google Agenda) ou bloc Facebook.
+- **AUTO** : Query Loop, blocs de l'extension BCS Core (agenda, résultats), bloc Facebook.
 
 Dans une page, les zones FIXE et AUTO vivent dans le modèle (`templates/`, compositions appelées par
 `wp:pattern`), les zones ÉDITABLES dans le contenu de la page, fourni sous forme de composition à insérer
@@ -68,7 +68,10 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 
 - Le type de contenu Résultat (`bcs_resultat`) et ses taxonomies (discipline, niveau, équipe, saison) vivent
   dans `plugins/bcs-core`, **jamais dans le thème** : le contenu doit survivre à un changement de thème.
-- Les filtres de l'archive des résultats sont des **liens vers les archives de taxonomies**, sans JavaScript.
+- Les filtres de l'archive des résultats forment un **petit formulaire sans JavaScript** (quatre listes déroulantes :
+  saison, type, discipline, équipe, et un bouton « Afficher »), qui envoie les paramètres des taxonomies
+  (`/resultats/?bcs_saison=2026-2027&bcs_discipline=libre`). Les archives de taxonomies
+  (`/resultats/discipline/libre/`) restent disponibles et utilisent le même modèle.
 - Une page qui fait doublon n'est jamais gardée : elle est **retirée** (dépubliée) et BCS Core redirige (301) ses
   anciennes adresses vers sa remplaçante (`bcs_core_redirections()`, même liste que la clé `retirer` de
   `tools/export/adresses.json`). Toute page, même non maquettée, s'affiche dans le style du site
@@ -121,8 +124,9 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Permaliens en mode « simple » : le contenu contient près de 1 000 liens internes en `?page_id=N`,
   certains sur l'ancienne adresse technique `billardcf.cluster010.ovh.net`. D'où l'importance de garder les IDs.
 - Contenu (export du 9 décembre 2026) : 684 pages, dont environ 520 pages de résultats et 90 pages de vie du club,
-  20 anciens articles (2011-2015), 2 189 médias. L'agenda (page 140) est une page rédigée à la main,
-  sans Google Agenda : l'adresse ICS du calendrier du club est [À CONFIRMER].
+  20 anciens articles (2011-2015), 2 189 médias. L'agenda (page 140) est une page rédigée à la main :
+  il est remplacé par les dates de l'agenda de BCS Core (`bcs_agenda`, bloc `bcs/agenda`), et le texte de la page
+  ne s'affiche plus que si l'extension est absente (classe `bcs-repli-agenda`).
 
 ## Aperçu
 
