@@ -15,6 +15,11 @@ defined( 'ABSPATH' ) || exit;
  */
 function bcs_core_scripts_admin( string $ecran ): void {
 	$courant = get_current_screen();
+	if ( $courant && in_array( $courant->taxonomy, array( 'bcs_equipe', 'bcs_joueur' ), true ) && in_array( $ecran, array( 'term.php', 'edit-tags.php' ), true ) ) {
+		wp_enqueue_style( 'bcs-core-admin', BCS_CORE_URL . 'assets/admin.css', array(), BCS_CORE_VERSION );
+		wp_enqueue_script_module( 'bcs-core-formulaire', BCS_CORE_URL . 'assets/formulaire.js', array(), BCS_CORE_VERSION );
+		return;
+	}
 	if ( ! $courant || ! in_array( $courant->post_type, array( 'bcs_resultat', 'bcs_agenda' ), true ) ) {
 		return;
 	}
@@ -119,7 +124,7 @@ function bcs_core_colonnes_agenda( array $colonnes ): array {
 		'bcs_date'     => __( 'Jour', 'bcs-core' ),
 		'bcs_genre'    => __( 'Genre', 'bcs-core' ),
 		'bcs_lieu'     => __( 'Lieu', 'bcs-core' ),
-		'bcs_resultat' => __( 'Résultat', 'bcs-core' ),
+		'bcs_resultat' => __( 'Résultat ou compte rendu', 'bcs-core' ),
 	);
 }
 add_filter( 'manage_bcs_agenda_posts_columns', 'bcs_core_colonnes_agenda' );
@@ -182,6 +187,16 @@ function bcs_core_contenu_colonne( string $colonne, int $post_id ): void {
 			} elseif ( in_array( $genre, array( 'individuel', 'equipe' ), true ) && current_user_can( get_post_type_object( 'bcs_resultat' )->cap->create_posts ) ) {
 				$passee = (string) get_post_meta( $post_id, 'bcs_date', true ) <= current_time( 'Y-m-d' );
 				echo '<a class="button' . ( $passee ? ' button-primary' : '' ) . '" href="' . esc_url( bcs_core_lien_saisir_resultat( $post_id ) ) . '">' . esc_html__( 'Saisir le résultat', 'bcs-core' ) . '</a>';
+			} elseif ( in_array( $genre, array( 'formation', 'vie-du-club' ), true ) ) {
+				$article = (int) get_post_meta( $post_id, 'bcs_compte_rendu_id', true );
+				$passee  = (string) get_post_meta( $post_id, 'bcs_date', true ) <= current_time( 'Y-m-d' );
+				if ( $article && get_post( $article ) && 'trash' !== get_post_status( $article ) ) {
+					echo '<a href="' . esc_url( (string) get_edit_post_link( $article ) ) . '">' . esc_html__( 'Modifier le compte rendu', 'bcs-core' ) . '</a>';
+				} elseif ( 'vie-du-club' === $genre && current_user_can( get_post_type_object( 'post' )->cap->create_posts ) ) {
+					echo '<a class="button' . ( $passee ? ' button-primary' : '' ) . '" href="' . esc_url( bcs_core_lien_ecrire_compte_rendu( $post_id ) ) . '">' . esc_html__( 'Écrire le compte rendu', 'bcs-core' ) . '</a>';
+				} else {
+					echo '—';
+				}
 			} else {
 				echo '—';
 			}
@@ -343,10 +358,11 @@ function bcs_core_dupliquer(): void {
 		wp_die( esc_html( $copie->get_error_message() ) );
 	}
 
-	foreach ( array( 'bcs_genre', 'bcs_discipline', 'bcs_niveau', 'bcs_equipe' ) as $taxonomie ) {
-		wp_set_object_terms( $copie, wp_list_pluck( (array) get_the_terms( $source, $taxonomie ), 'term_id' ), $taxonomie );
+	foreach ( array( 'bcs_genre', 'bcs_discipline', 'bcs_niveau', 'bcs_equipe', 'bcs_joueur' ) as $taxonomie ) {
+		$termes = get_the_terms( $source, $taxonomie );
+		wp_set_object_terms( $copie, is_array( $termes ) ? wp_list_pluck( $termes, 'term_id' ) : array(), $taxonomie );
 	}
-	foreach ( array( 'bcs_date', 'bcs_heure', 'bcs_tour', 'bcs_lieu', 'bcs_adversaire', 'bcs_domicile', 'bcs_engages', 'bcs_note' ) as $cle ) {
+	foreach ( array( 'bcs_date', 'bcs_heure', 'bcs_tour', 'bcs_lieu', 'bcs_adversaire', 'bcs_domicile', 'bcs_poules', 'bcs_engages', 'bcs_groupes', 'bcs_animateur', 'bcs_modele_cr', 'bcs_note' ) as $cle ) {
 		update_post_meta( $copie, $cle, get_post_meta( $source, $cle, true ) );
 	}
 

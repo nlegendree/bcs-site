@@ -780,3 +780,70 @@ function bcs_donnees_consentement( array $donnees ): array {
 	);
 }
 add_filter( 'script_module_data_bcs-consentement', 'bcs_donnees_consentement' );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Comptes rendus : mises en page prêtes à remplir (compositions bcs/compte-rendu-…).
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Partie d'un compte rendu : intertitre facultatif, paragraphes à remplir (texte d'aide, jamais de faux texte)
+ * et galerie vide. Une partie laissée vide n'apparaît pas sur le site (voir bcs_masquer_partie_vide()).
+ *
+ * @param string   $titre   Intertitre (vide pour l'introduction).
+ * @param string[] $aides   Textes d'aide des paragraphes, affichés seulement dans l'éditeur.
+ * @param int      $galerie Colonnes de la galerie de photos (0 pour aucune).
+ * @param bool     $fixe    Partie qu'on ne déplace pas (elle peut être supprimée).
+ * @param string   $aide_titre Texte d'aide d'un intertitre laissé à écrire (à la place de $titre).
+ */
+function bcs_partie_compte_rendu( string $titre, array $aides, int $galerie = 0, bool $fixe = true, string $aide_titre = '' ): string {
+	$attributs = array(
+		'tagName'   => 'section',
+		'className' => 'bcs-cr-partie',
+		'layout'    => array( 'type' => 'default' ),
+	);
+	if ( $fixe ) {
+		$attributs['lock'] = array( 'move' => true );
+	}
+	$html = '<!-- wp:group ' . serialize_block_attributes( $attributs ) . " -->\n<section class=\"wp-block-group bcs-cr-partie\">";
+	if ( '' !== $titre ) {
+		$html .= "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( $titre ) . "</h2>\n<!-- /wp:heading -->\n";
+	} elseif ( '' !== $aide_titre ) {
+		$html .= '<!-- wp:heading ' . serialize_block_attributes( array( 'placeholder' => $aide_titre ) ) . " -->\n<h2 class=\"wp-block-heading\"></h2>\n<!-- /wp:heading -->\n";
+	}
+	foreach ( $aides as $aide ) {
+		$html .= '<!-- wp:paragraph ' . serialize_block_attributes( array( 'placeholder' => $aide ) ) . " -->\n<p></p>\n<!-- /wp:paragraph -->\n";
+	}
+	if ( $galerie ) {
+		$html .= '<!-- wp:gallery ' . serialize_block_attributes(
+			array(
+				'columns'   => $galerie,
+				'linkTo'    => 'none',
+				'className' => 'bcs-galerie',
+			)
+		) . " -->\n<figure class=\"wp-block-gallery has-nested-images columns-" . $galerie . " is-cropped bcs-galerie\"></figure>\n<!-- /wp:gallery -->\n";
+	}
+	return $html . "</section>\n<!-- /wp:group -->\n";
+}
+
+/**
+ * Sur le site, une partie de compte rendu laissée vide disparaît, et avec elle les paragraphes vides
+ * et la galerie sans photo : le contributeur remplit ce qu'il veut, le reste ne se voit pas.
+ *
+ * @param string $html  Rendu du groupe.
+ * @param array  $block Bloc.
+ */
+function bcs_masquer_partie_vide( string $html, array $block ): string {
+	if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'bcs-cr-partie' ) ) {
+		return $html;
+	}
+	$html = (string) preg_replace( '#<(p|h[1-6])(?:\s[^>]*)?>\s*</\1>#', '', $html );
+	$html = (string) preg_replace( '#<figure class="wp-block-gallery[^"]*">\s*</figure>#', '', $html );
+	$sans_titres = (string) preg_replace( '#<h[1-6][^>]*>.*?</h[1-6]>#s', '', $html );
+	if ( '' === trim( wp_strip_all_tags( $sans_titres ) ) && ! preg_match( '#<(img|video|iframe|table)\b#', $sans_titres ) ) {
+		return '';
+	}
+	return $html;
+}
+add_filter( 'render_block_core/group', 'bcs_masquer_partie_vide', 5, 2 );

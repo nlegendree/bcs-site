@@ -78,6 +78,21 @@ function bcs_core_enregistrer_types(): void {
 			'publique'    => true,
 			'description' => __( 'Calculée depuis la date du résultat (du 1er septembre au 31 août).', 'bcs-core' ),
 		),
+		'bcs_joueur'     => array(
+			'objets'      => array( 'bcs_resultat', 'bcs_agenda', 'post' ),
+			'pluriel'     => __( 'Joueurs', 'bcs-core' ),
+			'singulier'   => __( 'Joueur', 'bcs-core' ),
+			'adresse'     => '',
+			'droits'      => array(
+				'manage_terms' => 'edit_others_posts',
+				'edit_terms'   => 'edit_others_posts',
+				'delete_terms' => 'manage_options',
+				'assign_terms' => 'edit_posts',
+			),
+			'hierarchie'  => false,
+			'publique'    => false,
+			'description' => __( 'Joueurs du club et des autres clubs, cités dans les résultats et les comptes rendus. Proposés pendant la saisie ; pas de page publique.', 'bcs-core' ),
+		),
 		'bcs_genre'      => array(
 			'objets'      => array( 'bcs_agenda' ),
 			'pluriel'     => __( 'Genres de dates', 'bcs-core' ),
@@ -115,6 +130,7 @@ function bcs_core_enregistrer_types(): void {
 				'show_ui'            => true,
 				'show_in_menu'       => true,
 				'show_in_nav_menus'  => $t['publique'],
+				'show_in_quick_edit' => false,
 				'show_in_rest'       => true,
 				'show_tagcloud'      => false,
 				'show_admin_column'  => false,
@@ -268,15 +284,21 @@ function bcs_core_enregistrer_metas(): void {
 	};
 	$s = array( 'type' => 'string' );
 	$i = array( 'type' => 'integer' );
+	$n = array( 'type' => 'number' );
+	$b = array( 'type' => 'boolean' );
 
 	$feuilles = $liste(
 		array(
-			'libelle'    => $s,
-			'fichier'    => $i,
-			'apercu'     => $i,
-			'url'        => $s,
-			'apercu_url' => $s,
-			'attente'    => array( 'type' => 'boolean' ),
+			'libelle'       => $s,
+			'lieu'          => $s,
+			'joueurs'       => $i,
+			'vainqueur'     => $i,
+			'vainqueur_nom' => $s,
+			'fichier'       => $i,
+			'apercu'        => $i,
+			'url'           => $s,
+			'apercu_url'    => $s,
+			'attente'       => $b,
 		),
 		'bcs_core_nettoyer_feuilles'
 	);
@@ -291,13 +313,22 @@ function bcs_core_enregistrer_metas(): void {
 			'bcs_feuilles'       => $feuilles,
 			'bcs_joueurs'        => $liste(
 				array(
-					'nom'       => $s,
-					'place'     => $i,
-					'precision' => $s,
-					'points'    => $i,
-					'moyenne'   => array( 'type' => 'number' ),
-					'serie'     => $i,
-					'note'      => $s,
+					'joueur'      => $i,
+					'nom'         => $s,
+					'poule'       => $s,
+					'place'       => $i,
+					'precision'   => $s,
+					'victoires'   => $i,
+					'nuls'        => $i,
+					'defaites'    => $i,
+					'bonus'       => $i,
+					'distinction' => $s,
+					'forfait'     => $b,
+					'mg'          => $n,
+					'mp'          => $n,
+					'serie'       => $i,
+					'points'      => $i,
+					'note'        => $s,
 				),
 				'bcs_core_nettoyer_joueurs'
 			),
@@ -311,34 +342,72 @@ function bcs_core_enregistrer_metas(): void {
 			),
 			'bcs_joueurs_equipe' => $liste(
 				array(
+					'joueur'    => $i,
 					'nom'       => $s,
+					'mode'      => $i,
 					'resultats' => array(
 						'type'  => 'array',
 						'items' => $s,
 					),
+					'mg'        => $n,
+					'mp'        => $n,
+					'serie'     => $i,
+					'avant'     => $b,
+					'note'      => $s,
 				),
 				'bcs_core_nettoyer_joueurs_equipe'
 			),
+			'bcs_distinction'    => array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => static fn( $v ) => bcs_core_parmi( $v, array_keys( bcs_core_distinctions_equipe() ) ),
+			),
+			'bcs_classement'     => $entier,
 			'bcs_agenda_id'      => $entier,
 			'bcs_leger'          => $bool,
 		),
+		'post'         => array(
+			'bcs_agenda_id' => $entier,
+		),
 		'bcs_agenda'   => array(
-			'bcs_date'        => $date,
-			'bcs_heure'       => $texte,
-			'bcs_tour'        => $tour,
-			'bcs_lieu'        => $texte,
-			'bcs_adversaire'  => $texte,
-			'bcs_domicile'    => $bool,
-			'bcs_engages'     => $liste(
+			'bcs_date'            => $date,
+			'bcs_heure'           => $texte,
+			'bcs_tour'            => $tour,
+			'bcs_lieu'            => $texte,
+			'bcs_adversaire'      => $texte,
+			'bcs_domicile'        => $bool,
+			'bcs_poules'          => $liste(
 				array(
-					'nom'   => $s,
-					'poule' => $s,
-					'lieu'  => $s,
+					'nom'     => $s,
+					'lieu'    => $s,
+					'joueurs' => $i,
+				),
+				'bcs_core_nettoyer_poules'
+			),
+			'bcs_engages'         => $liste(
+				array(
+					'joueur' => $i,
+					'nom'    => $s,
+					'poule'  => $s,
 				),
 				'bcs_core_nettoyer_engages'
 			),
-			'bcs_note'        => $texte,
-			'bcs_resultat_id' => $entier,
+			'bcs_groupes'         => $liste(
+				array(
+					'groupe'  => $s,
+					'horaire' => $s,
+				),
+				'bcs_core_nettoyer_groupes'
+			),
+			'bcs_animateur'       => $texte,
+			'bcs_modele_cr'       => array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => static fn( $v ) => bcs_core_parmi( $v, array_keys( bcs_core_modeles_compte_rendu() ) ),
+			),
+			'bcs_note'            => $texte,
+			'bcs_resultat_id'     => $entier,
+			'bcs_compte_rendu_id' => $entier,
 		),
 	);
 
@@ -358,6 +427,62 @@ function bcs_core_enregistrer_metas(): void {
 			);
 		}
 	}
+
+	// Fiche d'un joueur : club (par défaut le BCS), accord au féminin des distinctions, origine (import).
+	$club = static fn( $v ) => '' === bcs_core_texte( $v ) ? bcs_core_club_defaut() : bcs_core_texte( $v );
+	foreach ( array(
+		'bcs_club'     => array(
+			'type'              => 'string',
+			'default'           => bcs_core_club_defaut(),
+			'sanitize_callback' => $club,
+		),
+		'bcs_feminin'  => $bool,
+		'bcs_import'   => array(
+			'type'              => 'boolean',
+			'default'           => false,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+			'show_in_rest'      => false,
+		),
+		'bcs_variante' => array(
+			'type'              => 'string',
+			'single'            => false,
+			'description'       => __( 'Autre écriture du nom, repérée à l’import (« Pascal Ipolitto »).', 'bcs-core' ),
+			'sanitize_callback' => 'sanitize_title',
+			'show_in_rest'      => false,
+		),
+	) as $cle => $args ) {
+		register_term_meta(
+			'bcs_joueur',
+			$cle,
+			array_merge(
+				array(
+					'single'        => true,
+					'show_in_rest'  => true,
+					'auth_callback' => static fn() => current_user_can( 'edit_others_posts' ),
+				),
+				$args
+			)
+		);
+	}
+
+	// Effectif d'une équipe : joueurs connus d'avance et leur mode de jeu habituel.
+	register_term_meta(
+		'bcs_equipe',
+		'bcs_effectif',
+		array_merge(
+			array(
+				'single'        => true,
+				'auth_callback' => static fn() => current_user_can( 'edit_others_posts' ),
+			),
+			$liste(
+				array(
+					'joueur' => $i,
+					'mode'   => $i,
+				),
+				'bcs_core_nettoyer_effectif'
+			)
+		)
+	);
 
 	// Mémoire de la migration (type, parent et HTML d'origine) : jamais affichée ni modifiable par l'API.
 	foreach ( array( 'bcs_resultat', 'post' ) as $type ) {

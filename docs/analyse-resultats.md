@@ -149,7 +149,7 @@ Communs :
 | `bcs_date` | chaîne `AAAA-MM-JJ` | Date de la compétition (date du jour par défaut) |
 | `bcs_tour` | chaîne (liste) | 1er tour, 2e tour, 3e tour, 4e tour, Prologue, Journée 1 à 3, Finale départementale, Finale de ligue, Finale de France, Autre |
 | `bcs_lieu` | chaîne | Ville ou salle (« Cany-Barville, Fécamp, Oissel et Rouen » permis) |
-| `bcs_feuilles` | tableau d'objets | Une ligne par poule ou par match : `libelle` (« Poule B », « Match aller »), `fichier` (ID média : PDF ou image), `apercu` (ID média image, facultatif), `url` / `apercu_url` (anciennes adresses, pour les résultats migrés), `attente` (booléen). Une feuille sans fichier est « en attente » et s'affiche comme telle. |
+| `bcs_feuilles` | tableau d'objets | « Poules et feuilles de match » : une ligne par poule ou par match : `libelle` (« Poule B », « Match aller »), et pour une compétition individuelle `lieu` de la poule, `joueurs` (nombre de joueurs), `vainqueur` (ID du joueur) et `vainqueur_nom` quand la poule est gagnée par un joueur d'un autre club ; `fichier` (ID média : PDF ou image), `apercu` (ID média image, facultatif), `url` / `apercu_url` (anciennes adresses, pour les résultats migrés), `attente` (booléen). Une feuille sans fichier est « en attente » et s'affiche comme telle. |
 | Image mise en avant | ID média | Photo de la journée, facultative (image mise en avant de WordPress, reprise telle quelle par les listes du site) |
 | `bcs_origine` | objet | Rempli par la migration : type et parent d'origine, contenu HTML d'origine. Sert à `--annuler`, jamais affiché. |
 
@@ -157,7 +157,7 @@ Individuel (maquette 09) :
 
 | Méta | Type | Contenu |
 |---|---|---|
-| `bcs_joueurs` | tableau d'objets | Une ligne par joueur du BCS : `nom`, `place` (entier : 1 → « 1er »), `precision` (« de poule » par défaut, « du tour », « de la finale »), `points` (entier), `moyenne` (décimal, affiché « 4,00 »), `serie` (entier, meilleure série), `note` (un petit mot facultatif sur le joueur). Seul le nom est obligatoire ; « Statistiques non renseignées » sinon. Le meilleur classement est mis en avant automatiquement. |
+| `bcs_joueurs` | tableau d'objets | Une ligne par joueur du BCS : `joueur` (ID dans la liste des joueurs), `nom`, `poule` (« Poule B »), `place` (entier : 1 → « 1er »), `precision` (« de poule » par défaut, « du tour », « de la finale »), `victoires`, `nuls`, `defaites`, `bonus` (points de bonus), `distinction` (qualifié pour la finale départementale, de Normandie, de France ; champion départemental ; vice-champion ou champion de Normandie, de France), `forfait` (booléen), et dans « Plus de chiffres » `mg` (moyenne générale), `mp` (moyenne particulière), décimaux à **trois décimales** (« 1,843 »), `serie` (MS, meilleure série), `points` ; `note` (un petit mot facultatif). Seul le nom est obligatoire. Le meilleur classement est mis en avant automatiquement. |
 
 Équipes (maquette 10) :
 
@@ -166,10 +166,33 @@ Individuel (maquette 09) :
 | `bcs_adversaire` | chaîne | « La Saussaye A » |
 | `bcs_domicile` | booléen | Réception (vrai) ou déplacement |
 | `bcs_matchs` | tableau d'objets | Une ligne par match : `libelle` (« Aller », « Retour », vide si match simple), `bcs` et `adverse` (entiers). **Total et issue (Victoire / Nul / Défaite) calculés**, jamais saisis. |
-| `bcs_joueurs_equipe` | tableau d'objets | Facultatif : `nom` et un résultat par match (`victoire` / `nul` / `defaite`). |
+| `bcs_joueurs_equipe` | tableau d'objets | Facultatif : `joueur` (ID), `nom`, `mode` (mode de jeu du joueur dans la rencontre : Libre, Bande, 3 Bandes…, chaque joueur pouvant jouer un mode différent), un résultat par match (`victoire` / `nul` / `defaite`), `mg`, `mp`, `serie` (MS), `avant` (⭐ belle performance à mettre en avant, cochée à la main), `note`. |
+| `bcs_classement` | entier | Classement final de l'équipe (facultatif, en fin de championnat) |
+| `bcs_distinction` | chaîne (liste) | Championne de Normandie, vice-championne de Normandie, qualifiée pour la finale de France, championne de France |
 
 | `bcs_agenda_id` | entier | Lien vers la date d'agenda dont le résultat est issu (vide pour les anciens résultats) |
 | `bcs_leger` | booléen | Fiche légère issue d'un sommaire 2012-2016 (pas de joueurs ni de feuilles) |
+
+### Liste des joueurs : taxonomie `bcs_joueur`
+
+- Un terme par joueur, du club **ou d'un autre club** (vainqueurs de poule cités), sans page publique pour l'instant.
+  Attachée aux résultats, aux dates d'agenda et aux comptes rendus (panneau « Joueurs » de l'éditeur).
+- Fiche : `bcs_club` (« Billard Club Sottevillais » par défaut), `bcs_feminin` (accord « championne », « qualifiée »,
+  deviné du prénom et modifiable), `bcs_variante` (autres écritures repérées, « Pascal Ipolitto »), `bcs_import`.
+- Un nom saisi est retrouvé sans tenir compte des accents ni des majuscules (« cedric legendre » → « Cedric Legendre »),
+  et réécrit comme dans la liste ; un nom inconnu rejoint la liste. Le club se remplit tout seul pour un joueur connu.
+- Remplie au départ par **`wp bcs joueurs importer [--dry-run] [--annuler] [--rapport=joueurs.csv]`**, qui lit tous les
+  résultats, comptes rendus et pages : environ 150 joueurs, avec leur club d'après la mention la plus récente
+  (« Laurent Neveu de Maromme »), les variantes d'écriture fusionnées sous la forme la plus fréquente. Le rapport CSV
+  permet de relire la liste ; `--annuler` retire les joueurs importés qui ne sont encore utilisés nulle part.
+  Le blueprint de Playground lance l'import ; aucune liste de noms n'est committée.
+
+### Effectif des équipes
+
+- Sur la fiche d'une équipe (Résultats › Équipes › D1) : `bcs_effectif`, les joueurs de l'équipe cette saison,
+  remplaçants compris, avec leur mode de jeu habituel.
+- Dans le formulaire de résultat, « **Qui a joué ?** » : une case par joueur de l'effectif ; cocher ajoute sa ligne
+  avec son mode de jeu, décocher la retire. Tout reste modifiable. Sans JavaScript, on saisit les lignes à la main.
 
 ### Titre
 
@@ -194,17 +217,24 @@ séance de formation, vie du club.
 | Méta | Type | Contenu |
 |---|---|---|
 | `bcs_date` | chaîne `AAAA-MM-JJ` | Jour |
-| `bcs_heure` | chaîne | Horaire libre et facultatif (« 18 h – 19 h débutants, 19 h – 20 h initiés ») |
+| `bcs_heure` | chaîne | Horaire libre et facultatif (« 14 h »), sauf formation |
 | `bcs_tour`, `bcs_lieu`, `bcs_adversaire`, `bcs_domicile` | comme les résultats | Pour les compétitions |
-| `bcs_engages` | tableau d'objets | Joueurs du BCS engagés : `nom`, `poule` (« Poule B »), `lieu` de la poule |
+| `bcs_poules` | tableau d'objets | Compétition individuelle : `nom` (« Poule B »), `lieu`, `joueurs` (nombre) |
+| `bcs_engages` | tableau d'objets | Joueurs du BCS engagés : `joueur` (ID), `nom`, `poule` |
+| `bcs_groupes` | tableau d'objets | Formation : groupes de la séance (`debutants`, `inities`, `confirmes`) et leur `horaire` (pré-rempli : 18 h – 19 h, 19 h – 20 h, 18 h – 20 h) |
+| `bcs_animateur` | chaîne | Formation : « Animée par » (Hervé par défaut, puis le dernier saisi) |
+| `bcs_modele_cr` | chaîne (liste) | Vie du club : mise en page du futur compte rendu (`tournoi`, `galette`, `evenement`, `autre`), devinée d'après le titre |
 | `bcs_note` | chaîne | Une phrase facultative (« poules A et D sans sottevillais ») |
 | `bcs_resultat_id` | entier | Lien vers le résultat saisi (rempli automatiquement) |
+| `bcs_compte_rendu_id` | entier | Lien vers le compte rendu écrit depuis cette date (rempli automatiquement) |
 
-Le titre est généré (« 2e tour de Libre R4 », « D1 reçoit Lisieux », « Formation : débutants et initiés »).
+Le titre est généré (« 2e tour de Libre R4 », « La D1 reçoit Lisieux », « Formation débutants et initiés »).
+Formation : **« Répéter chaque semaine jusqu'au… »** crée à la publication une séance identique chaque semaine,
+chacune modifiable ensuite (vacances, horaire).
 
 **Une compétition saisie une fois** : sur une date passée sans résultat, le bouton **« Saisir le résultat »** ouvre
 le formulaire de résultat pré-rempli (type, discipline, niveau, tour, date, lieu, adversaire, joueurs engagés et
-une feuille « en attente » par poule). L'agenda affiche alors « Voir le résultat », la fiche résultat affiche la
+poules avec leur lieu et leur nombre de joueurs, une feuille « en attente » par poule). L'agenda affiche alors « Voir le résultat », la fiche résultat affiche la
 prochaine date de la même discipline ou équipe, et le tableau de bord compte les **résultats à saisir**.
 
 Le type de résultat (`bcs_type`) et le genre de date (`bcs_genre`) sont deux taxonomies distinctes : un résultat
@@ -212,8 +242,16 @@ n'est jamais « Formation » ou « Vie du club ».
 
 ### Comptes rendus : les Articles
 
-- Les Articles de WordPress, renommés « Comptes rendus » dans l'admin (« Ajouter un compte rendu »), avec une
-  mise en page prête à remplir (date et lieu, texte, galerie native), insérée à la création.
+- Les Articles de WordPress, renommés « Comptes rendus » dans l'admin (« Ajouter un compte rendu »).
+- Quatre mises en page prêtes à remplir, compositions du thème proposées à la création d'un article :
+  **Tournoi interne** (accueil et tirage au sort, poules, classement, repas, consolante, finales et podium, photos),
+  **Galette des rois** (le tournoi en images, ses résultats, vœux et galette, tombola, photos),
+  **Évènement** (déroulement, moments forts, photos) et **Autre** (libre, rien de verrouillé). Les parties ne se
+  déplacent pas mais se suppriment ; leurs paragraphes portent un texte d'aide, jamais de faux texte ; **une partie
+  laissée vide n'apparaît pas sur le site**.
+- **« Écrire le compte rendu »** depuis une date de vie du club ou de formation : l'article s'ouvre avec le titre de la
+  date (« Soirée Beaujolais 2026 ») et la mise en page choisie ; publié, il prend la date de l'évènement et l'agenda
+  affiche « Modifier le compte rendu ».
 - La centaine de pages de la vie du club (enfants de Vie du club, soirées, galettes, assemblées) est convertie
   avec la même commande que les résultats : même ID, type d'origine mémorisé, `--dry-run` et `--annuler`.
   La liste exacte sort dans le rapport de la commande, à valider avant la conversion réelle.
@@ -260,3 +298,15 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 - Galeries `[flgallery]` : masquées par BCS Core.
 - Équipes : Pierre Lescaut (D1 à D7) et Championnats de France par équipes FFB (noms variables).
 - Saisie sur ordinateur et sur téléphone : formulaires conçus pour le téléphone d'abord.
+
+## 9. Décisions (10 décembre 2026, suite)
+
+- « Par équipes » devient « Équipes ».
+- Liste des joueurs avec leur club (BCS par défaut), remplie depuis tous les contenus du site ; pas de page par joueur.
+- Effectif préconfiguré par équipe, « Qui a joué ? » à la saisie ; un mode de jeu par joueur.
+- Résultats : MG, MP, MS ; moyennes à trois décimales ; poules (lieu, nombre de joueurs, vainqueur d'un autre club) ;
+  V/N/D, bonus, distinction, forfait par joueur ; ⭐ belle performance cochée à la main ; classement final et
+  distinction d'équipe.
+- Agenda : groupes et horaires de la formation, « Animée par », répétition chaque semaine ; dates d'exemple de la
+  vie du club dans Playground seulement (marquées « Exemple fictif »).
+- Comptes rendus : Tournoi interne, Galette des rois, Évènement, Autre ; écrits depuis la date de l'agenda.

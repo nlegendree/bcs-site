@@ -73,6 +73,7 @@ function bcs_core_normaliser( array $brut, string $type ): array {
 		'lieu'            => bcs_core_texte( $brut['lieu'] ?? '' ),
 		'adversaire'      => '',
 		'domicile'        => false,
+		'groupes'         => array(),
 	);
 
 	if ( 'individuel' === $genre ) {
@@ -90,6 +91,9 @@ function bcs_core_normaliser( array $brut, string $type ): array {
 		$d['domicile']   = ! empty( $brut['domicile'] );
 	} else {
 		$d['tour'] = '';
+		if ( 'formation' === $genre ) {
+			$d['groupes'] = bcs_core_nettoyer_groupes( $brut['groupes'] ?? array() );
+		}
 	}
 
 	foreach ( array(
@@ -315,15 +319,29 @@ function bcs_core_enregistrer_resultat( int $post_id ): void {
 	update_post_meta( $post_id, 'bcs_lieu', $d['lieu'] );
 	update_post_meta( $post_id, 'bcs_adversaire', $d['adversaire'] );
 	update_post_meta( $post_id, 'bcs_domicile', $d['domicile'] );
-	update_post_meta( $post_id, 'bcs_joueurs', $equipe ? array() : bcs_core_nettoyer_joueurs( $brut['joueurs'] ?? array() ) );
+
+	// Joueurs : chaque nom rejoint la liste des joueurs (créé au besoin), écrit comme dans la liste.
+	$joueurs        = $equipe ? array() : bcs_core_nettoyer_joueurs( bcs_core_relier_joueurs( (array) ( $brut['joueurs'] ?? array() ) ) );
+	$joueurs_equipe = $equipe ? bcs_core_nettoyer_joueurs_equipe( bcs_core_relier_joueurs( (array) ( $brut['joueurs_equipe'] ?? array() ) ) ) : array();
+	foreach ( $joueurs_equipe as $k => $ligne ) {
+		$joueurs_equipe[ $k ]['mode'] = bcs_core_terme_envoye( $ligne['mode'], 'bcs_discipline' );
+	}
+	update_post_meta( $post_id, 'bcs_joueurs', $joueurs );
 	update_post_meta( $post_id, 'bcs_matchs', $equipe ? bcs_core_nettoyer_matchs( $brut['matchs'] ?? array() ) : array() );
-	update_post_meta( $post_id, 'bcs_joueurs_equipe', $equipe ? bcs_core_nettoyer_joueurs_equipe( $brut['joueurs_equipe'] ?? array() ) : array() );
+	update_post_meta( $post_id, 'bcs_joueurs_equipe', $joueurs_equipe );
+	update_post_meta( $post_id, 'bcs_distinction', $equipe ? bcs_core_parmi( $brut['distinction'] ?? '', array_keys( bcs_core_distinctions_equipe() ) ) : '' );
+	update_post_meta( $post_id, 'bcs_classement', $equipe ? absint( $brut['classement'] ?? 0 ) : 0 );
 
 	// Feuilles de match : fichier déposé depuis le téléphone ou l'ordinateur, renommé d'après le résultat.
 	$base     = bcs_core_base_fichier( $d );
 	$feuilles = array();
 	foreach ( (array) ( $brut['feuilles'] ?? array() ) as $index => $ligne ) {
 		$ligne = (array) $ligne;
+		if ( $equipe ) {
+			$ligne['lieu']          = '';
+			$ligne['joueurs']       = 0;
+			$ligne['vainqueur_nom'] = '';
+		}
 		if ( ! empty( $ligne['retirer'] ) ) {
 			$ligne['fichier'] = 0;
 			$ligne['apercu']  = 0;
@@ -339,7 +357,12 @@ function bcs_core_enregistrer_resultat( int $post_id ): void {
 		}
 		$feuilles[] = $ligne;
 	}
-	update_post_meta( $post_id, 'bcs_feuilles', bcs_core_nettoyer_feuilles( $feuilles ) );
+	$feuilles = bcs_core_nettoyer_feuilles( bcs_core_relier_joueurs( $feuilles, 'vainqueur_nom', 'vainqueur' ) );
+	update_post_meta( $post_id, 'bcs_feuilles', $feuilles );
+
+	// Les joueurs cités sont rattachés au résultat (liste des joueurs : nombre de citations).
+	$cites = array_merge( array_column( $joueurs, 'joueur' ), array_column( $joueurs_equipe, 'joueur' ), array_column( $feuilles, 'vainqueur' ) );
+	wp_set_object_terms( $post_id, array_values( array_unique( array_filter( array_map( 'intval', $cites ) ) ) ), 'bcs_joueur' );
 
 	// Photo de la journée : image mise en avant (reprise telle quelle par les listes du site).
 	$photo = bcs_core_deposer( 'bcs_photo_fichier', $post_id, $base . '-photo', true );
@@ -379,8 +402,87 @@ function bcs_core_enregistrer_agenda( int $post_id ): void {
 		return;
 	}
 	bcs_core_enregistrer_date_agenda( $post_id, $brut );
+	bcs_core_repeter_chaque_semaine( $post_id, $brut );
 }
 add_action( 'save_post_bcs_agenda', 'bcs_core_enregistrer_agenda' );
+
+/**
+ * « Répéter chaque semaine jusqu'au… » : à la publication, crée une date identique chaque semaine
+ * (séances de formation). Un jour qui a déjà une date du même genre et du même titre est sauté.
+ *
+ * @param int   $post_id Date publiée.
+ * @param array $brut    Données envoyées.
+ */
+function bcs_core_repeter_chaque_semaine( int $post_id, array $brut ): void {
+	$fin    = (string) ( $brut['repeter'] ?? '' );
+	$debut  = (string) get_post_meta( $post_id, 'bcs_date', true );
+	$statut = (string) get_post_status( $post_id );
+	if ( ! bcs_core_date_valide( $fin ) || ! bcs_core_date_valide( $debut ) || $fin <= $debut || ! in_array( $statut, array( 'publish', 'future', 'private' ), true ) ) {
+		return;
+	}
+
+	remove_action( 'save_post_bcs_agenda', 'bcs_core_enregistrer_agenda' );
+	$titre = get_post_field( 'post_title', $post_id, 'raw' );
+	$genre = (string) bcs_core_terme( $post_id, 'bcs_genre', 'slug' );
+	$jour  = new DateTimeImmutable( $debut );
+	$crees = 0;
+	for ( $n = 1; $n <= 60; $n++ ) {
+		$date = $jour->modify( '+' . ( 7 * $n ) . ' days' )->format( 'Y-m-d' );
+		if ( $date > $fin ) {
+			break;
+		}
+		$existantes = get_posts(
+			array(
+				'post_type'      => 'bcs_agenda',
+				'post_status'    => array( 'publish', 'future', 'draft', 'pending', 'private' ),
+				'title'          => $titre,
+				'meta_key'       => 'bcs_date', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'     => $date, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+					array(
+						'taxonomy' => 'bcs_genre',
+						'field'    => 'slug',
+						'terms'    => $genre,
+					),
+				),
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+				'no_found_rows'  => true,
+			)
+		);
+		if ( $existantes ) {
+			continue;
+		}
+		$copie = array_merge( $brut, array( 'date' => $date ) );
+		unset( $copie['repeter'] );
+		$id = wp_insert_post(
+			array(
+				'post_type'   => 'bcs_agenda',
+				'post_status' => $statut,
+				'post_title'  => wp_slash( $titre ),
+				'post_author' => (int) get_post_field( 'post_author', $post_id ),
+				'bcs'         => wp_slash( $copie ),
+			),
+			true
+		);
+		if ( ! is_wp_error( $id ) ) {
+			bcs_core_enregistrer_date_agenda( (int) $id, $copie );
+			++$crees;
+		}
+	}
+	add_action( 'save_post_bcs_agenda', 'bcs_core_enregistrer_agenda' );
+
+	if ( $crees && function_exists( 'bcs_core_avis_info' ) ) {
+		bcs_core_avis_info(
+			sprintf(
+				/* translators: 1: nombre de dates, 2: date de fin. */
+				_n( '%1$d date ajoutée, chaque semaine jusqu’au %2$s.', '%1$d dates ajoutées, chaque semaine jusqu’au %2$s.', $crees, 'bcs-core' ),
+				$crees,
+				bcs_core_date_longue( $fin )
+			)
+		);
+	}
+}
 
 /**
  * Écrit les champs et les termes d'une date d'agenda (formulaire, ou tableau « Ajouter plusieurs dates »).
@@ -392,15 +494,25 @@ function bcs_core_enregistrer_date_agenda( int $post_id, array $brut ): void {
 	$d = bcs_core_normaliser( $brut, 'bcs_agenda' );
 	bcs_core_attacher_termes( $post_id, $d );
 
-	$competition = in_array( $d['genre'], array( 'individuel', 'equipe' ), true );
+	$individuel = 'individuel' === $d['genre'];
+	$engages    = $individuel ? bcs_core_nettoyer_engages( bcs_core_relier_joueurs( (array) ( $brut['engages'] ?? array() ) ) ) : array();
+	$animateur  = 'formation' === $d['genre'] ? bcs_core_nom_propre( bcs_core_texte( $brut['animateur'] ?? '' ) ) : '';
 	update_post_meta( $post_id, 'bcs_date', $d['date'] );
 	update_post_meta( $post_id, 'bcs_heure', bcs_core_texte( $brut['heure'] ?? '' ) );
 	update_post_meta( $post_id, 'bcs_tour', $d['tour'] );
 	update_post_meta( $post_id, 'bcs_lieu', $d['lieu'] );
 	update_post_meta( $post_id, 'bcs_adversaire', $d['adversaire'] );
 	update_post_meta( $post_id, 'bcs_domicile', $d['domicile'] );
-	update_post_meta( $post_id, 'bcs_engages', $competition && 'individuel' === $d['genre'] ? bcs_core_nettoyer_engages( $brut['engages'] ?? array() ) : array() );
+	update_post_meta( $post_id, 'bcs_poules', $individuel ? bcs_core_nettoyer_poules( $brut['poules'] ?? array() ) : array() );
+	update_post_meta( $post_id, 'bcs_engages', $engages );
+	update_post_meta( $post_id, 'bcs_groupes', $d['groupes'] );
+	update_post_meta( $post_id, 'bcs_animateur', $animateur );
+	update_post_meta( $post_id, 'bcs_modele_cr', 'vie-du-club' === $d['genre'] ? bcs_core_parmi( $brut['modele_cr'] ?? '', array_keys( bcs_core_modeles_compte_rendu() ) ) : ( 'formation' === $d['genre'] ? 'autre' : '' ) );
 	update_post_meta( $post_id, 'bcs_note', bcs_core_texte( $brut['note'] ?? '' ) );
+	wp_set_object_terms( $post_id, array_values( array_filter( array_column( $engages, 'joueur' ) ) ), 'bcs_joueur' );
+	if ( $animateur ) {
+		update_user_meta( get_current_user_id(), 'bcs_core_animateur', $animateur );
+	}
 
 	delete_transient( 'bcs_core_suggestions' );
 }

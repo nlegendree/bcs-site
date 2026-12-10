@@ -54,6 +54,115 @@ function bcs_core_issues(): array {
 }
 
 /**
+ * Distinctions d'un joueur (compétition individuelle). Libellés de l'administration ;
+ * l'affichage sur le site accorde au féminin d'après la fiche du joueur.
+ *
+ * @return array<string, string>
+ */
+function bcs_core_distinctions(): array {
+	return array(
+		'qualifie-departementale' => __( 'Qualifié(e) pour la finale départementale', 'bcs-core' ),
+		'qualifie-normandie'      => __( 'Qualifié(e) pour la finale de Normandie', 'bcs-core' ),
+		'qualifie-france'         => __( 'Qualifié(e) pour la finale de France', 'bcs-core' ),
+		'champion-departemental'  => __( 'Champion(ne) départemental(e)', 'bcs-core' ),
+		'vice-champion-normandie' => __( 'Vice-champion(ne) de Normandie', 'bcs-core' ),
+		'champion-normandie'      => __( 'Champion(ne) de Normandie', 'bcs-core' ),
+		'vice-champion-france'    => __( 'Vice-champion(ne) de France', 'bcs-core' ),
+		'champion-france'         => __( 'Champion(ne) de France', 'bcs-core' ),
+	);
+}
+
+/**
+ * Distinctions d'une équipe (fin de championnat).
+ *
+ * @return array<string, string>
+ */
+function bcs_core_distinctions_equipe(): array {
+	return array(
+		'championne-normandie'      => __( 'Championne de Normandie', 'bcs-core' ),
+		'vice-championne-normandie' => __( 'Vice-championne de Normandie', 'bcs-core' ),
+		'qualifiee-france'          => __( 'Qualifiée pour la finale de France', 'bcs-core' ),
+		'championne-france'         => __( 'Championne de France', 'bcs-core' ),
+	);
+}
+
+/**
+ * Groupes de la formation et horaires habituels (agenda du club, décembre 2026).
+ *
+ * @return array<string, array{libelle: string, horaire: string}>
+ */
+function bcs_core_groupes_formation(): array {
+	return array(
+		'debutants' => array(
+			'libelle' => __( 'Débutants', 'bcs-core' ),
+			'horaire' => '18 h – 19 h',
+		),
+		'inities'   => array(
+			'libelle' => __( 'Initiés', 'bcs-core' ),
+			'horaire' => '19 h – 20 h',
+		),
+		'confirmes' => array(
+			'libelle' => __( 'Confirmés', 'bcs-core' ),
+			'horaire' => '18 h – 20 h',
+		),
+	);
+}
+
+/**
+ * Mises en page proposées pour un compte rendu (compositions bcs/compte-rendu-… du thème).
+ *
+ * @return array<string, string>
+ */
+function bcs_core_modeles_compte_rendu(): array {
+	return array(
+		'tournoi'   => __( 'Tournoi interne', 'bcs-core' ),
+		'galette'   => __( 'Galette des rois', 'bcs-core' ),
+		'evenement' => __( 'Évènement', 'bcs-core' ),
+		'autre'     => __( 'Autre', 'bcs-core' ),
+	);
+}
+
+/**
+ * Club par défaut d'un joueur.
+ */
+function bcs_core_club_defaut(): string {
+	return 'Billard Club Sottevillais';
+}
+
+/**
+ * Clubs proposés pendant la frappe (en plus de ceux déjà saisis dans la liste des joueurs).
+ *
+ * @return string[]
+ */
+function bcs_core_clubs_connus(): array {
+	return array( bcs_core_club_defaut(), 'Argences', 'Bernay', 'Cany-Barville', 'Cormelles-le-Royal', 'Évreux', 'Fécamp', 'Gaillon', 'La Saussaye', 'Le Havre', 'Les Andelys', 'Lisieux', 'Louviers', 'Maromme', 'Oissel', 'Pacy-sur-Eure', 'Rouen', 'Saint-Marcel', 'Saint-Nicolas-d’Aliermont' );
+}
+
+/**
+ * Écrit un nom de joueur proprement : « jean-pierre DUPONT » devient « Jean-Pierre Dupont ».
+ * Un mot déjà écrit avec majuscules et minuscules est laissé tel quel (« McCain », « Van Gasse »).
+ *
+ * @param string $nom Nom saisi.
+ */
+function bcs_core_nom_propre( string $nom ): string {
+	$nom = trim( preg_replace( '/\s+/u', ' ', $nom ) );
+	return (string) preg_replace_callback(
+		'/[\p{L}’\']+/u',
+		static function ( array $m ): string {
+			$mot = $m[0];
+			if ( mb_strtoupper( $mot ) !== $mot && mb_strtolower( $mot ) !== $mot ) {
+				return $mot;
+			}
+			if ( in_array( mb_strtolower( $mot ), array( 'de', 'du', 'des', 'la', 'le', 'van', 'von', 'der', 'den' ), true ) && mb_strlen( $mot ) > 1 && mb_strtolower( $mot ) === $mot ) {
+				return $mot;
+			}
+			return mb_strtoupper( mb_substr( $mot, 0, 1 ) ) . mb_strtolower( mb_substr( $mot, 1 ) );
+		},
+		$nom
+	);
+}
+
+/**
  * Valeurs pré-remplies des taxonomies. Les équipes sont rangées par famille (taxonomie hiérarchique).
  *
  * @return array<string, array>
@@ -191,13 +300,27 @@ function bcs_core_titre_resultat( array $d ): string {
 }
 
 /**
- * Titre généré d'une date d'agenda : « 2e tour de Libre R4 », « La D1 reçoit Lisieux », « D1 à Cormelles-le-Royal ».
- * Formation et vie du club n'ont pas de titre généré : l'intitulé est saisi.
+ * Titre généré d'une date d'agenda : « 2e tour de Libre R4 », « La D1 reçoit Lisieux », « D1 à Cormelles-le-Royal »,
+ * « Formation débutants et initiés ». La vie du club n'a pas de titre généré : l'intitulé est saisi.
  *
- * @param array $d Clés genre, discipline, niveau, equipe (noms), tour, lieu, adversaire, domicile.
+ * @param array $d Clés genre, discipline, niveau, equipe (noms), tour, lieu, adversaire, domicile, groupes.
  */
 function bcs_core_titre_agenda( array $d ): string {
 	$genre = (string) ( $d['genre'] ?? '' );
+	if ( 'formation' === $genre ) {
+		$groupes = bcs_core_groupes_formation();
+		$noms    = array();
+		foreach ( (array) ( $d['groupes'] ?? array() ) as $g ) {
+			if ( isset( $groupes[ $g['groupe'] ?? '' ] ) ) {
+				$noms[] = mb_strtolower( $groupes[ $g['groupe'] ]['libelle'] );
+			}
+		}
+		if ( ! $noms ) {
+			return 'Formation';
+		}
+		$dernier = array_pop( $noms );
+		return 'Formation ' . ( $noms ? implode( ', ', $noms ) . ' et ' . $dernier : $dernier );
+	}
 	if ( 'individuel' === $genre ) {
 		$competition = trim( ( $d['discipline'] ?? '' ) . ' ' . ( $d['niveau'] ?? '' ) );
 		$tour        = (string) ( $d['tour'] ?? '' );
@@ -225,13 +348,23 @@ function bcs_core_titre_agenda( array $d ): string {
 }
 
 /**
- * Nombre décimal saisi à la française (« 4,25 ») ou à l'anglaise, arrondi au centième.
+ * Nombre décimal saisi à la française (« 1,843 ») ou à l'anglaise, arrondi au millième
+ * (les moyennes du billard s'écrivent avec trois décimales).
  *
  * @param mixed $valeur Valeur saisie.
  */
 function bcs_core_decimal( $valeur ): float {
 	$valeur = str_replace( array( ',', ' ', "\u{00A0}" ), array( '.', '', '' ), (string) $valeur );
-	return is_numeric( $valeur ) ? round( max( 0, (float) $valeur ), 2 ) : 0.0;
+	return is_numeric( $valeur ) ? round( max( 0, (float) $valeur ), 3 ) : 0.0;
+}
+
+/**
+ * Moyenne affichée dans un champ : « 1,843 » (vide si nulle).
+ *
+ * @param mixed $valeur Moyenne enregistrée.
+ */
+function bcs_core_moyenne_saisie( $valeur ): string {
+	return (float) $valeur > 0 ? number_format( (float) $valeur, 3, ',', '' ) : '';
 }
 
 /**
@@ -244,7 +377,19 @@ function bcs_core_texte( $valeur ): string {
 }
 
 /**
+ * Valeur d'une liste fermée, ou chaîne vide.
+ *
+ * @param mixed    $valeur  Valeur saisie.
+ * @param string[] $permises Valeurs permises.
+ */
+function bcs_core_parmi( $valeur, array $permises ): string {
+	$valeur = bcs_core_texte( $valeur );
+	return in_array( $valeur, $permises, true ) ? $valeur : '';
+}
+
+/**
  * Nettoie la liste des joueurs d'un résultat individuel. Une ligne sans nom est ignorée.
+ * Chaque ligne garde le nom tel qu'affiché et l'identifiant du joueur dans la liste des joueurs.
  *
  * @param mixed $lignes Lignes saisies.
  * @return array<int, array>
@@ -259,13 +404,22 @@ function bcs_core_nettoyer_joueurs( $lignes ): array {
 		}
 		$precision = bcs_core_texte( $ligne['precision'] ?? '' );
 		$propres[] = array(
-			'nom'       => $nom,
-			'place'     => absint( $ligne['place'] ?? 0 ),
-			'precision' => in_array( $precision, bcs_core_precisions(), true ) ? $precision : 'de poule',
-			'points'    => absint( $ligne['points'] ?? 0 ),
-			'moyenne'   => bcs_core_decimal( $ligne['moyenne'] ?? 0 ),
-			'serie'     => absint( $ligne['serie'] ?? 0 ),
-			'note'      => bcs_core_texte( $ligne['note'] ?? '' ),
+			'joueur'      => absint( $ligne['joueur'] ?? 0 ),
+			'nom'         => $nom,
+			'poule'       => bcs_core_texte( $ligne['poule'] ?? '' ),
+			'place'       => absint( $ligne['place'] ?? 0 ),
+			'precision'   => in_array( $precision, bcs_core_precisions(), true ) ? $precision : 'de poule',
+			'victoires'   => absint( $ligne['victoires'] ?? 0 ),
+			'nuls'        => absint( $ligne['nuls'] ?? 0 ),
+			'defaites'    => absint( $ligne['defaites'] ?? 0 ),
+			'bonus'       => absint( $ligne['bonus'] ?? 0 ),
+			'distinction' => bcs_core_parmi( $ligne['distinction'] ?? '', array_keys( bcs_core_distinctions() ) ),
+			'forfait'     => ! empty( $ligne['forfait'] ),
+			'mg'          => bcs_core_decimal( $ligne['mg'] ?? 0 ),
+			'mp'          => bcs_core_decimal( $ligne['mp'] ?? 0 ),
+			'serie'       => absint( $ligne['serie'] ?? 0 ),
+			'points'      => absint( $ligne['points'] ?? 0 ),
+			'note'        => bcs_core_texte( $ligne['note'] ?? '' ),
 		);
 	}
 	return $propres;
@@ -294,7 +448,8 @@ function bcs_core_nettoyer_matchs( $lignes ): array {
 }
 
 /**
- * Nettoie les joueurs d'une rencontre par équipes : un nom et un résultat par match.
+ * Nettoie les joueurs d'une rencontre par équipes : mode de jeu, résultat par match,
+ * chiffres facultatifs et « belle performance » cochée à la main.
  *
  * @param mixed $lignes Lignes saisies.
  * @return array<int, array>
@@ -313,15 +468,23 @@ function bcs_core_nettoyer_joueurs_equipe( $lignes ): array {
 			$resultats[] = isset( bcs_core_issues()[ $issue ] ) ? $issue : '';
 		}
 		$propres[] = array(
+			'joueur'    => absint( $ligne['joueur'] ?? 0 ),
 			'nom'       => $nom,
+			'mode'      => absint( $ligne['mode'] ?? 0 ),
 			'resultats' => $resultats,
+			'mg'        => bcs_core_decimal( $ligne['mg'] ?? 0 ),
+			'mp'        => bcs_core_decimal( $ligne['mp'] ?? 0 ),
+			'serie'     => absint( $ligne['serie'] ?? 0 ),
+			'avant'     => ! empty( $ligne['avant'] ),
+			'note'      => bcs_core_texte( $ligne['note'] ?? '' ),
 		);
 	}
 	return $propres;
 }
 
 /**
- * Nettoie les feuilles de match. Une feuille sans fichier ni adresse est « en attente ».
+ * Nettoie les poules et feuilles de match. Une feuille sans fichier ni adresse est « en attente ».
+ * Pour une compétition individuelle, chaque ligne décrit aussi la poule : lieu, nombre de joueurs, vainqueur.
  * Une ligne entièrement vide est ignorée.
  *
  * @param mixed $lignes Lignes saisies.
@@ -332,17 +495,43 @@ function bcs_core_nettoyer_feuilles( $lignes ): array {
 	foreach ( is_array( $lignes ) ? $lignes : array() as $ligne ) {
 		$ligne   = (array) $ligne;
 		$feuille = array(
-			'libelle'    => bcs_core_texte( $ligne['libelle'] ?? '' ),
-			'fichier'    => absint( $ligne['fichier'] ?? 0 ),
-			'apercu'     => absint( $ligne['apercu'] ?? 0 ),
-			'url'        => esc_url_raw( (string) ( $ligne['url'] ?? '' ) ),
-			'apercu_url' => esc_url_raw( (string) ( $ligne['apercu_url'] ?? '' ) ),
+			'libelle'       => bcs_core_texte( $ligne['libelle'] ?? '' ),
+			'lieu'          => bcs_core_texte( $ligne['lieu'] ?? '' ),
+			'joueurs'       => absint( $ligne['joueurs'] ?? 0 ),
+			'vainqueur'     => absint( $ligne['vainqueur'] ?? 0 ),
+			'vainqueur_nom' => bcs_core_texte( $ligne['vainqueur_nom'] ?? '' ),
+			'fichier'       => absint( $ligne['fichier'] ?? 0 ),
+			'apercu'        => absint( $ligne['apercu'] ?? 0 ),
+			'url'           => esc_url_raw( (string) ( $ligne['url'] ?? '' ) ),
+			'apercu_url'    => esc_url_raw( (string) ( $ligne['apercu_url'] ?? '' ) ),
 		);
 		if ( ! array_filter( $feuille ) ) {
 			continue;
 		}
 		$feuille['attente'] = ! $feuille['fichier'] && '' === $feuille['url'];
 		$propres[]          = $feuille;
+	}
+	return $propres;
+}
+
+/**
+ * Nettoie les poules prévues d'une date d'agenda (compétition individuelle).
+ *
+ * @param mixed $lignes Lignes saisies.
+ * @return array<int, array>
+ */
+function bcs_core_nettoyer_poules( $lignes ): array {
+	$propres = array();
+	foreach ( is_array( $lignes ) ? $lignes : array() as $ligne ) {
+		$ligne = (array) $ligne;
+		$poule = array(
+			'nom'     => bcs_core_texte( $ligne['nom'] ?? '' ),
+			'lieu'    => bcs_core_texte( $ligne['lieu'] ?? '' ),
+			'joueurs' => absint( $ligne['joueurs'] ?? 0 ),
+		);
+		if ( array_filter( $poule ) ) {
+			$propres[] = $poule;
+		}
 	}
 	return $propres;
 }
@@ -362,10 +551,53 @@ function bcs_core_nettoyer_engages( $lignes ): array {
 			continue;
 		}
 		$propres[] = array(
-			'nom'   => $nom,
-			'poule' => bcs_core_texte( $ligne['poule'] ?? '' ),
-			'lieu'  => bcs_core_texte( $ligne['lieu'] ?? '' ),
+			'joueur' => absint( $ligne['joueur'] ?? 0 ),
+			'nom'    => $nom,
+			'poule'  => bcs_core_texte( $ligne['poule'] ?? '' ),
 		);
+	}
+	return $propres;
+}
+
+/**
+ * Nettoie les groupes d'une séance de formation : seuls les groupes cochés sont gardés, avec leur horaire.
+ *
+ * @param mixed $lignes Groupes envoyés (clé du groupe => [ coche, horaire ]) ou déjà enregistrés.
+ * @return array<int, array{groupe: string, horaire: string}>
+ */
+function bcs_core_nettoyer_groupes( $lignes ): array {
+	$propres = array();
+	foreach ( is_array( $lignes ) ? $lignes : array() as $cle => $ligne ) {
+		$ligne  = (array) $ligne;
+		$groupe = isset( $ligne['groupe'] ) ? (string) $ligne['groupe'] : (string) $cle;
+		if ( ! isset( bcs_core_groupes_formation()[ $groupe ] ) || ( ! isset( $ligne['groupe'] ) && empty( $ligne['coche'] ) ) ) {
+			continue;
+		}
+		$propres[] = array(
+			'groupe'  => $groupe,
+			'horaire' => bcs_core_texte( $ligne['horaire'] ?? '' ),
+		);
+	}
+	return $propres;
+}
+
+/**
+ * Nettoie l'effectif d'une équipe : joueur et mode de jeu habituel.
+ *
+ * @param mixed $lignes Lignes.
+ * @return array<int, array{joueur: int, mode: int}>
+ */
+function bcs_core_nettoyer_effectif( $lignes ): array {
+	$propres = array();
+	foreach ( is_array( $lignes ) ? $lignes : array() as $ligne ) {
+		$ligne  = (array) $ligne;
+		$joueur = absint( $ligne['joueur'] ?? 0 );
+		if ( $joueur ) {
+			$propres[] = array(
+				'joueur' => $joueur,
+				'mode'   => absint( $ligne['mode'] ?? 0 ),
+			);
+		}
 	}
 	return $propres;
 }

@@ -177,6 +177,9 @@
 .bcs-form:not(:has([data-bcs-choix] input[value="individuel"]:checked)) .bcs-pour-individuel,
 .bcs-form:not(:has([data-bcs-choix] input[value="equipe"]:checked)) .bcs-pour-equipe,
 .bcs-form:not(:has([data-bcs-choix] input:is([value="individuel"], [value="equipe"]):checked)) .bcs-pour-competition,
+.bcs-form:not(:has([data-bcs-choix] input[value="formation"]:checked)) .bcs-pour-formation,
+.bcs-form:not(:has([data-bcs-choix] input[value="vie-du-club"]:checked)) .bcs-pour-vie-du-club,
+.bcs-form:has([data-bcs-choix] input[value="formation"]:checked) .bcs-sauf-formation,
 .bcs-form:not(:has([data-bcs-equipe] option[value="__nouvelle"]:checked)) .bcs-nouvelle-equipe {
 	display: none;
 }
@@ -402,6 +405,122 @@
 	font-weight: 600;
 }
 
+/* ---------- Cases à cocher, « Plus de chiffres », « Qui a joué ? » ---------- */
+
+.bcs-champ--case {
+	align-self: end;
+}
+
+.bcs-champ--case .bcs-case {
+	margin-right: 0;
+	font-weight: 600;
+}
+
+.bcs-champ--case input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+}
+
+.bcs-champ--etoile .bcs-case {
+	padding: 0 12px;
+	border: 1px dashed #c9a227;
+	border-radius: 6px;
+	background: #fffbea;
+}
+
+.bcs-champ--etoile:has(input:checked) .bcs-case {
+	border-style: solid;
+	background: #fff1b8;
+}
+
+.bcs-plus {
+	flex: 1 1 100%;
+	min-width: 0;
+}
+
+.bcs-plus > summary {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--bcs-bleu);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.bcs-plus > summary:focus-visible {
+	outline: 2px solid var(--bcs-bleu);
+	outline-offset: 2px;
+}
+
+.bcs-plus__champs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 4px 0 0;
+}
+
+.bcs-plus__champs > .bcs-champ {
+	flex: 1 1 calc(50% - 6px);
+}
+
+.bcs-qui {
+	margin: 0 0 12px;
+	padding: 12px 14px;
+	border: 2px solid var(--bcs-bleu);
+	border-radius: 8px;
+	background: #f0f6fc;
+}
+
+.bcs-qui legend {
+	padding: 0 6px;
+	font-size: 1.1em;
+	font-weight: 600;
+}
+
+.bcs-qui[hidden] {
+	display: none;
+}
+
+.bcs-qui__cases {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 4px 16px;
+}
+
+.bcs-qui__cases .bcs-case {
+	flex-wrap: wrap;
+	gap: 0 6px;
+	margin: 0;
+}
+
+.bcs-qui__mode {
+	color: #50575e;
+	font-size: 13px;
+}
+
+.bcs-groupes {
+	display: grid;
+	gap: 10px;
+	margin: 0 0 14px;
+	padding: 0;
+	border: 0;
+}
+
+.bcs-ligne--groupe {
+	padding-right: 14px;
+}
+
+.bcs-ligne--groupe > .bcs-champ:first-child {
+	flex-basis: 100%;
+	margin-right: 0;
+}
+
+/* Écran d'une équipe : effectif. */
+[data-bcs-formulaire="effectif"] {
+	max-width: 760px;
+	margin: 0;
+}
+
 /* ---------- Ajouter plusieurs dates ---------- */
 
 .bcs-plusieurs .bcs-form {
@@ -453,8 +572,20 @@
 		flex: 1 1 90px;
 	}
 
-	.bcs-ligne--joueur > .bcs-champ:last-of-type {
+	.bcs-ligne > .bcs-champ--note {
 		flex-basis: 100%;
+	}
+
+	.bcs-plus__champs > .bcs-champ {
+		flex: 1 1 140px;
+	}
+
+	.bcs-ligne > .bcs-champ--distinction {
+		flex: 2 1 280px;
+	}
+
+	.bcs-ligne--groupe > .bcs-champ:first-child {
+		flex: 1 1 150px;
 	}
 
 	.bcs-ligne--date > .bcs-champ {

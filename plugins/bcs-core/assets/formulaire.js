@@ -3,11 +3,22 @@
  *
  * Sans ce module, tout fonctionne : une ligne vide par liste, le titre généré à l'enregistrement,
  * le dépôt des fichiers par le champ natif. Avec lui : titre en direct, lignes ajoutées ou retirées,
- * total des matchs, colonnes des joueurs par match, aperçu du fichier choisi, choix dans la médiathèque.
+ * total des matchs, colonnes des joueurs par match, aperçu du fichier choisi, choix dans la médiathèque,
+ * noms de joueurs écrits comme dans la liste des joueurs (et leur club), « Qui a joué ? » d'après l'effectif
+ * de l'équipe, mise en page du compte rendu devinée d'après le titre.
  */
 
 const formulaires = document.querySelectorAll( '[data-bcs-formulaire]' );
 let compteur = 0;
+
+/** Texte sans accents ni majuscules, tirets et espaces confondus (comme la clé PHP d'un joueur). */
+const replier = ( texte ) =>
+	texte
+		.normalize( 'NFD' )
+		.replace( /[\u0300-\u036f]/g, '' )
+		.toLowerCase()
+		.replace( /[^a-z0-9]+/g, '-' )
+		.replace( /^-|-$/g, '' );
 
 /** Valeur d'un champ du formulaire, par son nom. */
 const valeur = ( form, nom ) => {
@@ -64,6 +75,14 @@ const titreGenere = ( form, donnees ) => {
 		return [ debut, dateLongue( valeur( form, 'bcs[date]' ), donnees.mois ) ].filter( Boolean ).join( ' – ' );
 	}
 
+	if ( type === 'formation' ) {
+		const groupes = [ ...form.querySelectorAll( 'input[data-bcs-groupe]:checked' ) ].map( ( c ) => ( donnees.groupes[ c.dataset.bcsGroupe ] || '' ).toLowerCase() ).filter( Boolean );
+		if ( ! groupes.length ) {
+			return 'Formation';
+		}
+		const dernier = groupes.pop();
+		return `Formation ${ groupes.length ? `${ groupes.join( ', ' ) } et ${ dernier }` : dernier }`;
+	}
 	if ( type === 'individuel' ) {
 		const competition = [ texteChoisi( form, 'bcs[discipline]' ), texteChoisi( form, 'bcs[niveau]' ) ].filter( Boolean ).join( ' ' );
 		if ( ! tour || tour === 'Autre' ) {
@@ -212,11 +231,135 @@ const ouvrirMediatheque = ( bouton ) => {
 	cadre.open();
 };
 
+/** Ajoute une ligne vide à une liste répétable ; renvoie la ligne ajoutée. */
+const ajouterLigne = ( form, cle ) => {
+	const modele = form.querySelector( `template[data-bcs-modele="${ cle }"]` );
+	const lignes = form.querySelector( `[data-bcs-lignes="${ cle }"]` );
+	if ( ! modele || ! lignes ) {
+		return null;
+	}
+	const gabarit = document.createElement( 'template' );
+	gabarit.innerHTML = modele.innerHTML.replaceAll( '__i__', `n${ Date.now() }${ compteur++ }` );
+	const ligne = gabarit.content.firstElementChild;
+	lignes.append( gabarit.content );
+	return ligne;
+};
+
+/** Index des joueurs connus : nom replié => { nom, club }. */
+const indexJoueurs = ( donnees ) => {
+	const index = new Map();
+	Object.entries( donnees.joueurs || {} ).forEach( ( [ nom, club ] ) => index.set( replier( nom ), { nom, club } ) );
+	// Variantes d'écriture connues (« Ipolitto ») : renvoient au nom de la liste.
+	Object.entries( donnees.variantes || {} ).forEach( ( [ cle, nom ] ) => {
+		if ( ! index.has( cle ) && index.has( replier( nom ) ) ) {
+			index.set( cle, index.get( replier( nom ) ) );
+		}
+	} );
+	return index;
+};
+
+/** Écrit le nom saisi comme dans la liste des joueurs (« cedric legendre » => « Cédric Legendre ») et remplit le club. */
+const reconnaitreJoueur = ( champ, index ) => {
+	const connu = index.get( replier( champ.value ) );
+	if ( connu && champ.value !== connu.nom ) {
+		champ.value = connu.nom;
+	}
+	if ( champ.dataset.bcsJoueur !== 'club' ) {
+		return;
+	}
+	const club = champ.closest( '.bcs-ligne' )?.querySelector( '[data-bcs-club]' );
+	if ( club && ( ! club.value.trim() || club.dataset.bcsAuto === '1' ) ) {
+		club.value = connu ? connu.club : '';
+		club.dataset.bcsAuto = '1';
+	}
+};
+
+/** « Qui a joué ? » : une case par joueur de l'effectif de l'équipe choisie. */
+const majEffectif = ( form, donnees ) => {
+	const zone = form.querySelector( '[data-bcs-effectif]' );
+	if ( ! zone ) {
+		return;
+	}
+	const liste = form.querySelector( 'select[name="bcs[equipe]"]' );
+	const effectif = ( liste && donnees.effectifs && donnees.effectifs[ liste.value ] ) || [];
+	zone.hidden = ! effectif.length || coche( form, 'bcs[type]' ) !== 'equipe';
+	const cases = zone.querySelector( '[data-bcs-effectif-cases]' );
+	if ( cases.dataset.bcsEquipe !== ( liste ? liste.value : '' ) ) {
+		cases.dataset.bcsEquipe = liste ? liste.value : '';
+		cases.replaceChildren(
+			...effectif.map( ( joueur ) => {
+				const etiquette = document.createElement( 'label' );
+				etiquette.className = 'bcs-case';
+				const caseJoueur = document.createElement( 'input' );
+				caseJoueur.type = 'checkbox';
+				caseJoueur.dataset.bcsJoue = joueur.nom;
+				caseJoueur.dataset.bcsMode = String( joueur.mode || '' );
+				etiquette.append( caseJoueur, ` ${ joueur.nom }` );
+				const mode = form.querySelector( `[data-bcs-mode] option[value="${ joueur.mode }"]` );
+				if ( mode && joueur.mode ) {
+					const precision = document.createElement( 'span' );
+					precision.className = 'bcs-qui__mode';
+					precision.textContent = `(${ mode.textContent.trim() })`;
+					etiquette.append( ' ', precision );
+				}
+				return etiquette;
+			} )
+		);
+	}
+	const presents = new Set(
+		[ ...form.querySelectorAll( '[data-bcs-lignes="joueurs_equipe"] [name$="[nom]"]' ) ].map( ( c ) => replier( c.value ) ).filter( Boolean )
+	);
+	cases.querySelectorAll( 'input[data-bcs-joue]' ).forEach( ( c ) => {
+		c.checked = presents.has( replier( c.dataset.bcsJoue ) );
+	} );
+};
+
+/** Coche ou décoche un joueur de l'effectif : sa ligne est ajoutée (mode pré-rempli) ou retirée. */
+const basculerJoueur = ( form, caseJoueur ) => {
+	const cle = replier( caseJoueur.dataset.bcsJoue );
+	const lignes = [ ...form.querySelectorAll( '[data-bcs-lignes="joueurs_equipe"] .bcs-ligne' ) ];
+	if ( ! caseJoueur.checked ) {
+		lignes.filter( ( l ) => replier( l.querySelector( '[name$="[nom]"]' ).value ) === cle ).forEach( ( l ) => l.remove() );
+		return;
+	}
+	const vide = lignes.find( ( l ) => ! l.querySelector( '[name$="[nom]"]' ).value.trim() );
+	const ligne = vide || ajouterLigne( form, 'joueurs_equipe' );
+	if ( ! ligne ) {
+		return;
+	}
+	ligne.querySelector( '[name$="[nom]"]' ).value = caseJoueur.dataset.bcsJoue;
+	const mode = ligne.querySelector( '[data-bcs-mode]' );
+	if ( mode && caseJoueur.dataset.bcsMode ) {
+		mode.value = caseJoueur.dataset.bcsMode;
+	}
+};
+
+/** Mise en page du compte rendu devinée d'après le titre (tant qu'elle n'a pas été choisie à la main). */
+const devinerModele = ( form ) => {
+	const liste = form.querySelector( 'select[data-bcs-modele]' );
+	const titre = form.querySelector( '[data-bcs-titre]' );
+	if ( ! liste || ! titre || liste.dataset.bcsModele === 'choisi' || coche( form, 'bcs[type]' ) !== 'vie-du-club' ) {
+		return;
+	}
+	const texte = replier( titre.value );
+	if ( ! texte ) {
+		return;
+	}
+	if ( texte.includes( 'galette' ) ) {
+		liste.value = 'galette';
+	} else if ( texte.includes( 'tournoi' ) ) {
+		liste.value = 'tournoi';
+	} else {
+		liste.value = 'evenement';
+	}
+};
+
 formulaires.forEach( ( form ) => {
 	form.classList.add( 'bcs-js-actif' );
 	form.querySelectorAll( '.bcs-sans-js' ).forEach( ( ligne ) => ligne.remove() );
-	const donnees = JSON.parse( form.dataset.bcsDonnees || '{"tours":{},"mois":[]}' );
+	const donnees = JSON.parse( form.dataset.bcsDonnees || '{"tours":{},"mois":[],"joueurs":{},"effectifs":{},"groupes":{}}' );
 	const titre = form.querySelector( '[data-bcs-titre]' );
+	const joueurs = indexJoueurs( donnees );
 
 	// Le titre suit les champs tant qu'il n'a pas été modifié à la main.
 	let dernierGenere = titre ? titreGenere( form, donnees ) : '';
@@ -246,13 +389,32 @@ formulaires.forEach( ( form ) => {
 		majTitre();
 		majTotal( form );
 		majColonnesMatchs( form );
+		majEffectif( form, donnees );
+		devinerModele( form );
 	};
 	form.addEventListener( 'input', ( e ) => {
+		if ( e.target.matches( 'input[data-bcs-joue]' ) ) {
+			return; // Traité à l'évènement « change ».
+		}
+		if ( e.target.matches( '[data-bcs-club]' ) ) {
+			e.target.dataset.bcsAuto = '0';
+		}
 		if ( e.target !== titre ) {
 			majTout();
+		} else {
+			devinerModele( form );
 		}
 	} );
 	form.addEventListener( 'change', ( e ) => {
+		if ( e.target.matches( '[data-bcs-joueur]' ) ) {
+			reconnaitreJoueur( e.target, joueurs );
+		}
+		if ( e.target.matches( 'select[data-bcs-modele]' ) ) {
+			e.target.dataset.bcsModele = 'choisi';
+		}
+		if ( e.target.matches( 'input[data-bcs-joue]' ) ) {
+			basculerJoueur( form, e.target );
+		}
 		if ( e.target !== titre ) {
 			majTout();
 		}
@@ -261,16 +423,10 @@ formulaires.forEach( ( form ) => {
 	form.addEventListener( 'click', ( e ) => {
 		const ajouter = e.target.closest( '[data-bcs-ajouter]' );
 		if ( ajouter ) {
-			const cle = ajouter.dataset.bcsAjouter;
-			const modele = form.querySelector( `template[data-bcs-modele="${ cle }"]` );
-			const lignes = form.querySelector( `[data-bcs-lignes="${ cle }"]` );
-			if ( ! modele || ! lignes ) {
+			const ligne = ajouterLigne( form, ajouter.dataset.bcsAjouter );
+			if ( ! ligne ) {
 				return;
 			}
-			const gabarit = document.createElement( 'template' );
-			gabarit.innerHTML = modele.innerHTML.replaceAll( '__i__', `n${ Date.now() }${ compteur++ }` );
-			const ligne = gabarit.content.firstElementChild;
-			lignes.append( gabarit.content );
 			majTout();
 			const premier = ligne && ligne.querySelector( 'input:not([type="hidden"]), select' );
 			if ( premier ) {
@@ -322,4 +478,5 @@ formulaires.forEach( ( form ) => {
 
 	majTotal( form );
 	majColonnesMatchs( form );
+	majEffectif( form, donnees );
 } );
