@@ -428,39 +428,41 @@ function bcs_core_sans_repertoire_blocs(): void {
 add_action( 'admin_init', 'bcs_core_sans_repertoire_blocs' );
 
 /**
- * Éditeur de l'administration simplifiée : pas de bouton « Modifier la composition » (il déverrouillerait
- * la mise en page des sections), pas de guide de bienvenue, et un rappel de ce qui se modifie.
+ * Éditeur : un rappel de ce qui se modifie sur une page du site (pour tous) ; pour l'administration simplifiée,
+ * pas de bouton « Modifier la composition » (il déverrouillerait la mise en page des sections), pas d'outil
+ * d'ajout général sur les pages, pas de réglages d'adresse ou de modèle, pas de guide de bienvenue.
  */
 function bcs_core_editeur_simplifie(): void {
-	if ( ! bcs_core_admin_simplifiee() ) {
-		return;
-	}
-	// Le bouton du panneau latéral a sa classe ; celui de la barre d'outils (comme « Styles aléatoires ») est un
-	// bouton de texte seul dans son groupe, sans menu, ce qui le distingue de « Remplacer » ou « Options ».
-	wp_add_inline_style(
-		'wp-edit-post',
-		'.block-editor-block-inspector-edit-contents,'
-		. '.block-editor-block-toolbar .components-toolbar-group:has(> .components-toolbar-button.is-compact:not(.has-icon):not([aria-expanded]):only-child)'
-		. '{display:none!important}'
-	);
+	$simple = bcs_core_admin_simplifiee();
+	$post   = get_post();
+	$page   = $post && 'page' === $post->post_type;
+	// Pas de guide de bienvenue : le rappel ci-dessous dit l'essentiel.
+	$js     = 'try{d("core/preferences").set("core/edit-post","welcomeGuide",false);}catch(e){}';
 
-	$post     = get_post();
-	$aide     = '';
-	$panneaux = array();
-	if ( $post && 'page' === $post->post_type ) {
-		// Rien à ajouter à la racine d'une page : l'outil d'ajout général ne servirait qu'à dérouter.
-		wp_add_inline_style( 'wp-edit-post', '.editor-document-tools__inserter-toggle{display:none!important}' );
-		$panneaux = array( 'post-link', 'page-attributes', 'template', 'discussion-panel' );
-		$aide = __( 'Cliquez sur un texte, une image ou une case de tableau pour la modifier, puis « Enregistrer ». La mise en page de la page ne bouge pas.', 'bcs-core' );
+	if ( $simple ) {
+		// Le bouton du panneau latéral a sa classe ; celui de la barre d'outils (comme « Styles aléatoires ») est un
+		// bouton de texte seul dans son groupe, sans menu, ce qui le distingue de « Remplacer » ou « Options ».
+		wp_add_inline_style(
+			'wp-edit-post',
+			'.block-editor-block-inspector-edit-contents,'
+			. '.block-editor-block-toolbar .components-toolbar-group:has(> .components-toolbar-button.is-compact:not(.has-icon):not([aria-expanded]):only-child)'
+			. ( $page ? ',.editor-document-tools__inserter-toggle' : '' )
+			. '{display:none!important}'
+		);
+		if ( $page ) {
+			$js .= wp_json_encode( array( 'post-link', 'page-attributes', 'template', 'discussion-panel' ) ) . '.forEach(function(p){try{d("core/editor").removeEditorPanel(p);}catch(e){}});';
+		}
+	}
+
+	if ( $page && $post->ID !== (int) get_option( 'page_for_posts' ) ) {
+		$aide = __( 'Cliquez sur un texte, une photo ou une case de tableau pour le modifier, puis sur « Enregistrer ». Le texte sous le grand titre est l’« Extrait », dans la colonne de droite. L’en-tête, l’agenda, les résultats et le pied de page se remplissent tout seuls.', 'bcs-core' );
 		if ( str_contains( $post->post_content, 'bcs-fiches' ) ) {
 			$aide .= ' ' . __( 'Pour ajouter une fiche : cliquez sur une fiche, puis sur « Fiche » en bas de l\'écran, sur « ⋮ » et « Dupliquer » ; modifiez ensuite la copie.', 'bcs-core' );
 		}
+		$js .= 'd("core/notices").createInfoNotice(' . wp_json_encode( $aide ) . ',{id:"bcs-aide-page",isDismissible:true});';
 	}
-	$script = 'wp.domReady(function(){var d=wp.data.dispatch;try{d("core/preferences").set("core/edit-post","welcomeGuide",false);}catch(e){}'
-		. ( $panneaux ? wp_json_encode( $panneaux ) . '.forEach(function(p){try{d("core/editor").removeEditorPanel(p);}catch(e){}});' : '' )
-		. ( '' !== $aide ? 'd("core/notices").createInfoNotice(' . wp_json_encode( $aide ) . ',{id:"bcs-aide-page",isDismissible:true});' : '' )
-		. '});';
-	wp_add_inline_script( 'wp-edit-post', $script );
+
+	wp_add_inline_script( 'wp-edit-post', 'wp.domReady(function(){var d=wp.data.dispatch;' . $js . '});' );
 }
 add_action( 'enqueue_block_editor_assets', 'bcs_core_editeur_simplifie' );
 

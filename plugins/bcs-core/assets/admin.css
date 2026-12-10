@@ -888,9 +888,46 @@ a.bcs-tuile--fort:focus {
 	font-size: 16px;
 }
 
-#bcs-feuilles {
+#bcs-feuilles,
+#bcs-pages {
 	grid-column: 1 / -1;
+}
+
+.bcs-a-faire__bloc {
 	scroll-margin-top: 48px;
+}
+
+.bcs-a-faire__bloc:target h3 {
+	color: var(--bcs-bleu);
+}
+
+.bcs-que-faire__site {
+	margin: 0 0 12px;
+	text-align: right;
+}
+
+.bcs-que-faire__site a {
+	display: inline-block;
+	padding: 10px 0;
+	font-weight: 600;
+}
+
+.bcs-pages-principales {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+
+.bcs-pages-principales li {
+	margin: 0;
+}
+
+.bcs-que-faire .bcs-pages-principales .button {
+	min-height: 44px;
+	padding: 0 16px;
+	line-height: 42px;
+	font-size: 15px;
 }
 
 .bcs-liste-a-faire {

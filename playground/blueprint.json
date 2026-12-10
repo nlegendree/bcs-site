@@ -214,6 +214,13 @@
 			"code": "<?php require '/wordpress/wp-load.php'; kses_remove_filters(); $bcs_registre = WP_Block_Patterns_Registry::get_instance(); foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'numberposts' => -1 ) ) as $bcs_page ) { if ( ! str_contains( $bcs_page->post_content, '<!-- wp:pattern ' ) ) { continue; } $bcs_contenu = preg_replace_callback( '/<!-- wp:pattern \\{\"slug\":\"([^\"]+)\"\\} \\/-->/', function ( $m ) use ( $bcs_registre ) { $p = $bcs_registre->get_registered( $m[1] ); return $p ? $p['content'] : $m[0]; }, $bcs_page->post_content ); wp_update_post( wp_slash( array( 'ID' => $bcs_page->ID, 'post_content' => $bcs_contenu ) ) ); }"
 		},
 		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Compte de test « président » (rôle Éditeur)"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; if ( ! username_exists( 'president-test' ) ) { wp_insert_user( array( 'user_login' => 'president-test', 'user_pass' => 'president-test', 'user_email' => 'president-test@example.invalid', 'display_name' => 'Président (test)', 'role' => 'editor' ) ); }"
+		},
+		{
 			"step": "wp-cli",
 			"progress": {
 				"caption": "Liste des joueurs, d'après les résultats et les comptes rendus"

@@ -61,6 +61,14 @@ Rien ne peut être modifié : chaque personne reçoit sa propre copie temporaire
 https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/apercu-visiteur.json&mode=seamless&storage=temp
 <!-- /apercu-visiteur -->
 
+**Administration du président** : le même site, connecté avec le compte de test `president-test`
+(mot de passe `president-test`, rôle Éditeur), pour voir l'administration simplifiée que le bureau utilisera
+(tableau de bord « Que voulez-vous faire ? », menu réduit, pages verrouillées).
+
+<!-- apercu-president -->
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/apercu-president.json
+<!-- /apercu-president -->
+
 Le blueprint installe Twenty Twenty-Five, le thème BCS et l'extension BCS Core depuis ce dépôt, ICS Calendar
 et Contact Form 7 depuis wordpress.org (avec un formulaire de contact sous le même ID que sur le site, 12353), importe `playground/content.xml`, passe le site en français, règle les permaliens sur
 « Nom de l'article » et la page d'accueil statique. L'aperçu repart de zéro à chaque ouverture du lien :
@@ -217,6 +225,8 @@ aujourd'hui, pourra afficher l'agenda complet.
     la corbeille, ni changer leur adresse, leur page parente, leur état ou leur modèle. Les administrateurs gardent
     l'administration complète. Une page dont l'ancien contenu n'a pas été remplacé par sa composition reste
     modifiable sans verrou : il suffit d'insérer la composition pour le poser.
+    Dans l'éditeur, chaque page s'ouvre en entier, comme sur le site (en-tête, bandeau, agenda, pied de page),
+    et seul son contenu se modifie. Le texte sous le grand titre est l'« Extrait » de la page.
 11. **Migration des anciennes pages** (après une sauvegarde complète, et seulement une fois l'aperçu validé) :
     chaque commande s'essaie d'abord avec `--dry-run` (rien n'est écrit, un rapport `--rapport=fichier.csv`
     liste ce qui serait fait) et s'annule avec `--annuler` (mêmes IDs, état d'origine gardé dans `bcs_origine`).

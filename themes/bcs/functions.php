@@ -968,3 +968,72 @@ function bcs_modele_archives_resultats( array $modeles ): array {
 	return $modeles;
 }
 add_filter( 'taxonomy_template_hierarchy', 'bcs_modele_archives_resultats' );
+
+/**
+ * Une page s'ouvre en entier dans l'éditeur, comme sur le site : en-tête, bandeau, zones automatiques
+ * (agenda, résultats) et pied de page autour de son contenu, qui seul se modifie. Chacun peut revenir au
+ * contenu seul (menu ⋮ > Afficher le modèle) ; WordPress retient ce choix.
+ */
+function bcs_pages_en_entier(): void {
+	add_post_type_support( 'page', 'editor', array( 'default-mode' => 'template-locked' ) );
+}
+add_action( 'init', 'bcs_pages_en_entier', 20 );
+
+/**
+ * Sur une page du site, « Modifier le site » ouvre cette page dans l'éditeur du site (page entière, contenu
+ * modifiable), et non son modèle, où le contenu n'est qu'un emplacement.
+ *
+ * @param WP_Admin_Bar $barre Barre d'administration.
+ */
+function bcs_modifier_le_site_sur_la_page( WP_Admin_Bar $barre ): void {
+	$noeud = $barre->get_node( 'site-editor' );
+	if ( ! $noeud || is_admin() || ! is_page() ) {
+		return;
+	}
+	$barre->add_node(
+		array(
+			'id'   => 'site-editor',
+			'href' => add_query_arg(
+				array(
+					'p'      => rawurlencode( '/page/' . get_queried_object_id() ),
+					'canvas' => 'edit',
+				),
+				admin_url( 'site-editor.php' )
+			),
+		)
+	);
+}
+add_action( 'admin_bar_menu', 'bcs_modifier_le_site_sur_la_page', 81 );
+
+/**
+ * Dans l'éditeur, le bandeau des pages montre la vraie rubrique et le vrai chapeau (extrait), comme sur le
+ * site (module assets/js/liaisons-editeur.js, qui reçoit la liste des pages-rubriques).
+ */
+function bcs_liaisons_editeur(): void {
+	$rubriques = array();
+	foreach ( bcs_rubriques() as $cle => $libelle ) {
+		$id = bcs_page_id( $cle );
+		if ( $id ) {
+			$rubriques[ $id ] = $libelle;
+		}
+	}
+	wp_enqueue_script(
+		'bcs-liaisons-editeur',
+		get_theme_file_uri( 'assets/js/liaisons-editeur.js' ),
+		array( 'wp-blocks', 'wp-data', 'wp-core-data' ),
+		(string) wp_get_theme()->get( 'Version' ),
+		true
+	);
+	wp_add_inline_script(
+		'bcs-liaisons-editeur',
+		'window.bcsLiaisons = ' . wp_json_encode(
+			array(
+				'rubriques' => (object) $rubriques,
+				'articles'  => __( 'Articles', 'bcs' ),
+				'site'      => get_bloginfo( 'name' ),
+			)
+		) . ';',
+		'before'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'bcs_liaisons_editeur' );

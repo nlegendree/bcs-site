@@ -494,11 +494,14 @@ masqués restent en place pour les administrateurs.
 ### Tableau de bord « Que voulez-vous faire ? »
 
 - Un seul panneau, pleine largeur, sans les autres boîtes ni le panneau de bienvenue de WordPress.
-- Grosses tuiles : Ajouter un résultat, Compléter une feuille en attente (avec le nombre ; inactive s'il n'y en a
-  aucune), Ajouter une date à l'agenda, Écrire un compte rendu, Modifier une page du site, Voir le site.
+- Grosses tuiles, dans l'ordre des usages du club (retour du 10 décembre 2026) : Ajouter une date, Ajouter un
+  résultat, Déposer une feuille de match (avec le nombre ; inactive s'il n'y en a aucune), Écrire un compte rendu
+  (toujours depuis la date de l'évènement : la liste des évènements à raconter, sinon l'agenda), Modifier une page.
+  « Voir le site » est un simple lien au-dessus des tuiles.
 - Listes : feuilles de match à déposer (résultats des deux dernières saisons dont une feuille n'a pas de fichier),
-  résultats à saisir et comptes rendus à écrire (dates passées de l'agenda, 60 derniers jours, sans contenu lié),
-  cinq derniers résultats (Modifier · Voir).
+  comptes rendus à écrire et résultats à saisir (dates passées de l'agenda, 60 derniers jours, sans contenu lié),
+  pages principales en accès direct (Accueil, Jouer au BCS, Formation, Compétitions, Le club, Vie du club,
+  Contact ; filtre `bcs_core_pages_principales`), cinq derniers résultats (Modifier · Voir).
 - Une feuille en attente se dépose depuis le tableau de bord : choisir le fichier, « Déposer » (formulaire
   `admin-post.php?action=bcs_deposer_feuille`, jeton par résultat). Trois clics, sans ouvrir le résultat.
 
@@ -519,6 +522,15 @@ masqués restent en place pour les administrateurs.
 
 ### Éditeur
 
+- Une page s'ouvre **en entier** (mode « Afficher le modèle » de WordPress, réglé par le thème :
+  `add_post_type_support( 'page', 'editor', array( 'default-mode' => 'template-locked' ) )`) : en-tête, bandeau,
+  zones automatiques et pied de page autour du contenu, seul modifiable. Le bandeau montre la vraie rubrique et
+  l'extrait (liaisons `bcs/rubrique` et `bcs/chapeau` déclarées aussi dans l'éditeur, `assets/js/liaisons-editeur.js`).
+- Pour les administrateurs, « Modifier le site » (barre d'administration, depuis une page) ouvre cette page dans
+  l'éditeur du site, et non son modèle, où le contenu n'est qu'un emplacement (« Ceci est le bloc de contenu de
+  publication… »). L'en-tête, le pied de page et les modèles restent dans Apparence > Éditeur.
+- Un rappel en tête de l'éditeur, pour tous, dit ce qui se modifie ; pas de guide de bienvenue.
+
 - Les sections des compositions ÉDITABLES des pages portent `"templateLock":"contentOnly"` : textes, images, liens
   et cases de tableaux se modifient, pas la structure. La racine des pages est verrouillée (`templateLock: all`)
   et le bouton « Modifier la composition », qui déverrouillerait une section, est masqué.
@@ -527,7 +539,7 @@ masqués restent en place pour les administrateurs.
   fiche : la dupliquer, ou insérer la composition `bcs/fiche-technique` (« Une fiche technique »), seule
   composition proposée à ces comptes.
 - Blocs proposés réduits (`bcs_core_blocs_simplifies`) ; pas d'éditeur de code, pas de verrouillage, pas de
-  bibliothèques extérieures, pas de guide de bienvenue ; un rappel en tête de l'éditeur dit ce qui se modifie.
+  bibliothèques extérieures.
 - Les anciennes pages au contenu « classique » restent modifiables (bloc Classique).
 
 ### Formulaires Résultat et Agenda
@@ -540,3 +552,5 @@ masqués restent en place pour les administrateurs.
 
 - Le blueprint remplace, dans les pages qui renvoient à une composition, le renvoi par ses blocs, comme en
   production après l'insertion de la composition : le verrouillage s'y voit tel quel.
+- Il crée aussi le compte de test `president-test` (mot de passe `president-test`, rôle Éditeur) ;
+  `playground/apercu-president.json` (généré par `set-branch.mjs`) ouvre l'aperçu connecté avec ce compte.

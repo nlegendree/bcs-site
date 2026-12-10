@@ -206,6 +206,20 @@ function bcs_core_tuile_que_faire( string $url, string $icone, string $titre, st
 }
 
 /**
+ * Pages proposées en accès direct sur le tableau de bord : les rubriques du menu.
+ *
+ * @return int[]
+ */
+function bcs_core_pages_principales(): array {
+	/**
+	 * Filtre les pages en accès direct du tableau de bord.
+	 *
+	 * @param int[] $ids IDs des pages.
+	 */
+	return (array) apply_filters( 'bcs_core_pages_principales', array( 12321, 3510, 5, 43, 75, 35, 520 ) );
+}
+
+/**
  * Contenu du panneau « Que voulez-vous faire ? ».
  */
 function bcs_core_afficher_que_faire(): void {
@@ -217,31 +231,43 @@ function bcs_core_afficher_que_faire(): void {
 	$sans_cr       = bcs_core_dates_a_completer( 'compte-rendu' );
 	$nombre        = count( $feuilles );
 
+	$nb_cr         = count( $sans_cr );
+
 	echo '<div class="bcs-que-faire">';
+	echo '<p class="bcs-que-faire__site"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Voir le site', 'bcs-core' ) . ' <span aria-hidden="true">↗</span></a></p>';
 	echo '<div class="bcs-tuiles">';
+	if ( $peut_agenda ) {
+		bcs_core_tuile_que_faire( admin_url( 'post-new.php?post_type=bcs_agenda' ), 'calendar-alt', __( 'Ajouter une date', 'bcs-core' ), __( 'À l’agenda : compétition, formation, vie du club', 'bcs-core' ), true );
+	}
 	if ( $peut_resultat ) {
 		bcs_core_tuile_que_faire( admin_url( 'post-new.php?post_type=bcs_resultat' ), 'awards', __( 'Ajouter un résultat', 'bcs-core' ), __( 'Compétition individuelle ou par équipes', 'bcs-core' ), true );
 		bcs_core_tuile_que_faire(
 			$nombre ? '#bcs-feuilles' : '',
 			'media-document',
-			__( 'Compléter une feuille en attente', 'bcs-core' ),
+			__( 'Déposer une feuille de match', 'bcs-core' ),
 			$nombre
 				/* translators: %d: nombre de feuilles de match sans fichier. */
-				? sprintf( _n( '%d feuille à déposer', '%d feuilles à déposer', $nombre, 'bcs-core' ), $nombre )
+				? sprintf( _n( '%d feuille en attente', '%d feuilles en attente', $nombre, 'bcs-core' ), $nombre )
 				: __( 'Aucune feuille en attente', 'bcs-core' ),
 			$nombre > 0
 		);
 	}
-	if ( $peut_agenda ) {
-		bcs_core_tuile_que_faire( admin_url( 'post-new.php?post_type=bcs_agenda' ), 'calendar-alt', __( 'Ajouter une date à l’agenda', 'bcs-core' ), __( 'Compétition, formation ou vie du club', 'bcs-core' ) );
-	}
-	if ( $peut_article ) {
-		bcs_core_tuile_que_faire( admin_url( 'post-new.php' ), 'format-aside', __( 'Écrire un compte rendu', 'bcs-core' ), __( 'Soirée, galette, assemblée…', 'bcs-core' ) );
+	if ( $peut_article && $peut_agenda ) {
+		// Un compte rendu s'écrit depuis la date de l'évènement : il s'y relie et reprend sa mise en page.
+		bcs_core_tuile_que_faire(
+			$nb_cr ? '#bcs-comptes-rendus' : admin_url( 'edit.php?post_type=bcs_agenda' ),
+			'format-aside',
+			__( 'Écrire un compte rendu', 'bcs-core' ),
+			$nb_cr
+				/* translators: %d: nombre d'évènements passés sans compte rendu. */
+				? sprintf( _n( '%d évènement à raconter', '%d évènements à raconter', $nb_cr, 'bcs-core' ), $nb_cr )
+				: __( 'Choisir l’évènement dans l’agenda', 'bcs-core' ),
+			$nb_cr > 0
+		);
 	}
 	if ( current_user_can( 'edit_pages' ) ) {
-		bcs_core_tuile_que_faire( admin_url( 'edit.php?post_type=page' ), 'edit-page', __( 'Modifier une page du site', 'bcs-core' ), __( 'Tarifs, horaires, textes, photos', 'bcs-core' ) );
+		bcs_core_tuile_que_faire( '#bcs-pages', 'edit-page', __( 'Modifier une page', 'bcs-core' ), __( 'Accueil, tarifs, horaires, formation…', 'bcs-core' ) );
 	}
-	bcs_core_tuile_que_faire( home_url( '/' ), 'visibility', __( 'Voir le site', 'bcs-core' ), (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
 	echo '</div>';
 
 	echo '<div class="bcs-a-faire">';
@@ -271,6 +297,14 @@ function bcs_core_afficher_que_faire(): void {
 		echo '</ul></section>';
 	}
 
+	if ( $sans_cr && $peut_article ) {
+		echo '<section id="bcs-comptes-rendus" class="bcs-a-faire__bloc"><h3>' . esc_html__( 'Comptes rendus à écrire', 'bcs-core' ) . '</h3><ul class="bcs-liste-a-faire">';
+		foreach ( $sans_cr as $id ) {
+			echo '<li><span>' . esc_html( bcs_core_libelle_a_faire( $id ) ) . '</span> <a class="button" href="' . esc_url( bcs_core_lien_ecrire_compte_rendu( $id ) ) . '">' . esc_html__( 'Écrire le compte rendu', 'bcs-core' ) . '</a></li>';
+		}
+		echo '</ul></section>';
+	}
+
 	if ( $sans_resultat && $peut_resultat ) {
 		echo '<section class="bcs-a-faire__bloc"><h3>' . esc_html__( 'Résultats à saisir', 'bcs-core' ) . '</h3><ul class="bcs-liste-a-faire">';
 		foreach ( $sans_resultat as $id ) {
@@ -279,12 +313,17 @@ function bcs_core_afficher_que_faire(): void {
 		echo '</ul></section>';
 	}
 
-	if ( $sans_cr && $peut_article ) {
-		echo '<section class="bcs-a-faire__bloc"><h3>' . esc_html__( 'Comptes rendus à écrire', 'bcs-core' ) . '</h3><ul class="bcs-liste-a-faire">';
-		foreach ( $sans_cr as $id ) {
-			echo '<li><span>' . esc_html( bcs_core_libelle_a_faire( $id ) ) . '</span> <a class="button" href="' . esc_url( bcs_core_lien_ecrire_compte_rendu( $id ) ) . '">' . esc_html__( 'Écrire le compte rendu', 'bcs-core' ) . '</a></li>';
+	// Les pages principales, à un clic de l'éditeur.
+	if ( current_user_can( 'edit_pages' ) && function_exists( 'bcs_core_noms_pages_du_site' ) ) {
+		$noms = bcs_core_noms_pages_du_site();
+		echo '<section id="bcs-pages" class="bcs-a-faire__bloc"><h3>' . esc_html__( 'Pages du site', 'bcs-core' ) . '</h3>';
+		echo '<p class="bcs-aide">' . esc_html__( 'La page s’ouvre en entier, comme sur le site : les textes, les photos et les tableaux se modifient d’un clic.', 'bcs-core' ) . '</p><ul class="bcs-pages-principales">';
+		foreach ( bcs_core_pages_principales() as $id ) {
+			if ( isset( $noms[ $id ] ) && get_post( $id ) && current_user_can( 'edit_post', $id ) ) {
+				echo '<li><a class="button" href="' . esc_url( (string) get_edit_post_link( $id ) ) . '">' . esc_html( $noms[ $id ] ) . '</a></li>';
+			}
 		}
-		echo '</ul></section>';
+		echo '</ul><p><a href="' . esc_url( admin_url( 'edit.php?post_type=page' ) ) . '">' . esc_html__( 'Toutes les pages du site', 'bcs-core' ) . '</a></p></section>';
 	}
 
 	// Les cinq derniers résultats.

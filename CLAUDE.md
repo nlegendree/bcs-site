@@ -101,6 +101,11 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   élément en `contentOnly` et nommé (`metadata.name`), plus une composition insérable pour un élément.
 - Une nouvelle page structurelle s'ajoute à `bcs_core_noms_pages_du_site()` (liste « Pages du site », protégée
   contre la corbeille et les changements d'adresse).
+- Les pages s'ouvrent en entier dans l'éditeur (mode `template-locked`, réglé par le thème) : tout ce qui s'affiche
+  dans le bandeau ou un modèle doit donc aussi s'afficher juste dans l'éditeur (liaisons de blocs déclarées des deux
+  côtés, `assets/js/liaisons-editeur.js`).
+- L'aperçu « président » (`playground/apercu-president.json`, généré par `set-branch.mjs`, jamais modifié à la main)
+  ouvre l'administration simplifiée avec le compte de test `president-test` (rôle Éditeur).
 
 ## Compatibilité WordPress
 
