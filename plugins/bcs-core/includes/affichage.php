@@ -524,9 +524,10 @@ function bcs_core_bloc_resultat_score( $attributs, $contenu, $bloc ): string {
 				/* translators: %s: club adverse. */
 				sprintf( __( 'Contre %s', 'bcs-core' ), $adversaire )
 			) . '</h3>';
-			$html .= '<p class="bcs-rencontre__score"><span class="bcs-rencontre__club bcs-rencontre__club--bcs">' . esc_html__( 'BCS', 'bcs-core' ) . '</span>';
-			$html .= '<span class="bcs-rencontre__points">' . bcs_core_score( (int) $rencontre['bcs'], (int) $rencontre['adverse'] ) . '</span>';
-			$html .= '<span class="bcs-rencontre__club">' . esc_html( $adversaire ) . '</span></p>';
+			// Le tiret est au centre exact de la carte : de part et d'autre, le club et ses points.
+			$html .= '<p class="bcs-rencontre__score"><span class="bcs-rencontre__cote bcs-rencontre__cote--bcs"><span class="bcs-rencontre__club">' . esc_html__( 'BCS', 'bcs-core' ) . '</span><b class="bcs-rencontre__points">' . (int) $rencontre['bcs'] . '</b></span>';
+			$html .= '<span class="bcs-rencontre__tiret" aria-hidden="true">–</span><span class="screen-reader-text"> ' . esc_html__( 'à', 'bcs-core' ) . ' </span>';
+			$html .= '<span class="bcs-rencontre__cote"><b class="bcs-rencontre__points">' . (int) $rencontre['adverse'] . '</b><span class="bcs-rencontre__club">' . esc_html( $adversaire ) . '</span></span></p>';
 			$html .= '<p class="bcs-rencontre__issue">' . bcs_core_pastille_issue( $rencontre['issue'] ) . '</p>';
 			if ( count( $rencontre['matchs'] ) > 1 ) {
 				$html .= '<ul class="bcs-manches">';
@@ -702,14 +703,15 @@ function bcs_core_bloc_resultat_joueurs( $attributs, $contenu, $bloc ): string {
 			if ( $mode instanceof WP_Term ) {
 				$html .= ' <span class="bcs-pastille bcs-pastille--individuel">' . esc_html( $mode->name ) . '</span>';
 			}
+			// Belle performance : une étoile jaune à côté du mode de jeu (en haut à droite de la carte sur mobile).
+			if ( ! $forfait && ! empty( $j['avant'] ) ) {
+				$html .= ' <span class="bcs-joueur__etoile" title="' . esc_attr__( 'Belle performance', 'bcs-core' ) . '">' . bcs_core_icone( 'etoile' ) . '<span class="screen-reader-text">' . esc_html__( 'Belle performance', 'bcs-core' ) . '</span></span>';
+			}
 		}
 		$html .= '</p>';
 		if ( ! $forfait ) {
 			$html .= bcs_core_bilan_joueur( $j );
 			$marques = '';
-			if ( $equipe && ! empty( $j['avant'] ) ) {
-				$marques .= '<span class="bcs-etoile">' . bcs_core_icone( 'etoile' ) . esc_html__( 'Belle performance', 'bcs-core' ) . '</span>';
-			}
 			if ( ! $equipe && isset( $distinctions[ $j['distinction'] ?? '' ] ) ) {
 				$marques .= bcs_core_pastille_distinction( bcs_core_accorder( $distinctions[ $j['distinction'] ], $feminin ) );
 			}
@@ -1172,6 +1174,8 @@ function bcs_core_genre_filtre(): string {
 
 /**
  * Bloc bcs/agenda : prochaines dates du club, filtrables par genre (liens, sans JavaScript).
+ * Sur un petit écran, les liens des filtres s'ouvrent depuis le bas de l'écran, par la barre « Filtrer »
+ * placée à la fin de l'agenda (attribut popover).
  *
  * Attributs : genres (« individuel,equipe »), nombre (0 = toutes), filtres, mois (rangement par mois),
  * passees (dates passées de la saison, repliées), vide (message s'il n'y a aucune date).
@@ -1193,13 +1197,16 @@ function bcs_core_bloc_agenda( $attributs ): string {
 	$depuis   = $mois ? substr( $today, 0, 8 ) . '01' : $today;
 	$ancre    = $filtres ? 'agenda' : '';
 	$identite = '' !== $ancre ? array( 'id' => $ancre ) : array();
+	$panneau  = '';
+	static $numero = 0;
 
 	$html = '';
 	if ( $filtres ) {
 		$base    = remove_query_arg( array( 'genre', 'paged' ) );
 		$liens   = array( '' => __( 'Tout', 'bcs-core' ) ) + array_intersect_key( bcs_core_genres_agenda(), array_flip( array_map( 'trim', explode( ',', (string) ( $attributs['genres'] ?? '' ) ) ) ) );
 		$liens   = count( $liens ) > 1 ? $liens : array( '' => __( 'Tout', 'bcs-core' ) ) + bcs_core_genres_agenda();
-		$html   .= '<nav class="bcs-agenda__filtres" aria-label="' . esc_attr__( 'Filtrer l’agenda par type', 'bcs-core' ) . '"><ul>';
+		$panneau = 'bcs-agenda-filtres' . ( ++$numero > 1 ? '-' . $numero : '' );
+		$html   .= '<nav id="' . esc_attr( $panneau ) . '" class="bcs-agenda__filtres bcs-panneau" popover aria-labelledby="' . esc_attr( $panneau . '-titre' ) . '">' . bcs_core_tete_panneau( $panneau, __( 'Filtrer l’agenda', 'bcs-core' ) ) . '<ul>';
 		foreach ( $liens as $slug => $libelle ) {
 			$url   = ( '' === $slug ? $base : add_query_arg( 'genre', $slug, $base ) ) . '#' . $ancre;
 			$html .= '<li><a class="bcs-filtre bcs-pastille bcs-pastille--' . esc_attr( '' === $slug ? 'tout' : ( 'vie-du-club' === $slug ? 'vie' : $slug ) ) . ( $slug === $choisi ? ' bcs-pastille--active' : '' ) . '" href="' . esc_url( $url ) . '"' . ( $slug === $choisi ? ' aria-current="true"' : '' ) . '>' . esc_html( $libelle ) . '</a></li>';
@@ -1245,6 +1252,10 @@ function bcs_core_bloc_agenda( $attributs ): string {
 				)
 			) . '</summary>' . bcs_core_liste_dates( $passees, false ) . '</details>';
 		}
+	}
+
+	if ( '' !== $panneau ) {
+		$html .= bcs_core_barre_filtre( $panneau, '' !== $choisi ? 1 : 0 );
 	}
 
 	return '<div ' . get_block_wrapper_attributes( array_merge( array( 'class' => 'bcs-auto bcs-agenda' ), $identite ) ) . '>' . $html . '</div>';
@@ -1314,11 +1325,64 @@ function bcs_core_valeur_filtre( string $variable ): string {
 }
 
 /**
+ * Panneau de filtres de la page (identifiant et nombre de filtres choisis), pour la barre « Filtrer ».
+ *
+ * Le bloc des filtres l'inscrit ; la liste qui le suit le lit pour afficher la barre.
+ *
+ * @param string|null $id     Identifiant du panneau (attribut popover), ou null pour lire.
+ * @param int         $actifs Nombre de filtres choisis.
+ * @return array{id: string, actifs: int}|null
+ */
+function bcs_core_panneau_filtres( ?string $id = null, int $actifs = 0 ): ?array {
+	static $panneau = null;
+	if ( null !== $id ) {
+		$panneau = array(
+			'id'     => $id,
+			'actifs' => $actifs,
+		);
+	}
+	return $panneau;
+}
+
+/**
+ * Barre « Filtrer » : sur un petit écran, elle reste en bas de l'écran tant que la liste est visible,
+ * et ouvre le panneau des filtres (attribut popovertarget, sans JavaScript). Elle est placée à la fin
+ * de la liste : quand on sort de la liste, elle part avec elle. Le thème la masque sur un grand écran.
+ *
+ * @param string $cible  Identifiant du panneau à ouvrir.
+ * @param int    $actifs Nombre de filtres choisis.
+ */
+function bcs_core_barre_filtre( string $cible, int $actifs = 0 ): string {
+	$compte = $actifs ? ' <span class="bcs-barre-filtre__compte">' . (int) $actifs . '<span class="screen-reader-text"> ' . esc_html( _n( 'filtre choisi', 'filtres choisis', $actifs, 'bcs-core' ) ) . '</span></span>' : '';
+	return '<div class="bcs-barre-filtre"><button type="button" class="bcs-barre-filtre__bouton" popovertarget="' . esc_attr( $cible ) . '" aria-haspopup="dialog">' . esc_html__( 'Filtrer', 'bcs-core' ) . $compte . '</button></div>';
+}
+
+/**
+ * Barre « Filtrer » du panneau de filtres inscrit sur la page, ou rien.
+ */
+function bcs_core_barre_de_la_page(): string {
+	$panneau = bcs_core_panneau_filtres();
+	return $panneau ? bcs_core_barre_filtre( $panneau['id'], $panneau['actifs'] ) : '';
+}
+
+/**
+ * En-tête d'un panneau de filtres : titre et bouton de fermeture.
+ *
+ * @param string $cible Identifiant du panneau.
+ * @param string $titre Titre du panneau.
+ */
+function bcs_core_tete_panneau( string $cible, string $titre ): string {
+	return '<div class="bcs-filtres__tete"><p class="bcs-filtres__titre" id="' . esc_attr( $cible . '-titre' ) . '">' . esc_html( $titre ) . '</p>'
+		. '<button type="button" class="bcs-filtres__fermer" popovertarget="' . esc_attr( $cible ) . '" popovertargetaction="hide"><span aria-hidden="true">×</span><span class="screen-reader-text">' . esc_html__( 'Fermer', 'bcs-core' ) . '</span></button></div>';
+}
+
+/**
  * Bloc bcs/resultats-filtres : quatre listes et un bouton (formulaire ordinaire, sans JavaScript).
  * Les choix deviennent l'adresse de l'archive (/resultats/?bcs_saison=2026-2027&bcs_discipline=libre).
  *
- * Sur un petit écran, le formulaire s'ouvre depuis le bas de l'écran, par un bouton « Filtrer »
- * (attribut popover du navigateur, sans JavaScript ; le thème le met en forme). Les listes portent
+ * Sur un petit écran, le formulaire s'ouvre depuis le bas de l'écran, par la barre « Filtrer » que la liste
+ * des résultats garde en bas de l'écran (attribut popover du navigateur, sans JavaScript ; le thème
+ * le met en forme). Les listes portent
  * data-bcs-liste : le thème peut les remplacer par sa liste déroulante.
  */
 function bcs_core_bloc_resultats_filtres(): string {
@@ -1376,13 +1440,13 @@ function bcs_core_bloc_resultats_filtres(): string {
 			)
 		) . '</a>';
 	}
-	$compte = $actifs ? ' <span class="bcs-filtres__compte">' . (int) $actifs . '<span class="screen-reader-text"> ' . esc_html( _n( 'filtre choisi', 'filtres choisis', $actifs, 'bcs-core' ) ) . '</span></span>' : '';
+
+	bcs_core_panneau_filtres( 'bcs-filtres', $actifs );
 
 	$html  = '<div ' . get_block_wrapper_attributes( array( 'class' => 'bcs-auto bcs-filtres-zone' ) ) . '>';
-	$html .= '<p class="bcs-filtres__mobile"><button type="button" class="bcs-filtres__ouvrir wp-element-button" popovertarget="bcs-filtres" aria-haspopup="dialog">' . esc_html__( 'Filtrer les résultats', 'bcs-core' ) . $compte . '</button>' . $effacer . '</p>';
-	$html .= '<form id="bcs-filtres" class="bcs-filtres" popover method="get" action="' . esc_url( $archive ) . '" aria-labelledby="bcs-filtres-titre">';
-	$html .= '<div class="bcs-filtres__tete"><p class="bcs-filtres__titre" id="bcs-filtres-titre">' . esc_html__( 'Filtrer les résultats', 'bcs-core' ) . '</p>';
-	$html .= '<button type="button" class="bcs-filtres__fermer" popovertarget="bcs-filtres" popovertargetaction="hide"><span aria-hidden="true">×</span><span class="screen-reader-text">' . esc_html__( 'Fermer', 'bcs-core' ) . '</span></button></div>';
+	$html .= $effacer ? '<p class="bcs-filtres__mobile">' . $effacer . '</p>' : '';
+	$html .= '<form id="bcs-filtres" class="bcs-filtres bcs-panneau" popover method="get" action="' . esc_url( $archive ) . '" aria-labelledby="bcs-filtres-titre">';
+	$html .= bcs_core_tete_panneau( 'bcs-filtres', __( 'Filtrer les résultats', 'bcs-core' ) );
 	$html .= '<div class="bcs-filtres__champs">' . $champs . '</div><p class="bcs-filtres__actions"><button type="submit" class="wp-element-button">' . esc_html__( 'Afficher', 'bcs-core' ) . '</button>' . $effacer . '</p>';
 	return $html . '</form></div>';
 }
@@ -1490,7 +1554,7 @@ function bcs_core_bloc_resultats_liste(): string {
 	) . '</p>';
 
 	if ( ! $wp_query->have_posts() ) {
-		$html .= '<div class="bcs-vide"><p><b>' . esc_html__( 'Aucun résultat pour ces filtres.', 'bcs-core' ) . '</b></p><p>' . esc_html__( 'Essayez une autre discipline ou une autre saison.', 'bcs-core' ) . '</p><p><a href="' . esc_url( (string) get_post_type_archive_link( 'bcs_resultat' ) ) . '">' . esc_html__( 'Voir tous les résultats', 'bcs-core' ) . '</a></p></div>';
+		$html .= '<div class="bcs-vide"><p><b>' . esc_html__( 'Aucun résultat pour ces filtres.', 'bcs-core' ) . '</b></p><p>' . esc_html__( 'Essayez une autre discipline ou une autre saison.', 'bcs-core' ) . '</p><p><a href="' . esc_url( (string) get_post_type_archive_link( 'bcs_resultat' ) ) . '">' . esc_html__( 'Voir tous les résultats', 'bcs-core' ) . '</a></p></div>' . bcs_core_barre_de_la_page();
 		return '<div ' . get_block_wrapper_attributes( array( 'class' => 'bcs-auto bcs-resultats' ) ) . '>' . $html . '</div>';
 	}
 
@@ -1512,6 +1576,7 @@ function bcs_core_bloc_resultats_liste(): string {
 	if ( $pages ) {
 		$html .= '<nav class="bcs-pagination" aria-label="' . esc_attr__( 'Pages de résultats', 'bcs-core' ) . '">' . $pages . '</nav>';
 	}
+	$html .= bcs_core_barre_de_la_page();
 	return '<div ' . get_block_wrapper_attributes( array( 'class' => 'bcs-auto bcs-resultats' ) ) . '>' . $html . '</div>';
 }
 

@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.2.0
+Version: 0.3.0
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -1281,44 +1281,90 @@ mark.has-jaune-background-color {
 }
 
 /* Horaires de la salle : un tableau simple, le moment à gauche, l'usage à droite. */
+/* Horaires et salle (page Jouer) : deux cartes de même hauteur. Dans la carte des horaires,
+   la plage habituelle en grand, puis les exceptions, une par ligne. */
+.bcs-horaires-salle > .is-style-bcs-carte {
+	gap: 14px;
+}
+
+.bcs-horaire {
+	margin-top: 8px !important;
+	padding: 18px 20px;
+	border-radius: 10px;
+	background: var(--wp--preset--color--accent-5);
+}
+
+.bcs-horaire > * {
+	margin: 0;
+}
+
 .bcs-horaires {
 	margin: 0;
 	padding: 0;
-	border-top: 2px solid var(--wp--preset--color--contrast);
 	list-style: none;
 }
 
 .bcs-horaires li {
-	display: grid;
-	grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);
-	gap: 4px 20px;
 	margin: 0;
 	padding: 14px 0;
 	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+	line-height: 1.5;
+}
+
+.bcs-horaires li:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
 }
 
 .bcs-horaires strong {
 	font-weight: 700;
 }
 
-@media (max-width: 600px) {
-	.bcs-horaires li {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.bcs-horaires strong {
-		color: var(--wp--preset--color--accent-1);
-	}
+/* Photo en tête de carte : elle occupe toute la largeur de la carte, sans marge. */
+.is-style-bcs-carte > .bcs-carte-photo:first-child {
+	margin: calc(-1 * var(--wp--preset--spacing--40)) calc(-1 * var(--wp--preset--spacing--40)) 10px !important;
 }
 
-/* Carte en ligne (« 0 € | Gratuit pour les moins de 18 ans »). */
-.bcs-carte-ligne > * {
+.is-style-bcs-carte > .bcs-carte-photo:first-child img {
+	width: 100%;
+	border-radius: calc(var(--wp--custom--rayon--carte) - 1px) calc(var(--wp--custom--rayon--carte) - 1px) 0 0;
+}
+
+/* Liste à coches (style « Coches » du bloc Liste). */
+.is-style-bcs-coches {
+	list-style: none;
+}
+
+.is-style-bcs-coches > li {
+	position: relative;
 	margin: 0;
+	padding-left: 32px;
+	line-height: 1.5;
 }
 
-.bcs-carte-ligne > .is-style-bcs-grand-chiffre {
-	flex: none;
-	white-space: nowrap;
+.is-style-bcs-coches > li + li {
+	margin-top: 10px;
+}
+
+.is-style-bcs-coches > li::before {
+	content: "";
+	position: absolute;
+	top: 0.2em;
+	left: 0;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent-1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+/* Encart bleu posé sur une section sombre (« Gratuit pour les moins de 18 ans »). */
+.bcs-encart {
+	text-align: center;
+	box-shadow: 0 0 0 6px rgb(255 255 255 / 0.08);
+}
+
+.bcs-encart > * {
+	margin: 0;
 }
 
 /* Photo pas encore fournie : emplacement en pointillés, au format des autres photos. */
@@ -2621,24 +2667,30 @@ mark.has-jaune-background-color {
 	color: var(--wp--preset--color--contrast);
 }
 
-.bcs-etoile {
+/* Belle performance : une étoile jaune, cernée d'un trait foncé pour rester visible sur le blanc. */
+.bcs-joueur__etoile {
 	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	min-height: 30px;
-	padding: 2px 10px;
-	border-radius: 999px;
-	background: var(--wp--preset--color--jaune);
-	color: var(--wp--preset--color--contrast);
-	font-size: 14px;
-	font-weight: 700;
+	flex: none;
+	line-height: 0;
 }
 
-/* Score de la journée (section bleu pâle) : une carte blanche par club rencontré, l'une sous l'autre. */
+.bcs-joueur__etoile .bcs-icone {
+	width: 30px;
+	height: 30px;
+	color: var(--wp--preset--color--jaune);
+	stroke: #8A6100;
+	stroke-width: 1.2px;
+	stroke-linejoin: round;
+}
+
+/* Score de la journée (section bleu pâle) : centré dans la page, une carte blanche par club rencontré,
+   l'une sous l'autre. Dans la carte, le tiret est au centre exact, et l'issue (Victoire, Défaite) dessous. */
 .bcs-score-journee {
 	display: flex;
 	flex-direction: column;
+	align-items: center;
 	gap: 20px;
+	text-align: center;
 }
 
 .bcs-score-journee .bcs-tete-section {
@@ -2649,7 +2701,8 @@ mark.has-jaune-background-color {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
-	max-width: 880px;
+	width: 100%;
+	max-width: 800px;
 }
 
 .bcs-rencontre {
@@ -2657,7 +2710,7 @@ mark.has-jaune-background-color {
 	flex-direction: column;
 	align-items: center;
 	gap: 14px;
-	padding: clamp(18px, 3vw, 28px);
+	padding: clamp(20px, 3vw, 32px);
 	border: 1px solid #C9DAF2;
 	border-radius: var(--wp--custom--rayon--carte);
 	background: var(--wp--preset--color--base);
@@ -2672,8 +2725,22 @@ mark.has-jaune-background-color {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	align-items: center;
-	gap: 12px clamp(12px, 3vw, 32px);
+	gap: clamp(12px, 2vw, 20px);
 	width: 100%;
+}
+
+.bcs-rencontre__cote {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: clamp(14px, 3vw, 32px);
+	min-width: 0;
+	text-align: left;
+}
+
+.bcs-rencontre__cote--bcs {
+	justify-content: flex-end;
+	text-align: right;
 }
 
 .bcs-rencontre__club {
@@ -2683,24 +2750,20 @@ mark.has-jaune-background-color {
 	overflow-wrap: anywhere;
 }
 
-.bcs-rencontre__club--bcs {
+.bcs-rencontre__cote--bcs .bcs-rencontre__club {
 	color: var(--wp--preset--color--accent-1);
 }
 
-.bcs-rencontre__points {
+.bcs-rencontre__points,
+.bcs-rencontre__tiret {
 	font-size: clamp(44px, 7vw, 80px);
 	font-weight: 800;
 	line-height: 1;
 	letter-spacing: -0.03em;
-	white-space: nowrap;
 	font-variant-numeric: tabular-nums;
 }
 
-.bcs-rencontre__points b {
-	font-weight: inherit;
-}
-
-.bcs-rencontre__points > span[aria-hidden] {
+.bcs-rencontre__tiret {
 	color: var(--wp--preset--color--accent-4);
 	font-weight: 600;
 }
@@ -2752,6 +2815,7 @@ mark.has-jaune-background-color {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
+	justify-content: center;
 	gap: 10px 16px;
 	margin: 0;
 	font-size: 20px;
@@ -3405,18 +3469,40 @@ mark.has-jaune-background-color {
 	font-weight: 700;
 }
 
-.bcs-filtres__compte {
+/* Barre « Filtrer » (petits écrans seulement, voir plus bas). */
+.bcs-barre-filtre {
+	display: none;
+}
+
+.bcs-barre-filtre__compte {
 	display: inline-grid;
 	place-items: center;
 	min-width: 26px;
 	height: 26px;
-	margin-left: 4px;
 	padding: 0 6px;
 	border-radius: 999px;
 	background: var(--wp--preset--color--base);
 	color: var(--wp--preset--color--accent-1);
 	font-size: 15px;
 	font-weight: 800;
+}
+
+/* Filtres de l'agenda : sur un grand écran, les liens restent dans la page (popover neutralisé). */
+.bcs-agenda__filtres[popover] {
+	position: static;
+	display: block;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	background: none;
+	color: inherit;
+}
+
+.bcs-agenda__filtres .bcs-filtres__tete {
+	display: none;
 }
 
 /* Intitulés de groupes dans la liste du thème (championnats des équipes). */
@@ -3602,25 +3688,51 @@ mark.has-jaune-background-color {
 		flex: 1;
 	}
 
-	/* Panneau des filtres, ouvert depuis le bas de l'écran. */
+	/* Panneau des filtres (résultats, agenda), ouvert depuis le bas de l'écran par la barre « Filtrer ».
+	   La barre est collée en bas de l'écran (position sticky) à l'intérieur de la liste : elle n'apparaît
+	   que lorsque la liste est à l'écran, et s'en va avec elle. */
 	@supports selector(:popover-open) {
+		/* Le formulaire part dans le panneau : la zone ne garde que le lien « Effacer les filtres ». */
+		.bcs-filtres-zone {
+			display: contents;
+		}
+
 		.bcs-filtres__mobile {
 			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 8px 18px;
 			margin: 0;
 		}
 
-		.bcs-filtres__ouvrir {
-			display: inline-flex;
+		.bcs-barre-filtre {
+			position: sticky;
+			bottom: 0;
+			z-index: 20;
+			display: block;
+			margin: 0 calc(50% - 50vw);
+			padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+			border-top: 1px solid var(--wp--preset--color--accent-6);
+			background: rgb(255 255 255 / 0.96);
+			box-shadow: 0 -8px 24px rgba(17, 19, 24, 0.08);
+		}
+
+		.bcs-barre-filtre__bouton {
+			display: flex;
 			align-items: center;
+			justify-content: center;
 			gap: 10px;
+			width: 100%;
 			min-height: 52px;
+			padding: 10px 20px;
+			border: 0;
+			border-radius: var(--wp--custom--rayon--bouton);
+			background: var(--wp--preset--color--accent-1);
+			color: var(--wp--preset--color--base);
+			font: inherit;
+			font-size: 18px;
+			font-weight: 700;
 			cursor: pointer;
 		}
 
-		.bcs-filtres__ouvrir::before {
+		.bcs-barre-filtre__bouton::before {
 			content: "";
 			flex: none;
 			width: 20px;
@@ -3630,12 +3742,17 @@ mark.has-jaune-background-color {
 			mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 6h16M7 12h10M10 18h4'/%3E%3C/svg%3E") center / contain no-repeat;
 		}
 
-		.bcs-filtres[popover]:not(:popover-open) {
+		.bcs-barre-filtre__bouton:hover {
+			background: var(--wp--preset--color--contrast);
+		}
+
+		.bcs-panneau[popover]:not(:popover-open) {
 			display: none;
 		}
 
-		.bcs-filtres[popover]:popover-open {
+		.bcs-panneau[popover]:popover-open {
 			position: fixed;
+			display: flex;
 			inset: auto 0 0;
 			box-sizing: border-box;
 			flex-direction: column;
@@ -3656,16 +3773,16 @@ mark.has-jaune-background-color {
 		}
 
 		@starting-style {
-			.bcs-filtres[popover]:popover-open {
+			.bcs-panneau[popover]:popover-open {
 				translate: 0 100%;
 			}
 		}
 
-		.bcs-filtres[popover]::backdrop {
+		.bcs-panneau[popover]::backdrop {
 			background: rgba(17, 19, 24, 0.55);
 		}
 
-		.bcs-filtres[popover] .bcs-filtres__tete {
+		.bcs-panneau[popover] .bcs-filtres__tete {
 			position: sticky;
 			top: -10px;
 			z-index: 2;
@@ -3679,7 +3796,7 @@ mark.has-jaune-background-color {
 		}
 
 		/* Poignée, comme les panneaux des applications. */
-		.bcs-filtres[popover] .bcs-filtres__tete::before {
+		.bcs-panneau[popover] .bcs-filtres__tete::before {
 			content: "";
 			position: absolute;
 			top: 8px;
@@ -3712,14 +3829,14 @@ mark.has-jaune-background-color {
 			cursor: pointer;
 		}
 
-		.bcs-filtres[popover] .bcs-filtres__champs {
+		.bcs-panneau[popover] .bcs-filtres__champs {
 			flex: none;
 			grid-template-columns: minmax(0, 1fr);
 			gap: 14px;
 		}
 
 		/* Dans le panneau, la liste s'ouvre dans le flux (pas de menu par-dessus un menu). */
-		.bcs-filtres[popover] .bcs-liste-choix {
+		.bcs-panneau[popover] .bcs-liste-choix {
 			position: static;
 			min-width: 0;
 			max-height: 42dvh;
@@ -3727,7 +3844,7 @@ mark.has-jaune-background-color {
 			box-shadow: none;
 		}
 
-		.bcs-filtres[popover] .bcs-filtres__actions {
+		.bcs-panneau[popover] .bcs-filtres__actions {
 			position: sticky;
 			bottom: calc(-20px - env(safe-area-inset-bottom));
 			margin: 0 -20px calc(-20px - env(safe-area-inset-bottom));
@@ -3736,8 +3853,24 @@ mark.has-jaune-background-color {
 			background: var(--wp--preset--color--base);
 		}
 
-		.bcs-filtres[popover] .bcs-filtres__actions .bcs-filtres__effacer {
+		.bcs-panneau[popover] .bcs-filtres__actions .bcs-filtres__effacer {
 			display: none;
+		}
+
+		/* Agenda : un lien par ligne, sur toute la largeur. */
+		.bcs-panneau[popover] ul {
+			flex-direction: column;
+			gap: 10px;
+			padding: 12px 0 4px;
+		}
+
+		.bcs-panneau[popover] .bcs-filtre {
+			justify-content: flex-start;
+			width: 100%;
+			min-height: 52px;
+			box-sizing: border-box;
+			border-radius: var(--wp--custom--rayon--bouton);
+			font-size: 18px;
 		}
 	}
 }
@@ -3764,15 +3897,30 @@ mark.has-jaune-background-color {
 		font-size: 17px;
 	}
 
-	/* Score : les deux clubs côte à côte, le score en grand dessous. */
+	/* Score : chaque club au-dessus de ses points, toujours de part et d'autre du tiret. */
 	.bcs-rencontre__score {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: 8px 12px;
+		align-items: end;
+		gap: 10px;
 	}
 
-	.bcs-rencontre__points {
-		grid-column: 1 / -1;
-		grid-row: 2;
+	.bcs-rencontre__cote {
+		flex-direction: column-reverse;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.bcs-rencontre__cote--bcs {
+		flex-direction: column;
+		align-items: flex-end;
+	}
+
+	.bcs-rencontre__club {
+		font-size: 17px;
+		text-wrap: balance;
+	}
+
+	.bcs-rencontre__points,
+	.bcs-rencontre__tiret {
 		font-size: 52px;
 	}
 
@@ -3802,6 +3950,21 @@ mark.has-jaune-background-color {
 
 	.bcs-joueur__nom {
 		font-size: 20px;
+	}
+
+	/* L'étoile passe en haut à droite de la carte du joueur. */
+	.bcs-joueur {
+		position: relative;
+	}
+
+	.bcs-joueur__etoile {
+		position: absolute;
+		top: 14px;
+		right: 12px;
+	}
+
+	.bcs-joueur:has(.bcs-joueur__etoile) .bcs-joueur__nom {
+		padding-right: 40px;
 	}
 
 	.bcs-joueur .bcs-chiffres-joueur,
@@ -3840,19 +4003,6 @@ mark.has-jaune-background-color {
 		flex-basis: 100%;
 		justify-content: flex-start;
 		padding-left: 76px;
-	}
-
-	/* Filtres de l'agenda : une seule ligne, à faire glisser. */
-	.bcs-agenda__filtres ul {
-		flex-wrap: nowrap;
-		margin-inline: calc(-1 * var(--wp--style--root--padding-left, 20px));
-		padding: 4px var(--wp--style--root--padding-left, 20px);
-		overflow-x: auto;
-		scrollbar-width: none;
-	}
-
-	.bcs-agenda__filtres li {
-		flex: none;
 	}
 
 	.bcs-filtres__champ select {

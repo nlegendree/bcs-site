@@ -76,63 +76,59 @@ defined( 'ABSPATH' ) || exit;
 <section id="horaires" class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"56px"}}}} -->
-<div class="wp-block-columns">
-<!-- wp:column -->
-<div class="wp-block-column">
-<!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
-<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
+<!-- wp:columns {"className":"bcs-horaires-salle","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-columns bcs-horaires-salle">
+<!-- wp:column {"className":"is-style-bcs-carte"} -->
+<div class="wp-block-column is-style-bcs-carte">
 <!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
 <p class="is-style-bcs-surtitre"><?php esc_html_e( 'Quand venir', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Horaires d\'ouverture', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
+<!-- wp:group {"className":"bcs-horaire","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-horaire">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Tous les jours', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
+<p class="is-style-bcs-grand-chiffre"><?php esc_html_e( '14 h – 20 h', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"bcs-horaire"} -->
-<p class="bcs-horaire"><?php esc_html_e( 'Tous les jours, de 14 h à 20 h', 'bcs' ); ?></p>
-<!-- /wp:paragraph -->
 <!-- wp:list {"className":"bcs-horaires"} -->
 <ul class="wp-block-list bcs-horaires">
 <!-- wp:list-item -->
-<li><strong><?php esc_html_e( 'Samedi matin', 'bcs' ); ?></strong> <?php esc_html_e( 'Salle réservée au Ludosport', 'bcs' ); ?></li>
+<li><strong><?php esc_html_e( 'Samedi matin', 'bcs' ); ?></strong><br><?php esc_html_e( 'Salle réservée au Ludosport', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><strong><?php esc_html_e( 'Samedi après-midi', 'bcs' ); ?></strong> <?php esc_html_e( 'Adhérents qui ont la clé du club', 'bcs' ); ?></li>
+<li><strong><?php esc_html_e( 'Samedi après-midi', 'bcs' ); ?></strong><br><?php esc_html_e( 'Ouvert aux adhérents qui ont la clé du club', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><strong><?php esc_html_e( 'Dimanche', 'bcs' ); ?></strong> <?php echo wp_kses_post( sprintf( /* translators: %s: lien vers l'agenda. */ __( 'Compétitions (voir l\'%s)', 'bcs' ), '<a href="' . esc_url( bcs_url( 'agenda' ) ) . '">' . esc_html__( 'agenda', 'bcs' ) . '</a>' ) ); ?></li>
+<li><strong><?php esc_html_e( 'Dimanche', 'bcs' ); ?></strong><br><?php esc_html_e( 'Jour des compétitions :', 'bcs' ); ?> <a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'voir l\'agenda', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
 </div>
-<!-- /wp:group -->
-</div>
 <!-- /wp:column -->
-<!-- wp:column -->
-<div class="wp-block-column">
-<!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
-<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
+<!-- wp:column {"className":"is-style-bcs-carte"} -->
+<div class="wp-block-column is-style-bcs-carte">
+<!-- wp:image {"aspectRatio":"2/1","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"bcs-carte-photo"} -->
+<figure class="wp-block-image size-full bcs-carte-photo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/01/Galet-2-1.jpg" alt="<?php esc_attr_e( 'La salle du club et ses billards, un soir d\'animation', 'bcs' ); ?>" style="aspect-ratio:2/1;object-fit:cover"/></figure>
+<!-- /wp:image -->
 <!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
 <p class="is-style-bcs-surtitre"><?php esc_html_e( 'La salle', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'L\'équipement', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
-</div>
-<!-- /wp:group -->
-<!-- wp:list -->
-<ul class="wp-block-list">
+<!-- wp:list {"className":"is-style-bcs-coches"} -->
+<ul class="wp-block-list is-style-bcs-coches">
 <!-- wp:list-item -->
-<li><?php esc_html_e( '7 billards : 2 de 3,10 m et 5 de 2,80 m', 'bcs' ); ?></li>
+<li><?php esc_html_e( '7 billards : 2 de 3,10 m et 5 de 2,80 m', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Salle entretenue chaque jour : tapis passés à l\'aspirateur, billes nettoyées en machine', 'bcs' ); ?></li>
+<li><?php esc_html_e( 'Salle entretenue chaque jour : tapis passés à l\'aspirateur, billes nettoyées en machine', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><?php esc_html_e( 'Tapis et billes neufs à chaque saison', 'bcs' ); ?></li>
@@ -142,11 +138,6 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
-<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/01/Galet-2-1.jpg" alt="<?php esc_attr_e( 'La salle du club et ses billards, un soir d\'animation', 'bcs' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
-<!-- /wp:image -->
-</div>
-<!-- /wp:group -->
 </div>
 <!-- /wp:column -->
 </div>

@@ -28,6 +28,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph -->
 <p><?php esc_html_e( '123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( bcs_url( 'contact', 'acces' ) ); ?>"><?php esc_html_e( 'Voir l\'itinéraire', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 <!-- wp:column -->
@@ -36,7 +39,7 @@ defined( 'ABSPATH' ) || exit;
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'Horaires d\'ouverture', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'À confirmer avec le club', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Tous les jours, de 14 h à 20 h', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p><a href="<?php echo esc_url( bcs_url( 'jouer', 'horaires' ) ); ?>"><?php esc_html_e( 'Voir les horaires', 'bcs' ); ?></a></p>
@@ -53,15 +56,14 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
-<!-- wp:column {"verticalAlignment":"center"} -->
-<div class="wp-block-column is-vertically-aligned-center">
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'contact', 'acces' ) ); ?>"><?php esc_html_e( 'Itinéraire', 'bcs' ); ?></a></div>
-<!-- /wp:button -->
-</div>
-<!-- /wp:buttons -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'E-mail', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"style":{"typography":{"fontWeight":"700"}}} -->
+<p style="font-weight:700"><a href="mailto:76300bcs@gmail.com">76300bcs@gmail.com</a></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 </div>

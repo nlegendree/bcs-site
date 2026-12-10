@@ -492,6 +492,47 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une carte qui se termine par un paragraphe de style « Lien de carte » devient entièrement cliquable. Le grand chiffre bleu est le style « Grand chiffre » du paragraphe.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-columns">
+<!-- wp:column {"className":"is-style-bcs-carte"} -->
+<div class="wp-block-column is-style-bcs-carte">
+<!-- wp:image {"aspectRatio":"2/1","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"bcs-carte-photo"} -->
+<figure class="wp-block-image size-full bcs-carte-photo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/01/Galet-2-1.jpg" alt="<?php esc_attr_e( 'La salle du club et ses billards', 'bcs' ); ?>" style="aspect-ratio:2/1;object-fit:cover"/></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Carte avec photo', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:list {"className":"is-style-bcs-coches"} -->
+<ul class="wp-block-list is-style-bcs-coches">
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Liste à coches (style « Coches » du bloc Liste)', 'bcs' ); ?></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Pour les points forts d\'une offre ou d\'un équipement', 'bcs' ); ?></li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"verticalAlignment":"center","className":"is-style-section-4","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}},"border":{"radius":"var:custom|rayon|carte"}}} -->
+<div class="wp-block-column is-vertically-aligned-center is-style-section-4" style="border-radius:var(--wp--custom--rayon--carte);padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)">
+<!-- wp:group {"className":"bcs-encart","style":{"border":{"radius":"var:custom|rayon|carte"},"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"blockGap":"4px"}},"backgroundColor":"accent-1","textColor":"base","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<div class="wp-block-group bcs-encart has-base-color has-accent-1-background-color has-text-color has-background" style="border-radius:var(--wp--custom--rayon--carte);padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--40)">
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(44px, 6vw, 64px)","fontWeight":"800","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(44px, 6vw, 64px);font-weight:800;letter-spacing:-0.02em;line-height:1"><?php esc_html_e( 'Gratuit', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"fontSize":"x-large","style":{"typography":{"fontWeight":"700"}}} -->
+<p class="has-x-large-font-size" style="font-weight:700"><?php esc_html_e( 'pour les moins de 18 ans', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une image de classe « bcs-carte-photo » en tête de carte prend toute la largeur de la carte. Encart bleu (groupe de classe « bcs-encart ») : une information à faire ressortir sur une section sombre.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 <!-- wp:columns {"className":"is-style-bcs-infos"} -->
 <div class="wp-block-columns is-style-bcs-infos">
 <!-- wp:column -->
@@ -501,6 +542,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p><?php esc_html_e( '123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="#"><?php esc_html_e( 'Voir l\'itinéraire', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
@@ -520,7 +564,7 @@ defined( 'ABSPATH' ) || exit;
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'Horaires d\'ouverture', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'À confirmer avec le club', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Tous les jours, de 14 h à 20 h', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
@@ -796,12 +840,12 @@ defined( 'ABSPATH' ) || exit;
 <span class="bcs-distinction"><svg class="bcs-icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><?php esc_html_e( 'Champion de Normandie', 'bcs' ); ?></span>
 <!-- /wp:html -->
 <!-- wp:html -->
-<span class="bcs-etoile"><svg class="bcs-icone" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><?php esc_html_e( 'Belle performance', 'bcs' ); ?></span>
+<p class="bcs-joueur__nom">Jean Exemple <span class="bcs-pastille bcs-pastille--individuel">Libre</span> <span class="bcs-joueur__etoile" title="<?php esc_attr_e( 'Belle performance', 'bcs' ); ?>"><svg class="bcs-icone" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span class="screen-reader-text"><?php esc_html_e( 'Belle performance', 'bcs' ); ?></span></span></p>
 <!-- /wp:html -->
 </div>
 <!-- /wp:group -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Distinction (coupe) et belle performance (étoile) : posées automatiquement par les fiches résultats.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Distinction (coupe) et belle performance (étoile jaune à côté du mode de jeu, en haut à droite de la carte sur mobile) : posées automatiquement par les fiches résultats.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:html -->
 <nav class="bcs-fil" aria-label="<?php esc_attr_e( 'Exemple de fil d’Ariane', 'bcs' ); ?>"><ol><li><a href="#"><?php esc_html_e( 'Accueil', 'bcs' ); ?></a></li><li><a href="#"><?php esc_html_e( 'Compétitions', 'bcs' ); ?></a></li><li><a href="#"><?php esc_html_e( 'Résultats', 'bcs' ); ?></a></li></ol></nav>
@@ -810,14 +854,17 @@ defined( 'ABSPATH' ) || exit;
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Fil d’Ariane : discret, au-dessus du titre ; sur mobile, un seul lien de retour (« ‹ Résultats »).', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:html -->
-<div class="bcs-rencontres"><article class="bcs-rencontre bcs-rencontre--victoire"><p class="bcs-rencontre__score"><span class="bcs-rencontre__club bcs-rencontre__club--bcs">BCS</span><span class="bcs-rencontre__points"><b>20</b><span aria-hidden="true"> – </span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><b>16</b></span><span class="bcs-rencontre__club">La Saussaye</span></p><p class="bcs-rencontre__issue"><span class="bcs-etat bcs-etat--victoire"><?php esc_html_e( 'Victoire', 'bcs' ); ?></span></p><ul class="bcs-manches"><li><span class="bcs-manches__nom"><?php esc_html_e( 'Aller', 'bcs' ); ?></span><span class="bcs-manches__score"><b>12</b><span aria-hidden="true"> – </span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><b>6</b></span><span class="bcs-etat bcs-etat--victoire"><?php esc_html_e( 'Victoire', 'bcs' ); ?></span></li><li><span class="bcs-manches__nom"><?php esc_html_e( 'Retour', 'bcs' ); ?></span><span class="bcs-manches__score"><b>8</b><span aria-hidden="true"> – </span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><b>10</b></span><span class="bcs-etat bcs-etat--defaite"><?php esc_html_e( 'Défaite', 'bcs' ); ?></span></li></ul></article></div>
+<div class="bcs-rencontres"><article class="bcs-rencontre bcs-rencontre--victoire"><p class="bcs-rencontre__score"><span class="bcs-rencontre__cote bcs-rencontre__cote--bcs"><span class="bcs-rencontre__club">BCS</span><b class="bcs-rencontre__points">20</b></span><span class="bcs-rencontre__tiret" aria-hidden="true">–</span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><span class="bcs-rencontre__cote"><b class="bcs-rencontre__points">16</b><span class="bcs-rencontre__club">La Saussaye</span></span></p><p class="bcs-rencontre__issue"><span class="bcs-etat bcs-etat--victoire"><?php esc_html_e( 'Victoire', 'bcs' ); ?></span></p><ul class="bcs-manches"><li><span class="bcs-manches__nom"><?php esc_html_e( 'Aller', 'bcs' ); ?></span><span class="bcs-manches__score"><b>12</b><span aria-hidden="true"> – </span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><b>6</b></span><span class="bcs-etat bcs-etat--victoire"><?php esc_html_e( 'Victoire', 'bcs' ); ?></span></li><li><span class="bcs-manches__nom"><?php esc_html_e( 'Retour', 'bcs' ); ?></span><span class="bcs-manches__score"><b>8</b><span aria-hidden="true"> – </span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><b>10</b></span><span class="bcs-etat bcs-etat--defaite"><?php esc_html_e( 'Défaite', 'bcs' ); ?></span></li></ul></article></div>
 <!-- /wp:html -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Score d’une rencontre par équipes : une carte blanche par club rencontré (l’une sous l’autre), matchs aller et retour dessous.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Score d’une rencontre par équipes : une carte blanche par club rencontré (l’une sous l’autre, centrées dans la page), le tiret au centre exact de la carte et l’issue dessous ; matchs aller et retour en bas.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:bcs/resultats-filtres /-->
+<!-- wp:html -->
+<div class="bcs-barre-filtre"><button type="button" class="bcs-barre-filtre__bouton" popovertarget="bcs-filtres" aria-haspopup="dialog"><?php esc_html_e( 'Filtrer', 'bcs' ); ?></button></div>
+<!-- /wp:html -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Listes déroulantes du thème (filtres des résultats, formulaire de contact) ; sur mobile, les filtres s’ouvrent depuis le bas de l’écran par un bouton « Filtrer ».', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Listes déroulantes du thème (filtres des résultats, formulaire de contact). Sur mobile, les filtres des résultats et de l’agenda s’ouvrent depuis le bas de l’écran par la barre « Filtrer », collée en bas de l’écran tant que la liste est visible, et qui disparaît avec elle.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bcs-vide"} -->
 <p class="bcs-vide"><?php esc_html_e( 'Aucune date à venir pour le moment.', 'bcs' ); ?></p>

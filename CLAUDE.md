@@ -73,9 +73,10 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Les filtres de l'archive des résultats forment un **petit formulaire sans JavaScript** (quatre listes déroulantes :
   saison, type, discipline, équipe, et un bouton « Afficher »), qui envoie les paramètres des taxonomies
   (`/resultats/?bcs_saison=2026-2027&bcs_discipline=libre`). Le thème remplace les listes par les siennes
-  (module `assets/js/liste.js`, listes `select[data-bcs-liste]`) ; sur mobile, un bouton « Filtrer les résultats »
-  ouvre le formulaire depuis le bas de l'écran (attribut `popover`, sans JavaScript). Tout autre filtre ou panneau
-  mobile du site suit ce modèle.
+  (module `assets/js/liste.js`, listes `select[data-bcs-liste]`) ; sur mobile, une barre « Filtrer » collée en bas
+  de l'écran (`position: sticky` à la fin de la liste : visible seulement tant que la liste est à l'écran) ouvre le
+  formulaire depuis le bas de l'écran (attribut `popover`, sans JavaScript). Les filtres de l'agenda font de même.
+  Tout autre filtre ou panneau mobile du site suit ce modèle (`bcs_core_barre_filtre()`, classe `bcs-panneau`).
 - Titre standard d'une compétition, le même partout : mode de jeu, catégorie, phase (« Libre R4 – Tour 2 »,
   « PL D1 – Journée 3 », PL pour Pierre Lescaut). Il est proposé, et reste modifiable à la main. Les archives de taxonomies
   (`/resultats/discipline/libre/`) restent disponibles et utilisent le même modèle.

@@ -128,13 +128,21 @@ const apercu = ( zone, { nom, image } ) => {
 		const pastille = document.createElement( 'span' );
 		pastille.className = 'bcs-fichier__pdf';
 		pastille.setAttribute( 'aria-hidden', 'true' );
-		pastille.textContent = 'PDF';
+		pastille.textContent = /\.[a-z0-9]+$/i.test( nom ) ? nom.split( '.' ).pop().toUpperCase() : 'PDF';
 		cible.append( pastille );
 	}
 	const texte = document.createElement( 'span' );
 	texte.className = 'bcs-fichier__nom';
 	texte.textContent = nom;
 	cible.append( texte );
+};
+
+/** Feuille Excel : la ligne montre le champ « Image de la feuille ». */
+const marquerTableur = ( zone, nom ) => {
+	const ligne = zone.closest( '.bcs-ligne--feuille' );
+	if ( ligne && ! zone.classList.contains( 'bcs-fichier--image' ) ) {
+		ligne.toggleAttribute( 'data-tableur', /\.(xlsx|xls|ods)$/i.test( nom ) );
+	}
 };
 
 /** Choix d'un fichier déjà dans la médiathèque. */
@@ -144,9 +152,12 @@ const ouvrirMediatheque = ( bouton ) => {
 		return;
 	}
 	const zone = bouton.closest( '[data-bcs-fichier]' );
-	const photo = bouton.dataset.bcsMedia === 'photo';
+	const photo = [ 'photo', 'apercu' ].includes( bouton.dataset.bcsMedia );
 	const cadre = media( {
-		title: photo ? 'Choisir la photo de la journée' : 'Choisir la feuille de match',
+		title: {
+			photo: 'Choisir la photo de la journée',
+			apercu: 'Choisir l’image de la feuille',
+		}[ bouton.dataset.bcsMedia ] || 'Choisir la feuille de match',
 		button: { text: 'Choisir ce fichier' },
 		library: {
 			type: photo
@@ -164,9 +175,10 @@ const ouvrirMediatheque = ( bouton ) => {
 	cadre.on( 'select', () => {
 		const fichier = cadre.state().get( 'selection' ).first().toJSON();
 		zone.querySelector( '[data-bcs-media-id]' ).value = String( fichier.id );
-		zone.querySelectorAll( '[name$="[url]"], [name$="[apercu_url]"], [name$="[apercu]"]' ).forEach( ( champ ) => {
-			champ.value = champ.name.endsWith( '[apercu]' ) ? '0' : '';
+		zone.querySelectorAll( '[name$="[url]"], [name$="[apercu_url]"]' ).forEach( ( champ ) => {
+			champ.value = '';
 		} );
+		marquerTableur( zone, fichier.filename );
 		const depot = zone.querySelector( '[data-bcs-depot]' );
 		if ( depot ) {
 			depot.value = '';
@@ -442,6 +454,7 @@ formulaires.forEach( ( form ) => {
 		if ( retirer ) {
 			retirer.checked = false;
 		}
+		marquerTableur( zone, fichier.name );
 	} );
 
 	majTotal( form );

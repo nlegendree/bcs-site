@@ -361,7 +361,22 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 - Liste des résultats rangée comme l'agenda (une ligne par date, par mois) ; cartes « Derniers résultats » réduites à
   la date, aux étiquettes, au titre et au lieu.
 - Filtres : listes déroulantes du thème (module `liste.js`, aussi utilisé par le formulaire de contact) ; sur mobile,
-  bouton « Filtrer les résultats » qui ouvre le formulaire depuis le bas de l'écran (attribut `popover`, sans JavaScript).
+  bouton « Filtrer les résultats » qui ouvre le formulaire depuis le bas de l'écran (attribut `popover`, sans JavaScript)
+  (remplacé à l'itération 2 par la barre « Filtrer »).
 - Agenda : bandeau fixe comme celui des résultats (`bcs/agenda-bandeau`), horaires habituels des groupes de formation
   quand la séance n'en précise pas, adversaire des rencontres par équipes (« contre Club Exemple D »).
 - Fil d'Ariane de la fiche résultat : Accueil › Compétitions › Résultats ; sur mobile, un seul lien « ‹ Résultats ».
+
+## 12. Décisions (10 décembre 2026, itération 2 de la phase 2)
+
+- Filtres sur mobile (résultats et agenda) : une barre « Filtrer » collée en bas de l'écran, placée à la fin de la
+  liste (`position: sticky`) : elle n'apparaît que lorsque la liste est à l'écran et part avec elle. Elle ouvre le
+  panneau des filtres depuis le bas de l'écran (attribut `popover`). Les filtres de l'agenda ne défilent plus sur
+  une ligne : ils sont dans ce panneau, un lien par ligne. Sur ordinateur, rien ne change.
+- Score d'une rencontre : bloc centré dans la page ; dans la carte, le tiret au centre exact, chaque club de part et
+  d'autre avec ses points, l'issue (Victoire, Nul, Défaite) centrée dessous.
+- Belle performance : une étoile jaune à côté du mode de jeu (en haut à droite de la carte du joueur sur mobile),
+  au lieu d'une pastille « Belle performance » ; le texte reste lu par les lecteurs d'écran.
+- Administration : une feuille Excel reçoit son image (photo ou capture de la feuille) dans le même formulaire
+  (champ « Image de la feuille Excel », affiché seulement pour un fichier tableur) ; pour un joueur forfait, le
+  petit mot et les chiffres se masquent.

@@ -831,7 +831,9 @@ function bcs_core_ligne_feuille( string $i, array $f ): void {
 	$media  = (int) ( $f['fichier'] ?? 0 );
 	$url    = (string) ( $f['url'] ?? '' );
 	$existe = $media || $url;
-	echo '<div class="bcs-ligne bcs-ligne--feuille">';
+	$fichier = $media ? (string) get_attached_file( $media ) : (string) wp_parse_url( $url, PHP_URL_PATH );
+	$tableur = isset( array_diff_key( bcs_core_types_feuilles(), array( 'pdf' => 1 ) )[ strtolower( pathinfo( $fichier, PATHINFO_EXTENSION ) ) ] );
+	echo '<div class="bcs-ligne bcs-ligne--feuille"' . ( $tableur ? ' data-tableur' : '' ) . '>';
 	bcs_core_champ(
 		array(
 			'id'      => $p . '-libelle',
@@ -880,12 +882,30 @@ function bcs_core_ligne_feuille( string $i, array $f ): void {
 	if ( $existe ) {
 		echo '<label class="bcs-case"><input type="checkbox" name="' . esc_attr( $n . '[retirer]' ) . '" value="1"> ' . esc_html__( 'Retirer ce fichier (la feuille repasse « en attente »)', 'bcs-core' ) . '</label>';
 	}
-	foreach ( array( 'fichier', 'apercu' ) as $cle ) {
-		echo '<input type="hidden" name="' . esc_attr( $n . '[' . $cle . ']' ) . '" value="' . esc_attr( (string) absint( $f[ $cle ] ?? 0 ) ) . '"' . ( 'fichier' === $cle ? ' data-bcs-media-id' : '' ) . '>';
+	echo '<input type="hidden" name="' . esc_attr( $n . '[fichier]' ) . '" value="' . esc_attr( (string) $media ) . '" data-bcs-media-id>';
+	echo '<input type="hidden" name="' . esc_attr( $n . '[url]' ) . '" value="' . esc_url( $url ) . '">';
+	echo '</div>';
+
+	// Image de la feuille : un fichier Excel ne s'affiche pas dans le navigateur ; une photo ou une capture
+	// de la feuille s'affiche à sa place sur la page (le fichier reste téléchargeable). Visible pour un tableur.
+	$apercu     = (int) ( $f['apercu'] ?? 0 );
+	$apercu_url = (string) ( $f['apercu_url'] ?? '' );
+	echo '<div class="bcs-champ bcs-champ--large bcs-fichier bcs-fichier--image" data-bcs-fichier>';
+	echo '<span class="bcs-fichier__tete"><span class="bcs-fichier__titre">' . esc_html__( 'Image de la feuille Excel', 'bcs-core' ) . '</span>';
+	if ( $apercu || $apercu_url ) {
+		bcs_core_apercu_fichier( $apercu, $apercu_url );
+	} else {
+		echo '<span class="bcs-fichier__apercu" data-bcs-apercu></span>';
 	}
-	foreach ( array( 'url', 'apercu_url' ) as $cle ) {
-		echo '<input type="hidden" name="' . esc_attr( $n . '[' . $cle . ']' ) . '" value="' . esc_url( (string) ( $f[ $cle ] ?? '' ) ) . '">';
+	echo '</span><span class="bcs-aide">' . esc_html__( 'Un fichier Excel ne s’affiche pas sur la page : ajoutez une photo ou une capture d’écran de la feuille, elle s’affichera à sa place. Le fichier Excel reste téléchargeable.', 'bcs-core' ) . '</span>';
+	echo '<span class="bcs-fichier__actions"><label class="bcs-fichier__deposer"><span>' . esc_html( $apercu || $apercu_url ? __( 'Remplacer l’image', 'bcs-core' ) : __( 'Déposer l’image', 'bcs-core' ) ) . '</span>';
+	echo '<input type="file" name="bcs_apercu_' . esc_attr( $i ) . '" accept="image/*" data-bcs-depot></label>';
+	echo '<button type="button" class="button-link bcs-js bcs-fichier__mediatheque" data-bcs-media="apercu">' . esc_html__( 'ou choisir dans la médiathèque', 'bcs-core' ) . '</button></span>';
+	if ( $apercu || $apercu_url ) {
+		echo '<label class="bcs-case"><input type="checkbox" name="' . esc_attr( $n . '[apercu_retirer]' ) . '" value="1"> ' . esc_html__( 'Retirer l’image', 'bcs-core' ) . '</label>';
 	}
+	echo '<input type="hidden" name="' . esc_attr( $n . '[apercu]' ) . '" value="' . esc_attr( (string) $apercu ) . '" data-bcs-media-id>';
+	echo '<input type="hidden" name="' . esc_attr( $n . '[apercu_url]' ) . '" value="' . esc_url( $apercu_url ) . '">';
 	echo '</div>';
 	bcs_core_bouton_retirer( __( 'Retirer cette feuille', 'bcs-core' ) );
 	echo '</div>';

@@ -673,3 +673,18 @@
 		transition: none !important;
 	}
 }
+
+/* Image d'une feuille Excel : seulement pour un fichier tableur. */
+.bcs-ligne--feuille:not([data-tableur]) .bcs-fichier--image {
+	display: none;
+}
+
+.bcs-fichier--image {
+	padding-left: 14px;
+	border-left: 3px solid #C9DAF2;
+}
+
+/* Forfait : ni chiffres ni petit mot (ils ne s'affichent pas sur le site). */
+.bcs-ligne:has(input[name$="[forfait]"]:checked) :is(.bcs-champ--note, .bcs-plus) {
+	display: none;
+}

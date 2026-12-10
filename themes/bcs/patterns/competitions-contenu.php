@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading"><?php esc_html_e( 'Les équipes du club', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
-<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Trois équipes de trois joueurs, engagées dans le championnat régional par équipes. Les joueurs alignés cette saison, d\'après les feuilles de match :', 'bcs' ); ?></p>
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Trois équipes de trois joueurs, engagées dans le championnat régional par équipes.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -35,19 +35,10 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-columns">
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
-<?php $bcs_equipe_d1 = bcs_photo_url( 'equipe-d1' ); if ( $bcs_equipe_d1 ) : ?>
-<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( $bcs_equipe_d1 ); ?>" alt="<?php esc_attr_e( 'Les joueurs de l\'équipe D1 du club', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
+<?php $bcs_equipe_d1 = bcs_photo_url( 'equipe-d1' ) ? bcs_photo_url( 'equipe-d1' ) : 'https://www.billard-club-sottevillais.com/wp-content/uploads/2022/03/IMG_6057-1024x768.jpg'; // Photo provisoire, prise sur le site, en attendant celle de l'équipe. ?>
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"large","linkDestination":"none","className":"bcs-carte-photo"} -->
+<figure class="wp-block-image size-large bcs-carte-photo"><img src="<?php echo esc_url( $bcs_equipe_d1 ); ?>" alt="<?php esc_attr_e( 'Joueurs du club en maillot rouge, autour d\'un billard', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
-<?php else : ?>
-<!-- wp:group {"className":"bcs-photo-vide","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
-<div class="wp-block-group bcs-photo-vide">
-<!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Photo de l\'équipe D1 à fournir', 'bcs' ); ?></mark></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<?php endif; ?>
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
@@ -58,42 +49,17 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:list {"className":"bcs-joueurs"} -->
-<ul class="wp-block-list bcs-joueurs">
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Jean Duthil', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Denis Jublot', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Christian Ponthieux', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Jacques Alexandre', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
 <!-- wp:paragraph {"className":"is-style-bcs-suite"} -->
-<p class="is-style-bcs-suite"><a href="<?php echo esc_url( bcs_url( 'resultats' ) ); ?>"><?php esc_html_e( 'Résultats de l\'équipe', 'bcs' ); ?></a></p>
+<p class="is-style-bcs-suite"><a href="<?php echo esc_url( add_query_arg( 'bcs_equipe', 'd1', bcs_url( 'resultats' ) ) ); ?>"><?php esc_html_e( 'Résultats de l\'équipe', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
-<?php $bcs_equipe_d4 = bcs_photo_url( 'equipe-d4' ); if ( $bcs_equipe_d4 ) : ?>
-<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( $bcs_equipe_d4 ); ?>" alt="<?php esc_attr_e( 'Les joueurs de l\'équipe D4 du club', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
+<?php $bcs_equipe_d4 = bcs_photo_url( 'equipe-d4' ) ? bcs_photo_url( 'equipe-d4' ) : 'https://www.billard-club-sottevillais.com/wp-content/uploads/2017/11/20171031_095458-1024x576.jpg'; // Photo provisoire, prise sur le site, en attendant celle de l'équipe. ?>
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"large","linkDestination":"none","className":"bcs-carte-photo"} -->
+<figure class="wp-block-image size-large bcs-carte-photo"><img src="<?php echo esc_url( $bcs_equipe_d4 ); ?>" alt="<?php esc_attr_e( 'Joueurs du club en maillot rouge, autour d\'un billard', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
-<?php else : ?>
-<!-- wp:group {"className":"bcs-photo-vide","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
-<div class="wp-block-group bcs-photo-vide">
-<!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Photo de l\'équipe D4 à fournir', 'bcs' ); ?></mark></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<?php endif; ?>
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
@@ -104,42 +70,17 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:list {"className":"bcs-joueurs"} -->
-<ul class="wp-block-list bcs-joueurs">
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Alain Rachet', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Dominique Gueroult', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Thierry Rohart', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Christian Sandt', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
 <!-- wp:paragraph {"className":"is-style-bcs-suite"} -->
-<p class="is-style-bcs-suite"><a href="<?php echo esc_url( bcs_url( 'resultats' ) ); ?>"><?php esc_html_e( 'Résultats de l\'équipe', 'bcs' ); ?></a></p>
+<p class="is-style-bcs-suite"><a href="<?php echo esc_url( add_query_arg( 'bcs_equipe', 'd4', bcs_url( 'resultats' ) ) ); ?>"><?php esc_html_e( 'Résultats de l\'équipe', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
-<?php $bcs_equipe_d6 = bcs_photo_url( 'equipe-d6' ); if ( $bcs_equipe_d6 ) : ?>
-<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="<?php echo esc_url( $bcs_equipe_d6 ); ?>" alt="<?php esc_attr_e( 'Les joueurs de l\'équipe D6 du club', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
+<?php $bcs_equipe_d6 = bcs_photo_url( 'equipe-d6' ) ? bcs_photo_url( 'equipe-d6' ) : 'https://www.billard-club-sottevillais.com/wp-content/uploads/2025/04/20250427_162238-1024x461.jpg'; // Photo provisoire, prise sur le site, en attendant celle de l'équipe. ?>
+<!-- wp:image {"aspectRatio":"3/2","scale":"cover","sizeSlug":"large","linkDestination":"none","className":"bcs-carte-photo"} -->
+<figure class="wp-block-image size-large bcs-carte-photo"><img src="<?php echo esc_url( $bcs_equipe_d6 ); ?>" alt="<?php esc_attr_e( 'Joueurs du club en maillot rouge, autour d\'un billard', 'bcs' ); ?>" style="aspect-ratio:3/2;object-fit:cover"/></figure>
 <!-- /wp:image -->
-<?php else : ?>
-<!-- wp:group {"className":"bcs-photo-vide","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
-<div class="wp-block-group bcs-photo-vide">
-<!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Photo de l\'équipe D6 à fournir', 'bcs' ); ?></mark></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<?php endif; ?>
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
@@ -150,30 +91,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:list {"className":"bcs-joueurs"} -->
-<ul class="wp-block-list bcs-joueurs">
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Bruno Choupaut', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Marc Goudard', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Guy Grenu', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Christian Sandt', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Jackie Legros', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Dominique Langlois', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
 <!-- wp:paragraph {"className":"is-style-bcs-suite"} -->
-<p class="is-style-bcs-suite"><a href="<?php echo esc_url( bcs_url( 'resultats' ) ); ?>"><?php esc_html_e( 'Résultats de l\'équipe', 'bcs' ); ?></a></p>
+<p class="is-style-bcs-suite"><a href="<?php echo esc_url( add_query_arg( 'bcs_equipe', 'd6', bcs_url( 'resultats' ) ) ); ?>"><?php esc_html_e( 'Résultats de l\'équipe', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->

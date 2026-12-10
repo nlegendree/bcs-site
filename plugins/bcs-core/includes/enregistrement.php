@@ -409,6 +409,15 @@ function bcs_core_enregistrer_donnees_resultat( int $post_id, array $brut ): voi
 			$ligne['url']        = '';
 			$ligne['apercu_url'] = '';
 		}
+		// Image de la feuille (fichier Excel) : déposée, retirée ou gardée.
+		$apercu = bcs_core_deposer( 'bcs_apercu_' . sanitize_key( (string) $index ), $post_id, $nom . '-apercu', true );
+		if ( $apercu > 0 ) {
+			$ligne['apercu']     = $apercu;
+			$ligne['apercu_url'] = '';
+		} elseif ( ! empty( $ligne['apercu_retirer'] ) ) {
+			$ligne['apercu']     = 0;
+			$ligne['apercu_url'] = '';
+		}
 		$feuilles[] = $ligne;
 	}
 	$feuilles = bcs_core_nettoyer_feuilles( bcs_core_relier_joueurs( $feuilles, 'vainqueur_nom', 'vainqueur' ) );
