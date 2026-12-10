@@ -146,7 +146,14 @@ function bcs_core_titre_et_date( array $donnees, array $postarr ): array {
 
 	// Adresse d'un résultat : son titre et sa date (« /resultats/libre-r4-tour-2-6-decembre-2026/ »), à la publication.
 	if ( 'bcs_resultat' === $type && '' === (string) ( $donnees['post_name'] ?? '' ) && in_array( $donnees['post_status'], array( 'publish', 'private', 'future' ), true ) ) {
-		$donnees['post_name'] = sanitize_title( wp_unslash( $donnees['post_title'] ) . ' ' . bcs_core_date_longue( $d['date'] ) );
+		// Unique : deux résultats de même titre et même date ne doivent pas partager une adresse (suffixe « -2 »).
+		$donnees['post_name'] = wp_unique_post_slug(
+			sanitize_title( wp_unslash( $donnees['post_title'] ) . ' ' . bcs_core_date_longue( $d['date'] ) ),
+			(int) ( $postarr['ID'] ?? 0 ),
+			$donnees['post_status'],
+			$type,
+			(int) ( $donnees['post_parent'] ?? 0 )
+		);
 	}
 
 	if ( 'bcs_resultat' === $type
