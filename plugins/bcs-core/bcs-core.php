@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       BCS Core
  * Plugin URI:        https://www.billard-club-sottevillais.com/
- * Description:       Fonctions du Billard Club Sottevillais indépendantes du thème : redirection des pages retirées (doublons) ; type de contenu Résultat et ses taxonomies (à venir).
- * Version:           0.1.0
+ * Description:       Fonctions du Billard Club Sottevillais indépendantes du thème : résultats et agenda du club (types de contenu, taxonomies, formulaires de saisie), redirection des pages retirées.
+ * Version:           0.2.0
  * Requires at least: 7.1
  * Requires PHP:      8.1
  * Author:            Billard Club Sottevillais
@@ -15,6 +15,18 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+define( 'BCS_CORE_VERSION', '0.2.0' );
+define( 'BCS_CORE_DIR', plugin_dir_path( __FILE__ ) );
+define( 'BCS_CORE_URL', plugin_dir_url( __FILE__ ) );
+
+require_once BCS_CORE_DIR . 'includes/donnees.php';
+require_once BCS_CORE_DIR . 'includes/types.php';
+require_once BCS_CORE_DIR . 'includes/enregistrement.php';
+if ( is_admin() ) {
+	require_once BCS_CORE_DIR . 'includes/formulaires.php';
+	require_once BCS_CORE_DIR . 'includes/admin.php';
+}
 
 /**
  * Pages et articles retirés : ID retiré => ID de la page qui le remplace, et ancre éventuelle.
@@ -97,3 +109,5 @@ function bcs_core_rediriger_pages_retirees(): void {
 	exit;
 }
 add_action( 'template_redirect', 'bcs_core_rediriger_pages_retirees', 1 );
+
+register_activation_hook( __FILE__, 'bcs_core_activation' );

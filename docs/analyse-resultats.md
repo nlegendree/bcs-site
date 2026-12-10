@@ -125,7 +125,7 @@ Tout vit dans `plugins/bcs-core` (le contenu survit à un changement de thème).
 - Archive `/resultats/`, fiche `/resultats/<titre>/`, icône « trophée » (dashicons-awards).
 - Libellés : « Résultats », « Ajouter un résultat », « Modifier le résultat », « Tous les résultats ».
 - Saisie dans un **formulaire** (pas l'éditeur de blocs). Le commentaire du club est le contenu de la fiche
-  (`post_content`), saisi dans un éditeur de texte minimal : il reste cherchable par la recherche du site.
+  (`post_content`), saisi dans un éditeur de texte minimal (« Le mot du club », pour dire un petit mot en plus) : il reste cherchable par la recherche du site.
 
 ### Taxonomies (filtres de l'archive = liens vers leurs archives)
 
@@ -150,14 +150,14 @@ Communs :
 | `bcs_tour` | chaîne (liste) | 1er tour, 2e tour, 3e tour, 4e tour, Prologue, Journée 1 à 3, Finale départementale, Finale de ligue, Finale de France, Autre |
 | `bcs_lieu` | chaîne | Ville ou salle (« Cany-Barville, Fécamp, Oissel et Rouen » permis) |
 | `bcs_feuilles` | tableau d'objets | Une ligne par poule ou par match : `libelle` (« Poule B », « Match aller »), `fichier` (ID média : PDF ou image), `apercu` (ID média image, facultatif), `url` / `apercu_url` (anciennes adresses, pour les résultats migrés), `attente` (booléen). Une feuille sans fichier est « en attente » et s'affiche comme telle. |
-| `bcs_photo` | entier (ID média) | Photo de la journée, facultative |
+| Image mise en avant | ID média | Photo de la journée, facultative (image mise en avant de WordPress, reprise telle quelle par les listes du site) |
 | `bcs_origine` | objet | Rempli par la migration : type et parent d'origine, contenu HTML d'origine. Sert à `--annuler`, jamais affiché. |
 
 Individuel (maquette 09) :
 
 | Méta | Type | Contenu |
 |---|---|---|
-| `bcs_joueurs` | tableau d'objets | Une ligne par joueur du BCS : `nom`, `place` (entier : 1 → « 1er »), `precision` (« de poule » par défaut, « du tour », « de la finale »), `points` (entier), `moyenne` (décimal, affiché « 4,00 »), `serie` (entier, meilleure série). Seul le nom est obligatoire ; « Statistiques non renseignées » sinon. Le meilleur classement est mis en avant automatiquement. |
+| `bcs_joueurs` | tableau d'objets | Une ligne par joueur du BCS : `nom`, `place` (entier : 1 → « 1er »), `precision` (« de poule » par défaut, « du tour », « de la finale »), `points` (entier), `moyenne` (décimal, affiché « 4,00 »), `serie` (entier, meilleure série), `note` (un petit mot facultatif sur le joueur). Seul le nom est obligatoire ; « Statistiques non renseignées » sinon. Le meilleur classement est mis en avant automatiquement. |
 
 Équipes (maquette 10) :
 
