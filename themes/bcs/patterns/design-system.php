@@ -866,6 +866,24 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Listes déroulantes du thème (filtres des résultats, formulaire de contact). Sur mobile, les filtres des résultats et de l’agenda s’ouvrent depuis le bas de l’écran par la barre « Filtrer », collée en bas de l’écran tant que la liste est visible, et qui disparaît avec elle.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:html -->
+<div class="bcs-poules-joueurs"><section class="bcs-poule-joueurs"><h3 class="bcs-poule-joueurs__titre"><?php esc_html_e( 'Poule A', 'bcs' ); ?></h3><p class="bcs-poule-joueurs__infos"><?php esc_html_e( 'Fécamp · 5 joueurs', 'bcs' ); ?></p><ol class="bcs-joueurs bcs-joueurs--poule" style="--bcs-colonnes:0"><li class="bcs-joueur"><p class="bcs-joueur__place"><?php esc_html_e( '1er de poule', 'bcs' ); ?></p><div class="bcs-joueur__qui"><p class="bcs-joueur__nom">Jean Exemple</p><p class="bcs-bilan"><span class="bcs-etat bcs-etat--victoire"><?php esc_html_e( '4 victoires', 'bcs' ); ?></span></p></div></li><li class="bcs-joueur"><p class="bcs-joueur__place"><?php esc_html_e( '3e de poule', 'bcs' ); ?></p><div class="bcs-joueur__qui"><p class="bcs-joueur__nom">Marie Exemple</p></div></li></ol></section><section class="bcs-poule-joueurs"><h3 class="bcs-poule-joueurs__titre"><?php esc_html_e( 'Poule B', 'bcs' ); ?></h3><p class="bcs-poule-joueurs__infos"><?php esc_html_e( 'Rouen · 6 joueurs', 'bcs' ); ?></p><ol class="bcs-joueurs bcs-joueurs--poule" style="--bcs-colonnes:0"><li class="bcs-joueur"><p class="bcs-joueur__place"><?php esc_html_e( '2e de poule', 'bcs' ); ?></p><div class="bcs-joueur__qui"><p class="bcs-joueur__nom">Paul Exemple</p></div></li></ol></section></div>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Joueurs répartis dans plusieurs poules : un tableau par poule (lieu et nombre de joueurs), côte à côte sur ordinateur, l’un sous l’autre sur mobile.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<nav class="bcs-saisons" aria-label="<?php esc_attr_e( 'Exemple de saisons voisines', 'bcs' ); ?>"><a class="bcs-saisons__lien bcs-saisons__lien--avant" href="#"><span aria-hidden="true">←</span> <?php esc_html_e( 'Saison 2025/2026', 'bcs' ); ?></a><a class="bcs-saisons__lien bcs-saisons__lien--apres" href="#"><?php esc_html_e( 'Saison 2027/2028', 'bcs' ); ?> <span aria-hidden="true">→</span></a></nav>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Résultats : une saison à la fois, la saison en cours d’abord ; en bas de la liste, la saison précédente et la suivante, qui gardent les autres filtres.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<nav class="bcs-pagination" aria-label="<?php esc_attr_e( 'Exemple de pagination', 'bcs' ); ?>"><span aria-current="page" class="page-numbers current">1</span><a class="page-numbers" href="#">2</a><a class="page-numbers" href="#">3</a><span class="page-numbers dots">…</span><a class="page-numbers" href="#">16</a><a class="wp-block-query-pagination-next" href="#"><?php esc_html_e( 'Suivant', 'bcs' ); ?> <span aria-hidden="true">→</span></a></nav>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Pagination des autres listes (recherche, archives) : numéros sans cadre, page courante en encre, « Précédent » et « Suivant » en boutons.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bcs-vide"} -->
 <p class="bcs-vide"><?php esc_html_e( 'Aucune date à venir pour le moment.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->

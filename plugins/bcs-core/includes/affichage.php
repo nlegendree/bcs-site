@@ -706,51 +706,90 @@ function bcs_core_bloc_resultat_joueurs( $attributs, $contenu, $bloc ): string {
 	$distinctions = bcs_core_distinctions();
 	$surtitre     = $equipe ? bcs_core_libelle_equipe( $r['equipe'] ) : __( 'Individuel', 'bcs-core' );
 
-	$html = bcs_core_tete_section( '' !== $surtitre ? $surtitre : __( 'Équipe', 'bcs-core' ), __( 'Les joueurs du BCS', 'bcs-core' ) );
-	$html .= '<ol class="bcs-joueurs' . ( $equipe ? ' bcs-joueurs--equipe' : '' ) . '" style="--bcs-colonnes:' . count( $colonnes ) . '">';
+	// Plusieurs poules : un tableau par poule (côte à côte sur un grand écran), plutôt qu'une liste mélangée.
+	$groupes = array();
 	foreach ( $liste as $j ) {
-		$joueur  = bcs_core_joueur_affiche( (int) ( $j['joueur'] ?? 0 ), (string) ( $j['nom'] ?? '' ) );
-		$feminin = bcs_core_est_joueuse( (int) ( $j['joueur'] ?? 0 ) );
-		$forfait = ! $equipe && ! empty( $j['forfait'] );
-		$html   .= '<li class="bcs-joueur' . ( $forfait ? ' bcs-joueur--forfait' : '' ) . '">';
+		$groupes[ $equipe ? '' : (string) ( $j['poule'] ?? '' ) ][] = $j;
+	}
+	$par_poule = count( array_filter( array_keys( $groupes ), static fn( $p ) => '' !== (string) $p ) ) > 1;
+	if ( $par_poule ) {
+		uksort( $groupes, static fn( $a, $b ) => array( '' === (string) $a, (string) $a ) <=> array( '' === (string) $b, (string) $b ) );
+	}
 
-		if ( ! $equipe ) {
-			$place = $forfait ? __( 'Forfait', 'bcs-core' ) : bcs_core_libelle_place( (int) ( $j['place'] ?? 0 ), (string) ( $j['precision'] ?? 'de poule' ), $feminin );
-			$html .= '<p class="bcs-joueur__place">' . esc_html( $place );
-			if ( '' !== (string) ( $j['poule'] ?? '' ) ) {
-				$html .= '<small>' . esc_html( (string) $j['poule'] ) . '</small>';
+	$lignes = static function ( array $joueurs, string $classe ) use ( $equipe, $par_poule, $colonnes, $distinctions ): string {
+		$html = '<ol class="bcs-joueurs' . $classe . '" style="--bcs-colonnes:' . count( $colonnes ) . '">';
+		foreach ( $joueurs as $j ) {
+			$joueur  = bcs_core_joueur_affiche( (int) ( $j['joueur'] ?? 0 ), (string) ( $j['nom'] ?? '' ) );
+			$feminin = bcs_core_est_joueuse( (int) ( $j['joueur'] ?? 0 ) );
+			$forfait = ! $equipe && ! empty( $j['forfait'] );
+			$html   .= '<li class="bcs-joueur' . ( $forfait ? ' bcs-joueur--forfait' : '' ) . '">';
+
+			if ( ! $equipe ) {
+				$place = $forfait ? __( 'Forfait', 'bcs-core' ) : bcs_core_libelle_place( (int) ( $j['place'] ?? 0 ), (string) ( $j['precision'] ?? 'de poule' ), $feminin );
+				$html .= '<p class="bcs-joueur__place">' . esc_html( $place );
+				if ( ! $par_poule && '' !== (string) ( $j['poule'] ?? '' ) ) {
+					$html .= '<small>' . esc_html( (string) $j['poule'] ) . '</small>';
+				}
+				$html .= '</p>';
+			}
+
+			$html .= '<div class="bcs-joueur__qui"><p class="bcs-joueur__nom">' . esc_html( $joueur['nom'] );
+			if ( $equipe ) {
+				$mode = ! empty( $j['mode'] ) ? get_term( (int) $j['mode'], 'bcs_discipline' ) : null;
+				if ( $mode instanceof WP_Term ) {
+					$html .= ' <span class="bcs-pastille bcs-pastille--individuel">' . esc_html( $mode->name ) . '</span>';
+				}
+				// Belle performance : une étoile jaune à côté du mode de jeu (en haut à droite de la carte sur mobile).
+				if ( ! $forfait && ! empty( $j['avant'] ) ) {
+					$html .= ' <span class="bcs-joueur__etoile" title="' . esc_attr__( 'Belle performance', 'bcs-core' ) . '">' . bcs_core_icone( 'etoile' ) . '<span class="screen-reader-text">' . esc_html__( 'Belle performance', 'bcs-core' ) . '</span></span>';
+				}
 			}
 			$html .= '</p>';
+			if ( ! $forfait ) {
+				$html .= bcs_core_bilan_joueur( $j );
+				$marques = '';
+				if ( ! $equipe && isset( $distinctions[ $j['distinction'] ?? '' ] ) ) {
+					$marques .= bcs_core_pastille_distinction( bcs_core_accorder( $distinctions[ $j['distinction'] ], $feminin ) );
+				}
+				if ( '' !== $marques ) {
+					$html .= '<p class="bcs-joueur__marques">' . $marques . '</p>';
+				}
+				if ( '' !== (string) ( $j['note'] ?? '' ) ) {
+					$html .= '<p class="bcs-joueur__mot">« ' . esc_html( (string) $j['note'] ) . ' »</p>';
+				}
+			}
+			$html .= '</div>' . ( $forfait ? '' : bcs_core_chiffres_joueur( $j, $colonnes ) ) . '</li>';
 		}
+		return $html . '</ol>';
+	};
 
-		$html .= '<div class="bcs-joueur__qui"><p class="bcs-joueur__nom">' . esc_html( $joueur['nom'] );
-		if ( $equipe ) {
-			$mode = ! empty( $j['mode'] ) ? get_term( (int) $j['mode'], 'bcs_discipline' ) : null;
-			if ( $mode instanceof WP_Term ) {
-				$html .= ' <span class="bcs-pastille bcs-pastille--individuel">' . esc_html( $mode->name ) . '</span>';
-			}
-			// Belle performance : une étoile jaune à côté du mode de jeu (en haut à droite de la carte sur mobile).
-			if ( ! $forfait && ! empty( $j['avant'] ) ) {
-				$html .= ' <span class="bcs-joueur__etoile" title="' . esc_attr__( 'Belle performance', 'bcs-core' ) . '">' . bcs_core_icone( 'etoile' ) . '<span class="screen-reader-text">' . esc_html__( 'Belle performance', 'bcs-core' ) . '</span></span>';
-			}
-		}
-		$html .= '</p>';
-		if ( ! $forfait ) {
-			$html .= bcs_core_bilan_joueur( $j );
-			$marques = '';
-			if ( ! $equipe && isset( $distinctions[ $j['distinction'] ?? '' ] ) ) {
-				$marques .= bcs_core_pastille_distinction( bcs_core_accorder( $distinctions[ $j['distinction'] ], $feminin ) );
-			}
-			if ( '' !== $marques ) {
-				$html .= '<p class="bcs-joueur__marques">' . $marques . '</p>';
-			}
-			if ( '' !== (string) ( $j['note'] ?? '' ) ) {
-				$html .= '<p class="bcs-joueur__mot">« ' . esc_html( (string) $j['note'] ) . ' »</p>';
-			}
-		}
-		$html .= '</div>' . ( $forfait ? '' : bcs_core_chiffres_joueur( $j, $colonnes ) ) . '</li>';
+	$html = bcs_core_tete_section( '' !== $surtitre ? $surtitre : __( 'Équipe', 'bcs-core' ), __( 'Les joueurs du BCS', 'bcs-core' ) );
+	if ( ! $par_poule ) {
+		return bcs_core_envelopper( 'bcs-joueurs-resultat', $html . $lignes( $liste, $equipe ? ' bcs-joueurs--equipe' : '' ) );
 	}
-	return bcs_core_envelopper( 'bcs-joueurs-resultat', $html . '</ol>' );
+	$html .= '<div class="bcs-poules-joueurs">';
+	foreach ( $groupes as $poule => $joueurs ) {
+		$poule = (string) $poule;
+		$infos = array();
+		foreach ( $r['feuilles'] as $f ) {
+			if ( '' !== $poule && (string) ( $f['libelle'] ?? '' ) === $poule ) {
+				if ( '' !== (string) ( $f['lieu'] ?? '' ) && (string) $f['lieu'] !== $poule ) {
+					$infos[] = (string) $f['lieu'];
+				}
+				if ( (int) ( $f['joueurs'] ?? 0 ) > 0 ) {
+					/* translators: %d: nombre de joueurs de la poule. */
+					$infos[] = sprintf( _n( '%d joueur', '%d joueurs', (int) $f['joueurs'], 'bcs-core' ), (int) $f['joueurs'] );
+				}
+				break;
+			}
+		}
+		$html .= '<section class="bcs-poule-joueurs"><h3 class="bcs-poule-joueurs__titre">' . esc_html( '' !== $poule ? $poule : __( 'Autres joueurs', 'bcs-core' ) ) . '</h3>';
+		if ( $infos ) {
+			$html .= '<p class="bcs-poule-joueurs__infos">' . esc_html( implode( ' · ', $infos ) ) . '</p>';
+		}
+		$html .= $lignes( $joueurs, ' bcs-joueurs--poule' ) . '</section>';
+	}
+	return bcs_core_envelopper( 'bcs-joueurs-resultat', $html . '</div>' );
 }
 
 /**
@@ -861,7 +900,7 @@ function bcs_core_visuel_feuille( array $f, string $titre, array $fichier ): str
 
 /**
  * Bloc bcs/resultat-feuilles : une carte par poule ou par rencontre, avec sa feuille,
- * agrandissable, à ouvrir en grand (zoom du navigateur) ou à télécharger.
+ * agrandissable, à ouvrir (zoom du navigateur) ou à télécharger.
  *
  * @param array    $attributs Attributs.
  * @param string   $contenu   Contenu.
@@ -870,7 +909,7 @@ function bcs_core_visuel_feuille( array $f, string $titre, array $fichier ): str
 function bcs_core_bloc_resultat_feuilles( $attributs, $contenu, $bloc ): string {
 	$id = bcs_core_resultat_du_bloc( $bloc );
 	if ( ! $id ) {
-		return bcs_core_bloc_dans_editeur( __( 'Poules et feuilles de match', 'bcs-core' ) );
+		return bcs_core_bloc_dans_editeur( __( 'Feuilles de match', 'bcs-core' ) );
 	}
 	$r          = bcs_core_resultat( $id );
 	$individuel = 'individuel' === $r['type'];
@@ -878,9 +917,8 @@ function bcs_core_bloc_resultat_feuilles( $attributs, $contenu, $bloc ): string 
 	if ( ! $r['feuilles'] ) {
 		return '';
 	}
-	$poules     = $individuel && array_filter( $r['feuilles'], static fn( $f ) => ! empty( $f['lieu'] ) || ! empty( $f['joueurs'] ) );
 	$nombre     = count( $r['feuilles'] );
-	$titre      = $poules ? __( 'Poules et feuilles de match', 'bcs-core' ) : _n( 'Feuille de match', 'Feuilles de match', $nombre, 'bcs-core' );
+	$titre      = _n( 'Feuille de match', 'Feuilles de match', $nombre, 'bcs-core' );
 
 	$html = bcs_core_tete_section( '', $titre ) . '<div class="bcs-feuilles' . ( 1 === $nombre ? ' bcs-feuilles--une' : '' ) . '">';
 	foreach ( $r['feuilles'] as $n => $f ) {
@@ -899,10 +937,6 @@ function bcs_core_bloc_resultat_feuilles( $attributs, $contenu, $bloc ): string 
 		if ( $infos ) {
 			$html .= '<p class="bcs-feuille__infos">' . esc_html( implode( ' · ', $infos ) ) . '</p>';
 		}
-		$vainqueur = $individuel ? bcs_core_joueur_affiche( (int) ( $f['vainqueur'] ?? 0 ), (string) ( $f['vainqueur_nom'] ?? '' ) ) : array( 'nom' => '' );
-		if ( '' !== $vainqueur['nom'] ) {
-			$html .= '<p class="bcs-feuille__vainqueur">' . esc_html__( 'Vainqueur :', 'bcs-core' ) . ' <strong>' . esc_html( $vainqueur['nom'] ) . '</strong>' . ( '' !== (string) ( $vainqueur['club'] ?? '' ) ? ' (' . esc_html( $vainqueur['club'] ) . ')' : '' ) . '</p>';
-		}
 		if ( '' === $fichier['url'] ) {
 			$ligue = bcs_core_lien_feuilles_ligue();
 			$html .= '<div class="bcs-feuille__attente"><p>' . esc_html__( 'La feuille de match n’a pas encore été déposée sur le site.', 'bcs-core' ) . '</p>';
@@ -915,12 +949,12 @@ function bcs_core_bloc_resultat_feuilles( $attributs, $contenu, $bloc ): string 
 		if ( '' !== $fichier['url'] ) {
 			$details = implode( ', ', array_filter( array( $fichier['format'], $fichier['poids'] ) ) );
 			$cache   = '<span class="screen-reader-text"> : ' . esc_html( $intitule ) . '</span>';
-			// « Ouvrir en grand » : le navigateur affiche une photo ou un PDF (et permet d'y zoomer) ;
+			// « Ouvrir » : le navigateur affiche une photo ou un PDF (et permet d'y zoomer) ;
 			// un tableur ne s'affiche pas, on ouvre alors son aperçu.
 			$grand = $fichier['image'] || 'PDF' === $fichier['format'] ? $fichier['url'] : ( ! empty( $f['apercu'] ) ? (string) wp_get_attachment_url( (int) $f['apercu'] ) : '' );
 			$html .= '<div class="wp-block-buttons bcs-feuille__actions">';
 			if ( '' !== $grand ) {
-				$html .= '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $grand ) . '" target="_blank" rel="noopener">' . esc_html__( 'Ouvrir en grand', 'bcs-core' ) . $cache . '<span class="screen-reader-text"> ' . esc_html__( '(nouvel onglet)', 'bcs-core' ) . '</span></a></div>';
+				$html .= '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $grand ) . '" target="_blank" rel="noopener">' . esc_html__( 'Ouvrir', 'bcs-core' ) . $cache . '<span class="screen-reader-text"> ' . esc_html__( '(nouvel onglet)', 'bcs-core' ) . '</span></a></div>';
 			}
 			$html .= '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $fichier['url'] ) . '" download>' . esc_html__( 'Télécharger', 'bcs-core' ) . $cache . '</a></div>';
 			$html   .= '</div>';
@@ -1369,6 +1403,64 @@ function bcs_core_valeur_filtre( string $variable ): string {
 }
 
 /**
+ * Saisons qui ont des résultats publiés, de la plus récente à la plus ancienne : slug => nom (« 2026/2027 »).
+ *
+ * @return array<string, string>
+ */
+function bcs_core_saisons_resultats(): array {
+	static $saisons = null;
+	if ( null === $saisons ) {
+		$saisons = array();
+		$termes  = get_terms(
+			array(
+				'taxonomy'   => 'bcs_saison',
+				'hide_empty' => true,
+				'orderby'    => 'name',
+				'order'      => 'DESC',
+			)
+		);
+		foreach ( is_array( $termes ) ? $termes : array() as $t ) {
+			$saisons[ $t->slug ] = $t->name;
+		}
+	}
+	return $saisons;
+}
+
+/**
+ * Saison affichée par l'archive des résultats : celle demandée (/resultats/?bcs_saison=2025-2026), sinon la saison
+ * en cours, sinon la plus récente qui a des résultats. Les résultats se consultent une saison à la fois :
+ * ce qui intéresse d'abord les joueurs, c'est la saison en cours.
+ */
+function bcs_core_saison_affichee(): string {
+	$demandee = bcs_core_valeur_filtre( 'bcs_saison' );
+	if ( '' !== $demandee ) {
+		return $demandee;
+	}
+	$saisons = bcs_core_saisons_resultats();
+	$courante = sanitize_title( bcs_core_saison( current_time( 'Y-m-d' ) ) );
+	if ( isset( $saisons[ $courante ] ) ) {
+		return $courante;
+	}
+	return (string) array_key_first( $saisons );
+}
+
+/**
+ * Adresse de l'archive des résultats pour une saison, en gardant les autres filtres choisis.
+ *
+ * @param string $saison Slug de la saison.
+ */
+function bcs_core_lien_saison( string $saison ): string {
+	$args = array();
+	foreach ( array_keys( bcs_core_filtres_resultats() ) as $variable ) {
+		$valeur = 'bcs_saison' === $variable ? $saison : bcs_core_valeur_filtre( $variable );
+		if ( '' !== $valeur ) {
+			$args[ $variable ] = $valeur;
+		}
+	}
+	return add_query_arg( $args, (string) get_post_type_archive_link( 'bcs_resultat' ) ) . '#resultats';
+}
+
+/**
  * Panneau de filtres de la page (identifiant et nombre de filtres choisis), pour la barre « Filtrer ».
  *
  * Le bloc des filtres l'inscrit ; la liste qui le suit le lit pour afficher la barre.
@@ -1437,8 +1529,10 @@ function bcs_core_bloc_resultats_filtres(): string {
 	$actifs  = 0;
 	$champs  = '';
 	foreach ( bcs_core_filtres_resultats() as $variable => $libelles ) {
-		$valeur  = bcs_core_valeur_filtre( $variable );
-		$actifs += '' !== $valeur ? 1 : 0;
+		// La saison n'est pas un filtre facultatif : l'archive montre toujours une saison, la saison en cours d'abord.
+		$saison  = 'bcs_saison' === $variable;
+		$valeur  = $saison ? bcs_core_saison_affichee() : bcs_core_valeur_filtre( $variable );
+		$actifs += ! $saison && '' !== $valeur ? 1 : 0;
 		$termes  = get_terms(
 			array(
 				'taxonomy'   => $variable,
@@ -1447,7 +1541,7 @@ function bcs_core_bloc_resultats_filtres(): string {
 				'order'      => 'bcs_saison' === $variable ? 'DESC' : 'ASC',
 			)
 		);
-		$options = '<option value="">' . esc_html( $libelles[1] ) . '</option>';
+		$options = $saison ? '' : '<option value="">' . esc_html( $libelles[1] ) . '</option>';
 		if ( is_array( $termes ) ) {
 			if ( 'bcs_equipe' === $variable ) {
 				foreach ( $termes as $famille ) {
@@ -1471,12 +1565,14 @@ function bcs_core_bloc_resultats_filtres(): string {
 			}
 		}
 		$id      = 'bcs-filtre-' . str_replace( '_', '-', $variable );
-		$champs .= '<p class="bcs-filtres__champ' . ( '' !== $valeur ? ' bcs-filtres__champ--actif' : '' ) . '"><label for="' . esc_attr( $id ) . '">' . esc_html( $libelles[0] ) . '</label><select id="' . esc_attr( $id ) . '" name="' . esc_attr( $variable ) . '" data-bcs-liste>' . $options . '</select></p>';
+		$champs .= '<p class="bcs-filtres__champ' . ( ! $saison && '' !== $valeur ? ' bcs-filtres__champ--actif' : '' ) . '"><label for="' . esc_attr( $id ) . '">' . esc_html( $libelles[0] ) . '</label><select id="' . esc_attr( $id ) . '" name="' . esc_attr( $variable ) . '" data-bcs-liste>' . $options . '</select></p>';
 	}
 
 	$effacer = '';
 	if ( $actifs ) {
-		$effacer = '<a class="bcs-filtres__effacer" href="' . esc_url( $archive . '#resultats' ) . '">' . esc_html(
+		$saison_vue = bcs_core_saison_affichee();
+		$retour     = sanitize_title( bcs_core_saison( current_time( 'Y-m-d' ) ) ) === $saison_vue ? $archive : add_query_arg( 'bcs_saison', $saison_vue, $archive );
+		$effacer    = '<a class="bcs-filtres__effacer" href="' . esc_url( $retour . '#resultats' ) . '">' . esc_html(
 			sprintf(
 				/* translators: %d: nombre de filtres choisis. */
 				_n( 'Effacer le filtre', 'Effacer les %d filtres', $actifs, 'bcs-core' ),
@@ -1589,52 +1685,67 @@ function bcs_core_ligne_resultat( int $id ): string {
 }
 
 /**
- * Bloc bcs/resultats-liste : les résultats de la requête principale, rangés par mois comme l'agenda, et la pagination.
+ * Bloc bcs/resultats-liste : les résultats de la saison affichée, rangés par mois comme l'agenda, puis les liens
+ * vers la saison précédente et la suivante.
  */
 function bcs_core_bloc_resultats_liste(): string {
 	global $wp_query;
 	if ( ! $wp_query instanceof WP_Query || ! post_type_exists( 'bcs_resultat' ) ) {
 		return '';
 	}
-	$total = (int) $wp_query->found_posts;
-	$html  = '<p class="bcs-resultats__nombre" role="status">' . esc_html(
+	$saisons = bcs_core_saisons_resultats();
+	$saison  = bcs_core_saison_affichee();
+	$nom     = $saisons[ $saison ] ?? '';
+	$total   = (int) $wp_query->found_posts;
+	$html    = '<div class="bcs-resultats__tete">';
+	if ( '' !== $nom ) {
+		/* translators: %s: saison (« 2026/2027 »). */
+		$html .= '<h2 class="bcs-resultats__saison">' . esc_html( sprintf( __( 'Saison %s', 'bcs-core' ), $nom ) ) . '</h2>';
+	}
+	$html .= '<p class="bcs-resultats__nombre" role="status">' . esc_html(
 		sprintf(
 			/* translators: %d: nombre de résultats. */
 			_n( '%d résultat', '%d résultats', $total, 'bcs-core' ),
 			$total
 		)
-	) . '</p>';
+	) . '</p></div>';
 
-	if ( ! $wp_query->have_posts() ) {
-		$html .= '<div class="bcs-vide"><p><b>' . esc_html__( 'Aucun résultat pour ces filtres.', 'bcs-core' ) . '</b></p><p>' . esc_html__( 'Essayez une autre discipline ou une autre saison.', 'bcs-core' ) . '</p><p><a href="' . esc_url( get_post_type_archive_link( 'bcs_resultat' ) . '#resultats' ) . '">' . esc_html__( 'Voir tous les résultats', 'bcs-core' ) . '</a></p></div>' . bcs_core_barre_de_la_page();
-		return '<div ' . get_block_wrapper_attributes( array( 'class' => 'bcs-auto bcs-resultats' ) ) . '>' . $html . '</div>';
+	if ( $wp_query->have_posts() ) {
+		$lignes = array();
+		foreach ( $wp_query->posts as $post ) {
+			$lignes[] = array( bcs_core_resultat( $post->ID )['date'], bcs_core_ligne_resultat( $post->ID ) );
+		}
+		$html .= '<div class="bcs-agenda bcs-resultats__liste">' . bcs_core_lignes_par_mois( $lignes, true, 2 ) . '</div>';
+	} else {
+		$html .= '<div class="bcs-vide"><p><b>' . esc_html__( 'Aucun résultat pour ces filtres cette saison.', 'bcs-core' ) . '</b></p><p>' . esc_html__( 'Essayez une autre discipline ou une autre saison.', 'bcs-core' ) . '</p></div>';
 	}
 
-	$lignes = array();
-	foreach ( $wp_query->posts as $post ) {
-		$lignes[] = array( bcs_core_resultat( $post->ID )['date'], bcs_core_ligne_resultat( $post->ID ) );
-	}
-	$html .= '<div class="bcs-agenda bcs-resultats__liste">' . bcs_core_lignes_par_mois( $lignes, true, 2 ) . '</div>';
-
-	$pages = paginate_links(
-		array(
-			'total'        => (int) $wp_query->max_num_pages,
-			'current'      => max( 1, (int) get_query_var( 'paged' ) ),
-			'type'         => 'list',
-			'add_fragment' => '#resultats',
-			'prev_text'    => __( 'Précédents', 'bcs-core' ),
-			'next_text'    => __( 'Suivants', 'bcs-core' ),
-		)
-	);
-	if ( $pages ) {
-		$html .= '<nav class="bcs-pagination" aria-label="' . esc_attr__( 'Pages de résultats', 'bcs-core' ) . '">' . $pages . '</nav>';
+	// Saisons voisines : la précédente (plus ancienne) et la suivante, à la place d'une pagination.
+	$cles = array_keys( $saisons );
+	$rang = array_search( $saison, $cles, true );
+	if ( false !== $rang ) {
+		$avant = $cles[ $rang + 1 ] ?? '';
+		$apres = $rang > 0 ? $cles[ $rang - 1 ] : '';
+		if ( '' !== $avant || '' !== $apres ) {
+			$html .= '<nav class="bcs-saisons" aria-label="' . esc_attr__( 'Autres saisons', 'bcs-core' ) . '">';
+			if ( '' !== $avant ) {
+				/* translators: %s: saison (« 2025/2026 »). */
+				$html .= '<a class="bcs-saisons__lien bcs-saisons__lien--avant" href="' . esc_url( bcs_core_lien_saison( $avant ) ) . '"><span aria-hidden="true">←</span> ' . esc_html( sprintf( __( 'Saison %s', 'bcs-core' ), $saisons[ $avant ] ) ) . '</a>';
+			}
+			if ( '' !== $apres ) {
+				/* translators: %s: saison (« 2026/2027 »). */
+				$html .= '<a class="bcs-saisons__lien bcs-saisons__lien--apres" href="' . esc_url( bcs_core_lien_saison( $apres ) ) . '">' . esc_html( sprintf( __( 'Saison %s', 'bcs-core' ), $saisons[ $apres ] ) ) . ' <span aria-hidden="true">→</span></a>';
+			}
+			$html .= '</nav>';
+		}
 	}
 	$html .= bcs_core_barre_de_la_page();
 	return '<div ' . get_block_wrapper_attributes( array( 'class' => 'bcs-auto bcs-resultats' ) ) . '>' . $html . '</div>';
 }
 
 /**
- * Archive des résultats : douze par page, du plus récent au plus ancien.
+ * Archive des résultats : une saison entière (la saison en cours si aucune n'est demandée), du plus récent
+ * au plus ancien.
  *
  * @param WP_Query $requete Requête.
  */
@@ -1643,8 +1754,21 @@ function bcs_core_requete_archive_resultats( WP_Query $requete ): void {
 		return;
 	}
 	if ( $requete->is_post_type_archive( 'bcs_resultat' ) || $requete->is_tax( array( 'bcs_type', 'bcs_discipline', 'bcs_niveau', 'bcs_equipe', 'bcs_saison' ) ) ) {
-		$requete->set( 'posts_per_page', 12 );
+		// Une saison à la fois, en entier (de 4 à 80 résultats) : pas de pagination.
+		$requete->set( 'posts_per_page', -1 );
 		$requete->set( 'orderby', array( 'date' => 'DESC' ) );
+		if ( '' === bcs_core_valeur_filtre( 'bcs_saison' ) ) {
+			$saison = bcs_core_saison_affichee();
+			if ( '' !== $saison ) {
+				$taxonomies   = (array) $requete->get( 'tax_query' );
+				$taxonomies[] = array(
+					'taxonomy' => 'bcs_saison',
+					'field'    => 'slug',
+					'terms'    => $saison,
+				);
+				$requete->set( 'tax_query', $taxonomies );
+			}
+		}
 	}
 }
 add_action( 'pre_get_posts', 'bcs_core_requete_archive_resultats', 20 );

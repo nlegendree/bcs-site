@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.5.1
+Version: 0.5.2
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -2241,30 +2241,6 @@ mark.has-jaune-background-color {
 	text-decoration: underline;
 }
 
-.bcs-pagination {
-	gap: 8px;
-	margin-top: var(--wp--preset--spacing--50);
-	font-weight: 600;
-}
-
-.bcs-pagination :is(a, .current) {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-width: 48px;
-	min-height: 48px;
-	padding: 0 12px;
-	border: 1px solid var(--wp--preset--color--accent-6);
-	border-radius: var(--wp--custom--rayon--bouton);
-	text-decoration: none;
-}
-
-.bcs-pagination .current {
-	border-color: var(--wp--preset--color--accent-1);
-	background: var(--wp--preset--color--accent-1);
-	color: var(--wp--preset--color--base);
-}
-
 .bcs-article-suite:not(:has(a)) {
 	display: none;
 }
@@ -2988,6 +2964,52 @@ mark.has-jaune-background-color {
 	line-height: 1.3;
 }
 
+/* Plusieurs poules : un tableau par poule, côte à côte sur un grand écran. Dans une colonne, les chiffres
+ * passent sous le nom, comme sur une tablette. */
+.bcs-poules-joueurs {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+	align-items: start;
+	gap: 28px;
+}
+
+.bcs-poule-joueurs {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+}
+
+.bcs-poule-joueurs__titre {
+	margin: 0;
+	font-size: 22px;
+}
+
+.bcs-poule-joueurs__infos {
+	margin: 0 0 8px;
+	color: var(--wp--preset--color--accent-4);
+	font-size: 16px;
+}
+
+@media (min-width: 782px) {
+	.bcs-joueurs--poule .bcs-joueur {
+		grid-template-columns: 150px minmax(0, 1fr);
+		gap: 10px 20px;
+	}
+
+	.bcs-joueurs--poule .bcs-joueur__place {
+		font-size: 22px;
+	}
+
+	.bcs-joueurs--poule .bcs-chiffres-joueur {
+		grid-column: 2 / -1;
+	}
+
+	.bcs-joueurs--poule .bcs-chiffre {
+		text-align: left;
+	}
+}
+
 /* Le mot du club et la photo de la journée. */
 .bcs-mot {
 	display: grid;
@@ -3044,8 +3066,8 @@ mark.has-jaune-background-color {
 	font-size: 15px;
 }
 
-/* Poules et feuilles de match : une carte par poule ou par rencontre, deux par rangée.
- * L'aperçu s'agrandit au clic (visionneuse de WordPress) ; « Ouvrir en grand » laisse zoomer le navigateur. */
+/* Feuilles de match : une carte par poule ou par rencontre, deux par rangée.
+ * L'aperçu s'agrandit au clic (visionneuse de WordPress) ; « Ouvrir » laisse zoomer le navigateur. */
 .bcs-feuilles {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3082,10 +3104,6 @@ mark.has-jaune-background-color {
 }
 
 /* Feuille pas encore déposée : la carte garde sa place, avec le lien vers les feuilles de la Ligue. */
-.bcs-feuille__vainqueur {
-	font-size: 16px;
-}
-
 .bcs-feuille__attente {
 	display: flex;
 	flex: 1;
@@ -3593,10 +3611,63 @@ mark.has-jaune-background-color {
 	gap: 16px;
 }
 
+/* Résultats : une saison à la fois, son nom en titre, puis les saisons voisines en bas de la liste. */
+.bcs-resultats__tete {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 16px;
+	margin-bottom: 8px;
+}
+
+.bcs-resultats__saison {
+	margin: 0;
+	font-size: clamp(26px, 3vw, 34px);
+}
+
 .bcs-resultats__nombre {
 	margin: 0;
 	color: var(--wp--preset--color--accent-4);
 	font-weight: 600;
+}
+
+.bcs-saisons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+.bcs-saisons__lien {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	box-sizing: border-box;
+	min-height: 52px;
+	padding: 0 22px;
+	border: 1.5px solid var(--wp--preset--color--contrast);
+	border-radius: var(--wp--custom--rayon--bouton);
+	color: var(--wp--preset--color--contrast);
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bcs-saisons__lien:hover {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+.bcs-saisons__lien--apres {
+	margin-left: auto;
+}
+
+@media (max-width: 781px) {
+	.bcs-saisons__lien {
+		flex: 1 1 100%;
+		justify-content: center;
+	}
 }
 
 .bcs-resultats__liste .bcs-agenda__mois:first-child {
@@ -3663,29 +3734,48 @@ mark.has-jaune-background-color {
 	color: var(--wp--preset--color--accent-4);
 }
 
-/* Pagination de l'archive : grandes cibles, page courante en encre. */
+/* Pagination (recherche, archives d'articles) : numéros sans cadre, page courante en encre,
+ * « Précédent » et « Suivant » en boutons. La liste elle-même n'a pas de cadre. */
+.bcs-pagination,
 .bcs-pagination ul {
 	display: flex;
 	flex-wrap: wrap;
+	align-items: center;
 	justify-content: center;
-	gap: 8px;
-	margin: 16px 0 0;
+	gap: 6px;
+	margin: 0;
 	padding: 0;
+	border: 0;
 	list-style: none;
 }
 
-.bcs-pagination .page-numbers {
+.bcs-pagination {
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+.bcs-pagination .wp-block-query-pagination-numbers {
+	display: contents;
+}
+
+.bcs-pagination :is(a.page-numbers, span.page-numbers, .wp-block-query-pagination-previous, .wp-block-query-pagination-next) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	gap: 8px;
+	box-sizing: border-box;
 	min-width: 48px;
 	min-height: 48px;
-	padding: 0 14px;
-	border: 1.5px solid var(--wp--preset--color--contrast);
+	margin: 0;
+	padding: 0 12px;
+	border: 0;
 	border-radius: var(--wp--custom--rayon--bouton);
 	color: var(--wp--preset--color--contrast);
 	font-weight: 700;
 	text-decoration: none;
+}
+
+.bcs-pagination a.page-numbers:hover {
+	background: var(--wp--preset--color--accent-5);
 }
 
 .bcs-pagination .page-numbers.current {
@@ -3694,7 +3784,18 @@ mark.has-jaune-background-color {
 }
 
 .bcs-pagination .page-numbers.dots {
-	border: 0;
+	min-width: 24px;
+	padding: 0;
+}
+
+.bcs-pagination :is(.wp-block-query-pagination-previous, .wp-block-query-pagination-next, a.prev, a.next) {
+	padding: 0 18px;
+	border: 1.5px solid var(--wp--preset--color--contrast);
+}
+
+.bcs-pagination :is(.wp-block-query-pagination-previous, .wp-block-query-pagination-next, a.prev, a.next):hover {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
 }
 
 /* Liens des classements officiels, sous une fiche résultat. */

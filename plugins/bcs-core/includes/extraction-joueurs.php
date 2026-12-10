@@ -336,22 +336,49 @@ function bcs_core_cle_lieu( string $lieu ): string {
 }
 
 /**
+ * Villes des clubs connus, de la plus longue à la plus courte : forme comparable (bcs_core_cle_lieu) => nom propre.
+ *
+ * @return array<string, string>
+ */
+function bcs_core_villes_connues(): array {
+	static $villes = null;
+	if ( null === $villes ) {
+		$villes = array();
+		foreach ( bcs_core_villes_clubs() as $debut => $club ) {
+			$villes[ bcs_core_cle_lieu( $debut ) ] = 'Billard Club Sottevillais' === $club ? 'Sotteville-lès-Rouen' : $club;
+		}
+		uksort( $villes, static fn( $a, $b ) => strlen( $b ) <=> strlen( $a ) );
+	}
+	return $villes;
+}
+
+/**
+ * Nom propre d'une ville de club connue citée au début d'un texte (« Havre » n'en est pas une, « Le Havre » oui),
+ * ou chaîne vide.
+ *
+ * @param string $mention Texte.
+ */
+function bcs_core_ville_connue( string $mention ): string {
+	$cle = bcs_core_cle_lieu( $mention );
+	foreach ( bcs_core_villes_connues() as $debut => $lieu ) {
+		if ( $cle === $debut || str_starts_with( $cle, $debut . ' ' ) ) {
+			return $lieu;
+		}
+	}
+	return '';
+}
+
+/**
  * Nom propre d'un lieu cité (« St Nicolas d’Alermont » => « Saint-Nicolas-d’Aliermont », « Sotteville » =>
  * « Sotteville-lès-Rouen »), ou chaîne vide si ce n'est pas un lieu (« à Sébastien »).
  *
  * @param string $mention Texte qui suit « à », « salle de »…
  */
 function bcs_core_lieu_canonique( string $mention ): string {
-	$cle    = bcs_core_cle_lieu( $mention );
-	$villes = array();
-	foreach ( bcs_core_villes_clubs() as $debut => $club ) {
-		$villes[ bcs_core_cle_lieu( $debut ) ] = 'Billard Club Sottevillais' === $club ? 'Sotteville-lès-Rouen' : $club;
-	}
-	uksort( $villes, static fn( $a, $b ) => strlen( $b ) <=> strlen( $a ) );
-	foreach ( $villes as $debut => $lieu ) {
-		if ( $cle === $debut || str_starts_with( $cle, $debut . ' ' ) ) {
-			return $lieu;
-		}
+	$cle   = bcs_core_cle_lieu( $mention );
+	$connu = bcs_core_ville_connue( $mention );
+	if ( '' !== $connu ) {
+		return $connu;
 	}
 	$mots    = explode( ' ', $cle );
 	$premier = 'saint' === $mots[0] ? (string) ( $mots[1] ?? '' ) : $mots[0];
@@ -372,7 +399,7 @@ function bcs_core_lieu_canonique( string $mention ): string {
  */
 function bcs_core_extraire_lieux( array $contenus ): array {
 	$mot    = '\p{Lu}[\p{L}’\'-]+';
-	$motif  = '/(?<![\p{L}])(?:à|au club de|à la salle de|salle de|chez|club d[\'’]|club de)\s+((?:(?:Le|La|Les|Saint|St|Ste|Sainte)[ -])?' . $mot . '(?:[ -](?:sur|lès|les|en|le|la|de|d[\'’]|du|sous)[ -]?' . $mot . ')*)/u';
+	$motif  = '/(?<![\p{L}])(?:à|À|au club de|à la salle de|salle de|chez|club d[\'’]|club de)\s+((?:(?:Le|La|Les|Saint|St|Ste|Sainte)[ -])?' . $mot . '(?:[ -](?:sur|lès|les|en|le|la|de|d[\'’]|du|sous)[ -]?' . $mot . ')*)/u';
 	$comptes = array();
 	$formes  = array();
 	foreach ( $contenus as $contenu ) {

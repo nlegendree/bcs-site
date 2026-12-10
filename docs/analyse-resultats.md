@@ -290,7 +290,7 @@ n'est jamais « Formation » ou « Vie du club ».
 | Feuilles de match (image + PDF + libellé, « en attente ») | Toutes : 742 images et 597 PDF, avec leur ID de média |
 | Lieu | Partiel (souvent dans le texte : « à Cany-Barville ») |
 | Score par équipes | Environ la moitié, d'après des phrases comme « s'incline 10 à 8 » ou « s'impose 10 à 8 » |
-| Joueurs et classements | Lus dans le texte depuis le 10 décembre 2026 (section 16) : 318 compétitions individuelles sur 322 |
+| Joueurs et classements | Lus dans le texte depuis le 10 décembre 2026 (section 16) : 321 compétitions individuelles sur 322 |
 
 Aucune perte : le texte du compte rendu, débarrassé de l'intro et des feuilles reprises dans les champs,
 devient le commentaire du club, et le HTML d'origine est conservé dans `bcs_origine`.
@@ -354,7 +354,7 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 - Équipes : un bilan par joueur (« 2 victoires, 1 défaite ») au lieu d'un résultat par match ; une journée peut
   opposer le BCS à plusieurs clubs (un score par club, l'un sous l'autre ; aller et retour dessous) ; une feuille
   par rencontre. Score écrit « 20 – 16 », sur fond clair.
-- Feuilles de match : PDF, Excel ou photo ; aperçu agrandissable, « Ouvrir en grand » (zoom du navigateur) et
+- Feuilles de match : PDF, Excel ou photo ; aperçu agrandissable, « Ouvrir » (zoom du navigateur) et
   « Télécharger » ; le vainqueur n'est plus écrit (la feuille le montre). Un tableur a besoin d'un aperçu (image)
   pour s'afficher ; sans aperçu, une vignette « Excel » mène au fichier.
 - Liste des résultats rangée comme l'agenda (une ligne par date, par mois) ; cartes « Derniers résultats » réduites à
@@ -572,7 +572,8 @@ phrase par phrase, et remplit les lignes « Joueurs » de la fiche :
   le **forfait** ;
 - « Il termine 2ème » parle du joueur de la phrase précédente ; « respectivement 2e et 3e » est réparti ;
 - le **vainqueur** de la poule quand il vient d'un autre club (« Laurent Miga de Oissel remporte cette poule ») :
-  affiché sur la carte de la poule (« Vainqueur : … (Oissel) ») ; un joueur déjà connu garde le club de sa fiche.
+  gardé dans la fiche (champ `vainqueur`), mais pas affiché : la feuille de match le montre ; un joueur déjà connu
+  garde le club de sa fiche.
 
 Précision de la place : « de la finale » pour une finale, « de poule » s'il y a plusieurs poules, sinon « du tour ».
 Les poules gagnent aussi leur lieu et leur taille décrits en phrase (« dans la poule C à Sotteville (6 joueurs) »,
@@ -585,9 +586,11 @@ d'une rencontre « aller/retour » prennent « Aller » et « Retour », et cell
 leur catégorie (« Régionale », « Promotion »). Il ne reste qu'une page dont deux feuilles n'ont pas d'intitulé
 (modules 5 Quilles de 2017), contre 24 avant.
 
-Sur l'export : 318 compétitions individuelles sur 322 ont leurs joueurs, 537 places sur 591 lignes. Les cas
-restants sont des prénoms seuls portés par plusieurs joueurs du club, et les modules 5 Quilles (liste de joueurs
-sans place).
+Sur l'export : 321 compétitions individuelles sur 322 ont leurs joueurs, 540 places sur 594 lignes, et il ne
+reste que 4 résultats sans lieu (53 avant). Les cas restants sont un prénom seul porté par plusieurs joueurs du
+club (Dominique), et les modules 5 Quilles (liste de joueurs sans place). Pour les saisons 2025-2026 et 2026-2027,
+il ne reste que deux feuilles à déposer (Libre R4 – Tour 2, poule C ; Libre R1 – Tour 3, poule B) et deux
+rencontres JDS F4 sans score (le texte ne le donne pas).
 
 Le **mot du club** ne garde que le récit : les listes « un joueur par ligne » et les en-têtes de poule, repris
 dans les champs, sont retirés ; les photos prises pendant la compétition (« 20250427_175645.jpg », « IMG_… »)
@@ -605,6 +608,34 @@ Le masquage annoncé plus haut est en place (`includes/anciens-contenus.php`) : 
 s'affiche plus, et les cadres centrés restés vides (`<center>`, `<div align="center">`) disparaissent.
 Les photos de ces 253 galeries ne sont pas dans la médiathèque : elles ne peuvent revenir que si leurs fichiers
 existent encore sur l'hébergement OVH (dossier de l'ancienne extension).
+
+**À faire quand l'accès au serveur OVH sera ouvert** (lecture seule, rien n'est exécuté sur la production) :
+1. retrouver les fichiers des galeries (dossier de l'ancienne extension Flash Gallery, peut-être dans
+   `wp-content/uploads/`) et la correspondance entre le numéro de galerie (`id=328`) et ses photos ;
+2. ajouter ces photos à la médiathèque, puis mettre à jour les comptes rendus concernés : remplacer
+   `[flgallery id=…]` par un bloc Galerie natif, dans une commande réversible (`--dry-run`, `--annuler`, état
+   d'origine gardé dans `bcs_origine`), comme les autres migrations ;
+3. donner une photo de couverture aux comptes rendus qui n'en ont pas (114 aujourd'hui).
+
+### Retours du 10 décembre 2026 (suite)
+
+- **Joueurs par poule** : quand les joueurs du club sont dans plusieurs poules, la fiche montre un tableau par
+  poule (titre, lieu, nombre de joueurs), côte à côte sur un grand écran, l'un sous l'autre sur mobile.
+- **Feuilles de match** : la section s'appelle « Feuille de match » ou « Feuilles de match » ; le vainqueur n'est
+  plus écrit (il reste dans la fiche, la feuille le montre) ; le bouton s'appelle « Ouvrir ».
+- **Une saison à la fois** : l'archive des résultats montre une saison entière, la saison en cours si aucune
+  n'est demandée (`bcs_core_saison_affichee()`), avec son titre (« Saison 2026/2027 ») et, en bas, des liens vers
+  la saison précédente et la suivante qui gardent les autres filtres. Plus de pagination ; la liste « Saison » des
+  filtres n'a plus de choix « Toutes ». Les autres listes du site (recherche, archives) gardent une pagination,
+  « Précédent » et « Suivant » au singulier, sans cadre autour des numéros.
+- **Prénoms seuls** : « Bruno », c'est Bruno Pierrel (`bcs_core_prenoms_usuels()`, filtre du même nom, pour un
+  prénom porté par plusieurs joueurs du club). « Il » ou « Elle » parle du premier joueur cité dans la phrase
+  précédente, même d'un autre club, et un titre va avec sa place (champion 1er, vice-champion 2e) : onze titres
+  de champion donnés à tort à un joueur du club classé 3e, 4e ou 5e ont disparu.
+- **Lieux** : en plus de « à Cany-Barville », le lieu est lu dans « À Cany-Barville, la poule C… », « au Havre »,
+  « ce module de Sotteville », « à domicile », « dans la poule A (5 joueurs) à St Nicolas », et dans le nom du
+  fichier d'une feuille (« FM T1 LR1 Rouen Poule B.pdf ») quand il ne cite qu'une ville. Sauf après « à » ou un
+  tiret, seules les villes des clubs connus comptent (« Poule A Resultats » n'est pas un lieu).
 
 ### Divers
 

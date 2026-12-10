@@ -409,11 +409,23 @@ function bcs_core_analyser_feuilles( string $html ): array {
 			$debut = $c[1] + 1;
 			$bout  = substr( $phrase, $debut, isset( $citees[1][ $i + 1 ] ) ? $citees[1][ $i + 1 ][1] - $debut : strlen( $phrase ) );
 			$k     = $index[ $libelle ];
-			if ( '' === $feuilles[ $k ]['lieu'] && preg_match( '/^\s*(?:[–:-]\s*|\s+)(?:à\s+)?(\p{Lu}[\p{L}’\' -]{1,40}?)\s*(?:\(|,|\.|$)/u', $bout, $m ) ) {
-				$feuilles[ $k ]['lieu'] = bcs_core_lieu_canonique( $m[1] );
+			// « Poule A – Fécamp », « poule C à Sotteville », « poule A (5 joueurs) à St Nicolas » ; sans tiret ni « à »
+			// (« Poule A Resultats », nom d'un fichier), seule une ville de club connue compte.
+			if ( '' === $feuilles[ $k ]['lieu'] && preg_match( '/^\s*(?:\([^)]{0,30}\)\s*)?([–:-]\s*|à\s+|\s*)(\p{Lu}[\p{L}’\' -]{1,40}?)\s*(?:\(|,|\.|$)/u', $bout, $m ) ) {
+				$feuilles[ $k ]['lieu'] = '' !== trim( $m[1] ) ? bcs_core_lieu_canonique( $m[2] ) : bcs_core_ville_connue( $m[2] );
 			}
 			if ( ! $feuilles[ $k ]['joueurs'] && preg_match( '/\b(\d{1,2}|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\s+(?:joueurs|compétiteurs|participants)\b/iu', $bout, $m ) ) {
 				$feuilles[ $k ]['joueurs'] = bcs_core_nombre_ecrit( bcs_core_replier( $m[1] ) );
+			}
+		}
+	}
+
+	// Lieu d'une poule écrit dans le nom de sa feuille (« FM T1 LR1 Rouen Poule B.pdf »), s'il n'y a qu'une ville.
+	if ( count( $feuilles ) > 1 ) {
+		foreach ( $feuilles as $k => $f ) {
+			if ( '' === $f['lieu'] ) {
+				$villes                 = bcs_core_villes_du_nom( (string) ( '' !== $f['pdf'] ? $f['pdf'] : $f['image'] ) );
+				$feuilles[ $k ]['lieu'] = 1 === count( $villes ) ? $villes[0] : '';
 			}
 		}
 	}
@@ -490,7 +502,57 @@ function bcs_core_analyser_lieu( string $html, array $feuilles = array() ): stri
 			),
 		)
 	);
-	return $poules ? $poules[0] : (string) array_key_first( $lieux );
+	if ( $poules ) {
+		return $poules[0];
+	}
+	if ( $lieux ) {
+		return (string) array_key_first( $lieux );
+	}
+
+	// Formes que la liste générale des lieux ne lit pas, réservées aux villes des clubs connus pour ne rien inventer :
+	// « au Havre », « aux Andelys », « ce module de Sotteville », « à domicile ».
+	$texte = bcs_core_texte_brut( $html );
+	if ( preg_match_all( '/(?<![\p{L}])(au|aux|module de|modules de|poule de)\s+(\p{Lu}[\p{L}’\'-]+(?:[ -]\p{Lu}[\p{L}’\'-]+)?)/u', $texte, $trouves, PREG_SET_ORDER ) ) {
+		foreach ( $trouves as $m ) {
+			$article = array(
+				'au'  => 'Le ',
+				'aux' => 'Les ',
+			);
+			$lieu    = bcs_core_ville_connue( ( $article[ $m[1] ] ?? '' ) . $m[2] );
+			if ( '' !== $lieu ) {
+				return $lieu;
+			}
+		}
+	}
+	if ( preg_match( '/\bà\s+domicile\b/u', $texte ) ) {
+		return 'Sotteville-lès-Rouen';
+	}
+	// Le nom de fichier des feuilles (« FM Sotteville T1-1 Bande R2 Poule A.pdf »), s'il ne cite qu'une ville.
+	$trouvees = array();
+	foreach ( $feuilles as $f ) {
+		foreach ( bcs_core_villes_du_nom( (string) ( '' !== $f['pdf'] ? $f['pdf'] : $f['image'] ) ) as $lieu ) {
+			$trouvees[ $lieu ] = true;
+		}
+	}
+	return 1 === count( $trouvees ) ? (string) array_key_first( $trouvees ) : '';
+}
+
+/**
+ * Villes de clubs connues citées dans un nom de fichier (« FM-T1-LR1-Rouen-Poule-B-30-11-2025.pdf » : Rouen).
+ *
+ * @param string $url Adresse ou nom du fichier.
+ * @return string[]
+ */
+function bcs_core_villes_du_nom( string $url ): array {
+	$nom    = ' ' . bcs_core_cle_lieu( str_replace( array( '_', '.' ), ' ', rawurldecode( (string) pathinfo( (string) parse_url( $url, PHP_URL_PATH ), PATHINFO_FILENAME ) ) ) ) . ' ';
+	$villes = array();
+	foreach ( bcs_core_villes_connues() as $cle => $lieu ) {
+		if ( str_contains( $nom, ' ' . $cle . ' ' ) ) {
+			$villes[ $lieu ] = true;
+			$nom             = str_replace( ' ' . $cle . ' ', ' ', $nom );
+		}
+	}
+	return array_keys( $villes );
 }
 
 /**
@@ -884,13 +946,25 @@ function bcs_core_analyser_performance( string $texte, int $taille = 0 ): array 
 }
 
 /**
+ * Prénoms portés par plusieurs joueurs du club, qui désignent l'un d'eux quand ils sont cités seuls :
+ * « Bruno », c'est Bruno Pierrel (précisé par le club). Filtre « bcs_core_prenoms_usuels ».
+ *
+ * @return array<string, string> Prénom => nom complet du joueur.
+ */
+function bcs_core_prenoms_usuels(): array {
+	$usuels = array( 'Bruno' => 'Bruno Pierrel' );
+	return function_exists( 'apply_filters' ) ? (array) apply_filters( 'bcs_core_prenoms_usuels', $usuels ) : $usuels;
+}
+
+/**
  * Classement d'une compétition individuelle décrit dans le texte d'une ancienne page : pour chaque joueur du club
  * cité, sa poule, sa place, son bilan et sa distinction (« Serge Petit remporte la poule avec 3 victoires »,
  * « A Fécamp, Sébastien termine 4ème, Serge 2ème et Michel 1er ») ; et le vainqueur de chaque poule venu
  * d'un autre club (« Sébastien Cadinot de Oissel finit 1er »).
  *
- * Un joueur peut être cité par son prénom seul s'il a été nommé en entier ailleurs sur la page.
- * Une phrase qui commence par « Il » ou « Elle » parle du dernier joueur cité.
+ * Un joueur peut être cité par son prénom seul s'il a été nommé en entier ailleurs sur la page, ou si ce prénom
+ * désigne un seul joueur du club (bcs_core_prenoms_usuels() pour un prénom porté par plusieurs).
+ * Une phrase qui commence par « Il » ou « Elle » parle du premier joueur cité dans la phrase précédente.
  *
  * @param string                $html     Contenu.
  * @param array<string, string> $club     Joueurs du club : clé (bcs_core_cle_nom) => nom tel qu'affiché.
@@ -947,6 +1021,12 @@ function bcs_core_analyser_classement( string $html, array $club, array $feuille
 	foreach ( array_unique( $club ) as $nom_club ) {
 		$par_prenom[ bcs_core_replier( (string) strtok( $nom_club, ' ' ) ) ][ $nom_club ] = true;
 	}
+	// Prénom porté par plusieurs joueurs du club, mais qui désigne l'un d'eux quand il est cité seul (« Bruno »).
+	foreach ( bcs_core_prenoms_usuels() as $seul => $nom_club ) {
+		if ( in_array( $nom_club, $club, true ) ) {
+			$par_prenom[ bcs_core_replier( $seul ) ] = array( $nom_club => true );
+		}
+	}
 	$sur_la_page = array();
 	if ( preg_match_all( $motif, $texte, $tous, PREG_SET_ORDER ) ) {
 		foreach ( $tous as $m ) {
@@ -965,7 +1045,7 @@ function bcs_core_analyser_classement( string $html, array $club, array $feuille
 	$lignes     = array();
 	$vainqueurs = array();
 	$contexte   = '';
-	$sujet      = '';
+	$sujet      = null;
 	foreach ( explode( "\n", $texte ) as $ligne ) {
 		$ligne = trim( $ligne );
 		if ( '' === $ligne ) {
@@ -1023,8 +1103,8 @@ function bcs_core_analyser_classement( string $html, array $club, array $feuille
 
 			// « Il termine 4e derrière Jérôme » : le début de la phrase parle du joueur de la phrase précédente.
 			$debut_phrase = bcs_core_replier( substr( $phrase, 0, $citations ? $citations[0][0] : strlen( $phrase ) ) );
-			if ( '' !== $sujet && preg_match( '/(?:^|[\s,])(?:il|elle)\s/u', $debut_phrase . ' ' ) ) {
-				array_unshift( $citations, array( 0, 0, $sujet, true, '' ) );
+			if ( null !== $sujet && preg_match( '/(?:^|[\s,])(?:il|elle)\s/u', $debut_phrase . ' ' ) ) {
+				array_unshift( $citations, array( 0, 0, $sujet[2], $sujet[3], $sujet[4] ) );
 			}
 			if ( ! $citations ) {
 				$p        = $poule_citee( $debut_phrase );
@@ -1070,7 +1150,9 @@ function bcs_core_analyser_classement( string $html, array $club, array $feuille
 				}
 			}
 
-			$sujet_phrase = '';
+			// Le sujet de la phrase : le premier joueur cité, du club ou non (« Laurent Lefebvre finit 1er.
+			// Il est donc champion de Normandie » ne parle pas du joueur du club cité avant).
+			$sujet_phrase = $bouts[0]['qui'];
 			foreach ( $bouts as $b ) {
 				list( , , $qui, $du_club, $club_adverse ) = $b['qui'];
 				$infos = $b['infos'];
@@ -1083,7 +1165,6 @@ function bcs_core_analyser_classement( string $html, array $club, array $feuille
 					}
 					continue;
 				}
-				$sujet_phrase = '' !== $sujet_phrase ? $sujet_phrase : $qui;
 				if ( ! isset( $lignes[ $qui ] ) ) {
 					$lignes[ $qui ] = array(
 						'nom'         => $qui,
@@ -1113,9 +1194,19 @@ function bcs_core_analyser_classement( string $html, array $club, array $feuille
 				}
 				unset( $l );
 			}
-			$sujet = '' !== $sujet_phrase ? $sujet_phrase : $sujet;
+			$sujet = $sujet_phrase;
 		}
 	}
+
+	// Un titre va avec sa place : champion 1er, vice-champion 2e. Sinon la phrase parlait d'un autre joueur
+	// (« Alban Varache finit 1er. Il est donc champion de Normandie », vainqueur dont le prénom n'est pas reconnu).
+	foreach ( $lignes as &$l ) {
+		$attendue = str_starts_with( $l['distinction'], 'vice-champion' ) ? 2 : ( str_starts_with( $l['distinction'], 'champion' ) ? 1 : 0 );
+		if ( $attendue && $l['place'] && $attendue !== (int) $l['place'] ) {
+			$l['distinction'] = '';
+		}
+	}
+	unset( $l );
 
 	// Un joueur cité sans rien sur sa compétition, alors que d'autres ont leur place : cité pour une autre raison.
 	$renseigne = static fn( $l ) => $l['place'] || $l['victoires'] || $l['nuls'] || $l['defaites'] || $l['forfait'];

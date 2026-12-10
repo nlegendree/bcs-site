@@ -24,9 +24,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- /wp:post-template -->
 <!-- wp:query-pagination {"paginationArrow":"arrow","className":"bcs-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
-<!-- wp:query-pagination-previous {"label":"<?php echo esc_attr__( 'Précédents', 'bcs' ); ?>"} /-->
+<!-- wp:query-pagination-previous {"label":"<?php echo esc_attr__( 'Précédent', 'bcs' ); ?>"} /-->
 <!-- wp:query-pagination-numbers /-->
-<!-- wp:query-pagination-next {"label":"<?php echo esc_attr__( 'Suivants', 'bcs' ); ?>"} /-->
+<!-- wp:query-pagination-next {"label":"<?php echo esc_attr__( 'Suivant', 'bcs' ); ?>"} /-->
 <!-- /wp:query-pagination -->
 <!-- wp:query-no-results -->
 <!-- wp:paragraph {"className":"bcs-vide"} -->
