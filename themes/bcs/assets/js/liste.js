@@ -109,6 +109,34 @@ export function ameliorerListe( select ) {
 		}
 	}
 
+	// La liste s'ouvre là où elle tient en entier : en dessous du champ, sinon au-dessus,
+	// sinon on fait défiler la page (ou le panneau mobile) pour la montrer.
+	function placer() {
+		liste.classList.remove( 'is-haut' );
+		liste.style.maxHeight = '';
+		if ( getComputedStyle( liste ).position !== 'absolute' ) {
+			liste.scrollIntoView( { block: 'nearest' } );
+			return;
+		}
+		const champRect = champ.getBoundingClientRect();
+		const entete = document.querySelector( '.bcs-entete-site' );
+		const plafond = Math.max( 0, entete ? entete.getBoundingClientRect().bottom : 0 );
+		const voulue = liste.offsetHeight;
+		const bas = window.innerHeight - champRect.bottom - 18;
+		const haut = champRect.top - plafond - 18;
+		if ( voulue <= bas ) {
+			return;
+		}
+		if ( haut > bas && haut >= 200 ) {
+			liste.classList.add( 'is-haut' );
+			liste.style.maxHeight = Math.min( voulue, haut ) + 'px';
+		} else if ( bas >= 200 ) {
+			liste.style.maxHeight = bas + 'px';
+		} else {
+			liste.scrollIntoView( { block: 'nearest' } );
+		}
+	}
+
 	function ouvrir() {
 		if ( ouverte() ) {
 			return;
@@ -116,6 +144,7 @@ export function ameliorerListe( select ) {
 		liste.hidden = false;
 		champ.setAttribute( 'aria-expanded', 'true' );
 		boite.classList.add( 'is-ouverte' );
+		placer();
 		activer( Math.max( 0, select.selectedIndex ) );
 	}
 

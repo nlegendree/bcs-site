@@ -56,7 +56,7 @@ defined( 'ABSPATH' ) || exit;
 <p><a href="<?php echo esc_url( bcs_url( 'jouer', 'tarifs' ) ); ?>"><?php esc_html_e( 'Tarifs et adhésion', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'Agenda complet', 'bcs' ); ?></a></p>
+<p><a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'Calendrier', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->

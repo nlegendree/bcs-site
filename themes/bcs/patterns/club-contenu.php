@@ -353,26 +353,6 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group is-style-bcs-carte">
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-partenaire">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-partenaire-logo"} -->
-<figure class="wp-block-image size-full bcs-partenaire-logo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2013/11/mairie.png" alt=""/></figure>
-<!-- /wp:image -->
-</div>
-<!-- /wp:group -->
-<!-- wp:heading {"level":3,"fontSize":"large"} -->
-<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Mairie de Sotteville-lès-Rouen', 'bcs' ); ?></h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph {"fontSize":"small","textColor":"accent-4"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'La ville soutient le club et la vie associative sottevillaise.', 'bcs' ); ?></p>
-<!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"bcs-lien-externe"} -->
-<p class="bcs-lien-externe"><a href="https://www.sotteville-les-rouen.fr/"><?php esc_html_e( 'Site de la ville', 'bcs' ); ?></a></p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
-<div class="wp-block-group is-style-bcs-carte">
-<!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
-<div class="wp-block-group bcs-partenaire">
 <?php $bcs_logo = bcs_photo_url( 'logo-ffb' ); if ( $bcs_logo ) : ?>
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-partenaire-logo"} -->
 <figure class="wp-block-image size-full bcs-partenaire-logo"><img src="<?php echo esc_url( $bcs_logo ); ?>" alt=""/></figure>
@@ -418,6 +398,26 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bcs-lien-externe"} -->
 <p class="bcs-lien-externe"><a href="https://billardnormandie.fr/"><?php esc_html_e( 'Site de la Ligue', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
+<div class="wp-block-group is-style-bcs-carte">
+<!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
+<div class="wp-block-group bcs-partenaire">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-partenaire-logo"} -->
+<figure class="wp-block-image size-full bcs-partenaire-logo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2013/11/mairie.png" alt=""/></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:group -->
+<!-- wp:heading {"level":3,"fontSize":"large"} -->
+<h3 class="wp-block-heading has-large-font-size"><?php esc_html_e( 'Mairie de Sotteville-lès-Rouen', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"fontSize":"small","textColor":"accent-4"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'La ville soutient le club et la vie associative sottevillaise.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-lien-externe"} -->
+<p class="bcs-lien-externe"><a href="https://www.sotteville-les-rouen.fr/"><?php esc_html_e( 'Site de la ville', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

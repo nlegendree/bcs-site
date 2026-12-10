@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.3.0
+Version: 0.4.0
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -1513,6 +1513,11 @@ mark.has-jaune-background-color {
 	display: block;
 }
 
+/* Règle des cartes : tout lien d'une carte est en gras, comme le style « Lien de carte ». */
+.is-style-bcs-carte a:not(.wp-element-button) {
+	font-weight: 700;
+}
+
 /* Lien vers un site extérieur : petite flèche, ignorée par les lecteurs d'écran. */
 .bcs-lien-externe a::after {
 	content: "\00a0\2197";
@@ -2402,6 +2407,24 @@ mark.has-jaune-background-color {
 	display: none;
 }
 
+/* Arrivée en bas de la liste, la molette ne fait pas défiler la page. */
+.bcs-liste-choix {
+	overscroll-behavior: contain;
+}
+
+/* Pas assez de place sous le champ : la liste s'ouvre au-dessus (module liste.js). */
+.bcs-liste-choix.is-haut {
+	top: auto;
+	bottom: calc(100% + 6px);
+	box-shadow: 0 -12px 32px rgba(17, 24, 39, 0.16);
+}
+
+/* Les options ont un id : elles ne prennent pas la marge des ancres de page. */
+.wp-site-blocks .bcs-liste-option[id],
+.bcs-liste-option {
+	scroll-margin: 6px;
+}
+
 .bcs-liste-option {
 	display: flex;
 	gap: 10px;
@@ -3052,7 +3075,6 @@ mark.has-jaune-background-color {
 	cursor: zoom-in;
 }
 
-.bcs-feuille__attente,
 .bcs-feuille__fichier {
 	display: flex;
 	flex-direction: column;
@@ -3064,19 +3086,6 @@ mark.has-jaune-background-color {
 	border-radius: 6px;
 	background: var(--wp--preset--color--base);
 	text-align: center;
-}
-
-.bcs-feuille__attente {
-	border: 1.5px dashed #6B7480;
-	color: var(--wp--preset--color--accent-4);
-}
-
-.bcs-feuille__attente p {
-	margin: 0;
-}
-
-.bcs-feuille__attente b {
-	color: var(--wp--preset--color--contrast);
 }
 
 .bcs-feuille__fichier {
@@ -3692,9 +3701,10 @@ mark.has-jaune-background-color {
 	   La barre est collée en bas de l'écran (position sticky) à l'intérieur de la liste : elle n'apparaît
 	   que lorsque la liste est à l'écran, et s'en va avec elle. */
 	@supports selector(:popover-open) {
-		/* Le formulaire part dans le panneau : la zone ne garde que le lien « Effacer les filtres ». */
+		/* Le formulaire part dans le panneau : la zone ne garde que le lien « Effacer les filtres »
+		   (et l'ancre #resultats, où la page s'ouvre après un filtre). */
 		.bcs-filtres-zone {
-			display: contents;
+			display: block;
 		}
 
 		.bcs-filtres__mobile {
@@ -3842,6 +3852,8 @@ mark.has-jaune-background-color {
 			max-height: 42dvh;
 			margin-top: 6px;
 			box-shadow: none;
+			/* Montrée en entier, sous la tête du panneau et au-dessus du bouton « Afficher ». */
+			scroll-margin: 90px 0 110px;
 		}
 
 		.bcs-panneau[popover] .bcs-filtres__actions {

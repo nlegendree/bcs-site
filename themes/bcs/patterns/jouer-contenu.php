@@ -89,7 +89,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"className":"bcs-horaire","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group bcs-horaire">
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
-<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Tous les jours', 'bcs' ); ?></p>
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Tous les jours (lundi – vendredi)', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
 <p class="is-style-bcs-grand-chiffre"><?php esc_html_e( '14 h – 20 h', 'bcs' ); ?></p>
@@ -105,7 +105,7 @@ defined( 'ABSPATH' ) || exit;
 <li><strong><?php esc_html_e( 'Samedi après-midi', 'bcs' ); ?></strong><br><?php esc_html_e( 'Ouvert aux adhérents qui ont la clé du club', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><strong><?php esc_html_e( 'Dimanche', 'bcs' ); ?></strong><br><?php esc_html_e( 'Jour des compétitions :', 'bcs' ); ?> <a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'voir l\'agenda', 'bcs' ); ?></a></li>
+<li><strong><?php esc_html_e( 'Dimanche', 'bcs' ); ?></strong><br><?php esc_html_e( 'Jour des compétitions :', 'bcs' ); ?> <a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'voir le calendrier', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->

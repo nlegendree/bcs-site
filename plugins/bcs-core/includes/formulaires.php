@@ -145,7 +145,7 @@ function bcs_core_valeurs_resultat( WP_Post $post ): array {
 		$genre   = (string) bcs_core_terme( $agenda, 'bcs_genre', 'slug' );
 		$engages = (array) get_post_meta( $agenda, 'bcs_engages', true );
 		$poules  = (array) get_post_meta( $agenda, 'bcs_poules', true );
-		// Poules prévues, et à défaut celles des joueurs engagés : une feuille « en attente » chacune.
+		// Poules prévues, et à défaut celles des joueurs engagés : une ligne de feuille chacune, sans fichier.
 		$connues = array_column( $poules, 'nom' );
 		foreach ( array_unique( array_filter( array_column( $engages, 'poule' ) ) ) as $nom ) {
 			if ( ! in_array( $nom, $connues, true ) ) {
@@ -814,13 +814,13 @@ function bcs_core_apercu_fichier( int $media, string $url = '' ): void {
 	} elseif ( $url ) {
 		echo '<a class="bcs-fichier__nom" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( wp_basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) . '</a>';
 	} else {
-		echo '<span class="bcs-etat bcs-etat--attente">' . esc_html__( 'En attente', 'bcs-core' ) . '</span>';
+		echo '<span class="bcs-etat bcs-etat--attente">' . esc_html__( 'Pas encore de fichier', 'bcs-core' ) . '</span>';
 	}
 	echo '</span>';
 }
 
 /**
- * Ligne « feuille de match » : libellé, fichier déposé (photo, PDF ou Excel), état « en attente ».
+ * Ligne « feuille de match » : libellé, fichier déposé (photo, PDF ou Excel). Sans fichier, rien sur le site.
  *
  * @param string $i Index.
  * @param array  $f Feuille.
@@ -879,9 +879,6 @@ function bcs_core_ligne_feuille( string $i, array $f ): void {
 	echo '<label class="bcs-fichier__deposer"><span>' . esc_html( $existe ? __( 'Remplacer le fichier (photo, PDF ou Excel)', 'bcs-core' ) : __( 'Déposer la feuille (photo, PDF ou Excel)', 'bcs-core' ) ) . '</span>';
 	echo '<input type="file" name="bcs_feuille_' . esc_attr( $i ) . '" accept="image/*,.pdf,.xlsx,.xls,.ods" data-bcs-depot></label>';
 	echo '<button type="button" class="button-link bcs-js bcs-fichier__mediatheque" data-bcs-media="feuille">' . esc_html__( 'ou choisir dans la médiathèque', 'bcs-core' ) . '</button></span>';
-	if ( $existe ) {
-		echo '<label class="bcs-case"><input type="checkbox" name="' . esc_attr( $n . '[retirer]' ) . '" value="1"> ' . esc_html__( 'Retirer ce fichier (la feuille repasse « en attente »)', 'bcs-core' ) . '</label>';
-	}
 	echo '<input type="hidden" name="' . esc_attr( $n . '[fichier]' ) . '" value="' . esc_attr( (string) $media ) . '" data-bcs-media-id>';
 	echo '<input type="hidden" name="' . esc_attr( $n . '[url]' ) . '" value="' . esc_url( $url ) . '">';
 	echo '</div>';
@@ -901,9 +898,6 @@ function bcs_core_ligne_feuille( string $i, array $f ): void {
 	echo '<span class="bcs-fichier__actions"><label class="bcs-fichier__deposer"><span>' . esc_html( $apercu || $apercu_url ? __( 'Remplacer l’image', 'bcs-core' ) : __( 'Déposer l’image', 'bcs-core' ) ) . '</span>';
 	echo '<input type="file" name="bcs_apercu_' . esc_attr( $i ) . '" accept="image/*" data-bcs-depot></label>';
 	echo '<button type="button" class="button-link bcs-js bcs-fichier__mediatheque" data-bcs-media="apercu">' . esc_html__( 'ou choisir dans la médiathèque', 'bcs-core' ) . '</button></span>';
-	if ( $apercu || $apercu_url ) {
-		echo '<label class="bcs-case"><input type="checkbox" name="' . esc_attr( $n . '[apercu_retirer]' ) . '" value="1"> ' . esc_html__( 'Retirer l’image', 'bcs-core' ) . '</label>';
-	}
 	echo '<input type="hidden" name="' . esc_attr( $n . '[apercu]' ) . '" value="' . esc_attr( (string) $apercu ) . '" data-bcs-media-id>';
 	echo '<input type="hidden" name="' . esc_attr( $n . '[apercu_url]' ) . '" value="' . esc_url( $apercu_url ) . '">';
 	echo '</div>';
@@ -1221,7 +1215,7 @@ function bcs_core_formulaire_resultat( WP_Post $post ): void {
 	echo '<p class="bcs-aide">' . esc_html(
 		sprintf(
 			/* translators: %s: taille maximale d'un fichier. */
-			__( 'Une ligne par poule ou par match. Une photo prise au téléphone ou le PDF reçu suffit, renommé automatiquement. Sans fichier, la feuille s’affiche « en attente » : vous la déposerez plus tard. Taille maximale : %s.', 'bcs-core' ),
+			__( 'Une ligne par poule ou par match. Une photo prise au téléphone ou le PDF reçu suffit, renommé automatiquement. Sans fichier, la feuille n’apparaît pas sur le site : vous la déposerez plus tard. Taille maximale : %s.', 'bcs-core' ),
 			size_format( wp_max_upload_size() )
 		)
 	) . '</p>';
@@ -1324,7 +1318,7 @@ function bcs_core_formulaire_agenda( WP_Post $post ): void {
 
 	// Compétition individuelle : poules prévues et joueurs du BCS engagés.
 	echo '<div class="bcs-bloc bcs-pour-individuel"><h2 class="bcs-bloc__titre">' . esc_html__( 'Poules (facultatif)', 'bcs-core' ) . '</h2>';
-	echo '<p class="bcs-aide">' . esc_html__( 'Quand le tour se joue en plusieurs poules : une ligne par poule. « Saisir le résultat » en fera les feuilles de match en attente.', 'bcs-core' ) . '</p>';
+	echo '<p class="bcs-aide">' . esc_html__( 'Quand le tour se joue en plusieurs poules : une ligne par poule. « Saisir le résultat » en fera les lignes des feuilles de match, à compléter avec leurs fichiers.', 'bcs-core' ) . '</p>';
 	bcs_core_lignes( 'poules', $v['poules'], 'bcs_core_ligne_poule', __( '+ Ajouter une poule', 'bcs-core' ), ! $v['poules'] );
 	echo '<h3 class="bcs-bloc__sous-titre">' . esc_html__( 'Joueurs du BCS engagés (facultatif)', 'bcs-core' ) . '</h3>';
 	echo '<p class="bcs-aide">' . esc_html__( 'Saisis une seule fois : « Saisir le résultat » les reprendra.', 'bcs-core' ) . '</p>';

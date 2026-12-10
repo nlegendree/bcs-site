@@ -800,7 +800,7 @@ function bcs_core_fichier_feuille( array $f ): array {
 
 /**
  * Visuel d'une feuille de match : image ou aperçu agrandissable (visionneuse des images de WordPress),
- * vignette du format à défaut, ou « en attente ».
+ * vignette du format à défaut ; rien sans fichier.
  *
  * @param array  $f       Feuille.
  * @param string $titre   Intitulé de la feuille.
@@ -808,7 +808,7 @@ function bcs_core_fichier_feuille( array $f ): array {
  */
 function bcs_core_visuel_feuille( array $f, string $titre, array $fichier ): string {
 	if ( '' === $fichier['url'] ) {
-		return '<div class="bcs-feuille__attente"><p><b>' . esc_html__( 'Feuille de match en attente', 'bcs-core' ) . '</b></p><p>' . esc_html__( 'Elle sera ajoutée dès que le club la reçoit.', 'bcs-core' ) . '</p></div>';
+		return '';
 	}
 	/* translators: %s: intitulé de la feuille (Poule B, BCS – La Saussaye). */
 	$alt = sprintf( __( 'Feuille de match : %s', 'bcs-core' ), $titre );
@@ -844,11 +844,19 @@ function bcs_core_bloc_resultat_feuilles( $attributs, $contenu, $bloc ): string 
 	if ( ! $id ) {
 		return bcs_core_bloc_dans_editeur( __( 'Poules et feuilles de match', 'bcs-core' ) );
 	}
-	$r = bcs_core_resultat( $id );
+	$r          = bcs_core_resultat( $id );
+	$individuel = 'individuel' === $r['type'];
+	// Ce qui n'est pas renseigné ne s'affiche pas : une feuille sans fichier disparaît,
+	// sauf la poule d'une compétition individuelle dont on connaît le lieu ou les joueurs.
+	$r['feuilles'] = array_values(
+		array_filter(
+			$r['feuilles'],
+			static fn( $f ) => '' !== bcs_core_fichier_feuille( $f )['url'] || ( $individuel && ( '' !== (string) ( $f['lieu'] ?? '' ) || (int) ( $f['joueurs'] ?? 0 ) > 0 ) )
+		)
+	);
 	if ( ! $r['feuilles'] ) {
 		return '';
 	}
-	$individuel = 'individuel' === $r['type'];
 	$poules     = $individuel && array_filter( $r['feuilles'], static fn( $f ) => ! empty( $f['lieu'] ) || ! empty( $f['joueurs'] ) );
 	$nombre     = count( $r['feuilles'] );
 	$titre      = $poules ? __( 'Poules et feuilles de match', 'bcs-core' ) : _n( 'Feuille de match', 'Feuilles de match', $nombre, 'bcs-core' );
@@ -1290,8 +1298,11 @@ function bcs_core_bloc_prochaine_date( $attributs, $contenu, $bloc ): string {
 	if ( ! $dates ) {
 		$dates = bcs_core_dates( $args );
 	}
-	$html = bcs_core_tete_section( __( 'Et ensuite', 'bcs-core' ), __( 'Prochaine date', 'bcs-core' ) );
-	$html .= $dates ? bcs_core_liste_dates( $dates, false ) : '<p class="bcs-vide">' . esc_html__( 'La prochaine date n’est pas encore inscrite à l’agenda.', 'bcs-core' ) . '</p>';
+	if ( ! $dates ) {
+		return '';
+	}
+	$html  = bcs_core_tete_section( __( 'Et ensuite', 'bcs-core' ), __( 'Prochaine date', 'bcs-core' ) );
+	$html .= bcs_core_liste_dates( $dates, false );
 	return bcs_core_envelopper( 'bcs-agenda bcs-prochaine-date', $html );
 }
 
@@ -1432,7 +1443,7 @@ function bcs_core_bloc_resultats_filtres(): string {
 
 	$effacer = '';
 	if ( $actifs ) {
-		$effacer = '<a class="bcs-filtres__effacer" href="' . esc_url( $archive ) . '">' . esc_html(
+		$effacer = '<a class="bcs-filtres__effacer" href="' . esc_url( $archive . '#resultats' ) . '">' . esc_html(
 			sprintf(
 				/* translators: %d: nombre de filtres choisis. */
 				_n( 'Effacer le filtre', 'Effacer les %d filtres', $actifs, 'bcs-core' ),
@@ -1443,9 +1454,15 @@ function bcs_core_bloc_resultats_filtres(): string {
 
 	bcs_core_panneau_filtres( 'bcs-filtres', $actifs );
 
-	$html  = '<div ' . get_block_wrapper_attributes( array( 'class' => 'bcs-auto bcs-filtres-zone' ) ) . '>';
+	// Ancre #resultats : après un filtre, la page s'ouvre sur les filtres et la liste, pas en haut de la page.
+	$html  = '<div ' . get_block_wrapper_attributes(
+		array(
+			'class' => 'bcs-auto bcs-filtres-zone',
+			'id'    => 'resultats',
+		)
+	) . '>';
 	$html .= $effacer ? '<p class="bcs-filtres__mobile">' . $effacer . '</p>' : '';
-	$html .= '<form id="bcs-filtres" class="bcs-filtres bcs-panneau" popover method="get" action="' . esc_url( $archive ) . '" aria-labelledby="bcs-filtres-titre">';
+	$html .= '<form id="bcs-filtres" class="bcs-filtres bcs-panneau" popover method="get" action="' . esc_url( $archive . '#resultats' ) . '" aria-labelledby="bcs-filtres-titre">';
 	$html .= bcs_core_tete_panneau( 'bcs-filtres', __( 'Filtrer les résultats', 'bcs-core' ) );
 	$html .= '<div class="bcs-filtres__champs">' . $champs . '</div><p class="bcs-filtres__actions"><button type="submit" class="wp-element-button">' . esc_html__( 'Afficher', 'bcs-core' ) . '</button>' . $effacer . '</p>';
 	return $html . '</form></div>';
@@ -1554,7 +1571,7 @@ function bcs_core_bloc_resultats_liste(): string {
 	) . '</p>';
 
 	if ( ! $wp_query->have_posts() ) {
-		$html .= '<div class="bcs-vide"><p><b>' . esc_html__( 'Aucun résultat pour ces filtres.', 'bcs-core' ) . '</b></p><p>' . esc_html__( 'Essayez une autre discipline ou une autre saison.', 'bcs-core' ) . '</p><p><a href="' . esc_url( (string) get_post_type_archive_link( 'bcs_resultat' ) ) . '">' . esc_html__( 'Voir tous les résultats', 'bcs-core' ) . '</a></p></div>' . bcs_core_barre_de_la_page();
+		$html .= '<div class="bcs-vide"><p><b>' . esc_html__( 'Aucun résultat pour ces filtres.', 'bcs-core' ) . '</b></p><p>' . esc_html__( 'Essayez une autre discipline ou une autre saison.', 'bcs-core' ) . '</p><p><a href="' . esc_url( get_post_type_archive_link( 'bcs_resultat' ) . '#resultats' ) . '">' . esc_html__( 'Voir tous les résultats', 'bcs-core' ) . '</a></p></div>' . bcs_core_barre_de_la_page();
 		return '<div ' . get_block_wrapper_attributes( array( 'class' => 'bcs-auto bcs-resultats' ) ) . '>' . $html . '</div>';
 	}
 
@@ -1566,11 +1583,12 @@ function bcs_core_bloc_resultats_liste(): string {
 
 	$pages = paginate_links(
 		array(
-			'total'     => (int) $wp_query->max_num_pages,
-			'current'   => max( 1, (int) get_query_var( 'paged' ) ),
-			'type'      => 'list',
-			'prev_text' => __( 'Précédents', 'bcs-core' ),
-			'next_text' => __( 'Suivants', 'bcs-core' ),
+			'total'        => (int) $wp_query->max_num_pages,
+			'current'      => max( 1, (int) get_query_var( 'paged' ) ),
+			'type'         => 'list',
+			'add_fragment' => '#resultats',
+			'prev_text'    => __( 'Précédents', 'bcs-core' ),
+			'next_text'    => __( 'Suivants', 'bcs-core' ),
 		)
 	);
 	if ( $pages ) {

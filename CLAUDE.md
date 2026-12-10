@@ -77,6 +77,9 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   de l'écran (`position: sticky` à la fin de la liste : visible seulement tant que la liste est à l'écran) ouvre le
   formulaire depuis le bas de l'écran (attribut `popover`, sans JavaScript). Les filtres de l'agenda font de même.
   Tout autre filtre ou panneau mobile du site suit ce modèle (`bcs_core_barre_filtre()`, classe `bcs-panneau`).
+- Ce qui n'est pas renseigné ne s'affiche pas : un bloc sans contenu (feuille de match sans fichier, prochaine date
+  inconnue, petit mot vide…) disparaît, sans état « en attente » ni message de remplacement sur le site.
+  L'administration, elle, signale ce qui manque (tableau de bord).
 - Titre standard d'une compétition, le même partout : mode de jeu, catégorie, phase (« Libre R4 – Tour 2 »,
   « PL D1 – Journée 3 », PL pour Pierre Lescaut). Il est proposé, et reste modifiable à la main. Les archives de taxonomies
   (`/resultats/discipline/libre/`) restent disponibles et utilisent le même modèle.

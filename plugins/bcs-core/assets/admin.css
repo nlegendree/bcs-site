@@ -688,3 +688,108 @@
 .bcs-ligne:has(input[name$="[forfait]"]:checked) :is(.bcs-champ--note, .bcs-plus) {
 	display: none;
 }
+
+/* Listes des formulaires (module listes.js) : le même aspect pour les listes fermées et les champs
+   à suggestions, celui des listes du site. Fixée à l'écran, sous son champ ou au-dessus. */
+.bcs-liste-admin {
+	position: fixed;
+	z-index: 100001;
+	box-sizing: border-box;
+	max-width: min(520px, calc(100vw - 16px));
+	max-height: min(50vh, 360px);
+	margin: 0;
+	padding: 6px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 1.5px solid #D3D8DF;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 12px 32px rgba(17, 24, 39, 0.16);
+	list-style: none;
+	font-size: 15px;
+}
+
+.bcs-liste-admin.is-haut {
+	box-shadow: 0 -12px 32px rgba(17, 24, 39, 0.16);
+}
+
+.bcs-liste-admin[hidden] {
+	display: none;
+}
+
+.bcs-liste-admin__groupe {
+	margin: 8px 0 2px;
+	padding: 6px 12px 4px;
+	color: #4A5260;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.bcs-liste-admin__groupe:first-child {
+	margin-top: 0;
+}
+
+.bcs-liste-admin__option {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 10px;
+	align-items: baseline;
+	min-height: 40px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 9px 12px 9px 36px;
+	border-radius: 8px;
+	color: #1D2327;
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+.bcs-liste-admin--saisie .bcs-liste-admin__option {
+	padding-left: 12px;
+}
+
+.bcs-liste-admin__option.is-actif {
+	background: #E8F0FB;
+	color: #0B63CE;
+}
+
+.bcs-liste-admin__option[aria-selected="true"] {
+	font-weight: 600;
+}
+
+/* Coche devant le choix retenu. */
+.bcs-liste-admin__option[aria-selected="true"]::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 11px;
+	width: 16px;
+	height: 16px;
+	margin-top: -8px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B63CE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.bcs-liste-admin--saisie .bcs-liste-admin__option[aria-selected="true"]::before {
+	display: none;
+}
+
+.bcs-liste-admin__option[aria-disabled="true"] {
+	color: #8C8F94;
+	cursor: default;
+}
+
+/* Précision d'une suggestion (club d'un joueur…). */
+.bcs-liste-admin__precision {
+	color: #50575E;
+	font-size: 13px;
+	font-weight: 400;
+}
+
+/* Champ dont la liste est ouverte : bordure bleue, comme au focus. */
+:is(.bcs-champ, .form-field).is-ouverte :is(select, input) {
+	border-color: #0B63CE;
+	box-shadow: 0 0 0 1px #0B63CE;
+}

@@ -155,7 +155,7 @@ Communs :
 | `bcs_date` | chaîne `AAAA-MM-JJ` | Date de la compétition (date du jour par défaut) |
 | `bcs_tour` | chaîne (liste) | 1er tour, 2e tour, 3e tour, 4e tour, Prologue, Journée 1 à 3, Finale départementale, Finale de ligue, Finale de France, Autre |
 | `bcs_lieu` | chaîne | Ville ou salle (« Cany-Barville, Fécamp, Oissel et Rouen » permis) |
-| `bcs_feuilles` | tableau d'objets | « Poules et feuilles de match » : une ligne par poule ou par match : `libelle` (« Poule B », « Match aller »), et pour une compétition individuelle `lieu` de la poule, `joueurs` (nombre de joueurs), `vainqueur` (ID du joueur) et `vainqueur_nom` quand la poule est gagnée par un joueur d'un autre club ; `fichier` (ID média : PDF ou image), `apercu` (ID média image, facultatif), `url` / `apercu_url` (anciennes adresses, pour les résultats migrés), `attente` (booléen). Une feuille sans fichier est « en attente » et s'affiche comme telle. |
+| `bcs_feuilles` | tableau d'objets | « Poules et feuilles de match » : une ligne par poule ou par match : `libelle` (« Poule B », « Match aller »), et pour une compétition individuelle `lieu` de la poule, `joueurs` (nombre de joueurs), `vainqueur` (ID du joueur) et `vainqueur_nom` quand la poule est gagnée par un joueur d'un autre club ; `fichier` (ID média : PDF ou image), `apercu` (ID média image, facultatif), `url` / `apercu_url` (anciennes adresses, pour les résultats migrés), `attente` (booléen). Une feuille sans fichier est « à déposer » : signalée dans l'administration, elle n'apparaît pas sur le site (seule la poule d'une compétition individuelle reste, si son lieu ou ses joueurs sont connus). |
 | Image mise en avant | ID média | Photo de la journée, facultative (image mise en avant de WordPress, reprise telle quelle par les listes du site) |
 | `bcs_origine` | objet | Rempli par la migration : type et parent d'origine, contenu HTML d'origine. Sert à `--annuler`, jamais affiché. |
 
@@ -246,7 +246,7 @@ chacune modifiable ensuite (vacances, horaire).
 
 **Une compétition saisie une fois** : sur une date passée sans résultat, le bouton **« Saisir le résultat »** ouvre
 le formulaire de résultat pré-rempli (type, discipline, niveau, tour, date, lieu, adversaire, joueurs engagés et
-poules avec leur lieu et leur nombre de joueurs, une feuille « en attente » par poule). L'agenda affiche alors « Voir le résultat », la fiche résultat affiche la
+poules avec leur lieu et leur nombre de joueurs, une ligne de feuille à compléter par poule). L'agenda affiche alors « Voir le résultat », la fiche résultat affiche la
 prochaine date de la même discipline ou équipe, et le tableau de bord compte les **résultats à saisir**.
 
 Le type de résultat (`bcs_type`) et le genre de date (`bcs_genre`) sont deux taxonomies distinctes : un résultat
@@ -306,7 +306,7 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 | Phrase d'intro et image `sport.jpg` recopiées à chaque fois | Supprimées : le modèle de page les remplace. |
 | Joueurs et places écrits en phrases (« Frédéric Tedd s'impose… 1ʳᵉ place ») | Une ligne par joueur, avec **les noms déjà saisis proposés** pendant la frappe (aucune faute, aucun nom retapé). |
 | Joueurs par poule écrits dans l'Agenda, puis réécrits dans le résultat | Les joueurs engagés sont saisis une fois dans la date d'agenda ; « Saisir le résultat » les reprend, et la date passée affiche « Voir le résultat ». |
-| « En attente » écrit en texte, puis la page réécrite (jusqu'à 5 versions) | On publie tout de suite avec la feuille « en attente » ; le tableau de bord la signale ; la compléter = déposer le fichier. |
+| « En attente » écrit en texte, puis la page réécrite (jusqu'à 5 versions) | On publie tout de suite ; la feuille sans fichier n'apparaît pas sur le site, le tableau de bord la signale (« à déposer ») ; la compléter = déposer le fichier. |
 | Sommaire de saison mis à jour à la main à chaque résultat | Archive automatique, filtrée par saison. |
 | Résultats rangés tantôt sous Compétitions, tantôt à la racine | Plus de rangement à choisir : les filtres font le tri. |
 | Saisie pensée pour l'ordinateur | Formulaire utilisable aussi **sur téléphone**, au bord du billard, avec l'appareil photo pour la feuille. |
@@ -380,3 +380,20 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 - Administration : une feuille Excel reçoit son image (photo ou capture de la feuille) dans le même formulaire
   (champ « Image de la feuille Excel », affiché seulement pour un fichier tableur) ; pour un joueur forfait, le
   petit mot et les chiffres se masquent.
+
+## 13. Décisions (10 décembre 2026, itération 3 de la phase 2)
+
+- **Ce qui n'est pas renseigné ne s'affiche pas** : pas d'état « en attente » ni de message de remplacement sur le
+  site. Une feuille de match sans fichier n'apparaît pas (la section disparaît s'il n'en reste aucune) ; la
+  « prochaine date » d'une fiche disparaît s'il n'y en a pas. Dans l'administration, la ligne reste et le tableau de
+  bord compte les feuilles « à déposer ». Les messages de l'agenda (« Aucune date à venir ») restent : ils décrivent
+  l'agenda, pas un élément oublié.
+- Feuilles de match : plus de case « Retirer ce fichier » ni « Retirer l'image » ; déposer un autre fichier remplace
+  le précédent, la croix de la ligne retire la feuille.
+- Discipline **Casin** ajoutée aux disciplines par défaut.
+- Filtres : après un filtre (ou « Effacer », ou un changement de page), la page s'ouvre sur les filtres et la liste
+  (ancre `#resultats`), plus en haut de la page. Les listes s'ouvrent au-dessus du champ quand la place manque en
+  dessous, et défilent sans faire défiler la page ; dans le panneau mobile, la liste ouverte est montrée en entier.
+- Administration : toutes les listes ont le même aspect, celui des listes du site (module `assets/listes.js`), qu'il
+  s'agisse d'une liste fermée (discipline, niveau…) ou d'un champ à suggestions où l'on peut écrire librement (lieu,
+  poule, joueur, club). Sur téléphone et tablette, les sélecteurs natifs restent.

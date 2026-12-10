@@ -490,7 +490,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:columns -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une carte qui se termine par un paragraphe de style « Lien de carte » devient entièrement cliquable. Le grand chiffre bleu est le style « Grand chiffre » du paragraphe.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une carte qui se termine par un paragraphe de style « Lien de carte » devient entièrement cliquable. Dans une carte, tout lien est en gras. Le grand chiffre bleu est le style « Grand chiffre » du paragraphe.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns">

@@ -396,11 +396,6 @@ function bcs_core_enregistrer_donnees_resultat( int $post_id, array $brut ): voi
 			$ligne['joueurs']       = 0;
 			$ligne['vainqueur_nom'] = '';
 		}
-		if ( ! empty( $ligne['retirer'] ) ) {
-			$ligne['fichier'] = 0;
-			$ligne['apercu']  = 0;
-			$ligne['url']     = '';
-		}
 		$nom   = trim( $base . '-' . sanitize_title( (string) ( $ligne['libelle'] ?? '' ) ), '-' );
 		$media = bcs_core_deposer( 'bcs_feuille_' . sanitize_key( (string) $index ), $post_id, $nom );
 		if ( $media > 0 ) {
@@ -409,13 +404,10 @@ function bcs_core_enregistrer_donnees_resultat( int $post_id, array $brut ): voi
 			$ligne['url']        = '';
 			$ligne['apercu_url'] = '';
 		}
-		// Image de la feuille (fichier Excel) : déposée, retirée ou gardée.
+		// Image de la feuille (fichier Excel) : déposée (elle remplace la précédente) ou gardée.
 		$apercu = bcs_core_deposer( 'bcs_apercu_' . sanitize_key( (string) $index ), $post_id, $nom . '-apercu', true );
 		if ( $apercu > 0 ) {
 			$ligne['apercu']     = $apercu;
-			$ligne['apercu_url'] = '';
-		} elseif ( ! empty( $ligne['apercu_retirer'] ) ) {
-			$ligne['apercu']     = 0;
 			$ligne['apercu_url'] = '';
 		}
 		$feuilles[] = $ligne;

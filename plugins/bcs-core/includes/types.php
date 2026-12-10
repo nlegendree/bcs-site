@@ -525,7 +525,8 @@ function bcs_core_enregistrer_metas(): void {
  * Les valeurs existantes ne sont jamais renommées ni supprimées.
  */
 function bcs_core_creer_termes(): void {
-	$version = '1';
+	// À augmenter à chaque terme ajouté à la liste par défaut (2 : discipline Casin).
+	$version = '2';
 	if ( get_option( 'bcs_core_termes_version' ) === $version ) {
 		return;
 	}

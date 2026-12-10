@@ -298,6 +298,7 @@ function bcs_core_termes_par_defaut(): array {
 			'cadre'     => 'Cadre',
 			'4-billes'  => '4 Billes',
 			'5-quilles' => '5 Quilles',
+			'casin'     => 'Casin',
 		),
 		'bcs_niveau'     => array(
 			'r1'        => 'R1',
@@ -616,7 +617,8 @@ function bcs_core_nettoyer_joueurs_equipe( $lignes ): array {
 }
 
 /**
- * Nettoie les poules et feuilles de match. Une feuille sans fichier ni adresse est « en attente ».
+ * Nettoie les poules et feuilles de match. Une feuille sans fichier ni adresse est « à déposer » :
+ * elle n’apparaît pas sur le site (seule reste la poule, si son lieu ou ses joueurs sont connus).
  * Pour une compétition individuelle, chaque ligne décrit aussi la poule : lieu, nombre de joueurs, vainqueur.
  * Une ligne entièrement vide est ignorée.
  *

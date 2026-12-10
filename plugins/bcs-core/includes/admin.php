@@ -9,7 +9,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Feuille de style et module JavaScript des formulaires (module natif, aucune bibliothèque).
+ * Feuille de style et modules JavaScript des formulaires (modules natifs, aucune bibliothèque) :
+ * formulaire.js (titre, lignes, médiathèque…) et listes.js (listes déroulantes au style du site).
  *
  * @param string $ecran Écran courant.
  */
@@ -18,6 +19,7 @@ function bcs_core_scripts_admin( string $ecran ): void {
 	if ( $courant && in_array( $courant->taxonomy, array( 'bcs_equipe', 'bcs_joueur' ), true ) && in_array( $ecran, array( 'term.php', 'edit-tags.php' ), true ) ) {
 		wp_enqueue_style( 'bcs-core-admin', BCS_CORE_URL . 'assets/admin.css', array(), BCS_CORE_VERSION );
 		wp_enqueue_script_module( 'bcs-core-formulaire', BCS_CORE_URL . 'assets/formulaire.js', array(), BCS_CORE_VERSION );
+		wp_enqueue_script_module( 'bcs-core-listes', BCS_CORE_URL . 'assets/listes.js', array(), BCS_CORE_VERSION );
 		return;
 	}
 	if ( ! $courant || ! in_array( $courant->post_type, array( 'bcs_resultat', 'bcs_agenda' ), true ) ) {
@@ -35,6 +37,7 @@ function bcs_core_scripts_admin( string $ecran ): void {
 			wp_enqueue_media();
 		}
 		wp_enqueue_script_module( 'bcs-core-formulaire', BCS_CORE_URL . 'assets/formulaire.js', array(), BCS_CORE_VERSION );
+		wp_enqueue_script_module( 'bcs-core-listes', BCS_CORE_URL . 'assets/listes.js', array(), BCS_CORE_VERSION );
 	}
 }
 add_action( 'admin_enqueue_scripts', 'bcs_core_scripts_admin' );
@@ -159,8 +162,8 @@ function bcs_core_contenu_colonne( string $colonne, int $post_id ): void {
 			if ( ! $feuilles ) {
 				echo '—';
 			} elseif ( $attente ) {
-				/* translators: %d: nombre de feuilles en attente. */
-				echo '<span class="bcs-etat bcs-etat--attente">' . esc_html( sprintf( _n( '%d en attente', '%d en attente', $attente, 'bcs-core' ), $attente ) ) . '</span>';
+				/* translators: %d: nombre de feuilles sans fichier. */
+				echo '<span class="bcs-etat bcs-etat--attente">' . esc_html( sprintf( _n( '%d feuille à déposer', '%d feuilles à déposer', $attente, 'bcs-core' ), $attente ) ) . '</span>';
 			} else {
 				/* translators: %d: nombre de feuilles. */
 				echo '<span class="bcs-etat bcs-etat--ok">' . esc_html( sprintf( _n( '%d feuille', '%d feuilles', count( $feuilles ), 'bcs-core' ), count( $feuilles ) ) ) . '</span>';
