@@ -330,8 +330,7 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 - Résultats : MG, MP, MS ; moyennes à trois décimales ; poules (lieu, nombre de joueurs, vainqueur d'un autre club) ;
   V/N/D, bonus, distinction, forfait par joueur ; ⭐ belle performance cochée à la main ; classement final et
   distinction d'équipe.
-- Agenda : groupes et horaires de la formation, « Animée par », répétition chaque semaine ; dates d'exemple de la
-  vie du club dans Playground seulement (marquées « Exemple fictif »).
+- Agenda : groupes et horaires de la formation, « Animée par », répétition chaque semaine.
 - Comptes rendus : Tournoi interne, Galette des rois, Évènement, Autre ; écrits depuis la date de l'agenda.
 
 ## 10. Décisions (10 décembre 2026, fin de la phase 1 bis)
@@ -466,10 +465,21 @@ wp bcs agenda importer
 - Une rencontre à l'extérieur n'affiche plus deux fois la ville (« contre Rouen · Rouen ») : « Déplacement ».
 - Une rencontre sans score (fiche légère) montre l'adversaire dans l'en-tête de la fiche.
 - Une feuille gardée sur le site du club (sans média) s'affiche en image comme les autres.
+- Les **temps forts** de la page Vie du club sont une zone automatique du modèle (`bcs/vie-temps-forts`) : les six
+  derniers comptes rendus publiés, en cartes (photo, date, titre, début du texte, « Lire le compte rendu »).
+  Un compte rendu écrit depuis une date de l'agenda y apparaît dès sa publication. Sans image mise en avant, la
+  carte prend la première photo de l'article ; sans compte rendu, la section disparaît.
+
+### Administration
+
+- Dans la liste de l'agenda et sur l'écran d'une date, un résultat ou un compte rendu déjà écrit propose
+  « Modifier », « Voir » (une fois publié, sinon son état : brouillon…) et « Mettre à la corbeille ».
+  La corbeille libère la date : « Saisir le résultat » ou « Écrire le compte rendu » y revient. Rétabli depuis la
+  corbeille, le contenu se relie de nouveau à sa date.
 
 ### Aperçu
 
-- Le blueprint lance les commandes après l'import. Les résultats fictifs restent (ils montrent les champs que les
-  anciennes pages n'ont pas : classements, moyennes, distinctions, feuilles Excel). Les dates fictives à venir
-  (compétitions, séances de formation) ne sont ajoutées que si l'ancienne page Agenda n'a donné aucune date à venir.
+- Le blueprint lance les commandes après l'import. Tout le contenu fictif des phases 1 et 2 (résultats, dates
+  d'agenda, feuilles de match d'exemple) est retiré : l'aperçu ne montre que le contenu réel migré
+  (validé le 10 décembre 2026).
 

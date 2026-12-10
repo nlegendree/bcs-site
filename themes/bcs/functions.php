@@ -907,6 +907,54 @@ function bcs_repli_agenda( string $html, array $block ): string {
 }
 add_filter( 'render_block', 'bcs_repli_agenda', 10, 2 );
 
+/*
+ * ---------------------------------------------------------------------------
+ * Temps forts de la vie du club (composition bcs/vie-temps-forts)
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Sans compte rendu publié, la section des temps forts disparaît.
+ *
+ * @param string $html  Rendu du groupe.
+ * @param array  $block Bloc.
+ */
+function bcs_masquer_temps_forts_vides( string $html, array $block ): string {
+	$classes = explode( ' ', (string) ( $block['attrs']['className'] ?? '' ) );
+	if ( ! in_array( 'bcs-temps-forts', $classes, true ) ) {
+		return $html;
+	}
+	return str_contains( $html, 'bcs-carte-recit' ) ? $html : '';
+}
+add_filter( 'render_block_core/group', 'bcs_masquer_temps_forts_vides', 20, 2 );
+
+/**
+ * Carte d'un compte rendu sans image mise en avant : la première photo de l'article la remplace
+ * (les anciens comptes rendus n'ont pas d'image mise en avant). Sans photo, la carte reste sans image.
+ *
+ * @param string   $html     Rendu du bloc (vide sans image mise en avant).
+ * @param array    $block    Bloc.
+ * @param WP_Block $instance Bloc avec son contexte.
+ */
+function bcs_image_de_repli( string $html, array $block, WP_Block $instance ): string {
+	$id = (int) ( $instance->context['postId'] ?? 0 );
+	if ( '' !== trim( $html ) || ! $id || 'post' !== get_post_type( $id ) ) {
+		return $html;
+	}
+	$balises = new WP_HTML_Tag_Processor( (string) get_post_field( 'post_content', $id ) );
+	if ( ! $balises->next_tag( 'img' ) ) {
+		return '';
+	}
+	$src = (string) $balises->get_attribute( 'src' );
+	if ( '' === $src ) {
+		return '';
+	}
+	$ratio = (string) ( $block['attrs']['aspectRatio'] ?? '' );
+	$style = 'width:100%;height:100%;object-fit:cover;' . ( '' !== $ratio ? 'aspect-ratio:' . $ratio . ';' : '' );
+	return '<figure class="wp-block-post-featured-image bcs-image-de-repli"><img src="' . esc_url( $src ) . '" alt="" loading="lazy" decoding="async" style="' . esc_attr( $style ) . '"/></figure>';
+}
+add_filter( 'render_block_core/post-featured-image', 'bcs_image_de_repli', 10, 3 );
+
 /**
  * Les archives d'une saison, d'une discipline, d'un niveau ou d'une équipe reprennent le modèle
  * de l'archive des résultats (bandeau, filtres, liste par mois).

@@ -4,7 +4,8 @@
 	"slug": "bcs-etiquette",
 	"title": "Étiquette",
 	"blockTypes": [
-		"core/paragraph"
+		"core/paragraph",
+		"core/post-date"
 	],
 	"styles": {
 		"color": {

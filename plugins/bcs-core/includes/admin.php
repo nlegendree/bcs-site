@@ -185,8 +185,8 @@ function bcs_core_contenu_colonne( string $colonne, int $post_id ): void {
 		case 'bcs_resultat':
 			$resultat = (int) get_post_meta( $post_id, 'bcs_resultat_id', true );
 			$genre    = (string) bcs_core_terme( $post_id, 'bcs_genre', 'slug' );
-			if ( $resultat && get_post( $resultat ) ) {
-				echo '<a href="' . esc_url( (string) get_edit_post_link( $resultat ) ) . '">' . esc_html__( 'Modifier le résultat', 'bcs-core' ) . '</a>';
+			if ( $resultat && get_post( $resultat ) && 'trash' !== get_post_status( $resultat ) ) {
+				echo bcs_core_liens_contenu_lie( $resultat, 'resultat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
 			} elseif ( in_array( $genre, array( 'individuel', 'equipe' ), true ) && current_user_can( get_post_type_object( 'bcs_resultat' )->cap->create_posts ) ) {
 				$passee = (string) get_post_meta( $post_id, 'bcs_date', true ) <= current_time( 'Y-m-d' );
 				echo '<a class="button' . ( $passee ? ' button-primary' : '' ) . '" href="' . esc_url( bcs_core_lien_saisir_resultat( $post_id ) ) . '">' . esc_html__( 'Saisir le résultat', 'bcs-core' ) . '</a>';
@@ -194,7 +194,7 @@ function bcs_core_contenu_colonne( string $colonne, int $post_id ): void {
 				$article = (int) get_post_meta( $post_id, 'bcs_compte_rendu_id', true );
 				$passee  = (string) get_post_meta( $post_id, 'bcs_date', true ) <= current_time( 'Y-m-d' );
 				if ( $article && get_post( $article ) && 'trash' !== get_post_status( $article ) ) {
-					echo '<a href="' . esc_url( (string) get_edit_post_link( $article ) ) . '">' . esc_html__( 'Modifier le compte rendu', 'bcs-core' ) . '</a>';
+					echo bcs_core_liens_contenu_lie( $article, 'compte-rendu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
 				} elseif ( 'vie-du-club' === $genre && current_user_can( get_post_type_object( 'post' )->cap->create_posts ) ) {
 					echo '<a class="button' . ( $passee ? ' button-primary' : '' ) . '" href="' . esc_url( bcs_core_lien_ecrire_compte_rendu( $post_id ) ) . '">' . esc_html__( 'Écrire le compte rendu', 'bcs-core' ) . '</a>';
 				} else {
@@ -597,3 +597,32 @@ function bcs_core_creer_plusieurs_dates(): void {
 	exit;
 }
 add_action( 'admin_post_bcs_plusieurs_dates', 'bcs_core_creer_plusieurs_dates' );
+
+/**
+ * Liens d'un résultat ou d'un compte rendu relié à une date d'agenda : Modifier, Voir (s'il est publié),
+ * Mettre à la corbeille. La corbeille libère la date (« Saisir le résultat » ou « Écrire le compte rendu »
+ * y reviennent) ; un contenu rétabli depuis la corbeille s'y relie de nouveau.
+ *
+ * @param int    $id      Résultat ou compte rendu.
+ * @param string $quoi    « resultat » ou « compte-rendu ».
+ * @param bool   $boutons Liens en boutons (écran de la date) ou en liens simples (liste de l'agenda).
+ */
+function bcs_core_liens_contenu_lie( int $id, string $quoi, bool $boutons = false ): string {
+	$textes = 'resultat' === $quoi
+		? array( __( 'Modifier le résultat', 'bcs-core' ), __( 'Voir le résultat', 'bcs-core' ) )
+		: array( __( 'Modifier le compte rendu', 'bcs-core' ), __( 'Voir le compte rendu', 'bcs-core' ) );
+	$statut = (string) get_post_status( $id );
+	$liens  = array();
+	if ( current_user_can( 'edit_post', $id ) ) {
+		$liens[] = '<a' . ( $boutons ? ' class="button"' : '' ) . ' href="' . esc_url( (string) get_edit_post_link( $id ) ) . '">' . esc_html( $textes[0] ) . '</a>';
+	}
+	if ( 'publish' === $statut ) {
+		$liens[] = '<a' . ( $boutons ? ' class="button-link"' : '' ) . ' href="' . esc_url( (string) get_permalink( $id ) ) . '">' . esc_html( $textes[1] ) . '</a>';
+	} elseif ( in_array( $statut, array( 'draft', 'pending', 'future' ), true ) ) {
+		$liens[] = '<span class="bcs-etat bcs-etat--attente">' . esc_html( (string) get_post_status_object( $statut )->label ) . '</span>';
+	}
+	if ( current_user_can( 'delete_post', $id ) ) {
+		$liens[] = '<a class="' . ( $boutons ? 'button-link ' : '' ) . 'submitdelete" href="' . esc_url( (string) get_delete_post_link( $id ) ) . '">' . esc_html__( 'Mettre à la corbeille', 'bcs-core' ) . '</a>';
+	}
+	return implode( $boutons ? ' ' : ' · ', $liens );
+}

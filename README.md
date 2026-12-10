@@ -112,7 +112,7 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
 Le blueprint lance ensuite la migration de la phase 3 (`wp bcs resultats migrer`, `wp bcs comptes-rendus migrer`,
 `wp bcs agenda importer`) : l'aperçu montre donc les anciennes pages de résultats devenues des fiches Résultat,
 les comptes rendus devenus des articles et les dates de l'agenda (page 140) importées, avec les mêmes IDs.
-Quelques résultats et dates fictifs des maquettes s'y ajoutent (étape « Exemples » du blueprint).
+L'aperçu ne contient aucun résultat, aucune date ni aucun compte rendu fictif : tout vient des anciennes pages.
 
 ## Créer le Google Agenda du club
 

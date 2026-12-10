@@ -163,8 +163,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   on ne télécharge ni ne committe aucune image du site.
   Exception : les photos **fournies par le club** pour l'aperçu vont dans `playground/medias/` (jamais dans le thème) ;
   le blueprint les ajoute à la médiathèque, et les compositions les retrouvent par leur nom (`bcs_photo_url()`).
-  Les feuilles de match **fictives** de l'aperçu (PDF, Excel et leurs images) y sont aussi : elles sont générées par
-  `tools/playground/feuilles-exemple.py` (noms et chiffres inventés, marqués « Exemple fictif »).
+  L'aperçu ne contient **aucun contenu fictif** : résultats, dates d'agenda et comptes rendus viennent tous de la
+  migration des anciennes pages (seule la page Design system montre des données d'exemple).
 - Les données brutes de l'export (`tools/export/data/`) ne sont jamais committées.
 
 ## Méthode
