@@ -75,10 +75,19 @@ Le site actuel utilise les permaliens « simples » (`?page_id=43`). La refonte 
 Les deux pages légales n'existent pas encore : elles seront créées à la mise en ligne, avec exactement
 ces adresses (le pied de page les trouve par leur chemin, puisque leur ID n'est pas connu d'avance).
 
-Les **pages de résultats** gardent leur nom actuel, déjà lisible (`/libre-r4-t2-6-decembre-2026/`).
-Elles passeront dans le type de contenu Résultat de l'extension BCS Core, sous `/resultats/` :
-l'archive des résultats remplace la page `/resultats/` (14916). Ses filtres sont un petit formulaire
-(`/resultats/?bcs_saison=2026-2027&bcs_discipline=libre`) ; les archives `/resultats/discipline/libre/` existent aussi.
+Les **pages de résultats** deviennent des fiches Résultat de l'extension BCS Core (`wp bcs resultats migrer`),
+sous `/resultats/`, avec une adresse tirée du titre standard et de la date (`/resultats/libre-r4-tour-2-6-decembre-2026/`).
+Elles gardent leur ID : l'ancienne adresse `?page_id=` mène à la fiche (301). L'archive des résultats remplace la page
+`/resultats/` (14916). Ses filtres sont un petit formulaire (`/resultats/?bcs_saison=2026-2027&bcs_discipline=libre`) ;
+les archives `/resultats/discipline/libre/` existent aussi.
+
+Les **comptes rendus** de la vie du club deviennent des articles (`wp bcs comptes-rendus migrer`), avec le même ID et
+la même adresse (`/galette-des-rois-2026/`) ; leur ancienne adresse `?page_id=` y mène aussi.
+
+Les **sommaires de saison** (« Résultats sportifs saison 2025/2026 », 16734, et ceux de 2012/2013 à 2024/2025) sont
+dépubliés par la migration : leur adresse mène à l'archive des résultats de leur saison
+(`/resultats/?bcs_saison=2025-2026`), liste dans `bcs_core_sommaires_saison()` (`plugins/bcs-core/bcs-core.php`).
+Les pages disparues que listaient les sommaires 2012-2016 deviennent des fiches légères, à leur ancien ID.
 
 ## Cas particuliers
 

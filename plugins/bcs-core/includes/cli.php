@@ -1,6 +1,7 @@
 <?php
 /**
- * Commandes WP-CLI du club : « wp bcs joueurs importer », « wp bcs lieux importer ».
+ * Commandes WP-CLI du club : « wp bcs joueurs importer », « wp bcs lieux importer », « wp bcs resultats migrer »,
+ * « wp bcs comptes-rendus migrer », « wp bcs agenda importer ».
  *
  * Toute commande qui modifie le contenu a un mode --dry-run (rien n'est écrit) et une annulation (--annuler).
  * À lancer d'abord dans WordPress Playground, jamais directement sur le site de production.
@@ -282,3 +283,256 @@ class BCS_Core_Commande_Lieux {
 }
 
 \WP_CLI::add_command( 'bcs lieux', 'BCS_Core_Commande_Lieux' );
+
+require_once BCS_CORE_DIR . 'includes/migration.php';
+
+/**
+ * Anciennes pages de résultats.
+ */
+class BCS_Core_Commande_Resultats {
+
+	/**
+	 * Transforme les anciennes pages de résultats en fiches Résultat, en gardant leur ID.
+	 *
+	 * Chaque page reçoit un titre standard (« Libre R4 – Tour 2 »), ses champs (date, mode de jeu, catégorie,
+	 * équipe, lieu, adversaire, scores, joueurs, feuilles de match) et garde son texte, sans l'introduction
+	 * commune ni les feuilles reprises dans les champs. La page d'origine est recopiée avant toute modification :
+	 * --annuler la remet exactement comme avant. Les anciennes adresses (?page_id=) mènent à la fiche.
+	 *
+	 * Les lignes des sommaires 2012-2016, dont les pages ont disparu, deviennent des fiches légères (titre, date,
+	 * lieu), à l'ID de l'ancienne page quand il est libre. Les sommaires de saison sont ensuite dépubliés :
+	 * leurs adresses mènent à l'archive des résultats de leur saison. --annuler défait tout.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Affiche ce qui serait fait, sans rien écrire.
+	 *
+	 * [--annuler]
+	 * : Remet en pages les résultats issus de la migration.
+	 *
+	 * [--ids=<ids>]
+	 * : Limite la commande à ces pages (IDs séparés par des virgules).
+	 *
+	 * [--rapport=<fichier>]
+	 * : Écrit le détail, page par page, dans un fichier CSV, pour relecture.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp bcs resultats migrer --dry-run --rapport=resultats.csv
+	 *     wp bcs resultats migrer
+	 *     wp bcs resultats migrer --annuler
+	 *
+	 * @param array $args       Arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function migrer( array $args, array $assoc_args ): void {
+		$essai   = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		$annuler = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'annuler', false );
+		$limite  = array_filter( array_map( 'absint', explode( ',', (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'ids', '' ) ) ) );
+		$ids     = bcs_core_pages_de_resultats( $annuler );
+		if ( $limite ) {
+			$ids = array_values( array_intersect( $ids, $limite ) );
+		}
+
+		$lignes = array();
+		$compte = array();
+		foreach ( $ids as $id ) {
+			if ( $annuler ) {
+				$ligne = array(
+					'id'    => $id,
+					'titre' => get_the_title( $id ),
+					'etat'  => bcs_core_annuler_migration( $id, $essai ),
+				);
+			} else {
+				$ligne = bcs_core_migrer_page_resultat( $id, $essai );
+			}
+			$etat            = str_starts_with( $ligne['etat'], 'erreur' ) ? 'erreur' : $ligne['etat'];
+			$compte[ $etat ] = ( $compte[ $etat ] ?? 0 ) + 1;
+			if ( str_starts_with( $ligne['etat'], 'erreur' ) ) {
+				\WP_CLI::warning( sprintf( '%d : %s', $id, $ligne['etat'] ) );
+			}
+			$lignes[] = $ligne;
+		}
+		// Sommaires de saison et fiches légères (lignes des sommaires 2012-2016) : seulement sur l'ensemble du site.
+		if ( ! $limite && $annuler ) {
+			$compte[ $essai ? 'fiches légères qui seraient supprimées' : 'fiches légères supprimées' ] = bcs_core_supprimer_fiches_legeres( $essai );
+			$compte[ $essai ? 'sommaires qui seraient remis en ligne' : 'sommaires remis en ligne' ]  = bcs_core_remettre_sommaires( $essai );
+		} elseif ( ! $limite ) {
+			foreach ( bcs_core_creer_fiches_legeres( $essai ) as $ligne ) {
+				$etat            = str_starts_with( $ligne['etat'], 'erreur' ) ? 'erreur' : 'fiches légères : ' . $ligne['etat'];
+				$compte[ $etat ] = ( $compte[ $etat ] ?? 0 ) + 1;
+				$lignes[]        = $ligne;
+			}
+			$compte[ $essai ? 'sommaires de saison qui seraient retirés' : 'sommaires de saison retirés' ] = bcs_core_retirer_sommaires( $essai );
+		}
+		if ( $annuler ) {
+			$retires = bcs_core_retirer_termes_migration( $essai );
+			if ( $retires ) {
+				$compte[ $essai ? 'équipes ou joueurs ajoutés qui seraient retirés' : 'équipes ou joueurs ajoutés retirés' ] = $retires;
+			}
+		}
+		if ( ! $essai ) {
+			delete_transient( 'bcs_core_suggestions' );
+			flush_rewrite_rules( false );
+		}
+
+		$rapport = (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'rapport', '' );
+		if ( '' !== $rapport && $lignes ) {
+			bcs_core_rapport_csv( $rapport, $lignes );
+		}
+
+		$bilan = array();
+		foreach ( $compte as $etat => $nombre ) {
+			$bilan[] = $nombre . ' ' . $etat;
+		}
+		$fin = $essai ? ' Rien n’a été écrit.' : '';
+		\WP_CLI::success( sprintf( '%d contenus : %s.%s', count( $ids ), $bilan ? implode( ', ', $bilan ) : 'rien à faire', $fin ) );
+	}
+}
+
+\WP_CLI::add_command( 'bcs resultats', 'BCS_Core_Commande_Resultats' );
+
+/**
+ * Écrit un rapport CSV (séparateur point-virgule, lisible par un tableur français).
+ *
+ * @param string $fichier Chemin.
+ * @param array  $lignes  Lignes (tableaux de mêmes clés).
+ */
+function bcs_core_rapport_csv( string $fichier, array $lignes ): void {
+	if ( ! $lignes ) {
+		return;
+	}
+	$flux = fopen( $fichier, 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+	if ( ! $flux ) {
+		\WP_CLI::error( sprintf( 'Impossible d’écrire « %s ».', $fichier ) );
+	}
+	fwrite( $flux, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+	fputcsv( $flux, array_keys( $lignes[0] ), ';', '"', '\\' );
+	foreach ( $lignes as $ligne ) {
+		fputcsv( $flux, array_values( $ligne ), ';', '"', '\\' );
+	}
+	fclose( $flux ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+	\WP_CLI::log( sprintf( 'Rapport écrit dans %s (%d lignes).', $fichier, count( $lignes ) ) );
+}
+
+/**
+ * Comptes rendus de la vie du club.
+ */
+class BCS_Core_Commande_Comptes_Rendus {
+
+	/**
+	 * Convertit les pages de la vie du club en comptes rendus (articles), en gardant leur ID, leur titre,
+	 * leur adresse, leur texte et leur date. La mise en page (jeu, soirée festive, galette, assemblée, autre)
+	 * et le jeu sont devinés d'après le titre. --annuler remet les pages exactement comme avant.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Affiche ce qui serait fait, sans rien écrire.
+	 *
+	 * [--annuler]
+	 * : Remet en pages les comptes rendus issus de la conversion.
+	 *
+	 * [--rapport=<fichier>]
+	 * : Écrit la liste des pages et de leur mise en page dans un fichier CSV, pour relecture.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp bcs comptes-rendus migrer --dry-run --rapport=comptes-rendus.csv
+	 *     wp bcs comptes-rendus migrer
+	 *     wp bcs comptes-rendus migrer --annuler
+	 *
+	 * @param array $args       Arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function migrer( array $args, array $assoc_args ): void {
+		$essai   = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		$annuler = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'annuler', false );
+		$ids     = bcs_core_pages_comptes_rendus( $annuler );
+		$lignes  = array();
+		$compte  = array();
+		foreach ( $ids as $id ) {
+			$ligne = $annuler ? array(
+				'id'    => $id,
+				'titre' => get_the_title( $id ),
+				'etat'  => bcs_core_annuler_migration( $id, $essai ),
+			) : bcs_core_migrer_compte_rendu( $id, $essai );
+			$etat            = str_starts_with( $ligne['etat'], 'erreur' ) ? 'erreur' : $ligne['etat'];
+			$compte[ $etat ] = ( $compte[ $etat ] ?? 0 ) + 1;
+			if ( 'erreur' === $etat ) {
+				\WP_CLI::warning( sprintf( '%d : %s', $id, $ligne['etat'] ) );
+			}
+			$lignes[] = $ligne;
+		}
+		if ( ! $essai ) {
+			flush_rewrite_rules( false );
+		}
+		$rapport = (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'rapport', '' );
+		if ( '' !== $rapport ) {
+			bcs_core_rapport_csv( $rapport, $lignes );
+		} elseif ( $essai && $lignes && ! $annuler ) {
+			\WP_CLI\Utils\format_items( 'table', $lignes, array_keys( $lignes[0] ) );
+		}
+		$bilan = array();
+		foreach ( $compte as $etat => $nombre ) {
+			$bilan[] = $nombre . ' ' . $etat;
+		}
+		\WP_CLI::success( sprintf( '%d pages : %s.%s', count( $ids ), $bilan ? implode( ', ', $bilan ) : 'rien à faire', $essai ? ' Rien n’a été écrit.' : '' ) );
+	}
+}
+
+\WP_CLI::add_command( 'bcs comptes-rendus', 'BCS_Core_Commande_Comptes_Rendus' );
+
+/**
+ * Agenda.
+ */
+class BCS_Core_Commande_Agenda {
+
+	/**
+	 * Reprend dans l'agenda les dates à venir de l'ancienne page Agenda (140) : séances de formation,
+	 * rencontres par équipes, compétitions individuelles (poules et joueurs engagés). Une date déjà dans
+	 * l'agenda (même jour, même titre) n'est pas reprise. --annuler supprime les dates reprises.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Affiche ce qui serait fait, sans rien écrire.
+	 *
+	 * [--annuler]
+	 * : Supprime les dates reprises de la page Agenda.
+	 *
+	 * [--depuis=<date>]
+	 * : Première date reprise (AAAA-MM-JJ). Par défaut : aujourd'hui.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp bcs agenda importer --dry-run
+	 *     wp bcs agenda importer
+	 *     wp bcs agenda importer --annuler
+	 *
+	 * @param array $args       Arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function importer( array $args, array $assoc_args ): void {
+		$essai = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		if ( \WP_CLI\Utils\get_flag_value( $assoc_args, 'annuler', false ) ) {
+			$supprimees = bcs_core_supprimer_agenda_importe( $essai );
+			$joueurs    = bcs_core_retirer_termes_crees( 'bcs_core_joueurs_migration', 'bcs_joueur', $essai );
+			\WP_CLI::success( sprintf( $essai ? 'Essai : %1$d dates seraient supprimées. Rien n’a été écrit.' : '%1$d dates supprimées, %2$d joueurs ajoutés retirés.', $supprimees, $joueurs ) );
+			return;
+		}
+		$lignes = bcs_core_importer_agenda( $essai, (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'depuis', '' ) );
+		if ( $lignes ) {
+			\WP_CLI\Utils\format_items( 'table', $lignes, array( 'date', 'titre', 'lieu', 'etat' ) );
+		}
+		$compte = array_count_values( array_map( static fn( $l ) => str_starts_with( $l['etat'], 'erreur' ) ? 'erreur' : $l['etat'], $lignes ) );
+		$bilan  = array();
+		foreach ( $compte as $etat => $nombre ) {
+			$bilan[] = $nombre . ' ' . $etat;
+		}
+		\WP_CLI::success( sprintf( '%d dates lues : %s.%s', count( $lignes ), $bilan ? implode( ', ', $bilan ) : 'aucune', $essai ? ' Rien n’a été écrit.' : '' ) );
+	}
+}
+
+\WP_CLI::add_command( 'bcs agenda', 'BCS_Core_Commande_Agenda' );

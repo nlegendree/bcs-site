@@ -83,6 +83,9 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Titre standard d'une compétition, le même partout : mode de jeu, catégorie, phase (« Libre R4 – Tour 2 »,
   « PL D1 – Journée 3 », PL pour Pierre Lescaut). Il est proposé, et reste modifiable à la main. Les archives de taxonomies
   (`/resultats/discipline/libre/`) restent disponibles et utilisent le même modèle.
+- Migration des anciennes pages (phase 3) : `wp bcs resultats migrer`, `wp bcs comptes-rendus migrer`,
+  `wp bcs agenda importer`, toujours avec `--dry-run` d'abord et `--annuler` possible ; mêmes IDs, état d'origine
+  gardé dans `bcs_origine` (détail dans `docs/analyse-resultats.md`, section 14). Le blueprint les lance.
 - Une page qui fait doublon n'est jamais gardée : elle est **retirée** (dépubliée) et BCS Core redirige (301) ses
   anciennes adresses vers sa remplaçante (`bcs_core_redirections()`, même liste que la clé `retirer` de
   `tools/export/adresses.json`). Toute page, même non maquettée, s'affiche dans le style du site

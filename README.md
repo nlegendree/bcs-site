@@ -109,6 +109,10 @@ le titre et l'extrait des maquettes (liste `PREVIEW_CONTENT` de `to-wxr.mjs` ; v
 Les pages et articles retirés (doublons, anciens articles : voir `docs/adresses-des-pages.md`) ne sont pas
 importés : leurs liens mènent à la page qui les remplace.
 Les images restent sur le site actuel : aucune n'est téléchargée.
+Le blueprint lance ensuite la migration de la phase 3 (`wp bcs resultats migrer`, `wp bcs comptes-rendus migrer`,
+`wp bcs agenda importer`) : l'aperçu montre donc les anciennes pages de résultats devenues des fiches Résultat,
+les comptes rendus devenus des articles et les dates de l'agenda (page 140) importées, avec les mêmes IDs.
+Quelques résultats et dates fictifs des maquettes s'y ajoutent (étape « Exemples » du blueprint).
 
 ## Créer le Google Agenda du club
 
@@ -201,3 +205,20 @@ aujourd'hui, pourra afficher l'agenda complet.
    à installer.
    Le pied de page affiche les logos Facebook et Instagram du club (filtres `bcs_facebook_url` et
    `bcs_instagram_url` pour changer les adresses).
+10. **Migration des anciennes pages** (après une sauvegarde complète, et seulement une fois l'aperçu validé) :
+    chaque commande s'essaie d'abord avec `--dry-run` (rien n'est écrit, un rapport `--rapport=fichier.csv`
+    liste ce qui serait fait) et s'annule avec `--annuler` (mêmes IDs, état d'origine gardé dans `bcs_origine`).
+
+    ```bash
+    wp bcs resultats migrer --dry-run --rapport=resultats.csv
+    ```
+
+    ```bash
+    wp bcs comptes-rendus migrer --dry-run
+    ```
+
+    ```bash
+    wp bcs agenda importer --dry-run
+    ```
+
+    Puis les mêmes commandes sans `--dry-run`. Détail et chiffres : `docs/analyse-resultats.md`, section 14.

@@ -474,13 +474,39 @@ function bcs_core_bloc_resultat_entete( $attributs, $contenu, $bloc ): string {
 	if ( '' !== $date ) {
 		$infos[] = '<time datetime="' . esc_attr( $r['date'] ) . '">' . esc_html( $date ) . '</time>';
 	}
-	if ( '' !== $r['lieu'] ) {
+	// Rencontre sans score (fiche légère) : l'adversaire, que la carte du score aurait montré.
+	if ( 'equipe' === $r['type'] && ! $r['matchs'] && '' !== $r['adversaire'] ) {
+		/* translators: %s: club ou équipe adverse. */
+		$infos[] = '<span>' . esc_html( sprintf( __( 'contre %s', 'bcs-core' ), $r['adversaire'] ) ) . '</span>';
+	}
+	if ( 'equipe' === $r['type'] && ! $r['matchs'] && '' !== $r['adversaire'] ) {
+		$infos[] = '<span>' . esc_html( bcs_core_lieu_rencontre( $r['lieu'], $r['adversaire'], $r['domicile'] ) ) . '</span>';
+	} elseif ( '' !== $r['lieu'] ) {
 		$infos[] = '<span>' . esc_html( $r['lieu'] ) . '</span>';
 	}
 	if ( ! $infos ) {
 		return '';
 	}
 	return '<p ' . get_block_wrapper_attributes( array( 'class' => 'bcs-infos-resultat' ) ) . '>' . implode( '<span class="bcs-infos__point" aria-hidden="true">·</span>', $infos ) . '</p>';
+}
+
+/**
+ * Lieu affiché d'une rencontre par équipes : « Au club » à domicile ; à l'extérieur, la ville de l'adversaire
+ * n'est pas répétée (« contre Rouen · Rouen ») : « Déplacement ».
+ *
+ * @param string $lieu       Lieu saisi.
+ * @param string $adversaire Club adverse (« Rouen C »).
+ * @param bool   $domicile   Rencontre à domicile.
+ */
+function bcs_core_lieu_rencontre( string $lieu, string $adversaire, bool $domicile ): string {
+	if ( $domicile ) {
+		return __( 'Au club', 'bcs-core' );
+	}
+	$ville = trim( (string) preg_replace( '/\s+[A-Z]$/u', '', $adversaire ) );
+	if ( '' === $lieu || ( '' !== $ville && 0 === strcasecmp( remove_accents( $lieu ), remove_accents( $ville ) ) ) ) {
+		return __( 'Déplacement', 'bcs-core' );
+	}
+	return $lieu;
 }
 
 /**
@@ -825,8 +851,10 @@ function bcs_core_visuel_feuille( array $f, string $titre, array $fichier ): str
 			return '<figure class="bcs-feuille__image"><a href="' . esc_url( $fichier['url'] ) . '" target="_blank" rel="noopener">' . $img . '</a></figure>';
 		}
 	}
-	if ( ! empty( $f['apercu_url'] ) ) {
-		return '<figure class="bcs-feuille__image"><a href="' . esc_url( $fichier['url'] ) . '" target="_blank" rel="noopener"><img src="' . esc_url( (string) $f['apercu_url'] ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async"></a></figure>';
+	// Feuille gardée sur l'ancien site (anciens résultats) : son aperçu, ou l'image elle-même.
+	$apercu = ! empty( $f['apercu_url'] ) ? (string) $f['apercu_url'] : ( $fichier['image'] ? $fichier['url'] : '' );
+	if ( '' !== $apercu ) {
+		return '<figure class="bcs-feuille__image"><a href="' . esc_url( $fichier['url'] ) . '" target="_blank" rel="noopener"><img src="' . esc_url( $apercu ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async"></a></figure>';
 	}
 	return '<a class="bcs-feuille__fichier" href="' . esc_url( $fichier['url'] ) . '" target="_blank" rel="noopener"><span class="bcs-feuille__format" aria-hidden="true">' . esc_html( $fichier['format'] ) . '</span><span>' . esc_html__( 'Ouvrir la feuille de match', 'bcs-core' ) . '<span class="screen-reader-text"> ' . esc_html( $titre ) . '</span></span></a>';
 }
@@ -1064,7 +1092,7 @@ function bcs_core_ligne_agenda( WP_Post $date ): string {
 			$heure,
 			/* translators: %s: club ou équipe adverse. */
 			'' !== $adversaire ? sprintf( __( 'contre %s', 'bcs-core' ), $adversaire ) : '',
-			$domicile ? __( 'Au club', 'bcs-core' ) : ( '' !== $lieu ? $lieu : __( 'Déplacement', 'bcs-core' ) ),
+			bcs_core_lieu_rencontre( $lieu, $adversaire, $domicile ),
 		);
 	} elseif ( 'formation' === $genre ) {
 		$animateur = (string) get_post_meta( $date->ID, 'bcs_animateur', true );
@@ -1538,7 +1566,9 @@ function bcs_core_ligne_resultat( int $id ): string {
 			$details[] = sprintf( __( 'contre %s', 'bcs-core' ), $clubs ? implode( ', ', $clubs ) . ' ' . __( 'et', 'bcs-core' ) . ' ' . $dernier : $dernier );
 		}
 	}
-	if ( '' !== $r['lieu'] ) {
+	if ( 'equipe' === $r['type'] && '' !== $r['adversaire'] ) {
+		$details[] = bcs_core_lieu_rencontre( $r['lieu'], $r['adversaire'], $r['domicile'] );
+	} elseif ( '' !== $r['lieu'] ) {
 		$details[] = $r['lieu'];
 	}
 	return bcs_core_ligne_datee(

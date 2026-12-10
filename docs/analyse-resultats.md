@@ -397,3 +397,79 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 - Administration : toutes les listes ont le même aspect, celui des listes du site (module `assets/listes.js`), qu'il
   s'agisse d'une liste fermée (discipline, niveau…) ou d'un champ à suggestions où l'on peut écrire librement (lieu,
   poule, joueur, club). Sur téléphone et tablette, les sélecteurs natifs restent.
+
+## 14. Phase 3 : migration (10 décembre 2026)
+
+Quatre commandes WP-CLI de BCS Core, à lancer **d'abord dans Playground**, jamais directement sur la production.
+Chacune a un mode `--dry-run` (rien n'est écrit) et `--annuler` (tout est remis comme avant). L'ordre est celui
+du blueprint :
+
+```
+wp bcs joueurs importer
+wp bcs lieux importer
+wp bcs resultats migrer --dry-run --rapport=resultats.csv
+wp bcs resultats migrer
+wp bcs comptes-rendus migrer --dry-run --rapport=comptes-rendus.csv
+wp bcs comptes-rendus migrer
+wp bcs agenda importer --dry-run
+wp bcs agenda importer
+```
+
+### Résultats (`wp bcs resultats migrer`)
+
+- Les **518 pages de résultats** deviennent des fiches Résultat **sous le même ID** : type changé, parent retiré,
+  titre standard (« Libre R4 – Tour 2 », « PL D6 » quand la journée n'est pas connue, la variante suit le mode de jeu :
+  « Cadre 42/2 R – Tour 1 »), adresse tirée du titre et de la date (`/resultats/libre-r4-tour-2-6-decembre-2026/`),
+  date de publication alignée sur la date de la compétition.
+- Champs remplis (export du 9 décembre 2026) : date (513 depuis le titre, 5 depuis la date de publication, signalées
+  dans le rapport), mode de jeu, catégorie, tour, équipe ; lieu (463 pages ; une compétition à Sotteville devient
+  « Au club ») ; pour les **196 rencontres par équipes** : adversaire avec sa lettre quand le texte ou la feuille la
+  donne (« Rouen C »), domicile ou déplacement (196), score (188, aller et retour séparés), les trois joueurs de
+  l'équipe (196) ; **830 feuilles de match** (libellé, poule, lieu, nombre de joueurs ; PDF et image : le média de la
+  médiathèque s'il existe sur le site, sinon l'adresse du fichier sur le site du club) ; joueurs du club cités dans
+  les compétitions individuelles, rattachés à leur fiche (283 pages sur 322).
+- Le texte reste, sans l'introduction commune, les images et les liens des feuilles (repris dans les champs) :
+  c'est « Le mot du club ».
+- L'équipe **JDS D4** (2 pages) est ajoutée aux équipes de la FFB, et deux joueurs absents de la liste
+  (Jackie Legros, Jan Moree) y sont ajoutés : l'annulation les retire s'ils ne servent plus.
+- **Fiches légères** : les **288 lignes** des sommaires 2012-2016, dont les pages ont disparu, deviennent des fiches
+  (titre, date, mode de jeu ou équipe, tour, lieu, adversaire), à l'**ID de l'ancienne page** quand il est libre
+  (sinon un nouvel ID, retenu dans `bcs_ancien_id`). Leur ancienne adresse `?page_id=` mène à la fiche.
+- Les **14 sommaires de saison** (2012/2013 à 2025/2026) sont dépubliés : leur adresse mène à l'archive des
+  résultats filtrée sur leur saison (`/resultats/?bcs_saison=2025-2026`). La page Résultats (14916) est l'archive
+  elle-même ; la page Archives compétition (7193) reste, et ses liens mènent aux saisons.
+- Tout ce que la migration modifie est d'abord copié dans la méta `bcs_origine` (type, parent, titre, adresse,
+  contenu, extrait, ordre, dates, modèle, image mise en avant, anciennes adresses retenues par WordPress) :
+  `--annuler` remet les pages à l'identique. Vérifié dans Playground : après migration puis annulation, les 684
+  pages sont identiques à l'import (contenu, champs, termes, dates, adresses, statuts), deux fois de suite.
+
+### Comptes rendus (`wp bcs comptes-rendus migrer`)
+
+- **114 pages** deviennent des articles (« Comptes rendus ») sous le même ID, avec le même titre, la même adresse,
+  le même texte et la même date : les pages rangées sous Vie du club (35), et celles de la racine qui racontent un
+  évènement (soirée, galette, assemblée, anniversaire…). Les pages de structure (Vie du club, Archives Animation,
+  pages « Archives » de chaque saison, sommaires) restent des pages.
+- Mise en page devinée d'après le titre : 44 soirées de jeu (16 de 5 quilles, 10 de Tac-Tac, 8 de casin,
+  4 de pétanque, 1 de 3 bandes, 5 autres), 18 soirées festives, 13 galettes, 16 assemblées générales, 23 autres.
+- Les anciennes adresses `?page_id=` mènent à l'article (301).
+
+### Agenda (`wp bcs agenda importer`)
+
+- Les dates **à venir** de l'ancienne page Agenda (140) sont reprises dans l'agenda : séances de formation (groupes
+  et animateur), rencontres par équipes (adversaire, domicile ou déplacement), compétitions individuelles (poules,
+  lieux et joueurs engagés). 24 dates au 10 décembre 2026. Une date déjà présente (même jour, même titre) n'est pas
+  reprise ; `--depuis=AAAA-MM-JJ` change la première date reprise.
+- La page 140 n'est pas modifiée (son texte ne s'affiche que sans l'extension).
+
+### Affichage
+
+- Une rencontre à l'extérieur n'affiche plus deux fois la ville (« contre Rouen · Rouen ») : « Déplacement ».
+- Une rencontre sans score (fiche légère) montre l'adversaire dans l'en-tête de la fiche.
+- Une feuille gardée sur le site du club (sans média) s'affiche en image comme les autres.
+
+### Aperçu
+
+- Le blueprint lance les commandes après l'import. Les résultats fictifs restent (ils montrent les champs que les
+  anciennes pages n'ont pas : classements, moyennes, distinctions, feuilles Excel). Les dates fictives à venir
+  (compétitions, séances de formation) ne sont ajoutées que si l'ancienne page Agenda n'a donné aucune date à venir.
+
