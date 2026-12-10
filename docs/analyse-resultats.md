@@ -108,7 +108,7 @@ Ce qu'on en tire, sur les 518 pages :
 | Contenu | Aujourd'hui | Proposition |
 |---|---|---|
 | Sommaires de saison (16 pages) | Mis à jour à la main à chaque résultat | **Remplacés** par l'archive des résultats filtrée par saison : les 16 sommaires redirigent (301) vers leur saison. Les ~290 lignes des sommaires 2012-2016 (dont les pages ont disparu) deviennent des **fiches résultat légères** (titre, date, discipline ou équipe, lieu), et les anciens liens `?page_id=` de ces années mènent à leur fiche. |
-| Agenda (page 140, 484 modifications) | Page rédigée à la main, joueurs par poule réécrits | **Agenda dans l'admin** (type de contenu `bcs_date`), lié aux résultats : voir section 6. Les ~30 dates à venir de la page 140 sont importées (essai à blanc, rapport) ; la page 140 garde son ID et affiche la liste automatique de la maquette 11. Google Agenda et ICS Calendar ne sont plus nécessaires. |
+| Agenda (page 140, 484 modifications) | Page rédigée à la main, joueurs par poule réécrits | **Agenda dans l'admin** (type de contenu `bcs_agenda`), lié aux résultats : voir section 6. Les ~30 dates à venir de la page 140 sont importées (essai à blanc, rapport) ; la page 140 garde son ID et affiche la liste automatique de la maquette 11. Google Agenda et ICS Calendar ne sont plus nécessaires. |
 | Fiches techniques (4 pages, 74 fiches) | Composant « liste de fiches » ; dernières fiches parues en 2002-2004 | Pas de type de contenu (ajouts très rares) : une composition **« Une fiche technique »** à insérer (image, titre, date, PDF), verrouillée en contentOnly comme les autres pages fixes. |
 | Calendriers des compétitions (PDF par saison) | Bloc Fichier dans la page Calendriers | Remplacer le fichier et la date de version, page verrouillée en contentOnly (phase 4). |
 | Comptes rendus de la vie du club (environ 5 par an : galette, Beaujolais, AG, soirées) | Pages créées à la main, mise en page variable | **Articles de WordPress renommés « Comptes rendus »**, mise en page prête à remplir ; la centaine de pages existantes y est convertie (même ID, réversible) ; les « temps forts » de Vie du club se remplissent seuls. |
@@ -168,7 +168,7 @@ Individuel (maquette 09) :
 | `bcs_matchs` | tableau d'objets | Une ligne par match : `libelle` (« Aller », « Retour », vide si match simple), `bcs` et `adverse` (entiers). **Total et issue (Victoire / Nul / Défaite) calculés**, jamais saisis. |
 | `bcs_joueurs_equipe` | tableau d'objets | Facultatif : `nom` et un résultat par match (`victoire` / `nul` / `defaite`). |
 
-| `bcs_date_agenda` | entier | Lien vers la date d'agenda dont le résultat est issu (vide pour les anciens résultats) |
+| `bcs_agenda_id` | entier | Lien vers la date d'agenda dont le résultat est issu (vide pour les anciens résultats) |
 | `bcs_leger` | booléen | Fiche légère issue d'un sommaire 2012-2016 (pas de joueurs ni de feuilles) |
 
 ### Titre
@@ -178,7 +178,7 @@ Individuel (maquette 09) :
 - Le haut de la fiche affiche le titre lisible de la maquette, lui aussi calculé :
   « Libre R4, 2e tour », « D1, réception de La Saussaye A ».
 
-### Type de contenu `bcs_date` : l'Agenda
+### Type de contenu `bcs_agenda` : l'Agenda
 
 Une fiche par date du club, de tous types (maquette 11) : compétition individuelle, rencontre par équipes,
 séance de formation, vie du club.
@@ -198,7 +198,7 @@ séance de formation, vie du club.
 | `bcs_tour`, `bcs_lieu`, `bcs_adversaire`, `bcs_domicile` | comme les résultats | Pour les compétitions |
 | `bcs_engages` | tableau d'objets | Joueurs du BCS engagés : `nom`, `poule` (« Poule B »), `lieu` de la poule |
 | `bcs_note` | chaîne | Une phrase facultative (« poules A et D sans sottevillais ») |
-| `bcs_resultat` | entier | Lien vers le résultat saisi (rempli automatiquement) |
+| `bcs_resultat_id` | entier | Lien vers le résultat saisi (rempli automatiquement) |
 
 Le titre est généré (« 2e tour de Libre R4 », « D1 reçoit Lisieux », « Formation : débutants et initiés »).
 
@@ -254,7 +254,7 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 
 - Titres : format existant stocké, titre de la maquette affiché en haut de la fiche.
 - Sommaires de saison : tous redirigés ; 2012-2016 transformés en fiches légères.
-- Agenda : dans l'admin (`bcs_date`), lié aux résultats ; import des dates à venir de la page 140.
+- Agenda : dans l'admin (`bcs_agenda`), lié aux résultats ; import des dates à venir de la page 140.
 - Comptes rendus : Articles renommés, anciennes pages converties.
 - Fiches techniques : une composition « Une fiche technique » à insérer.
 - Galeries `[flgallery]` : masquées par BCS Core.
