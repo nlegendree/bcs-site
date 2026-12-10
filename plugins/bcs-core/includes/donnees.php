@@ -17,14 +17,17 @@ defined( 'ABSPATH' ) || exit;
 function bcs_core_listes(): array {
 	$defaut = array(
 		'tours'   => array(
-			array( 'libelle' => '1er tour', 'abrege' => 'T1' ),
-			array( 'libelle' => '2e tour', 'abrege' => 'T2' ),
-			array( 'libelle' => '3e tour', 'abrege' => 'T3' ),
-			array( 'libelle' => '4e tour', 'abrege' => 'T4' ),
+			array( 'libelle' => 'Tour 1', 'abrege' => 'T1' ),
+			array( 'libelle' => 'Tour 2', 'abrege' => 'T2' ),
+			array( 'libelle' => 'Tour 3', 'abrege' => 'T3' ),
+			array( 'libelle' => 'Tour 4', 'abrege' => 'T4' ),
 			array( 'libelle' => 'Prologue', 'abrege' => 'Prologue' ),
 			array( 'libelle' => 'Journée 1', 'abrege' => 'J1' ),
 			array( 'libelle' => 'Journée 2', 'abrege' => 'J2' ),
 			array( 'libelle' => 'Journée 3', 'abrege' => 'J3' ),
+			array( 'libelle' => 'Journée 4', 'abrege' => 'J4' ),
+			array( 'libelle' => 'Journée 5', 'abrege' => 'J5' ),
+			array( 'libelle' => 'Journée 6', 'abrege' => 'J6' ),
 			array( 'libelle' => 'Finale départementale', 'abrege' => 'Finale départementale' ),
 			array( 'libelle' => 'Finale de ligue', 'abrege' => 'Finale de ligue' ),
 			array( 'libelle' => 'Finale de France', 'abrege' => 'Finale de France' ),
@@ -74,7 +77,7 @@ function bcs_core_tour( $valeur ): string {
 }
 
 /**
- * Abréviation d'un tour pour les titres (« 2e tour » => T2) ; un tour retiré de la liste garde son libellé.
+ * Abréviation d'un tour pour les noms de fichiers (« Tour 2 » => T2) ; un tour retiré de la liste garde son libellé.
  *
  * @param string $tour Libellé.
  */
@@ -386,23 +389,53 @@ function bcs_core_date_longue( string $date ): string {
 }
 
 /**
- * Titre enregistré d'un résultat, au format des titres existants :
- * « Libre R4 T2 – 6 décembre 2026 », « Équipe D1 – 1er décembre 2026 ».
+ * Nom affiché d'une équipe : les équipes du championnat Pierre Lescaut sont précédées de « PL » (PL D1) ;
+ * celles des championnats de France gardent leur nom, qui dit déjà le mode de jeu (JDS F3, 3 Bandes D4).
  *
- * @param array $d Clés type, discipline, niveau, equipe (noms), tour (libellé), date.
+ * @param WP_Term|int|null $equipe Terme de la taxonomie bcs_equipe.
  */
-function bcs_core_titre_resultat( array $d ): string {
-	$date = bcs_core_date_longue( (string) ( $d['date'] ?? '' ) );
-	if ( 'equipe' === ( $d['type'] ?? '' ) ) {
-		$debut = trim( 'Équipe ' . ( $d['equipe'] ?? '' ) );
-	} else {
-		$debut = implode( ' ', array_filter( array( $d['discipline'] ?? '', $d['niveau'] ?? '', bcs_core_abreviation_tour( (string) ( $d['tour'] ?? '' ) ) ) ) );
+function bcs_core_libelle_equipe( $equipe ): string {
+	$terme = $equipe instanceof WP_Term ? $equipe : ( $equipe ? get_term( (int) $equipe, 'bcs_equipe' ) : null );
+	if ( ! $terme instanceof WP_Term ) {
+		return '';
 	}
-	return implode( ' – ', array_filter( array( trim( $debut ), $date ) ) );
+	return bcs_core_sigle_famille( (int) $terme->parent ) . $terme->name;
 }
 
 /**
- * Titre généré d'une date d'agenda : « 2e tour de Libre R4 », « La D1 reçoit Lisieux », « D1 à Cormelles-le-Royal »,
+ * Sigle placé devant le nom d'une équipe, d'après son championnat (« PL » pour Pierre Lescaut).
+ *
+ * @param int $famille Terme parent (championnat).
+ */
+function bcs_core_sigle_famille( int $famille ): string {
+	$terme = $famille ? get_term( $famille, 'bcs_equipe' ) : null;
+	return $terme instanceof WP_Term && 'pierre-lescaut' === $terme->slug ? 'PL ' : '';
+}
+
+/**
+ * Titre standard d'une compétition, le même partout (agenda, résultats, fiche) : mode de jeu, catégorie, phase.
+ * « Libre R4 – Tour 2 », « PL D1 – Journée 3 », « JDS F3 – Finale de ligue ».
+ *
+ * @param array $d Clés type (ou genre), discipline, niveau, equipe (noms affichés), tour.
+ */
+function bcs_core_titre_competition( array $d ): string {
+	$equipe = 'equipe' === ( $d['type'] ?? ( $d['genre'] ?? '' ) );
+	$debut  = $equipe ? (string) ( $d['equipe'] ?? '' ) : trim( ( $d['discipline'] ?? '' ) . ' ' . ( $d['niveau'] ?? '' ) );
+	$phase  = (string) ( $d['tour'] ?? '' );
+	return implode( ' – ', array_filter( array( trim( $debut ), 'Autre' === $phase ? '' : $phase ) ) );
+}
+
+/**
+ * Titre généré d'un résultat : le titre standard de la compétition.
+ *
+ * @param array $d Données normalisées.
+ */
+function bcs_core_titre_resultat( array $d ): string {
+	return bcs_core_titre_competition( $d );
+}
+
+/**
+ * Titre généré d'une date d'agenda : titre standard des compétitions (« Libre R4 – Tour 2 », « PL D1 – Journée 3 »),
  * « Formation débutants et initiés ». La vie du club n'a pas de titre généré : l'intitulé est saisi.
  *
  * @param array $d Clés genre, discipline, niveau, equipe (noms), tour, lieu, adversaire, domicile, groupes.
@@ -426,28 +459,8 @@ function bcs_core_titre_agenda( array $d ): string {
 		$dernier = array_pop( $noms );
 		return 'Formation ' . ( $noms ? implode( ', ', $noms ) . ' et ' . $dernier : $dernier );
 	}
-	if ( 'individuel' === $genre ) {
-		$competition = trim( ( $d['discipline'] ?? '' ) . ' ' . ( $d['niveau'] ?? '' ) );
-		$tour        = (string) ( $d['tour'] ?? '' );
-		if ( '' === $tour || 'Autre' === $tour ) {
-			return $competition;
-		}
-		return '' === $competition ? $tour : $tour . ' de ' . $competition;
-	}
-	if ( 'equipe' === $genre ) {
-		$equipe     = (string) ( $d['equipe'] ?? '' );
-		$adversaire = (string) ( $d['adversaire'] ?? '' );
-		$lieu       = (string) ( $d['lieu'] ?? '' );
-		if ( '' === $equipe ) {
-			return '';
-		}
-		if ( ! empty( $d['domicile'] ) ) {
-			return '' === $adversaire ? sprintf( 'La %s reçoit', $equipe ) : sprintf( 'La %s reçoit %s', $equipe, $adversaire );
-		}
-		if ( '' !== $lieu ) {
-			return sprintf( '%s à %s', $equipe, $lieu );
-		}
-		return '' === $adversaire ? $equipe : sprintf( '%s contre %s', $equipe, $adversaire );
+	if ( 'individuel' === $genre || 'equipe' === $genre ) {
+		return bcs_core_titre_competition( $d );
 	}
 	return '';
 }
@@ -517,7 +530,6 @@ function bcs_core_nettoyer_joueurs( $lignes ): array {
 			'victoires'   => absint( $ligne['victoires'] ?? 0 ),
 			'nuls'        => absint( $ligne['nuls'] ?? 0 ),
 			'defaites'    => absint( $ligne['defaites'] ?? 0 ),
-			'bonus'       => absint( $ligne['bonus'] ?? 0 ),
 			'distinction' => bcs_core_parmi( $ligne['distinction'] ?? '', array_keys( bcs_core_distinctions() ) ),
 			'forfait'     => ! empty( $ligne['forfait'] ),
 			'mg'          => bcs_core_decimal( $ligne['mg'] ?? 0 ),
@@ -544,17 +556,19 @@ function bcs_core_nettoyer_matchs( $lignes ): array {
 			continue;
 		}
 		$propres[] = array(
-			'libelle' => bcs_core_texte( $ligne['libelle'] ?? '' ),
-			'bcs'     => absint( $ligne['bcs'] ?? 0 ),
-			'adverse' => absint( $ligne['adverse'] ?? 0 ),
+			'adversaire' => bcs_core_texte( $ligne['adversaire'] ?? '' ),
+			'libelle'    => bcs_core_texte( $ligne['libelle'] ?? '' ),
+			'bcs'        => absint( $ligne['bcs'] ?? 0 ),
+			'adverse'    => absint( $ligne['adverse'] ?? 0 ),
 		);
 	}
 	return $propres;
 }
 
 /**
- * Nettoie les joueurs d'une rencontre par équipes : mode de jeu, résultat par match,
+ * Nettoie les joueurs d'une rencontre par équipes : mode de jeu, bilan (victoires, nuls, défaites),
  * chiffres facultatifs et « belle performance » cochée à la main.
+ * Les anciennes saisies « un résultat par match » sont converties en bilan.
  *
  * @param mixed $lignes Lignes saisies.
  * @return array<int, array>
@@ -567,16 +581,30 @@ function bcs_core_nettoyer_joueurs_equipe( $lignes ): array {
 		if ( '' === $nom ) {
 			continue;
 		}
-		$resultats = array();
-		foreach ( array_values( (array) ( $ligne['resultats'] ?? array() ) ) as $issue ) {
-			$issue       = bcs_core_texte( $issue );
-			$resultats[] = isset( bcs_core_issues()[ $issue ] ) ? $issue : '';
+		$bilan = array(
+			'victoires' => absint( $ligne['victoires'] ?? 0 ),
+			'nuls'      => absint( $ligne['nuls'] ?? 0 ),
+			'defaites'  => absint( $ligne['defaites'] ?? 0 ),
+		);
+		if ( ! array_filter( $bilan ) && ! empty( $ligne['resultats'] ) ) {
+			$cles = array(
+				'victoire' => 'victoires',
+				'nul'      => 'nuls',
+				'defaite'  => 'defaites',
+			);
+			foreach ( (array) $ligne['resultats'] as $issue ) {
+				if ( isset( $cles[ (string) $issue ] ) ) {
+					++$bilan[ $cles[ (string) $issue ] ];
+				}
+			}
 		}
 		$propres[] = array(
 			'joueur'    => absint( $ligne['joueur'] ?? 0 ),
 			'nom'       => $nom,
 			'mode'      => absint( $ligne['mode'] ?? 0 ),
-			'resultats' => $resultats,
+			'victoires' => $bilan['victoires'],
+			'nuls'      => $bilan['nuls'],
+			'defaites'  => $bilan['defaites'],
 			'mg'        => bcs_core_decimal( $ligne['mg'] ?? 0 ),
 			'mp'        => bcs_core_decimal( $ligne['mp'] ?? 0 ),
 			'serie'     => absint( $ligne['serie'] ?? 0 ),
@@ -732,6 +760,36 @@ function bcs_core_total_rencontre( array $matchs ): array {
 }
 
 /**
+ * Rencontres d'une journée par équipes : les matchs regroupés par club adverse, dans l'ordre de saisie.
+ * Un match sans adversaire est joué contre l'adversaire de la rencontre. Chaque rencontre a son total et son issue.
+ *
+ * @param array  $matchs     Matchs nettoyés.
+ * @param string $adversaire Adversaire de la rencontre.
+ * @return array<int, array{adversaire: string, matchs: array, bcs: int, adverse: int, issue: string}>
+ */
+function bcs_core_rencontres( array $matchs, string $adversaire = '' ): array {
+	$groupes = array();
+	foreach ( $matchs as $match ) {
+		$nom = trim( (string) ( $match['adversaire'] ?? '' ) );
+		$nom = '' === $nom ? $adversaire : $nom;
+		$cle = mb_strtolower( $nom );
+		if ( ! isset( $groupes[ $cle ] ) ) {
+			$groupes[ $cle ] = array(
+				'adversaire' => $nom,
+				'matchs'     => array(),
+			);
+		}
+		$groupes[ $cle ]['matchs'][] = $match;
+	}
+	return array_values(
+		array_map(
+			static fn( $g ) => $g + bcs_core_total_rencontre( $g['matchs'] ),
+			$groupes
+		)
+	);
+}
+
+/**
  * Nom du premier terme d'une taxonomie attaché à un contenu.
  *
  * @param int    $post_id  Contenu.
@@ -745,4 +803,18 @@ function bcs_core_terme( int $post_id, string $taxonomy, string $champ = 'name' 
 		return 'term_id' === $champ ? 0 : '';
 	}
 	return $termes[0]->$champ;
+}
+
+/**
+ * Fichiers acceptés pour une feuille de match, en plus des photos : PDF et tableurs (Excel, LibreOffice).
+ *
+ * @return array<string, string> Extensions => type MIME.
+ */
+function bcs_core_types_feuilles(): array {
+	return array(
+		'pdf'  => 'application/pdf',
+		'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+		'xls'  => 'application/vnd.ms-excel',
+		'ods'  => 'application/vnd.oasis.opendocument.spreadsheet',
+	);
 }

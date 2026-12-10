@@ -163,7 +163,7 @@ Individuel (maquette 09) :
 
 | Méta | Type | Contenu |
 |---|---|---|
-| `bcs_joueurs` | tableau d'objets | Une ligne par joueur du BCS : `joueur` (ID dans la liste des joueurs), `nom`, `poule` (« Poule B »), `place` (entier : 1 → « 1er »), `precision` (« de poule » par défaut, « du tour », « de la finale »), `victoires`, `nuls`, `defaites`, `bonus` (points de bonus), `distinction` (qualifié pour la finale départementale, de Normandie, de France ; champion départemental ; vice-champion ou champion de Normandie, de France), `forfait` (booléen), et dans « Plus de chiffres » `mg` (moyenne générale), `mp` (moyenne particulière), décimaux à **trois décimales** (« 1,843 »), `serie` (MS, meilleure série), `points` ; `note` (un petit mot facultatif). Seul le nom est obligatoire. Le meilleur classement est mis en avant automatiquement. |
+| `bcs_joueurs` | tableau d'objets | Une ligne par joueur du BCS : `joueur` (ID dans la liste des joueurs), `nom`, `poule` (« Poule B »), `place` (entier : 1 → « 1er »), `precision` (« de poule » par défaut, « du tour », « de la finale »), `victoires`, `nuls`, `defaites`, `distinction` (qualifié pour la finale départementale, de Normandie, de France ; champion départemental ; vice-champion ou champion de Normandie, de France), `forfait` (booléen), et dans « Plus de chiffres » `mg` (moyenne générale), `mp` (moyenne particulière), décimaux à **trois décimales** (« 1,843 »), `serie` (MS, meilleure série), `points` ; `note` (un petit mot facultatif). Seul le nom est obligatoire. Les joueurs s'affichent par place, les forfaits en dernier, sans commentaire. |
 
 Équipes (maquette 10) :
 
@@ -171,8 +171,8 @@ Individuel (maquette 09) :
 |---|---|---|
 | `bcs_adversaire` | chaîne | « La Saussaye A » |
 | `bcs_domicile` | booléen | Réception (vrai) ou déplacement |
-| `bcs_matchs` | tableau d'objets | Une ligne par match : `libelle` (« Aller », « Retour », vide si match simple), `bcs` et `adverse` (entiers). **Total et issue (Victoire / Nul / Défaite) calculés**, jamais saisis. |
-| `bcs_joueurs_equipe` | tableau d'objets | Facultatif : `joueur` (ID), `nom`, `mode` (mode de jeu du joueur dans la rencontre : Libre, Bande, 3 Bandes…, chaque joueur pouvant jouer un mode différent), un résultat par match (`victoire` / `nul` / `defaite`), `mg`, `mp`, `serie` (MS), `avant` (⭐ belle performance à mettre en avant, cochée à la main), `note`. |
+| `bcs_matchs` | tableau d'objets | Une ligne par match : `adversaire` (club rencontré ; vide : l'adversaire de la rencontre), `libelle` (« Aller », « Retour », vide si match simple), `bcs` et `adverse` (entiers). Les matchs sont regroupés par club (`bcs_core_rencontres()`) : une journée à trois équipes donne deux rencontres. **Totaux et issues (Victoire / Nul / Défaite) calculés**, jamais saisis. |
+| `bcs_joueurs_equipe` | tableau d'objets | Facultatif : `joueur` (ID), `nom`, `mode` (mode de jeu du joueur dans la rencontre : Libre, Bande, 3 Bandes…, chaque joueur pouvant jouer un mode différent), le bilan de la journée `victoires`, `nuls`, `defaites` (les anciennes saisies « un résultat par match » sont converties), `mg`, `mp`, `serie` (MS), `avant` (⭐ belle performance à mettre en avant, cochée à la main), `note`. |
 | `bcs_classement` | entier | Classement final de l'équipe (facultatif, en fin de championnat) |
 | `bcs_distinction` | chaîne (liste) | Championne de Normandie, vice-championne de Normandie, qualifiée pour la finale de France, championne de France |
 
@@ -202,10 +202,13 @@ Individuel (maquette 09) :
 
 ### Titre
 
-- **Généré** depuis les champs, au format des 518 titres existants, et modifiable :
-  « Libre R4 T2 – 6 décembre 2026 », « Équipe D1 – 1 décembre 2026 », « Équipe JDS F3 – 14 novembre 2026 ».
-- Le haut de la fiche affiche le titre lisible de la maquette, lui aussi calculé :
-  « Libre R4, 2e tour », « D1, réception de La Saussaye A ».
+- **Titre standard**, le même partout (agenda, liste des résultats, cartes, fiche) : mode de jeu, catégorie, phase.
+  « Libre R4 – Tour 2 », « PL D1 – Journée 3 », « JDS F3 – Finale de ligue ». Pour une équipe, le « mode » est
+  l'équipe : « PL » (Pierre Lescaut) devant les divisions du championnat Pierre Lescaut, « JDS F3 » ou « 3 Bandes D4 »
+  pour les équipes de la FFB (`bcs_core_libelle_equipe()`).
+- Généré depuis les champs tant qu'on ne l'a pas changé à la main (`bcs_titre_auto` retient le dernier titre généré) :
+  un titre réécrit à la main est gardé. L'adresse reprend le titre et la date (`/resultats/pl-d1-journee-3-29-novembre-2026/`).
+- L'onglet du navigateur ajoute la date : « PL D1 – Journée 3 – 29 novembre 2026 ».
 
 ### Type de contenu `bcs_agenda` : l'Agenda
 
@@ -343,3 +346,22 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
   lieux, écritures unifiées : « St Nicolas » => Saint-Nicolas-d'Aliermont).
 - Formation : « Stage ou journée ponctuelle » à côté de la séance par groupes ; intitulé et horaire libres, sans
   répétition obligatoire.
+
+## 11. Décisions (10 décembre 2026, itération 1 de la phase 2)
+
+- Titre standard des compétitions partout (voir « Titre ») ; plus de « La D4 reçoit… ».
+- Points de bonus retirés (administration et site). Zéros jamais affichés ; aucun commentaire sur un forfait ;
+  pas de mention « Meilleur résultat du club ».
+- Équipes : un bilan par joueur (« 2 victoires, 1 défaite ») au lieu d'un résultat par match ; une journée peut
+  opposer le BCS à plusieurs clubs (un score par club, l'un sous l'autre ; aller et retour dessous) ; une feuille
+  par rencontre. Score écrit « 20 – 16 », sur fond clair.
+- Feuilles de match : PDF, Excel ou photo ; aperçu agrandissable, « Ouvrir en grand » (zoom du navigateur) et
+  « Télécharger » ; le vainqueur n'est plus écrit (la feuille le montre). Un tableur a besoin d'un aperçu (image)
+  pour s'afficher ; sans aperçu, une vignette « Excel » mène au fichier.
+- Liste des résultats rangée comme l'agenda (une ligne par date, par mois) ; cartes « Derniers résultats » réduites à
+  la date, aux étiquettes, au titre et au lieu.
+- Filtres : listes déroulantes du thème (module `liste.js`, aussi utilisé par le formulaire de contact) ; sur mobile,
+  bouton « Filtrer les résultats » qui ouvre le formulaire depuis le bas de l'écran (attribut `popover`, sans JavaScript).
+- Agenda : bandeau fixe comme celui des résultats (`bcs/agenda-bandeau`), horaires habituels des groupes de formation
+  quand la séance n'en précise pas, adversaire des rencontres par équipes (« contre Club Exemple D »).
+- Fil d'Ariane de la fiche résultat : Accueil › Compétitions › Résultats ; sur mobile, un seul lien « ‹ Résultats ».

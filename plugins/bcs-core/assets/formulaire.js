@@ -3,7 +3,7 @@
  *
  * Sans ce module, tout fonctionne : une ligne vide par liste, le titre généré à l'enregistrement,
  * le dépôt des fichiers par le champ natif. Avec lui : titre en direct, lignes ajoutées ou retirées,
- * total des matchs, colonnes des joueurs par match, aperçu du fichier choisi, choix dans la médiathèque,
+ * totaux des matchs par club rencontré, aperçu du fichier choisi, choix dans la médiathèque,
  * noms de joueurs écrits comme dans la liste des joueurs (et leur club), « Qui a joué ? » d'après l'effectif
  * de l'équipe, mise en page du compte rendu devinée d'après le titre.
  */
@@ -41,23 +41,23 @@ const coche = ( form, nom ) => {
 	return radio ? radio.value : '';
 };
 
-/** « 6 décembre 2026 », « 1er décembre 2026 ». */
-const dateLongue = ( date, mois ) => {
-	const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec( date );
-	if ( ! m ) {
-		return '';
-	}
-	const jour = Number( m[ 3 ] );
-	return `${ jour === 1 ? '1er' : jour } ${ mois[ Number( m[ 2 ] ) - 1 ] } ${ m[ 1 ] }`;
-};
-
-/** Nom de l'équipe : choisie dans la liste, ou saisie comme nouvelle équipe. */
+/** Nom affiché de l'équipe (« PL D1 », « JDS F3 ») : choisie dans la liste, ou saisie comme nouvelle équipe. */
 const equipe = ( form ) => {
 	const liste = form.querySelector( 'select[name="bcs[equipe]"]' );
 	if ( liste && liste.value === '__nouvelle' ) {
-		return valeur( form, 'bcs[nouvelle_equipe]' );
+		const nom = valeur( form, 'bcs[nouvelle_equipe]' );
+		const famille = form.querySelector( 'select[name="bcs[famille]"]' );
+		const pl = famille && famille.selectedIndex >= 0 && /lescaut/i.test( famille.options[ famille.selectedIndex ].text );
+		return nom && pl ? `PL ${ nom }` : nom;
 	}
-	return texteChoisi( form, 'bcs[equipe]' );
+	const option = liste && liste.selectedIndex > 0 ? liste.options[ liste.selectedIndex ] : null;
+	return option ? option.dataset.libelle || option.text.trim() : '';
+};
+
+/** Titre standard d'une compétition : mode de jeu, catégorie, phase (comme bcs_core_titre_competition()). */
+const titreCompetition = ( form, type, tour ) => {
+	const debut = type === 'equipe' ? equipe( form ) : [ texteChoisi( form, 'bcs[discipline]' ), texteChoisi( form, 'bcs[niveau]' ) ].filter( Boolean ).join( ' ' );
+	return [ debut, tour === 'Autre' ? '' : tour ].filter( Boolean ).join( ' – ' );
 };
 
 /** Titre généré, mêmes règles que bcs_core_titre_resultat() et bcs_core_titre_agenda() en PHP. */
@@ -66,13 +66,7 @@ const titreGenere = ( form, donnees ) => {
 	const tour = valeur( form, 'bcs[tour]' );
 
 	if ( form.dataset.bcsFormulaire === 'resultat' ) {
-		const debut =
-			type === 'equipe'
-				? `Équipe ${ equipe( form ) }`.trim()
-				: [ texteChoisi( form, 'bcs[discipline]' ), texteChoisi( form, 'bcs[niveau]' ), tour in donnees.tours ? donnees.tours[ tour ] : tour ]
-						.filter( Boolean )
-						.join( ' ' );
-		return [ debut, dateLongue( valeur( form, 'bcs[date]' ), donnees.mois ) ].filter( Boolean ).join( ' – ' );
+		return titreCompetition( form, type, tour );
 	}
 
 	if ( type === 'formation' && coche( form, 'bcs[seance]' ) === 'stage' ) {
@@ -86,92 +80,35 @@ const titreGenere = ( form, donnees ) => {
 		const dernier = groupes.pop();
 		return `Formation ${ groupes.length ? `${ groupes.join( ', ' ) } et ${ dernier }` : dernier }`;
 	}
-	if ( type === 'individuel' ) {
-		const competition = [ texteChoisi( form, 'bcs[discipline]' ), texteChoisi( form, 'bcs[niveau]' ) ].filter( Boolean ).join( ' ' );
-		if ( ! tour || tour === 'Autre' ) {
-			return competition;
-		}
-		return competition ? `${ tour } de ${ competition }` : tour;
-	}
-	if ( type === 'equipe' ) {
-		const nom = equipe( form );
-		const adversaire = valeur( form, 'bcs[adversaire]' );
-		const lieu = valeur( form, 'bcs[lieu]' );
-		if ( ! nom ) {
-			return '';
-		}
-		if ( coche( form, 'bcs[domicile]' ) === '1' ) {
-			return adversaire ? `La ${ nom } reçoit ${ adversaire }` : `La ${ nom } reçoit`;
-		}
-		if ( lieu ) {
-			return `${ nom } à ${ lieu }`;
-		}
-		return adversaire ? `${ nom } contre ${ adversaire }` : nom;
+	if ( type === 'individuel' || type === 'equipe' ) {
+		return titreCompetition( form, type, tour );
 	}
 	return '';
 };
 
-/** Total et issue de la rencontre par équipes. */
+/** Total et issue de chaque rencontre de la journée (une par club rencontré). */
 const majTotal = ( form ) => {
 	const sortie = form.querySelector( '[data-bcs-total]' );
 	if ( ! sortie ) {
 		return;
 	}
-	let bcs = 0;
-	let adverse = 0;
-	let matchs = 0;
+	const defaut = valeur( form, 'bcs[adversaire]' ) || 'adversaire';
+	const rencontres = new Map();
 	form.querySelectorAll( '[data-bcs-lignes="matchs"] .bcs-ligne' ).forEach( ( ligne ) => {
 		const a = ligne.querySelector( '[name$="[bcs]"]' ).value.trim();
 		const b = ligne.querySelector( '[name$="[adverse]"]' ).value.trim();
 		if ( a === '' && b === '' ) {
 			return;
 		}
-		matchs++;
-		bcs += Number( a ) || 0;
-		adverse += Number( b ) || 0;
+		const club = ligne.querySelector( '[name$="[adversaire]"]' )?.value.trim() || defaut;
+		const r = rencontres.get( club.toLowerCase() ) || { club, bcs: 0, adverse: 0 };
+		r.bcs += Number( a ) || 0;
+		r.adverse += Number( b ) || 0;
+		rencontres.set( club.toLowerCase(), r );
 	} );
-	if ( ! matchs ) {
-		sortie.textContent = '';
-		return;
-	}
-	const issue = bcs > adverse ? 'Victoire' : bcs < adverse ? 'Défaite' : 'Match nul';
-	sortie.textContent = `Score de la journée : BCS ${ bcs } – ${ adverse } ${ valeur( form, 'bcs[adversaire]' ) || 'adversaire' }. ${ issue }.`;
-};
-
-/** Une liste « résultat par match » par match saisi, dans chaque ligne de joueur par équipes. */
-const majColonnesMatchs = ( form ) => {
-	const lignesMatchs = form.querySelectorAll( '[data-bcs-lignes="matchs"] .bcs-ligne' );
-	if ( ! lignesMatchs.length && ! form.querySelector( '[data-bcs-lignes="joueurs_equipe"]' ) ) {
-		return;
-	}
-	const libelles = [ ...lignesMatchs ].map( ( ligne, k ) => ligne.querySelector( '[name$="[libelle]"]' ).value.trim() || `Match ${ k + 1 }` );
-	if ( ! libelles.length ) {
-		libelles.push( 'Match 1' );
-	}
-	form.querySelectorAll( '[data-bcs-lignes="joueurs_equipe"] .bcs-ligne' ).forEach( ( ligne ) => {
-		let champs = [ ...ligne.querySelectorAll( 'select[data-bcs-match]' ) ].map( ( s ) => s.closest( '.bcs-champ' ) );
-		const modele = champs[ 0 ];
-		while ( modele && champs.length < libelles.length ) {
-			const k = champs.length;
-			const copie = modele.cloneNode( true );
-			const liste = copie.querySelector( 'select' );
-			liste.id = liste.id.replace( /-match-\d+$/, `-match-${ k }` );
-			liste.name = liste.name.replace( /\[resultats\]\[\d+\]$/, `[resultats][${ k }]` );
-			liste.dataset.bcsMatch = String( k );
-			liste.value = '';
-			copie.querySelector( 'label' ).htmlFor = liste.id;
-			champs[ champs.length - 1 ].after( copie );
-			champs = [ ...champs, copie ];
-		}
-		champs.forEach( ( champ, k ) => {
-			const actif = k < libelles.length;
-			champ.hidden = ! actif;
-			champ.querySelector( 'select' ).disabled = ! actif;
-			if ( actif ) {
-				champ.querySelector( 'label' ).textContent = libelles[ k ];
-			}
-		} );
-	} );
+	sortie.textContent = [ ...rencontres.values() ]
+		.map( ( r ) => `BCS ${ r.bcs } – ${ r.adverse } ${ r.club } : ${ r.bcs > r.adverse ? 'victoire' : r.bcs < r.adverse ? 'défaite' : 'match nul' }.` )
+		.join( ' ' );
 };
 
 /** Aperçu d'un fichier : vignette d'une image, sinon pastille PDF et nom. */
@@ -211,7 +148,17 @@ const ouvrirMediatheque = ( bouton ) => {
 	const cadre = media( {
 		title: photo ? 'Choisir la photo de la journée' : 'Choisir la feuille de match',
 		button: { text: 'Choisir ce fichier' },
-		library: { type: photo ? 'image' : [ 'image', 'application/pdf' ] },
+		library: {
+			type: photo
+				? 'image'
+				: [
+						'image',
+						'application/pdf',
+						'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+						'application/vnd.ms-excel',
+						'application/vnd.oasis.opendocument.spreadsheet',
+				  ],
+		},
 		multiple: false,
 	} );
 	cadre.on( 'select', () => {
@@ -407,7 +354,6 @@ formulaires.forEach( ( form ) => {
 	const majTout = () => {
 		majTitre();
 		majTotal( form );
-		majColonnesMatchs( form );
 		majEffectif( form, donnees );
 		devinerModele( form );
 	};
@@ -499,6 +445,5 @@ formulaires.forEach( ( form ) => {
 	} );
 
 	majTotal( form );
-	majColonnesMatchs( form );
 	majEffectif( form, donnees );
 } );

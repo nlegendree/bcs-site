@@ -798,13 +798,26 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:html -->
 <span class="bcs-etoile"><svg class="bcs-icone" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><?php esc_html_e( 'Belle performance', 'bcs' ); ?></span>
 <!-- /wp:html -->
-<!-- wp:paragraph {"className":"bcs-etat bcs-etat--bonus"} -->
-<p class="bcs-etat bcs-etat--bonus"><?php esc_html_e( 'Bonus', 'bcs' ); ?></p>
-<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Distinction (coupe), belle performance (étoile) et point de bonus : posés automatiquement par les fiches résultats.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Distinction (coupe) et belle performance (étoile) : posées automatiquement par les fiches résultats.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<nav class="bcs-fil" aria-label="<?php esc_attr_e( 'Exemple de fil d’Ariane', 'bcs' ); ?>"><ol><li><a href="#"><?php esc_html_e( 'Accueil', 'bcs' ); ?></a></li><li><a href="#"><?php esc_html_e( 'Compétitions', 'bcs' ); ?></a></li><li><a href="#"><?php esc_html_e( 'Résultats', 'bcs' ); ?></a></li></ol></nav>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Fil d’Ariane : discret, au-dessus du titre ; sur mobile, un seul lien de retour (« ‹ Résultats »).', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<div class="bcs-rencontres"><article class="bcs-rencontre bcs-rencontre--victoire"><p class="bcs-rencontre__score"><span class="bcs-rencontre__club bcs-rencontre__club--bcs">BCS</span><span class="bcs-rencontre__points"><b>20</b><span aria-hidden="true"> – </span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><b>16</b></span><span class="bcs-rencontre__club">La Saussaye</span></p><p class="bcs-rencontre__issue"><span class="bcs-etat bcs-etat--victoire"><?php esc_html_e( 'Victoire', 'bcs' ); ?></span></p><ul class="bcs-manches"><li><span class="bcs-manches__nom"><?php esc_html_e( 'Aller', 'bcs' ); ?></span><span class="bcs-manches__score"><b>12</b><span aria-hidden="true"> – </span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><b>6</b></span><span class="bcs-etat bcs-etat--victoire"><?php esc_html_e( 'Victoire', 'bcs' ); ?></span></li><li><span class="bcs-manches__nom"><?php esc_html_e( 'Retour', 'bcs' ); ?></span><span class="bcs-manches__score"><b>8</b><span aria-hidden="true"> – </span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><b>10</b></span><span class="bcs-etat bcs-etat--defaite"><?php esc_html_e( 'Défaite', 'bcs' ); ?></span></li></ul></article></div>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Score d’une rencontre par équipes : une carte blanche par club rencontré (l’une sous l’autre), matchs aller et retour dessous.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:bcs/resultats-filtres /-->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Listes déroulantes du thème (filtres des résultats, formulaire de contact) ; sur mobile, les filtres s’ouvrent depuis le bas de l’écran par un bouton « Filtrer ».', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bcs-vide"} -->
 <p class="bcs-vide"><?php esc_html_e( 'Aucune date à venir pour le moment.', 'bcs' ); ?></p>

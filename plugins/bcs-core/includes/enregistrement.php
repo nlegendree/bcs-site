@@ -84,7 +84,7 @@ function bcs_core_normaliser( array $brut, string $type ): array {
 		if ( '__nouvelle' === ( $brut['equipe'] ?? '' ) ) {
 			$d['nouvelle_equipe'] = bcs_core_texte( $brut['nouvelle_equipe'] ?? '' );
 			$d['famille_id']      = bcs_core_terme_envoye( $brut['famille'] ?? 0, 'bcs_equipe' );
-			$d['equipe']          = $d['nouvelle_equipe'];
+			$d['equipe']          = '' === $d['nouvelle_equipe'] ? '' : bcs_core_sigle_famille( $d['famille_id'] ) . $d['nouvelle_equipe'];
 		} else {
 			$d['equipe_id'] = bcs_core_terme_envoye( $brut['equipe'] ?? 0, 'bcs_equipe' );
 		}
@@ -106,7 +106,8 @@ function bcs_core_normaliser( array $brut, string $type ): array {
 	) as $cle => $taxonomie ) {
 		if ( $d[ $cle . '_id' ] ) {
 			$terme     = get_term( $d[ $cle . '_id' ], $taxonomie );
-			$d[ $cle ] = $terme && ! is_wp_error( $terme ) ? $terme->name : '';
+			$nom       = 'equipe' === $cle ? bcs_core_libelle_equipe( $terme instanceof WP_Term ? $terme : null ) : ( $terme instanceof WP_Term ? $terme->name : '' );
+			$d[ $cle ] = $nom;
 		}
 	}
 
@@ -132,17 +133,20 @@ function bcs_core_titre_et_date( array $donnees, array $postarr ): array {
 
 	$d = bcs_core_normaliser( (array) wp_unslash( $postarr['bcs'] ), $type );
 
-	if ( '' === trim( (string) $donnees['post_title'] ) ) {
-		if ( 'bcs_resultat' === $type ) {
-			$titre = bcs_core_titre_resultat( $d );
-		} else {
-			$titre = bcs_core_titre_agenda( $d );
-			if ( '' === $titre ) {
-				$genres = bcs_core_termes_par_defaut()['bcs_genre'];
-				$titre  = $genres[ $d['genre'] ] . ' – ' . bcs_core_date_longue( $d['date'] );
-			}
+	// Titre vide, ou resté celui généré à l'enregistrement précédent : il suit les données.
+	// Un titre écrit à la main (différent du titre généré) est gardé tel quel.
+	$saisi = trim( (string) wp_unslash( $donnees['post_title'] ) );
+	$auto  = ! empty( $postarr['ID'] ) ? (string) get_post_meta( (int) $postarr['ID'], 'bcs_titre_auto', true ) : '';
+	if ( '' === $saisi || ( '' !== $auto && $saisi === $auto ) ) {
+		$titre = bcs_core_titre_genere( $d, $type );
+		if ( '' !== $titre ) {
+			$donnees['post_title'] = wp_slash( $titre );
 		}
-		$donnees['post_title'] = wp_slash( $titre );
+	}
+
+	// Adresse d'un résultat : son titre et sa date (« /resultats/libre-r4-tour-2-6-decembre-2026/ »), à la publication.
+	if ( 'bcs_resultat' === $type && '' === (string) ( $donnees['post_name'] ?? '' ) && in_array( $donnees['post_status'], array( 'publish', 'private', 'future' ), true ) ) {
+		$donnees['post_name'] = sanitize_title( wp_unslash( $donnees['post_title'] ) . ' ' . bcs_core_date_longue( $d['date'] ) );
 	}
 
 	if ( 'bcs_resultat' === $type
@@ -155,6 +159,40 @@ function bcs_core_titre_et_date( array $donnees, array $postarr ): array {
 	return $donnees;
 }
 add_filter( 'wp_insert_post_data', 'bcs_core_titre_et_date', 10, 2 );
+
+/**
+ * Titre généré d'un résultat ou d'une date d'agenda.
+ *
+ * @param array  $d    Données normalisées.
+ * @param string $type bcs_resultat ou bcs_agenda.
+ */
+function bcs_core_titre_genere( array $d, string $type ): string {
+	if ( 'bcs_resultat' === $type ) {
+		return bcs_core_titre_resultat( $d );
+	}
+	$titre = bcs_core_titre_agenda( $d );
+	if ( '' === $titre ) {
+		$genres = bcs_core_termes_par_defaut()['bcs_genre'];
+		$titre  = $genres[ $d['genre'] ] . ' – ' . bcs_core_date_longue( $d['date'] );
+	}
+	return $titre;
+}
+
+/**
+ * Retient le titre généré quand le contenu le porte : il suivra alors les données aux enregistrements suivants.
+ *
+ * @param int    $post_id Contenu.
+ * @param array  $d       Données normalisées.
+ * @param string $type    bcs_resultat ou bcs_agenda.
+ */
+function bcs_core_retenir_titre_auto( int $post_id, array $d, string $type ): void {
+	$genere = bcs_core_titre_genere( $d, $type );
+	if ( '' !== $genere && get_post_field( 'post_title', $post_id, 'raw' ) === $genere ) {
+		update_post_meta( $post_id, 'bcs_titre_auto', $genere );
+	} else {
+		delete_post_meta( $post_id, 'bcs_titre_auto' );
+	}
+}
 
 /**
  * Nom de base des fichiers déposés : « 2025-01-19-libre-r4-t3 », « 2026-12-01-d1-lisieux ».
@@ -202,7 +240,7 @@ function bcs_core_deposer( string $champ, int $post_id, string $nom, bool $image
 		'gif'          => 'image/gif',
 	);
 	if ( ! $image ) {
-		$mimes['pdf'] = 'application/pdf';
+		$mimes += bcs_core_types_feuilles();
 	}
 
 	$origine  = sanitize_file_name( wp_unslash( $_FILES[ $champ ]['name'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -211,7 +249,7 @@ function bcs_core_deposer( string $champ, int $post_id, string $nom, bool $image
 		bcs_core_avis(
 			sprintf(
 				/* translators: %s: nom du fichier. */
-				$image ? __( '« %s » n’a pas été déposé : choisissez une photo (JPEG, PNG, WebP).', 'bcs-core' ) : __( '« %s » n’a pas été déposé : choisissez une photo ou un PDF.', 'bcs-core' ),
+				$image ? __( '« %s » n’a pas été déposé : choisissez une photo (JPEG, PNG, WebP).', 'bcs-core' ) : __( '« %s » n’a pas été déposé : choisissez une photo, un PDF ou un fichier Excel.', 'bcs-core' ),
 				$origine
 			)
 		);
@@ -327,6 +365,7 @@ add_action( 'save_post_bcs_resultat', 'bcs_core_enregistrer_resultat' );
 function bcs_core_enregistrer_donnees_resultat( int $post_id, array $brut ): void {
 	$d = bcs_core_normaliser( $brut, 'bcs_resultat' );
 	bcs_core_attacher_termes( $post_id, $d );
+	bcs_core_retenir_titre_auto( $post_id, $d, 'bcs_resultat' );
 
 	$equipe = 'equipe' === $d['type'];
 	update_post_meta( $post_id, 'bcs_date', $d['date'] );
@@ -507,6 +546,7 @@ function bcs_core_repeter_chaque_semaine( int $post_id, array $brut ): void {
 function bcs_core_enregistrer_date_agenda( int $post_id, array $brut ): void {
 	$d = bcs_core_normaliser( $brut, 'bcs_agenda' );
 	bcs_core_attacher_termes( $post_id, $d );
+	bcs_core_retenir_titre_auto( $post_id, $d, 'bcs_agenda' );
 
 	$individuel = 'individuel' === $d['genre'];
 	$engages    = $individuel ? bcs_core_nettoyer_engages( bcs_core_relier_joueurs( (array) ( $brut['engages'] ?? array() ) ) ) : array();

@@ -41,14 +41,20 @@ add_action( 'wp_enqueue_scripts', 'bcs_enqueue_consentement' );
  * (les modèles à blocs sont rendus avant l'en-tête de la page : le module y est bien imprimé).
  *
  * - accordeons.js : sur ordinateur, ouvrir une question referme les autres (bloc Détails) ;
- * - formulaire.js : liste déroulante aux couleurs du site et objet choisi d'après l'adresse.
+ * - liste.js : liste déroulante aux couleurs du site (listes <select data-bcs-liste>, filtres des résultats) ;
+ * - formulaire.js : la même liste dans le formulaire de contact, et l'objet choisi d'après l'adresse.
  */
 function bcs_enregistrer_modules(): void {
-	foreach ( array( 'accordeons', 'formulaire' ) as $module ) {
+	$dependances = array(
+		'accordeons' => array(),
+		'liste'      => array(),
+		'formulaire' => array( 'bcs-liste' ),
+	);
+	foreach ( $dependances as $module => $requis ) {
 		wp_register_script_module(
 			'bcs-' . $module,
 			get_theme_file_uri( 'assets/js/' . $module . '.js' ),
-			array(),
+			$requis,
 			wp_get_theme()->get( 'Version' )
 		);
 	}
@@ -79,6 +85,19 @@ function bcs_module_formulaire( $html, $tag ) {
 	return $html;
 }
 add_filter( 'do_shortcode_tag', 'bcs_module_formulaire', 10, 2 );
+
+/**
+ * Charge la liste déroulante du thème avec les filtres de l'archive des résultats (extension BCS Core).
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_module_liste( string $html ): string {
+	if ( '' !== $html ) {
+		wp_enqueue_script_module( 'bcs-liste' );
+	}
+	return $html;
+}
+add_filter( 'render_block_bcs/resultats-filtres', 'bcs_module_liste' );
 
 /**
  * Applique la même feuille de style dans l'éditeur de blocs.

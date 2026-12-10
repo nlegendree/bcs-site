@@ -92,9 +92,22 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size"><mark class="bcs-a-confirmer"><?php esc_html_e( 'Horaires de la salle à confirmer', 'bcs' ); ?></mark></p>
+<!-- wp:paragraph {"className":"bcs-horaire"} -->
+<p class="bcs-horaire"><?php esc_html_e( 'Tous les jours, de 14 h à 20 h', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:list {"className":"bcs-horaires"} -->
+<ul class="wp-block-list bcs-horaires">
+<!-- wp:list-item -->
+<li><strong><?php esc_html_e( 'Samedi matin', 'bcs' ); ?></strong> <?php esc_html_e( 'Salle réservée au Ludosport', 'bcs' ); ?></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong><?php esc_html_e( 'Samedi après-midi', 'bcs' ); ?></strong> <?php esc_html_e( 'Adhérents qui ont la clé du club', 'bcs' ); ?></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong><?php esc_html_e( 'Dimanche', 'bcs' ); ?></strong> <?php echo wp_kses_post( sprintf( /* translators: %s: lien vers l'agenda. */ __( 'Compétitions (voir l\'%s)', 'bcs' ), '<a href="' . esc_url( bcs_url( 'agenda' ) ) . '">' . esc_html__( 'agenda', 'bcs' ) . '</a>' ) ); ?></li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
 </div>
 <!-- /wp:group -->
 </div>

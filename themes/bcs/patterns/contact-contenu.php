@@ -71,7 +71,7 @@ defined( 'ABSPATH' ) || exit;
 <figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/facade-bcs.jpg" alt="<?php esc_attr_e( 'La façade bleue du club, bordée de bouleaux', 'bcs' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size"><?php esc_html_e( 'Une façade bleue, au 123 rue Pierre-Jean de Béranger.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Photo de 2014 : à mettre à jour ?', 'bcs' ); ?></mark></p>
+<p class="has-small-font-size"><?php esc_html_e( 'Une façade bleue, au 123 rue Pierre-Jean de Béranger.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

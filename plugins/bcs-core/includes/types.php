@@ -321,7 +321,6 @@ function bcs_core_enregistrer_metas(): void {
 					'victoires'   => $i,
 					'nuls'        => $i,
 					'defaites'    => $i,
-					'bonus'       => $i,
 					'distinction' => $s,
 					'forfait'     => $b,
 					'mg'          => $n,
@@ -334,9 +333,10 @@ function bcs_core_enregistrer_metas(): void {
 			),
 			'bcs_matchs'         => $liste(
 				array(
-					'libelle' => $s,
-					'bcs'     => $i,
-					'adverse' => $i,
+					'adversaire' => $s,
+					'libelle'    => $s,
+					'bcs'        => $i,
+					'adverse'    => $i,
 				),
 				'bcs_core_nettoyer_matchs'
 			),
@@ -345,10 +345,9 @@ function bcs_core_enregistrer_metas(): void {
 					'joueur'    => $i,
 					'nom'       => $s,
 					'mode'      => $i,
-					'resultats' => array(
-						'type'  => 'array',
-						'items' => $s,
-					),
+					'victoires' => $i,
+					'nuls'      => $i,
+					'defaites'  => $i,
 					'mg'        => $n,
 					'mp'        => $n,
 					'serie'     => $i,
@@ -365,6 +364,7 @@ function bcs_core_enregistrer_metas(): void {
 			'bcs_classement'     => $entier,
 			'bcs_agenda_id'      => $entier,
 			'bcs_leger'          => $bool,
+			'bcs_titre_auto'     => $texte,
 		),
 		'post'         => array(
 			'bcs_agenda_id' => $entier,
@@ -410,6 +410,7 @@ function bcs_core_enregistrer_metas(): void {
 				'bcs_core_nettoyer_groupes'
 			),
 			'bcs_animateur'       => $texte,
+			'bcs_titre_auto'      => $texte,
 			'bcs_seance'          => array(
 				'type'              => 'string',
 				'default'           => '',

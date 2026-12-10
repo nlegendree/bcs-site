@@ -3,7 +3,7 @@
  * Title: Agenda : toutes les dates
  * Slug: bcs/agenda-liste
  * Categories: bcs
- * Description: Agenda complet du club (formation, compétitions, vie du club), filtrable par type, rangé par mois. Zone automatique, alimentée par le menu Agenda de l'administration.
+ * Description: Agenda complet du club (formation, compétitions, vie du club), filtrable par type, rangé par mois, sous le bandeau bcs/agenda-bandeau. Zone automatique, alimentée par le menu Agenda de l'administration.
  * Inserter: no
  *
  * @package BCS
@@ -15,16 +15,6 @@ defined( 'ABSPATH' ) || exit;
 <section class="wp-block-group alignfull bcs-section-agenda" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"28px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
-<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
-<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
-<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Calendrier complet', 'bcs' ); ?></p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Les prochaines dates', 'bcs' ); ?></h2>
-<!-- /wp:heading -->
-</div>
-<!-- /wp:group -->
 <!-- wp:bcs/agenda {"filtres":true,"mois":true,"passees":true} /-->
 </div>
 <!-- /wp:group -->

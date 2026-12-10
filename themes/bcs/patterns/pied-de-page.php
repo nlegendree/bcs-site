@@ -47,7 +47,10 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading bcs-pied-titre"><?php esc_html_e( 'Horaires', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Horaires à confirmer', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Tous les jours, de 14 h à 20 h', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( bcs_url( 'jouer', 'horaires' ) ); ?>"><?php esc_html_e( 'Samedi et dimanche : détails', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p><a href="<?php echo esc_url( bcs_url( 'jouer', 'tarifs' ) ); ?>"><?php esc_html_e( 'Tarifs et adhésion', 'bcs' ); ?></a></p>

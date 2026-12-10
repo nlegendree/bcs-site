@@ -43,6 +43,8 @@ Dans une page, les zones FIXE et AUTO vivent dans le modèle (`templates/`, comp
 Un modèle propre à une page porte son **ID** (`page-5.html`, pas `page-formation.html`) : les slugs changent
 à la mise en ligne, les IDs jamais. Le bandeau des pages intérieures (`bcs/page-bandeau`) ne contient aucun
 texte figé : rubrique, titre et extrait de la page, par liaisons de blocs (`bcs/rubrique`, `bcs/chapeau`).
+Exceptions : les pages faites de zones automatiques (résultats, agenda) ont un bandeau fixe à elles
+(`bcs/resultats-archive`, `bcs/agenda-bandeau`).
 
 Les informations inconnues restent marquées **[À CONFIRMER]** dans le contenu.
 Les données des maquettes sont en partie fictives : le contenu réel vient de l'export du site (`tools/export`).
@@ -70,7 +72,12 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   dans `plugins/bcs-core`, **jamais dans le thème** : le contenu doit survivre à un changement de thème.
 - Les filtres de l'archive des résultats forment un **petit formulaire sans JavaScript** (quatre listes déroulantes :
   saison, type, discipline, équipe, et un bouton « Afficher »), qui envoie les paramètres des taxonomies
-  (`/resultats/?bcs_saison=2026-2027&bcs_discipline=libre`). Les archives de taxonomies
+  (`/resultats/?bcs_saison=2026-2027&bcs_discipline=libre`). Le thème remplace les listes par les siennes
+  (module `assets/js/liste.js`, listes `select[data-bcs-liste]`) ; sur mobile, un bouton « Filtrer les résultats »
+  ouvre le formulaire depuis le bas de l'écran (attribut `popover`, sans JavaScript). Tout autre filtre ou panneau
+  mobile du site suit ce modèle.
+- Titre standard d'une compétition, le même partout : mode de jeu, catégorie, phase (« Libre R4 – Tour 2 »,
+  « PL D1 – Journée 3 », PL pour Pierre Lescaut). Il est proposé, et reste modifiable à la main. Les archives de taxonomies
   (`/resultats/discipline/libre/`) restent disponibles et utilisent le même modèle.
 - Une page qui fait doublon n'est jamais gardée : elle est **retirée** (dépubliée) et BCS Core redirige (301) ses
   anciennes adresses vers sa remplaçante (`bcs_core_redirections()`, même liste que la clé `retirer` de
@@ -149,6 +156,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   on ne télécharge ni ne committe aucune image du site.
   Exception : les photos **fournies par le club** pour l'aperçu vont dans `playground/medias/` (jamais dans le thème) ;
   le blueprint les ajoute à la médiathèque, et les compositions les retrouvent par leur nom (`bcs_photo_url()`).
+  Les feuilles de match **fictives** de l'aperçu (PDF, Excel et leurs images) y sont aussi : elles sont générées par
+  `tools/playground/feuilles-exemple.py` (noms et chiffres inventés, marqués « Exemple fictif »).
 - Les données brutes de l'export (`tools/export/data/`) ne sont jamais committées.
 
 ## Méthode
