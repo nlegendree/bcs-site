@@ -107,14 +107,14 @@ Ce qu'on en tire, sur les 518 pages :
 
 | Contenu | Aujourd'hui | Proposition |
 |---|---|---|
-| Sommaires de saison (16 pages) | Mis à jour à la main à chaque résultat | **Supprimés de l'usage** : l'archive des résultats filtrée par saison les remplace. Redirection 301 de chaque sommaire 2016-2027 vers sa saison ; les 4 sommaires 2012-2016 restent publiés comme archives (seule trace de ces saisons), avec un lien depuis l'archive. |
-| Agenda (page 140, 484 modifications) | Page rédigée à la main, joueurs par poule réécrits | Google Agenda du club via ICS Calendar (zone AUTO, maquette 11), déjà prévu : il manque l'adresse ICS [À CONFIRMER]. En attendant, la page reste modifiable. |
+| Sommaires de saison (16 pages) | Mis à jour à la main à chaque résultat | **Remplacés** par l'archive des résultats filtrée par saison : les 16 sommaires redirigent (301) vers leur saison. Les ~290 lignes des sommaires 2012-2016 (dont les pages ont disparu) deviennent des **fiches résultat légères** (titre, date, discipline ou équipe, lieu), et les anciens liens `?page_id=` de ces années mènent à leur fiche. |
+| Agenda (page 140, 484 modifications) | Page rédigée à la main, joueurs par poule réécrits | **Agenda dans l'admin** (type de contenu `bcs_date`), lié aux résultats : voir section 6. Les ~30 dates à venir de la page 140 sont importées (essai à blanc, rapport) ; la page 140 garde son ID et affiche la liste automatique de la maquette 11. Google Agenda et ICS Calendar ne sont plus nécessaires. |
 | Fiches techniques (4 pages, 74 fiches) | Composant « liste de fiches » ; dernières fiches parues en 2002-2004 | Pas de type de contenu (ajouts très rares) : une composition **« Une fiche technique »** à insérer (image, titre, date, PDF), verrouillée en contentOnly comme les autres pages fixes. |
 | Calendriers des compétitions (PDF par saison) | Bloc Fichier dans la page Calendriers | Remplacer le fichier et la date de version, page verrouillée en contentOnly (phase 4). |
-| Comptes rendus de la vie du club (environ 5 par an : galette, Beaujolais, AG, soirées) | Pages créées à la main, mise en page variable | Bouton **« Ajouter un compte rendu »** : nouvelle page déjà mise en forme (titre, date, texte, galerie native), visible dans le menu admin à côté des pages du site. |
+| Comptes rendus de la vie du club (environ 5 par an : galette, Beaujolais, AG, soirées) | Pages créées à la main, mise en page variable | **Articles de WordPress renommés « Comptes rendus »**, mise en page prête à remplir ; la centaine de pages existantes y est convertie (même ID, réversible) ; les « temps forts » de Vie du club se remplissent seuls. |
 | Tarifs, horaires, bureau, textes des pages | Blocs libres | Verrou contentOnly (phase 4). |
 | Partenaires (logos du bandeau) | Partie de modèle, réservée à l'administrateur | Inchangé (changement rare, fait par l'administrateur). |
-| Galeries `[flgallery]` mortes (253 pages) | Texte brut affiché | BCS Core masque ce code court (rien ne s'affiche à la place) ; le contenu n'est pas modifié. |
+| Galeries `[flgallery]` mortes (253 pages) | Texte brut affiché | BCS Core masque ce code court (rien ne s'affiche à la place) ; le contenu n'est pas modifié. Les photos de ces galeries sont perdues. |
 
 ## 6. Modèle de données proposé
 
@@ -134,8 +134,8 @@ Tout vit dans `plugins/bcs-core` (le contenu survit à un changement de thème).
 | `bcs_type` | `/resultats/type/individuel/` | Individuel, Équipe | 2 gros boutons radio en tête du formulaire |
 | `bcs_discipline` | `/resultats/discipline/libre/` | Libre, Bande, 3 Bandes, Cadre, 4 Billes, 5 Quilles | Liste (dernière utilisée par défaut) |
 | `bcs_niveau` | `/resultats/niveau/r4/` | R1, R2, R3, R4, R (régional), N1, N2, N3, Promotion | Liste (individuel seulement) |
-| `bcs_equipe` | `/resultats/equipe/d1/` | D1 à D7 (Pierre Lescaut), JDS F3, JDS F4, 3 Bandes D4 | Liste (équipes seulement) |
-| `bcs_saison` | `/resultats/saison/2026-2027/` | 2016/2017 à 2026/2027 | **Calculée** depuis la date (saison du 1er septembre au 31 août), jamais saisie |
+| `bcs_equipe` | `/resultats/equipe/d1/` | Deux familles (taxonomie hiérarchique) : **Championnat Pierre Lescaut** (Ligue de Normandie) → D1 à D7 ; **Championnats de France par équipes** (FFB, qualificatifs pour la finale de France) → JDS F3, JDS F4, 3 Bandes D4. Équipes 2026/2027 : D1, D4, D6, JDS F3. | Liste groupée par famille (équipes seulement). Les noms FFB changent : le président peut ajouter une équipe à la volée. |
+| `bcs_saison` | `/resultats/saison/2026-2027/` | 2012/2013 à 2026/2027 | **Calculée** depuis la date (saison du 1er septembre au 31 août), jamais saisie |
 
 Le type est une taxonomie, et non un simple champ, pour que le filtre « Type » de la maquette 08 soit lui aussi un
 lien vers une archive, sans JavaScript.
@@ -168,12 +168,57 @@ Individuel (maquette 09) :
 | `bcs_matchs` | tableau d'objets | Une ligne par match : `libelle` (« Aller », « Retour », vide si match simple), `bcs` et `adverse` (entiers). **Total et issue (Victoire / Nul / Défaite) calculés**, jamais saisis. |
 | `bcs_joueurs_equipe` | tableau d'objets | Facultatif : `nom` et un résultat par match (`victoire` / `nul` / `defaite`). |
 
+| `bcs_date_agenda` | entier | Lien vers la date d'agenda dont le résultat est issu (vide pour les anciens résultats) |
+| `bcs_leger` | booléen | Fiche légère issue d'un sommaire 2012-2016 (pas de joueurs ni de feuilles) |
+
 ### Titre
 
 - **Généré** depuis les champs, au format des 518 titres existants, et modifiable :
-  « Libre R4 T2 – 6 décembre 2026 », « Équipe D1 – 1 décembre 2026 ».
+  « Libre R4 T2 – 6 décembre 2026 », « Équipe D1 – 1 décembre 2026 », « Équipe JDS F3 – 14 novembre 2026 ».
 - Le haut de la fiche affiche le titre lisible de la maquette, lui aussi calculé :
   « Libre R4, 2e tour », « D1, réception de La Saussaye A ».
+
+### Type de contenu `bcs_date` : l'Agenda
+
+Une fiche par date du club, de tous types (maquette 11) : compétition individuelle, rencontre par équipes,
+séance de formation, vie du club.
+
+- Admin : menu **« Agenda »**, « Ajouter une date », et **« Ajouter plusieurs dates »** (un tableau, une ligne par date,
+  pour recopier d'un coup le calendrier de la Ligue en début de saison). Bouton « Dupliquer » sur chaque date.
+- Site : la page Agenda (140) et les zones « Agenda » de l'accueil, de Compétitions, de Formation et de Vie du club
+  listent les dates à venir, filtrables par type (liens, sans JavaScript). Pas de page par date (l'agenda est une liste).
+- Flux `/agenda.ics` : les membres peuvent s'abonner à l'agenda du club depuis l'application Agenda de leur téléphone.
+- Taxonomies partagées avec les résultats : `bcs_discipline`, `bcs_niveau`, `bcs_equipe`, et `bcs_genre`
+  (Individuel, Équipe, Formation, Vie du club : les pastilles de la maquette 11).
+
+| Méta | Type | Contenu |
+|---|---|---|
+| `bcs_date` | chaîne `AAAA-MM-JJ` | Jour |
+| `bcs_heure` | chaîne | Horaire libre et facultatif (« 18 h – 19 h débutants, 19 h – 20 h initiés ») |
+| `bcs_tour`, `bcs_lieu`, `bcs_adversaire`, `bcs_domicile` | comme les résultats | Pour les compétitions |
+| `bcs_engages` | tableau d'objets | Joueurs du BCS engagés : `nom`, `poule` (« Poule B »), `lieu` de la poule |
+| `bcs_note` | chaîne | Une phrase facultative (« poules A et D sans sottevillais ») |
+| `bcs_resultat` | entier | Lien vers le résultat saisi (rempli automatiquement) |
+
+Le titre est généré (« 2e tour de Libre R4 », « D1 reçoit Lisieux », « Formation : débutants et initiés »).
+
+**Une compétition saisie une fois** : sur une date passée sans résultat, le bouton **« Saisir le résultat »** ouvre
+le formulaire de résultat pré-rempli (type, discipline, niveau, tour, date, lieu, adversaire, joueurs engagés et
+une feuille « en attente » par poule). L'agenda affiche alors « Voir le résultat », la fiche résultat affiche la
+prochaine date de la même discipline ou équipe, et le tableau de bord compte les **résultats à saisir**.
+
+Le type de résultat (`bcs_type`) et le genre de date (`bcs_genre`) sont deux taxonomies distinctes : un résultat
+n'est jamais « Formation » ou « Vie du club ».
+
+### Comptes rendus : les Articles
+
+- Les Articles de WordPress, renommés « Comptes rendus » dans l'admin (« Ajouter un compte rendu »), avec une
+  mise en page prête à remplir (date et lieu, texte, galerie native), insérée à la création.
+- La centaine de pages de la vie du club (enfants de Vie du club, soirées, galettes, assemblées) est convertie
+  avec la même commande que les résultats : même ID, type d'origine mémorisé, `--dry-run` et `--annuler`.
+  La liste exacte sort dans le rapport de la commande, à valider avant la conversion réelle.
+- Les « temps forts » de la page Vie du club deviennent une liste automatique des derniers comptes rendus.
+- Les 20 anciens articles de 2011-2015, déjà retirés et redirigés, ne changent pas.
 
 ### Ce que la migration pourra remplir
 
@@ -199,20 +244,19 @@ Les habitudes actuelles viennent souvent des limites de l'outil. Le nouveau form
 | Fichiers nommés à la main (« FM_T3_LIBRE R4_19-01-2025_FECAMP_C3 ») | **Renommés automatiquement** au dépôt depuis les champs du résultat : `2025-01-19-libre-r4-t3-poule-c.pdf`. Médiathèque rangée sans effort. |
 | Phrase d'intro et image `sport.jpg` recopiées à chaque fois | Supprimées : le modèle de page les remplace. |
 | Joueurs et places écrits en phrases (« Frédéric Tedd s'impose… 1ʳᵉ place ») | Une ligne par joueur, avec **les noms déjà saisis proposés** pendant la frappe (aucune faute, aucun nom retapé). |
-| Joueurs par poule écrits dans l'Agenda, puis réécrits dans le résultat | L'agenda vient du Google Agenda du club (une date = un événement) ; le résultat se saisit une fois, et la date passée de l'agenda affiche « Voir le résultat ». |
+| Joueurs par poule écrits dans l'Agenda, puis réécrits dans le résultat | Les joueurs engagés sont saisis une fois dans la date d'agenda ; « Saisir le résultat » les reprend, et la date passée affiche « Voir le résultat ». |
 | « En attente » écrit en texte, puis la page réécrite (jusqu'à 5 versions) | On publie tout de suite avec la feuille « en attente » ; le tableau de bord la signale ; la compléter = déposer le fichier. |
 | Sommaire de saison mis à jour à la main à chaque résultat | Archive automatique, filtrée par saison. |
 | Résultats rangés tantôt sous Compétitions, tantôt à la racine | Plus de rangement à choisir : les filtres font le tri. |
 | Saisie pensée pour l'ordinateur | Formulaire utilisable aussi **sur téléphone**, au bord du billard, avec l'appareil photo pour la feuille. |
 
-### Comptes rendus de la vie du club : les Articles de WordPress
+## 8. Décisions (10 décembre 2026)
 
-Les comptes rendus (galette, Beaujolais, assemblée générale, soirées : environ 5 par an, une centaine de pages depuis 2011)
-sont exactement ce pour quoi WordPress a prévu les **Articles** : un contenu daté, avec photos, listé
-automatiquement du plus récent au plus ancien. Le club les écrit aujourd'hui comme des pages, et la page
-Vie du club affiche des cartes « temps forts » choisies à la main.
-
-Proposition : rouvrir les Articles sous le nom **« Comptes rendus »** dans l'admin, avec une mise en page
-prête à remplir (titre, date, texte, galerie native), et alimenter automatiquement les « temps forts » de la page
-Vie du club avec les derniers comptes rendus. Les anciennes pages pourraient y être converties plus tard avec la même
-méthode que les résultats (même ID, réversible), mais ce n'est pas nécessaire au départ.
+- Titres : format existant stocké, titre de la maquette affiché en haut de la fiche.
+- Sommaires de saison : tous redirigés ; 2012-2016 transformés en fiches légères.
+- Agenda : dans l'admin (`bcs_date`), lié aux résultats ; import des dates à venir de la page 140.
+- Comptes rendus : Articles renommés, anciennes pages converties.
+- Fiches techniques : une composition « Une fiche technique » à insérer.
+- Galeries `[flgallery]` : masquées par BCS Core.
+- Équipes : Pierre Lescaut (D1 à D7) et Championnats de France par équipes FFB (noms variables).
+- Saisie sur ordinateur et sur téléphone : formulaires conçus pour le téléphone d'abord.
