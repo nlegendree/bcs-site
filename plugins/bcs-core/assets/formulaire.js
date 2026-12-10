@@ -207,6 +207,74 @@ const ajouterLigne = ( form, cle ) => {
 	return ligne;
 };
 
+/** « B » ou « 2 » écrit seul désigne une poule : « Poule B », « Poule 2 » (comme sur la feuille de match). */
+const libellePoule = ( texte ) => {
+	const t = texte.trim();
+	return /^([a-z]|\d{1,2})$/i.test( t ) ? `Poule ${ t.toUpperCase() }` : t;
+};
+
+/**
+ * Listes où chaque joueur a sa poule, et la liste de poules qu'elles alimentent : les poules et feuilles
+ * de match d'un résultat individuel, les poules d'une date d'agenda.
+ */
+const POULES = {
+	joueurs: { liste: 'feuilles', champ: 'libelle' },
+	engages: { liste: 'poules', champ: 'nom' },
+};
+
+/**
+ * Une ligne de la liste « cle » porte ce nom (« Poule B », « Aller ») : elle est ajoutée au besoin (ou une ligne
+ * encore vide est reprise). Pour une feuille de match, il ne reste qu'à y déposer le fichier.
+ */
+const assurerLigne = ( form, cle, nom, valeur ) => {
+	const champs = [ ...form.querySelectorAll( `[data-bcs-lignes="${ cle }"] > .bcs-ligne input[name$="[${ nom }]"]` ) ];
+	if ( ! valeur || champs.some( ( c ) => c.value.trim().toLowerCase() === valeur.toLowerCase() ) ) {
+		return;
+	}
+	const vide = champs.find( ( c ) => {
+		const ligne = c.closest( '.bcs-ligne' );
+		return [ ...ligne.querySelectorAll( 'input:not([type="hidden"]):not([type="file"]):not([type="checkbox"])' ) ].every( ( x ) => ! x.value.trim() )
+			&& [ ...ligne.querySelectorAll( 'input[type="file"]' ) ].every( ( x ) => ! x.files.length )
+			&& ! [ ...ligne.querySelectorAll( 'input[type="hidden"][name$="[fichier]"], input[type="hidden"][name$="[url]"]' ) ].some( ( x ) => x.value && x.value !== '0' );
+	} );
+	const ligne = vide ? vide.closest( '.bcs-ligne' ) : ajouterLigne( form, cle );
+	const champ = ligne && ligne.querySelector( `input[name$="[${ nom }]"]` );
+	if ( champ ) {
+		champ.value = valeur;
+	}
+};
+
+/** Poule d'un joueur : elle a sa ligne dans la liste des poules (résultat individuel ou date d'agenda). */
+const pouleDuJoueur = ( form, champ, cle ) => {
+	champ.value = libellePoule( champ.value );
+	if ( 'joueurs' === cle && coche( form, 'bcs[type]' ) !== 'individuel' ) {
+		return;
+	}
+	assurerLigne( form, POULES[ cle ].liste, POULES[ cle ].champ, champ.value );
+};
+
+/** Match par équipes (« Aller », « Retour ») : il a sa ligne de feuille. */
+const matchVersFeuille = ( form, champ ) => {
+	if ( coche( form, 'bcs[type]' ) === 'equipe' ) {
+		assurerLigne( form, 'feuilles', 'libelle', champ.value.trim() );
+	}
+};
+
+/**
+ * Nouvelle ligne de joueur (résultat individuel, date d'agenda) : elle reprend le classement du joueur précédent
+ * (« de poule », « de la finale »…) ; sa poule suit quand le joueur est nommé.
+ */
+const ajouterJoueur = ( form, cle ) => {
+	const precedente = [ ...form.querySelectorAll( `[data-bcs-lignes="${ cle }"] > .bcs-ligne` ) ].pop();
+	const ligne = ajouterLigne( form, cle );
+	const avant = precedente && precedente.querySelector( '[name$="[precision]"]' );
+	const champ = ligne && ligne.querySelector( '[name$="[precision]"]' );
+	if ( avant && champ ) {
+		champ.value = avant.value;
+	}
+	return ligne;
+};
+
 /** Index des joueurs connus : nom replié => { nom, club }. */
 const indexJoueurs = ( donnees ) => {
 	const index = new Map();
@@ -385,6 +453,30 @@ formulaires.forEach( ( form ) => {
 	form.addEventListener( 'change', ( e ) => {
 		if ( e.target.matches( '[data-bcs-joueur]' ) ) {
 			reconnaitreJoueur( e.target, joueurs );
+			// Le dernier joueur est nommé : une ligne vide l'attend en dessous (une ligne vide n'est pas enregistrée).
+			const ligne = e.target.closest( '[data-bcs-lignes] > .bcs-ligne' );
+			const cle = ligne && ligne.parentElement.dataset.bcsLignes;
+			if ( POULES[ cle ] && e.target.value.trim() ) {
+				// Sans poule : celle du joueur précédent (les joueurs d'une poule se saisissent l'un après l'autre).
+				const poule = ligne.querySelector( '[name$="[poule]"]' );
+				const avant = ligne.previousElementSibling && ligne.previousElementSibling.querySelector( '[name$="[poule]"]' );
+				if ( poule && avant && ! poule.value.trim() ) {
+					poule.value = avant.value;
+				}
+				if ( ! ligne.nextElementSibling ) {
+					ajouterJoueur( form, cle );
+				}
+			}
+		}
+		const lignePoule = e.target.matches( 'input[name$="[poule]"]' ) && e.target.closest( '[data-bcs-lignes] > .bcs-ligne' );
+		if ( lignePoule && POULES[ lignePoule.parentElement.dataset.bcsLignes ] ) {
+			pouleDuJoueur( form, e.target, lignePoule.parentElement.dataset.bcsLignes );
+		}
+		if ( e.target.matches( '.bcs-ligne--match input[name$="[libelle]"]' ) ) {
+			matchVersFeuille( form, e.target );
+		}
+		if ( e.target.matches( '.bcs-ligne--feuille input[name$="[libelle]"], [data-bcs-lignes="poules"] input[name$="[nom]"]' ) ) {
+			e.target.value = libellePoule( e.target.value );
 		}
 		if ( e.target.matches( 'select[data-bcs-modele]' ) ) {
 			e.target.dataset.bcsModele = 'choisi';
@@ -403,7 +495,7 @@ formulaires.forEach( ( form ) => {
 	form.addEventListener( 'click', ( e ) => {
 		const ajouter = e.target.closest( '[data-bcs-ajouter]' );
 		if ( ajouter ) {
-			const ligne = ajouterLigne( form, ajouter.dataset.bcsAjouter );
+			const ligne = POULES[ ajouter.dataset.bcsAjouter ] ? ajouterJoueur( form, ajouter.dataset.bcsAjouter ) : ajouterLigne( form, ajouter.dataset.bcsAjouter );
 			if ( ! ligne ) {
 				return;
 			}

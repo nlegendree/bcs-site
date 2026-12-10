@@ -16,6 +16,33 @@ require_once BCS_CORE_DIR . 'includes/extraction-joueurs.php';
 require_once BCS_CORE_DIR . 'includes/extraction-resultats.php';
 
 /**
+ * Informations absentes d'une ancienne page de résultat, précisées depuis par le club : elles complètent
+ * la migration (sans jamais remplacer ce que la page dit) et partent avec elle si on l'annule.
+ * Filtre « bcs_core_complements_migration ».
+ *
+ * @return array<int, array<string, mixed>> ID de la page => champs (« matchs » : libellé, score BCS, score adverse).
+ */
+function bcs_core_complements_migration(): array {
+	$aller_retour_0_6 = array(
+		array(
+			'libelle' => 'Aller',
+			'bcs'     => 0,
+			'adverse' => 6,
+		),
+		array(
+			'libelle' => 'Retour',
+			'bcs'     => 0,
+			'adverse' => 6,
+		),
+	);
+	$complements      = array(
+		16082 => array( 'matchs' => $aller_retour_0_6 ), // JDS F4 à Bernay, 6 décembre 2025.
+		16407 => array( 'matchs' => $aller_retour_0_6 ), // JDS F4 contre Bernay, 14 février 2026.
+	);
+	return (array) apply_filters( 'bcs_core_complements_migration', $complements );
+}
+
+/**
  * Pages de résultats à migrer (ou déjà migrées, avec --annuler).
  *
  * @param bool $migrees Vrai pour les résultats issus d'une migration.
@@ -179,6 +206,12 @@ function bcs_core_preparer_migration_resultat( WP_Post $page ): array {
 		$lieu  = true === $rencontre['domicile'] ? 'Au club' : ( false === $rencontre['domicile'] ? $ville : $lieu );
 		if ( '' === $rencontre['adversaire'] ) {
 			$notes[] = 'adversaire non trouvé';
+		}
+		// Scores absents de l'ancienne page, précisés depuis par le club.
+		$precise = bcs_core_complements_migration()[ (int) $page->ID ]['matchs'] ?? array();
+		if ( ! $rencontre['matchs'] && $precise ) {
+			$rencontre['matchs'] = $precise;
+			$notes[]             = 'score précisé par le club';
 		}
 		if ( ! $rencontre['matchs'] ) {
 			$notes[] = 'score non trouvé';

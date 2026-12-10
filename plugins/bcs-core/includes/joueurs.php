@@ -209,7 +209,65 @@ function bcs_core_effectif( int $equipe ): array {
 }
 
 /**
- * Effectifs de toutes les équipes, pour la case « Qui a joué ? » du formulaire Résultat.
+ * Effectif d'une équipe qui n'en a pas de renseigné : les joueurs de ses derniers résultats, les plus présents
+ * d'abord, avec le mode de jeu qu'ils y ont joué en dernier.
+ *
+ * @param int $equipe Équipe.
+ * @param int $nombre Nombre de résultats lus.
+ * @return array<int, array{joueur: int, nom: string, mode: int}>
+ */
+function bcs_core_effectif_recent( int $equipe, int $nombre = 6 ): array {
+	$resultats = get_posts(
+		array(
+			'post_type'      => 'bcs_resultat',
+			'post_status'    => 'publish',
+			'posts_per_page' => $nombre,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+				array(
+					'taxonomy' => 'bcs_equipe',
+					'terms'    => $equipe,
+				),
+			),
+		)
+	);
+	$joueurs   = array();
+	foreach ( $resultats as $id ) {
+		foreach ( (array) get_post_meta( $id, 'bcs_joueurs_equipe', true ) as $ligne ) {
+			$terme = is_array( $ligne ) && ! empty( $ligne['joueur'] ) ? get_term( (int) $ligne['joueur'], 'bcs_joueur' ) : null;
+			if ( ! $terme instanceof WP_Term ) {
+				continue;
+			}
+			if ( ! isset( $joueurs[ $terme->term_id ] ) ) {
+				$joueurs[ $terme->term_id ] = array(
+					'joueur' => $terme->term_id,
+					'nom'    => $terme->name,
+					'mode'   => (int) ( $ligne['mode'] ?? 0 ),
+					'fois'   => 0,
+				);
+			}
+			++$joueurs[ $terme->term_id ]['fois'];
+		}
+	}
+	uasort( $joueurs, fn( $a, $b ) => $b['fois'] <=> $a['fois'] );
+	return array_values(
+		array_map(
+			fn( $j ) => array(
+				'joueur' => $j['joueur'],
+				'nom'    => $j['nom'],
+				'mode'   => $j['mode'],
+			),
+			$joueurs
+		)
+	);
+}
+
+/**
+ * Effectifs de toutes les équipes, pour la case « Qui a joué ? » du formulaire Résultat
+ * (à défaut d'effectif renseigné : les joueurs des derniers résultats de l'équipe).
  *
  * @return array<int, array> Équipe => effectif.
  */
@@ -224,6 +282,9 @@ function bcs_core_effectifs(): array {
 	);
 	foreach ( is_wp_error( $equipes ) ? array() : $equipes as $equipe ) {
 		$effectif = bcs_core_effectif( (int) $equipe );
+		if ( ! $effectif ) {
+			$effectif = bcs_core_effectif_recent( (int) $equipe );
+		}
 		if ( $effectif ) {
 			$effectifs[ (int) $equipe ] = $effectif;
 		}

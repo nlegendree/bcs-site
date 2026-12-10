@@ -1180,7 +1180,7 @@ function bcs_core_formulaire_resultat( WP_Post $post ): void {
 
 	// Individuel : les joueurs.
 	echo '<div class="bcs-bloc bcs-pour-individuel"><h2 class="bcs-bloc__titre">' . esc_html__( 'Les joueurs du BCS', 'bcs-core' ) . '</h2>';
-	echo '<p class="bcs-aide">' . esc_html__( 'Une ligne par joueur. Seul le nom est obligatoire : le reste est facultatif. La poule reprend le libellé d’une ligne de « Poules et feuilles de match ».', 'bcs-core' ) . '</p>';
+	echo '<p class="bcs-aide">' . esc_html__( 'Une ligne par joueur : une nouvelle ligne s’ajoute dès qu’un joueur est nommé. Seul le nom est obligatoire. Pour la poule, la lettre suffit (« B ») : elle passe au joueur suivant et ajoute sa ligne dans « Poules et feuilles de match ».', 'bcs-core' ) . '</p>';
 	bcs_core_lignes( 'joueurs', $v['joueurs'], 'bcs_core_ligne_joueur', __( '+ Ajouter un joueur', 'bcs-core' ), ! $v['joueurs'] );
 	echo '</div>';
 
@@ -1338,7 +1338,7 @@ function bcs_core_formulaire_agenda( WP_Post $post ): void {
 	echo '<p class="bcs-aide">' . esc_html__( 'Quand le tour se joue en plusieurs poules : une ligne par poule. « Saisir le résultat » en fera les lignes des feuilles de match, à compléter avec leurs fichiers.', 'bcs-core' ) . '</p>';
 	bcs_core_lignes( 'poules', $v['poules'], 'bcs_core_ligne_poule', __( '+ Ajouter une poule', 'bcs-core' ), ! $v['poules'] );
 	echo '<h3 class="bcs-bloc__sous-titre">' . esc_html__( 'Joueurs du BCS engagés (facultatif)', 'bcs-core' ) . '</h3>';
-	echo '<p class="bcs-aide">' . esc_html__( 'Saisis une seule fois : « Saisir le résultat » les reprendra.', 'bcs-core' ) . '</p>';
+	echo '<p class="bcs-aide">' . esc_html__( 'Saisis une seule fois : « Saisir le résultat » les reprendra. Une nouvelle ligne s’ajoute dès qu’un joueur est nommé ; pour la poule, la lettre suffit (« B ») et elle passe au joueur suivant.', 'bcs-core' ) . '</p>';
 	bcs_core_lignes( 'engages', $v['engages'], 'bcs_core_ligne_engage', __( '+ Ajouter un joueur', 'bcs-core' ), ! $v['engages'] );
 	echo '</div>';
 

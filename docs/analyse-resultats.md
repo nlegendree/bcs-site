@@ -643,3 +643,61 @@ existent encore sur l'hébergement OVH (dossier de l'ancienne extension).
 - En-tête dans l'éditeur : le bouton du menu (écran de moins de 1 200 px) gardait les styles des boutons de
   l'administration et s'aplatissait ; son carré de 52 px est maintenant imposé.
 
+
+### Scores précisés par le club
+
+- **JDS F4** du 6 décembre 2025 (16082, à Bernay) et du 14 février 2026 (16407, contre Bernay) : aller 0-6,
+  retour 0-6, d'après le club (les pages n'avaient pas de score). Ils sont donnés à la migration par
+  `bcs_core_complements_migration()` (filtre du même nom) : seulement quand la page n'a pas de score, avec la note
+  « score précisé par le club » dans le rapport, et défaits par `--annuler` comme le reste.
+- Restent à compléter à la main, faute de feuille : Libre R4 – Tour 2 du 6 décembre 2026 (poule C) et
+  Libre R1 – Tour 3 du 29 mars 2026 (poule B).
+
+## 17. Phase 5 : test dans Playground (10 décembre 2026)
+
+Scénarios des objectifs joués en tant que `president-test` (rôle Éditeur) dans l'aperçu, avec le CLI de
+Playground et un navigateur piloté : chaque clic, chaque caractère tapé et chaque fichier choisi est compté.
+Temps estimés avec un modèle prudent pour un public senior : 3 s par clic (viser, lire, cliquer), 0,6 s par
+caractère, 15 s pour trouver un fichier, 3 s par écran. Les joueurs se choisissent en tapant 3 ou 4 lettres.
+
+| Scénario | Écrans | Clics | Caractères | Fichiers | Temps estimé | Objectif |
+|---|---|---|---|---|---|---|
+| Résultat individuel depuis l'agenda (« Saisir le résultat ») : 5 joueurs, 2 poules, places et bilans, 2 feuilles | 3 | 19 | 13 | 2 | **1 min 44** | < 3 min |
+| Résultat individuel sans date d'agenda : le même, tout saisi | 3 | 42 | 53 | 2 | **3 min 17** | < 3 min |
+| Résultat par équipes : PL D1, aller et retour, 3 joueurs avec bilans, 2 feuilles | 3 | 30 | 34 | 2 | **2 min 29** | < 4 min |
+| Feuille en attente complétée, depuis le tableau de bord | 1 | 3 | 0 | 1 | **≈ 25 s** | 3 clics |
+| Tarif modifié (page Jouer au BCS) | 2 | 4 | 5 | 0 | **≈ 30 s** | < 1 min |
+| Date d'agenda d'une compétition (avant le tour) : 2 poules, 5 joueurs engagés | 3 | 28 | 42 | 0 | 1 min 58 | — |
+
+Le cas individuel retenu est lourd (cinq joueurs dans deux poules, victoires, nuls et défaites, lieux et nombre de
+joueurs des poules) : un tour à un ou deux joueurs prend moins de 2 minutes. Saisi depuis l'agenda, comme le
+président le fait déjà (les joueurs par poule sont écrits dans l'agenda avant le tour), il tient largement
+l'objectif. Avec un modèle plus courant (2 s par clic, 0,3 s par caractère), le cas lourd saisi de zéro prend
+2 min 20.
+
+### Ce que les essais ont fait corriger
+
+- **Première mesure : 4 min 08** pour le résultat individuel (55 clics). Corrigé :
+  - une **ligne de joueur vide s'ajoute** dès que le dernier joueur est nommé (plus de clic sur « + Ajouter ») ;
+  - la **poule passe au joueur suivant** quand il est nommé (on ne la tape qu'au premier joueur de chaque poule) ;
+  - **la lettre suffit** : « B » devient « Poule B » (formulaire et enregistrement, `bcs_core_libelle_poule()`),
+    pour que le tableau des joueurs retrouve sa feuille (avant : titre « B », lieu et nombre de joueurs perdus) ;
+  - chaque poule d'un joueur **ajoute sa ligne** dans « Poules et feuilles de match », et chaque match d'une
+    rencontre par équipes (« Aller », « Retour ») la sienne : il ne reste qu'à y déposer le fichier.
+  Les mêmes aides valent pour les joueurs engagés et les poules d'une date d'agenda.
+- **Adresse sans la date** : un résultat publié depuis le formulaire recevait l'adresse tirée du seul titre
+  (`/resultats/libre-r4-tour-2/`), WordPress l'ayant calculée avant BCS Core. Il reçoit maintenant
+  `/resultats/libre-r4-tour-2-6-decembre-2026/`, comme les résultats migrés (une adresse écrite à la main, ou
+  celle d'un résultat déjà publié, est gardée).
+- **Lieu laissé vide** : une compétition dont les poules ont chacune un lieu affiche ces lieux
+  (« Fécamp et Rouen », `bcs_core_lieux_des_poules()`), toujours à jour quand une poule change.
+- **Effectif d'une équipe** : sans effectif renseigné (cas de toutes les équipes après la migration), « Qui a
+  joué ? » propose les joueurs des six derniers résultats de l'équipe, les plus présents d'abord
+  (`bcs_core_effectif_recent()`). Avant, il fallait taper chaque nom.
+
+### Documents
+
+- `docs/guide-contribution.md` : une page pour le président (publier un résultat, compléter une feuille,
+  modifier un tarif), avec captures (`docs/captures/`, prises dans l'aperçu avec le compte de test).
+- `docs/mise-en-production.md` : sauvegarde OVH, installation, réglages, migration en `--dry-run`, lecture des
+  rapports, migration réelle, vérifications, annulation.

@@ -145,7 +145,12 @@ function bcs_core_titre_et_date( array $donnees, array $postarr ): array {
 	}
 
 	// Adresse d'un résultat : son titre et sa date (« /resultats/libre-r4-tour-2-6-decembre-2026/ »), à la publication.
-	if ( 'bcs_resultat' === $type && '' === (string) ( $donnees['post_name'] ?? '' ) && in_array( $donnees['post_status'], array( 'publish', 'private', 'future' ), true ) ) {
+	// WordPress a déjà tiré une adresse du seul titre : elle est remplacée tant que le résultat n'en avait pas
+	// (une adresse écrite à la main, ou celle d'un résultat déjà publié, est gardée).
+	$adresse_avant = ! empty( $postarr['ID'] ) ? (string) get_post_field( 'post_name', (int) $postarr['ID'] ) : '';
+	$adresse_titre = sanitize_title( wp_unslash( $donnees['post_title'] ) );
+	$adresse_auto  = '' === (string) ( $donnees['post_name'] ?? '' ) || ( '' === $adresse_avant && '' === trim( (string) ( $postarr['post_name'] ?? '' ) ) && str_starts_with( (string) $donnees['post_name'], $adresse_titre ) );
+	if ( 'bcs_resultat' === $type && $adresse_auto && in_array( $donnees['post_status'], array( 'publish', 'private', 'future' ), true ) ) {
 		// Unique : deux résultats de même titre et même date ne doivent pas partager une adresse (suffixe « -2 »).
 		$donnees['post_name'] = wp_unique_post_slug(
 			sanitize_title( wp_unslash( $donnees['post_title'] ) . ' ' . bcs_core_date_longue( $d['date'] ) ),

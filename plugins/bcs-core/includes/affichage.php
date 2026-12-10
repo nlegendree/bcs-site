@@ -61,6 +61,10 @@ function bcs_core_resultat( int $id ): array {
 		'distinction'    => (string) get_post_meta( $id, 'bcs_distinction', true ),
 		'leger'          => (bool) get_post_meta( $id, 'bcs_leger', true ),
 	);
+	// Lieu laissé vide : celui des poules (« Fécamp et Rouen »), toujours à jour.
+	if ( '' === $cache[ $id ]['lieu'] && 'individuel' === $cache[ $id ]['type'] ) {
+		$cache[ $id ]['lieu'] = bcs_core_lieux_des_poules( $cache[ $id ]['feuilles'] );
+	}
 	return $cache[ $id ];
 }
 

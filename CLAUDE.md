@@ -114,6 +114,10 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Les pages s'ouvrent en entier dans l'éditeur (mode `template-locked`, réglé par le thème) : tout ce qui s'affiche
   dans le bandeau ou un modèle doit donc aussi s'afficher juste dans l'éditeur (liaisons de blocs déclarées des deux
   côtés, `assets/js/liaisons-editeur.js`).
+- Saisie rapide (formulaires Résultat et Agenda) : une ligne de joueur vide s'ajoute dès qu'un joueur est nommé,
+  la poule passe au joueur suivant, « B » s'écrit « Poule B » (`bcs_core_libelle_poule()`), chaque poule ou match
+  crée sa ligne de feuille. Objectifs mesurés en phase 5 (`docs/analyse-resultats.md`, section 17) : à garder.
+- Guide du président : `docs/guide-contribution.md` ; installation : `docs/mise-en-production.md`.
 - L'aperçu « président » (`playground/apercu-president.json`, généré par `set-branch.mjs`, jamais modifié à la main)
   ouvre l'administration simplifiée avec le compte de test `president-test` (rôle Éditeur).
 

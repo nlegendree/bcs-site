@@ -8,7 +8,8 @@ WordPress existant. Le contenu actuel du site reste en place. Les règles du pro
 ## Structure du dépôt
 
 ```
-docs/                Documentation : adresses des pages (anciennes et nouvelles)
+docs/                Documentation : adresses des pages, analyse des résultats, guide de contribution (président),
+                     mise en production (OVH)
 design/              Maquettes qui font foi : PNG, sources HTML, logo (voir design/README.md)
 themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
   style.css          En-tête du thème et CSS complémentaire (survols, focus, pastilles, mouvement réduit)
@@ -228,19 +229,10 @@ aujourd'hui, pourra afficher l'agenda complet.
     Dans l'éditeur, chaque page s'ouvre en entier, comme sur le site (en-tête, bandeau, agenda, pied de page),
     et seul son contenu se modifie. Le texte sous le grand titre est l'« Extrait » de la page.
 11. **Migration des anciennes pages** (après une sauvegarde complète, et seulement une fois l'aperçu validé) :
-    chaque commande s'essaie d'abord avec `--dry-run` (rien n'est écrit, un rapport `--rapport=fichier.csv`
-    liste ce qui serait fait) et s'annule avec `--annuler` (mêmes IDs, état d'origine gardé dans `bcs_origine`).
-
-    ```bash
-    wp bcs resultats migrer --dry-run --rapport=resultats.csv
-    ```
-
-    ```bash
-    wp bcs comptes-rendus migrer --dry-run
-    ```
-
-    ```bash
-    wp bcs agenda importer --dry-run
-    ```
-
-    Puis les mêmes commandes sans `--dry-run`. Détail et chiffres : `docs/analyse-resultats.md`, section 14.
+    cinq commandes WP-CLI, dans l'ordre `wp bcs joueurs importer`, `wp bcs lieux importer`,
+    `wp bcs resultats migrer`, `wp bcs comptes-rendus migrer`, `wp bcs agenda importer`. Chacune s'essaie d'abord
+    avec `--dry-run` (rien n'est écrit ; `--rapport=fichier.csv` liste ce qui serait fait) et s'annule avec
+    `--annuler` (mêmes IDs, état d'origine gardé dans `bcs_origine`).
+    Marche à suivre complète (sauvegarde OVH, essai, lecture des rapports, vérifications, annulation) :
+    **[`docs/mise-en-production.md`](docs/mise-en-production.md)**. Détail et chiffres : `docs/analyse-resultats.md`,
+    section 14. Guide du président : [`docs/guide-contribution.md`](docs/guide-contribution.md).

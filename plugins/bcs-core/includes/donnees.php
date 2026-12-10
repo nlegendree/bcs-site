@@ -533,7 +533,7 @@ function bcs_core_nettoyer_joueurs( $lignes ): array {
 		$propres[] = array(
 			'joueur'      => absint( $ligne['joueur'] ?? 0 ),
 			'nom'         => $nom,
-			'poule'       => bcs_core_texte( $ligne['poule'] ?? '' ),
+			'poule'       => bcs_core_libelle_poule( bcs_core_texte( $ligne['poule'] ?? '' ) ),
 			'place'       => absint( $ligne['place'] ?? 0 ),
 			'precision'   => in_array( $precision, bcs_core_precisions(), true ) ? $precision : 'de poule',
 			'victoires'   => absint( $ligne['victoires'] ?? 0 ),
@@ -625,6 +625,29 @@ function bcs_core_nettoyer_joueurs_equipe( $lignes ): array {
 }
 
 /**
+ * Une lettre ou un numéro écrit seul désigne une poule : « B » devient « Poule B », « 2 » « Poule 2 ».
+ *
+ * @param string $texte Poule saisie.
+ */
+function bcs_core_libelle_poule( string $texte ): string {
+	return preg_match( '/^([a-z]|\d{1,2})$/i', $texte ) ? 'Poule ' . strtoupper( $texte ) : $texte;
+}
+
+/**
+ * Lieux des poules d'une compétition, quand elles se jouent dans plusieurs salles (« Fécamp et Rouen »).
+ *
+ * @param array $feuilles Poules et feuilles de match.
+ */
+function bcs_core_lieux_des_poules( array $feuilles ): string {
+	$lieux = array_values( array_unique( array_filter( array_map( 'trim', array_column( $feuilles, 'lieu' ) ) ) ) );
+	if ( count( $lieux ) < 2 ) {
+		return (string) ( $lieux[0] ?? '' );
+	}
+	$dernier = array_pop( $lieux );
+	return implode( ', ', $lieux ) . ' et ' . $dernier;
+}
+
+/**
  * Nettoie les poules et feuilles de match. Une feuille sans fichier ni adresse est « à déposer » :
  * elle n’apparaît pas sur le site (seule reste la poule, si son lieu ou ses joueurs sont connus).
  * Pour une compétition individuelle, chaque ligne décrit aussi la poule : lieu, nombre de joueurs, vainqueur.
@@ -638,7 +661,7 @@ function bcs_core_nettoyer_feuilles( $lignes ): array {
 	foreach ( is_array( $lignes ) ? $lignes : array() as $ligne ) {
 		$ligne   = (array) $ligne;
 		$feuille = array(
-			'libelle'       => bcs_core_texte( $ligne['libelle'] ?? '' ),
+			'libelle'       => bcs_core_libelle_poule( bcs_core_texte( $ligne['libelle'] ?? '' ) ),
 			'lieu'          => bcs_core_texte( $ligne['lieu'] ?? '' ),
 			'joueurs'       => absint( $ligne['joueurs'] ?? 0 ),
 			'vainqueur'     => absint( $ligne['vainqueur'] ?? 0 ),
@@ -668,7 +691,7 @@ function bcs_core_nettoyer_poules( $lignes ): array {
 	foreach ( is_array( $lignes ) ? $lignes : array() as $ligne ) {
 		$ligne = (array) $ligne;
 		$poule = array(
-			'nom'     => bcs_core_texte( $ligne['nom'] ?? '' ),
+			'nom'     => bcs_core_libelle_poule( bcs_core_texte( $ligne['nom'] ?? '' ) ),
 			'lieu'    => bcs_core_texte( $ligne['lieu'] ?? '' ),
 			'joueurs' => absint( $ligne['joueurs'] ?? 0 ),
 		);
@@ -696,7 +719,7 @@ function bcs_core_nettoyer_engages( $lignes ): array {
 		$propres[] = array(
 			'joueur' => absint( $ligne['joueur'] ?? 0 ),
 			'nom'    => $nom,
-			'poule'  => bcs_core_texte( $ligne['poule'] ?? '' ),
+			'poule'  => bcs_core_libelle_poule( bcs_core_texte( $ligne['poule'] ?? '' ) ),
 		);
 	}
 	return $propres;
