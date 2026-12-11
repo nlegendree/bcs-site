@@ -254,7 +254,7 @@
 		{
 			"step": "wp-cli",
 			"progress": {
-				"caption": "Dates à venir de l'ancienne page Agenda"
+				"caption": "Dates de la saison de l'ancienne page Agenda"
 			},
 			"command": "wp bcs agenda importer"
 		}

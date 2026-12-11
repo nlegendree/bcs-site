@@ -3,7 +3,7 @@
  * Title: Compétitions : liens officiels
  * Slug: bcs/competitions-liens
  * Categories: bcs
- * Description: Classements officiels et pages d'informations sportives. Zone fixe.
+ * Description: Classements officiels et pages d'informations sportives. Textes et boutons modifiables dans la page. Incluse dans bcs/competitions-contenu.
  * Inserter: no
  *
  * @package BCS
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"section","lock":{"move":true,"remove":true},"align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"28px","bottom":"28px"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","lock":{"move":true,"remove":true},"align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"28px","bottom":"28px"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:28px;padding-bottom:28px;margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"8px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">

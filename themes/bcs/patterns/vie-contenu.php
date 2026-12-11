@@ -14,6 +14,9 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
+<?php echo bcs_composition( 'bcs/vie-actualites' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>
+<?php echo bcs_composition( 'bcs/vie-agenda' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>
+<?php echo bcs_composition( 'bcs/vie-temps-forts' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>
 <!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->

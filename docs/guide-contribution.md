@@ -1,4 +1,4 @@
-# Guide de contribution : le site du club en trois gestes
+# Guide de contribution : le site du club en quatre gestes
 
 Pour le président et les membres du bureau qui mettent le site à jour.
 Tout se fait depuis le **tableau de bord**, la première page après la connexion
@@ -104,8 +104,38 @@ et le lien vers les feuilles de la Ligue de Normandie.
 ![Modifier un tarif](captures/tarif.png)
 
 La mise en page ne peut pas être cassée : seuls les textes, les photos et les cases des tableaux se modifient.
-L'en-tête, l'agenda, les résultats et le pied de page se remplissent tout seuls.
-Une fausse manipulation s'annule avec la flèche ↶ en haut à gauche, tant que vous n'avez pas enregistré.
+Le même geste vaut pour le **bandeau de l'accueil** (photo, grand titre, texte, boutons) et pour les **titres
+des zones automatiques** (« Prochaines dates », « Derniers résultats »…) : les listes, elles, se remplissent
+toutes seules. Une fausse manipulation s'annule avec la flèche ↶ en haut à gauche, tant que vous n'avez pas
+enregistré.
+
+---
+
+## 4. Changer l'adresse, les horaires, le téléphone ou l'e-mail (moins d'1 minute)
+
+1. Sur le tableau de bord, cliquez sur **Infos du club** (ou dans le menu de gauche).
+2. Corrigez le champ : adresse, horaires, téléphone, e-mail, page Facebook ou compte Instagram.
+3. **Enregistrer les infos du club**.
+
+![L'écran « Infos du club »](captures/infos-du-club.png)
+
+Écrites une seule fois ici, ces infos changent partout : pied de page, accueil, Jouer au BCS, Contact
+(et ses boutons « Calculer mon itinéraire » et « Appeler le club »), mentions légales, plan Google Maps.
+Un champ vidé ne s'affiche plus (par exemple, sans compte Instagram, le logo Instagram disparaît).
+Le détail des horaires (créneaux, vacances) reste dans la page Jouer au BCS.
+
+---
+
+## Ce qui demande un développeur
+
+Le site est fait pour que le club n'ait besoin de personne au quotidien. Restent hors de portée de
+l'administration simplifiée :
+
+- le **menu** (ajouter une rubrique demande une page et sa mise en page) ;
+- une **nouvelle mise en page** ou une nouvelle section (le contenu des sections existantes, lui, se modifie) ;
+- les bandeaux des pages **Agenda** et **Résultats**, la **page introuvable** (404), les messages du formulaire de
+  contact et les libellés des listes (filtres, « Voir le résultat »…) ;
+- le bandeau des **partenaires** (réservé aux administrateurs : Apparence > Éditeur > Parties de modèle).
 
 ---
 

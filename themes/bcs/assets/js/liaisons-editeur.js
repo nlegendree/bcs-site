@@ -2,8 +2,12 @@
  * Bandeau des pages dans l'éditeur : les liaisons « bcs/rubrique » (surtitre) et « bcs/chapeau » (chapeau)
  * montrent les mêmes textes que sur le site, au lieu de leur nom. Le chapeau suit l'extrait en direct.
  *
+ * Les liaisons « bcs/infos » (adresse, horaires, téléphone, e-mail du club) montrent les infos du club,
+ * celles de l'écran « Infos du club » de BCS Core.
+ *
  * Données fournies par le thème (bcs_liaisons_editeur()) : window.bcsLiaisons = {
- *   rubriques: { idDePage: surtitre }, articles: surtitre des articles, site: nom du site
+ *   rubriques: { idDePage: surtitre }, articles: surtitre des articles, site: nom du site,
+ *   infos: { cle: valeur prête à afficher } (voir bcs_info())
  * }.
  * Script classique de l'éditeur (pas de module) : il s'appuie sur wp.blocks, déjà chargé.
  */
@@ -52,6 +56,19 @@
 				}
 			}
 			return pourChaque( bindings, valeur );
+		},
+	} );
+
+	blocks.registerBlockBindingsSource( {
+		name: 'bcs/infos',
+		getValues( { bindings } ) {
+			const infos = donnees.infos || {};
+			const valeurs = {};
+			Object.keys( bindings ).forEach( ( attribut ) => {
+				const args = bindings[ attribut ].args || {};
+				valeurs[ attribut ] = infos[ args.cle ] || '';
+			} );
+			return valeurs;
 		},
 	} );
 

@@ -605,6 +605,25 @@ add_action( 'wp_trash_post', 'bcs_core_liberer_agenda' );
 add_action( 'before_delete_post', 'bcs_core_liberer_agenda' );
 
 /**
+ * Supprimer définitivement une date d'agenda libère son résultat et son compte rendu (ils ne pointent plus
+ * vers une date qui n'existe plus). La corbeille, elle, garde les liens : la date peut être rétablie.
+ *
+ * @param int $post_id Contenu supprimé.
+ */
+function bcs_core_liberer_contenus_de_la_date( int $post_id ): void {
+	if ( 'bcs_agenda' !== get_post_type( $post_id ) ) {
+		return;
+	}
+	foreach ( array( 'bcs_resultat_id', 'bcs_compte_rendu_id' ) as $cle ) {
+		$lie = (int) get_post_meta( $post_id, $cle, true );
+		if ( $lie && (int) get_post_meta( $lie, 'bcs_agenda_id', true ) === $post_id ) {
+			delete_post_meta( $lie, 'bcs_agenda_id' );
+		}
+	}
+}
+add_action( 'before_delete_post', 'bcs_core_liberer_contenus_de_la_date' );
+
+/**
  * Rétablir un résultat de la corbeille le relie de nouveau à sa date d'agenda.
  *
  * @param int $post_id Contenu rétabli.

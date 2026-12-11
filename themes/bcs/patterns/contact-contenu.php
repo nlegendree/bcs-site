@@ -34,22 +34,22 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size"><?php esc_html_e( '123 rue Pierre-Jean de Béranger', 'bcs' ); ?><br><?php esc_html_e( '76300 Sotteville-lès-Rouen', 'bcs' ); ?></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"adresse_lignes"}}}},"fontSize":"large"} -->
+<p class="has-large-font-size"><?php echo bcs_info( 'adresse_lignes' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"bcs-telephone"} -->
-<p class="bcs-telephone"><a href="tel:+33964441397">09 64 44 13 97</a></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"telephone_lien"}}}},"className":"bcs-telephone"} -->
+<p class="bcs-telephone"><?php echo bcs_info( 'telephone_lien' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"bcs-email"} -->
-<p class="bcs-email"><?php esc_html_e( 'E-mail :', 'bcs' ); ?> <a href="mailto:76300bcs@gmail.com">76300bcs@gmail.com</a></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"email_libelle"}}}},"className":"bcs-email"} -->
+<p class="bcs-email"><?php echo bcs_info( 'email_libelle' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
-<!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://www.google.com/maps/dir/?api=1&amp;destination=123%20rue%20Pierre-Jean%20de%20B%C3%A9ranger%2C%2076300%20Sotteville-l%C3%A8s-Rouen"><?php esc_html_e( 'Calculer mon itinéraire', 'bcs' ); ?></a></div>
+<!-- wp:button {"metadata":{"bindings":{"url":{"source":"bcs/infos","args":{"cle":"itineraire"}}}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_info( 'itineraire' ) ); ?>"><?php esc_html_e( 'Calculer mon itinéraire', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
-<!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+33964441397"><?php esc_html_e( 'Appeler le club', 'bcs' ); ?></a></div>
+<!-- wp:button {"metadata":{"bindings":{"url":{"source":"bcs/infos","args":{"cle":"telephone_url"}}}},"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_info( 'telephone_url' ) ); ?>"><?php esc_html_e( 'Appeler le club', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
@@ -107,8 +107,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-bcs-bouton-google-maps"} -->
-<div class="wp-block-button is-style-bcs-bouton-google-maps"><a class="wp-block-button__link wp-element-button" href="https://www.google.com/maps/search/?api=1&amp;query=123%20rue%20Pierre-Jean%20de%20B%C3%A9ranger%2C%2076300%20Sotteville-l%C3%A8s-Rouen"><?php esc_html_e( 'Ouvrir le plan dans Google Maps', 'bcs' ); ?></a></div>
+<!-- wp:button {"metadata":{"bindings":{"url":{"source":"bcs/infos","args":{"cle":"plan"}}}},"className":"is-style-bcs-bouton-google-maps"} -->
+<div class="wp-block-button is-style-bcs-bouton-google-maps"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_info( 'plan' ) ); ?>"><?php esc_html_e( 'Ouvrir le plan dans Google Maps', 'bcs' ); ?></a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

@@ -3,7 +3,7 @@
  * Title: Vie du club : temps forts
  * Slug: bcs/vie-temps-forts
  * Categories: bcs
- * Description: Les six derniers comptes rendus publiés (articles), en cartes : photo, date, titre, début du texte. La liste se met à jour seule dès qu'un compte rendu est publié, par exemple depuis une date de l'agenda (« Écrire le compte rendu »). Sans compte rendu, la section disparaît. Zone automatique.
+ * Description: Les six derniers comptes rendus publiés (articles), en cartes : photo, date, titre, début du texte. La liste se met à jour seule dès qu'un compte rendu est publié, par exemple depuis une date de l'agenda (« Écrire le compte rendu »). Sans compte rendu, la section disparaît. Les titres et textes se modifient dans la page, la liste reste automatique. Incluse dans bcs/vie-contenu.
  * Inserter: no
  *
  * @package BCS
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"section","lock":{"move":true,"remove":true},"align":"full","className":"bcs-temps-forts","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","lock":{"move":true,"remove":true},"align":"full","className":"bcs-temps-forts","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section id="temps-forts" class="wp-block-group alignfull bcs-temps-forts" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">

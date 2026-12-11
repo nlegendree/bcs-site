@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.5.2
+Version: 0.6.0
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -956,6 +956,13 @@ mark.has-jaune-background-color {
 	width: 100%;
 }
 
+/* Le bandeau est dans le contenu de la page : WordPress retire alors la marge latérale des conteneurs imbriqués.
+   On la remet, pour que le texte ne touche pas le bord de l'écran. */
+.bcs-bandeau > .wp-block-cover__inner-container.has-global-padding {
+	padding-right: var(--wp--style--root--padding-right);
+	padding-left: var(--wp--style--root--padding-left);
+}
+
 .bcs-bandeau-titre {
 	max-width: 16ch;
 }
@@ -1263,6 +1270,45 @@ mark.has-jaune-background-color {
 	.bcs-media-texte .wp-block-media-text__content {
 		padding: 24px 0 0;
 	}
+}
+
+/* Équipe de formation : la photo de l'encadrant principal, son nom en légende, puis l'équipe en liste. */
+.bcs-photo-legendee {
+	margin: 0;
+}
+
+.bcs-photo-legendee img {
+	width: 100%;
+	border-radius: var(--wp--custom--rayon--carte);
+}
+
+.bcs-photo-legendee figcaption {
+	margin: 12px 0 0;
+	color: var(--wp--preset--color--accent-4);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	text-align: left;
+}
+
+.bcs-encadrants > * {
+	margin-block: 0;
+}
+
+.bcs-encadrants > * + * {
+	margin-block-start: 22px;
+}
+
+.bcs-encadrants p {
+	margin: 0;
+}
+
+.bcs-encadrants p + p {
+	margin-block-start: 4px;
+}
+
+.bcs-encadrants p:not(.is-style-bcs-etiquette) {
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.5;
 }
 
 /* Label « Club-école » : le diplôme posé comme une affiche, les faits clés en ligne. */
@@ -3629,6 +3675,19 @@ mark.has-jaune-background-color {
 	margin: 0;
 	color: var(--wp--preset--color--accent-4);
 	font-weight: 600;
+}
+
+/* Agenda et résultats d'une même saison : liens de l'un vers l'autre, sous le titre de la saison. */
+.bcs-agenda__liens {
+	margin: 0 0 8px;
+	font-weight: 600;
+}
+
+.bcs-agenda__liens a {
+	display: inline-block;
+	padding: 10px 0;
+	color: var(--wp--preset--color--accent-1);
+	text-underline-offset: 0.2em;
 }
 
 .bcs-saisons {

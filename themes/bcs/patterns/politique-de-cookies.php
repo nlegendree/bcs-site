@@ -70,7 +70,7 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading"><?php esc_html_e( 'En savoir plus', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Pour toute question, écrivez au club :', 'bcs' ); ?> <a href="mailto:76300bcs@gmail.com">76300bcs@gmail.com</a>. <?php esc_html_e( 'Vous pouvez aussi consulter les conseils de la CNIL sur les cookies', 'bcs' ); ?> (<a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs">www.cnil.fr</a>).</p>
+<p><?php esc_html_e( 'Pour toute question, écrivez au club', 'bcs' ); ?> <a href="<?php echo esc_url( bcs_url( 'contact' ) ); ?>"><?php esc_html_e( 'par la page Contact', 'bcs' ); ?></a>. <?php esc_html_e( 'Vous pouvez aussi consulter les conseils de la CNIL sur les cookies', 'bcs' ); ?> (<a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs">www.cnil.fr</a>).</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

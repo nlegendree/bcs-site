@@ -121,7 +121,9 @@ importés : leurs liens mènent à la page qui les remplace.
 Les images restent sur le site actuel : aucune n'est téléchargée.
 Le blueprint lance ensuite la migration de la phase 3 (`wp bcs resultats migrer`, `wp bcs comptes-rendus migrer`,
 `wp bcs agenda importer`) : l'aperçu montre donc les anciennes pages de résultats devenues des fiches Résultat,
-les comptes rendus devenus des articles et les dates de l'agenda (page 140) importées, avec les mêmes IDs.
+les comptes rendus devenus des articles et les dates de la saison de l'agenda (page 140) importées, avec les
+mêmes IDs. L'agenda d'une saison passée (`/agenda/?saison=2025-2026`) se lit directement dans les résultats et
+les comptes rendus publiés : aucune date n'est recopiée.
 L'aperçu ne contient aucun résultat, aucune date ni aucun compte rendu fictif : tout vient des anciennes pages.
 Comme en production, où la composition s'insère sous forme de blocs, le blueprint remplace ensuite, dans ces
 pages, le renvoi à la composition (`<!-- wp:pattern … /-->`) par ses blocs : l'éditeur montre alors la page
@@ -156,12 +158,18 @@ Avant tout : reprise des accès OVH et WordPress, comptes du président et des c
    Téléverser (`bcs-core.zip`), Apparence > Thèmes > Ajouter un thème > Téléverser (`bcs.zip`).
    Ou, par FTP : `themes/bcs` dans `wp-content/themes/`, `plugins/bcs-core` dans `wp-content/plugins/`.
 3. Activer l'extension **BCS Core**, puis le thème **BCS**.
-4. **Page d'accueil** : le modèle du thème affiche le bandeau, l'agenda, les résultats, les actualités et les
-   partenaires. Le reste vient du contenu de la page « accueil » (ID 12321), à remplacer une fois :
-   Pages > accueil > tout sélectionner et supprimer l'ancien contenu > ajouter la composition
-   **« Accueil : contenu de la page »** (catégorie Billard Club Sottevillais). Jusque-là, l'ancien contenu
-   s'affiche entre le bandeau et l'agenda.
+4. **Page d'accueil** : le modèle du thème n'affiche que l'en-tête, les partenaires et le pied de page. Le reste
+   (bandeau, infos pratiques, prochaines dates, derniers résultats, actualités) vient du contenu de la page
+   « accueil » (ID 12321), à remplacer une fois : Pages > accueil > tout sélectionner et supprimer l'ancien
+   contenu > ajouter la composition **« Accueil : contenu de la page »** (catégorie Billard Club Sottevillais).
+   Ainsi le club modifie lui-même le bandeau (photo, titre, texte, boutons) et les titres des zones automatiques ;
+   les listes (agenda, résultats) restent automatiques et verrouillées. **À faire juste après l'activation du
+   thème** : jusque-là, l'accueil montre l'ancien contenu, sans bandeau ni agenda.
 5. **Pages des rubriques** : même opération pour chaque page, avec sa composition :
+
+   Les pages Formation, Compétitions et Vie du club ont, comme l'accueil, leurs zones automatiques (prochaines
+   dates, derniers résultats, temps forts, actualités) dans leur composition : sans elle, ces zones n'apparaissent
+   pas. Les insérer juste après l'activation du thème.
 
    | Page (ID) | Composition à insérer | Titre (grand titre du bandeau) |
    | --- | --- | --- |
@@ -216,24 +224,30 @@ Avant tout : reprise des accès OVH et WordPress, comptes du président et des c
 8. **Pages légales** : créer les pages « Mentions légales » (identifiant `mentions-legales`) et « Politique de
    cookies » (identifiant `politique-de-cookies`), y insérer les compositions du même nom, et reprendre leur
    extrait (liste `PREVIEW_PAGES` de `tools/export/to-wxr.mjs`).
-   Le pied de page les relie automatiquement dès qu'elles existent. Numéros RNA (W763003962) et SIRET (400 379 525 00019) repris des annuaires publics : les vérifier sur annuaire-entreprises.data.gouv.fr avant la mise en ligne.
+   Le pied de page les relie automatiquement dès qu'elles existent. Numéros RNA (W763003962) et SIRET
+   (400 379 525 00019) confirmés par le club.
 9. **Cookies, Facebook et Google Maps** : à la première visite, une bannière propose « Tout refuser »,
-   « Personnaliser » et « Tout accepter » (module `assets/js/consentement.js`). Le fil Facebook (page du club,
-   filtre `bcs_facebook_url`) et le plan Google Maps ne se chargent qu'après accord ; le choix est gardé six mois,
+   « Personnaliser » et « Tout accepter » (module `assets/js/consentement.js`). Le fil Facebook (page du club)
+   et le plan Google Maps ne se chargent qu'après accord ; le choix est gardé six mois,
    et le lien « Gérer les cookies » du pied de page rouvre la bannière. Rien à régler, aucune extension de cookies
    à installer.
-   Le pied de page affiche les logos Facebook et Instagram du club (filtres `bcs_facebook_url` et
-   `bcs_instagram_url` pour changer les adresses).
+   **Infos du club** (menu « Infos du club », pour les éditeurs et les administrateurs) : adresse, horaires,
+   téléphone, e-mail, pages Facebook et Instagram. Écrites une seule fois, elles s'affichent partout : pied de
+   page, accueil, Jouer au BCS, Contact (et ses boutons d'itinéraire et d'appel), mentions légales, fil Facebook,
+   plan Google Maps (option `bcs_infos`, liaison de blocs `bcs/infos` du thème). Sans l'extension, le thème
+   affiche les infos actuelles du club. Un champ vidé ne s'affiche plus.
 10. **Administration simplifiée** (rien à régler) : les comptes Éditeur, Auteur ou Contributeur (tout compte qui
     n'est pas administrateur) voient le tableau de bord « Que voulez-vous faire ? », un menu réduit (Tableau de
-    bord, Résultats, Agenda, Comptes rendus, Pages du site, Médias, Contact, Profil) et la liste « Pages du site »
+    bord, Résultats, Agenda, Comptes rendus, Pages du site, Infos du club, Médias, Contact, Profil) et la liste « Pages du site »
     (les pages du menu, dans son ordre). Les sections des pages insérées à l'étape 5 sont verrouillées : textes,
     images et lignes de tableaux se modifient, la mise en page non. Ces comptes ne peuvent ni mettre ces pages à
     la corbeille, ni changer leur adresse, leur page parente, leur état ou leur modèle. Les administrateurs gardent
     l'administration complète. Une page dont l'ancien contenu n'a pas été remplacé par sa composition reste
     modifiable sans verrou : il suffit d'insérer la composition pour le poser.
     Dans l'éditeur, chaque page s'ouvre en entier, comme sur le site (en-tête, bandeau, agenda, pied de page),
-    et seul son contenu se modifie. Le texte sous le grand titre est l'« Extrait » de la page.
+    et seul son contenu se modifie. Le texte sous le grand titre est l'« Extrait » de la page. Les titres et
+    textes des zones automatiques se modifient comme le reste ; l'adresse, les horaires, le téléphone et l'e-mail
+    s'affichent tels qu'écrits dans « Infos du club ».
 11. **Migration des anciennes pages** (après une sauvegarde complète, et seulement une fois l'aperçu validé) :
     cinq commandes WP-CLI, dans l'ordre `wp bcs joueurs importer`, `wp bcs lieux importer`,
     `wp bcs resultats migrer`, `wp bcs comptes-rendus migrer`, `wp bcs agenda importer`. Chacune s'essaie d'abord

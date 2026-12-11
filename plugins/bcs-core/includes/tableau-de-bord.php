@@ -268,6 +268,9 @@ function bcs_core_afficher_que_faire(): void {
 	if ( current_user_can( 'edit_pages' ) ) {
 		bcs_core_tuile_que_faire( '#bcs-pages', 'edit-page', __( 'Modifier une page', 'bcs-core' ), __( 'Accueil, tarifs, horaires, formation…', 'bcs-core' ) );
 	}
+	if ( function_exists( 'bcs_core_droit_infos' ) && current_user_can( bcs_core_droit_infos() ) ) {
+		bcs_core_tuile_que_faire( admin_url( 'admin.php?page=bcs-infos' ), 'location', __( 'Infos du club', 'bcs-core' ), __( 'Adresse, horaires, téléphone, e-mail, réseaux', 'bcs-core' ) );
+	}
 	echo '</div>';
 
 	echo '<div class="bcs-a-faire">';

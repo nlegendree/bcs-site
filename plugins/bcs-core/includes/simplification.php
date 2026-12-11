@@ -75,7 +75,8 @@ add_filter( 'post_type_labels_post', 'bcs_core_libelles_comptes_rendus' );
  */
 
 /**
- * Menu réduit : Tableau de bord, Résultats, Agenda, Comptes rendus, Pages du site, Médias, Contact, Profil.
+ * Menu réduit : Tableau de bord, Résultats, Agenda, Comptes rendus, Pages du site, Infos du club, Médias, Contact,
+ * Profil.
  * Commentaires, Outils, Liens et les menus d'autres extensions sont masqués (pas supprimés).
  */
 function bcs_core_menu_simplifie(): void {
@@ -90,6 +91,7 @@ function bcs_core_menu_simplifie(): void {
 		'edit.php?post_type=bcs_agenda',
 		'edit.php',
 		'edit.php?post_type=page',
+		'bcs-infos',
 		'upload.php',
 		'profile.php',
 	);
@@ -152,7 +154,7 @@ function bcs_core_ordre_menu( $ordre ) {
 	if ( ! bcs_core_admin_simplifiee() || ! is_array( $ordre ) ) {
 		return $ordre;
 	}
-	$voulu = array( 'index.php', 'edit.php?post_type=bcs_resultat', 'edit.php?post_type=bcs_agenda', 'edit.php', 'edit.php?post_type=page', 'upload.php' );
+	$voulu = array( 'index.php', 'edit.php?post_type=bcs_resultat', 'edit.php?post_type=bcs_agenda', 'edit.php', 'edit.php?post_type=page', 'bcs-infos', 'upload.php' );
 	return array_merge( array_values( array_intersect( $voulu, $ordre ) ), array_values( array_diff( $ordre, $voulu ) ) );
 }
 add_filter( 'menu_order', 'bcs_core_ordre_menu' );
@@ -455,7 +457,7 @@ function bcs_core_editeur_simplifie(): void {
 	}
 
 	if ( $page && $post->ID !== (int) get_option( 'page_for_posts' ) ) {
-		$aide = __( 'Cliquez sur un texte, une photo ou une case de tableau pour le modifier, puis sur « Enregistrer ». Le texte sous le grand titre est l’« Extrait », dans la colonne de droite. L’en-tête, l’agenda, les résultats et le pied de page se remplissent tout seuls.', 'bcs-core' );
+		$aide = __( 'Cliquez sur un texte, une photo ou une case de tableau pour le modifier, puis sur « Enregistrer ». Le texte sous le grand titre est l’« Extrait », dans la colonne de droite. Les listes de l’agenda et des résultats se remplissent toutes seules ; l’adresse, les horaires, le téléphone et l’e-mail se changent dans « Infos du club ».', 'bcs-core' );
 		if ( str_contains( $post->post_content, 'bcs-fiches' ) ) {
 			$aide .= ' ' . __( 'Pour ajouter une fiche : cliquez sur une fiche, puis sur « Fiche » en bas de l\'écran, sur « ⋮ » et « Dupliquer » ; modifiez ensuite la copie.', 'bcs-core' );
 		}

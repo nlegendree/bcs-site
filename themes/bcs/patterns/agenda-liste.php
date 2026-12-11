@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 <section class="wp-block-group alignfull bcs-section-agenda" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"28px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
-<!-- wp:bcs/agenda {"filtres":true,"mois":true,"passees":true} /-->
+<!-- wp:bcs/agenda {"filtres":true,"mois":true,"passees":true,"saisons":true} /-->
 </div>
 <!-- /wp:group -->
 </section>

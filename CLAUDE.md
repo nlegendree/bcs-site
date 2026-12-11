@@ -37,9 +37,13 @@ Les maquettes dans `design/` font foi. Chaque zone y est étiquetée **FIXE**, *
   ou des styles de blocs (`register_block_style`, variations de styles dans `theme.json`), **jamais de HTML figé**.
 - **AUTO** : Query Loop, blocs de l'extension BCS Core (agenda, résultats), bloc Facebook.
 
-Dans une page, les zones FIXE et AUTO vivent dans le modèle (`templates/`, compositions appelées par
-`wp:pattern`), les zones ÉDITABLES dans le contenu de la page, fourni sous forme de composition à insérer
+Dans une page, les zones FIXE vivent dans le modèle (`templates/`, compositions appelées par `wp:pattern`),
+les zones ÉDITABLES dans le contenu de la page, fourni sous forme de composition à insérer
 (par exemple `bcs/accueil-contenu` pour la page d'accueil, ID 12321). En-tête et pied de page : `parts/`.
+Pour que le club modifie lui-même tous les textes, les **zones AUTO des pages** (prochaines dates, derniers
+résultats, temps forts, actualités) et leurs titres sont **dans la composition de contenu** de la page, incluses
+par `bcs_composition()` (section `templateLock: contentOnly` + `lock`) : titres, textes et boutons se modifient,
+la liste reste automatique. Le bandeau de l'accueil est lui aussi dans `bcs/accueil-contenu`.
 Un modèle propre à une page porte son **ID** (`page-5.html`, pas `page-formation.html`) : les slugs changent
 à la mise en ligne, les IDs jamais. Le bandeau des pages intérieures (`bcs/page-bandeau`) ne contient aucun
 texte figé : rubrique, titre et extrait de la page, par liaisons de blocs (`bcs/rubrique`, `bcs/chapeau`).
@@ -80,6 +84,10 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - L'archive des résultats montre **une saison à la fois** (la saison en cours par défaut, `bcs_core_saison_affichee()`),
   avec des liens vers la saison précédente et la suivante : pas de pagination. Ailleurs, la pagination dit
   « Précédent » et « Suivant ».
+- L'agenda se lit **par saison**, comme les résultats (`/agenda/?saison=2025-2026`, navigation partagée
+  `bcs_core_nav_saisons()`, liens croisés « Agenda de la saison » / « Résultats de la saison »). Une saison passée
+  n'est pas recopiée en dates : elle se lit dans les résultats et les comptes rendus publiés
+  (`bcs_core_entrees_agenda()`). L'import de la page 140 part du début de la saison (1er septembre).
 - Ce qui n'est pas renseigné ne s'affiche pas : un bloc sans contenu (prochaine date inconnue, petit mot vide…)
   disparaît, sans état « en attente » ni message de remplacement sur le site. L'administration, elle, signale ce qui
   manque (tableau de bord). Seule exception : une **feuille de match pas encore déposée** garde sa carte, avec
@@ -109,6 +117,10 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Toute composition ÉDITABLE de page pose `"templateLock":"contentOnly"` sur ses sections de premier niveau.
   Une liste qui doit s'allonger (fiches techniques) : conteneur `templateLock: false` avec `allowedBlocks`, chaque
   élément en `contentOnly` et nommé (`metadata.name`), plus une composition insérable pour un élément.
+- **Infos du club** (adresse, horaires, téléphone, e-mail, Facebook, Instagram) : écrites une seule fois dans
+  l'écran « Infos du club » de BCS Core (`includes/infos.php`, option `bcs_infos`), lues par le thème
+  (`bcs_infos()`, `bcs_info()`, valeurs par défaut sans l'extension) et affichées par la liaison de blocs
+  `bcs/infos` (`{"cle":"telephone_lien"}`…). Jamais une de ces infos écrite en dur dans une composition.
 - Une nouvelle page structurelle s'ajoute à `bcs_core_noms_pages_du_site()` (liste « Pages du site », protégée
   contre la corbeille et les changements d'adresse).
 - Les pages s'ouvrent en entier dans l'éditeur (mode `template-locked`, réglé par le thème) : tout ce qui s'affiche

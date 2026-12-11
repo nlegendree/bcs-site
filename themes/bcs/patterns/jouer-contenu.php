@@ -91,8 +91,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'Tous les jours (lundi – vendredi)', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
-<p class="is-style-bcs-grand-chiffre"><?php esc_html_e( '14 h – 20 h', 'bcs' ); ?></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"horaires_courts"}}}},"className":"is-style-bcs-grand-chiffre"} -->
+<p class="is-style-bcs-grand-chiffre"><?php echo bcs_info( 'horaires_courts' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

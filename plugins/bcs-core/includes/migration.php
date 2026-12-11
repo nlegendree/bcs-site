@@ -1000,16 +1000,27 @@ function bcs_core_migrer_compte_rendu( int $id, bool $essai ): array {
 }
 
 /**
- * Reprend dans l'agenda les dates à venir de l'ancienne page Agenda (140).
+ * Premier jour de la saison d'une date (1er septembre) : « 2026-09-01 » pour le 6 décembre 2026.
+ *
+ * @param string $date Date AAAA-MM-JJ.
+ */
+function bcs_core_debut_saison( string $date ): string {
+	$saison = bcs_core_saison( $date );
+	return '' === $saison ? '' : substr( $saison, 0, 4 ) . '-09-01';
+}
+
+/**
+ * Reprend dans l'agenda les dates de la saison en cours de l'ancienne page Agenda (140), passées comprises :
+ * l'agenda de la saison est complet dès la mise en ligne. Une date passée est reliée au résultat du même jour.
  * Les dates créées sont marquées (« bcs_import_agenda ») : l'annulation les supprime.
  *
  * @param bool   $essai  Ne rien écrire.
- * @param string $depuis Première date reprise (AAAA-MM-JJ), aujourd'hui par défaut.
+ * @param string $depuis Première date reprise (AAAA-MM-JJ), le début de la saison en cours par défaut.
  * @return array<int, array> Lignes du rapport.
  */
 function bcs_core_importer_agenda( bool $essai, string $depuis = '' ): array {
 	require_once BCS_CORE_DIR . 'includes/extraction-agenda.php';
-	$depuis = bcs_core_date_valide( $depuis ) ? $depuis : current_time( 'Y-m-d' );
+	$depuis = bcs_core_date_valide( $depuis ) ? $depuis : bcs_core_debut_saison( current_time( 'Y-m-d' ) );
 	$page   = get_post( 140 );
 	if ( ! $page instanceof WP_Post ) {
 		return array();
@@ -1046,7 +1057,7 @@ function bcs_core_importer_agenda( bool $essai, string $depuis = '' ): array {
 		);
 
 		if ( $date['date'] < $depuis ) {
-			$ligne['etat'] = 'passée, non reprise';
+			$ligne['etat'] = 'saison passée, non reprise';
 		} elseif ( bcs_core_date_agenda_existante( $date['date'], $titre ) ) {
 			$ligne['etat'] = 'déjà dans l’agenda';
 		} elseif ( $essai ) {
@@ -1076,7 +1087,7 @@ function bcs_core_importer_agenda( bool $essai, string $depuis = '' ): array {
 			} else {
 				bcs_core_enregistrer_date_agenda( (int) $id, $brut );
 				update_post_meta( (int) $id, 'bcs_import_agenda', 140 );
-				$ligne['etat'] = 'ajoutée';
+				$ligne['etat'] = bcs_core_relier_date_au_resultat( (int) $id ) ? 'ajoutée, reliée à son résultat' : 'ajoutée';
 			}
 		}
 		$lignes[] = $ligne;
@@ -1135,4 +1146,80 @@ function bcs_core_supprimer_agenda_importe( bool $essai ): int {
 		}
 	}
 	return count( $ids );
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Dates de l'ancienne page Agenda reliées aux résultats du même jour
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Relie deux à deux une date d'agenda et un résultat (« Voir le résultat » dans l'agenda, date d'origine
+ * du résultat), si ni l'un ni l'autre n'est déjà relié ailleurs.
+ *
+ * @param int $date     Date d'agenda.
+ * @param int $resultat Résultat.
+ */
+function bcs_core_relier_date_et_resultat( int $date, int $resultat ): bool {
+	if ( get_post_meta( $date, 'bcs_resultat_id', true ) || get_post_meta( $resultat, 'bcs_agenda_id', true ) ) {
+		return false;
+	}
+	update_post_meta( $date, 'bcs_resultat_id', $resultat );
+	update_post_meta( $resultat, 'bcs_agenda_id', $date );
+	return true;
+}
+
+/**
+ * Vrai si une date d'agenda et un résultat parlent de la même compétition : même jour, même genre, et même
+ * discipline et niveau (individuel) ou même équipe (rencontre), quand l'un et l'autre les connaissent.
+ *
+ * @param int $date     Date d'agenda.
+ * @param int $resultat Résultat.
+ */
+function bcs_core_date_du_resultat( int $date, int $resultat ): bool {
+	$r = bcs_core_resultat( $resultat );
+	if ( (string) get_post_meta( $date, 'bcs_date', true ) !== $r['date'] || bcs_core_terme( $date, 'bcs_genre', 'slug' ) !== $r['type'] ) {
+		return false;
+	}
+	$taxonomies = 'equipe' === $r['type'] ? array( 'bcs_equipe' => $r['equipe'] ) : array(
+		'bcs_discipline' => $r['discipline'],
+		'bcs_niveau'     => $r['niveau'],
+	);
+	foreach ( $taxonomies as $taxonomie => $terme ) {
+		$de_la_date = (int) bcs_core_terme( $date, $taxonomie, 'term_id' );
+		if ( $terme && $de_la_date && $de_la_date !== (int) $terme->term_id ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
+ * Relie une date d'agenda passée au résultat publié du même jour qui lui correspond, s'il n'en a pas déjà un.
+ *
+ * @param int $date Date d'agenda.
+ * @return int Résultat relié, ou 0.
+ */
+function bcs_core_relier_date_au_resultat( int $date ): int {
+	$jour = (string) get_post_meta( $date, 'bcs_date', true );
+	if ( ! bcs_core_date_valide( $jour ) || $jour > current_time( 'Y-m-d' ) || get_post_meta( $date, 'bcs_resultat_id', true ) ) {
+		return 0;
+	}
+	foreach ( get_posts(
+		array(
+			'post_type'      => 'bcs_resultat',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_key'       => 'bcs_date', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'meta_value'     => $jour, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			'no_found_rows'  => true,
+		)
+	) as $resultat ) {
+		if ( bcs_core_date_du_resultat( $date, (int) $resultat ) && bcs_core_relier_date_et_resultat( $date, (int) $resultat ) ) {
+			return (int) $resultat;
+		}
+	}
+	return 0;
 }

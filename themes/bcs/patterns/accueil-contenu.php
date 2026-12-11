@@ -3,7 +3,7 @@
  * Title: Accueil : contenu de la page
  * Slug: bcs/accueil-contenu
  * Categories: bcs
- * Description: Contenu modifiable de la page d'accueil : infos pratiques, première visite en 3 étapes, trois portes d'entrée.
+ * Description: Contenu modifiable de la page d'accueil : bandeau (photo, titre, chapeau, boutons), infos pratiques, première visite en 3 étapes, trois portes d'entrée.
  * Keywords: accueil, page d'accueil, infos pratiques, première visite
  * Post Types: page
  * Block Types: core/post-content
@@ -14,6 +14,30 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
+<!-- wp:cover {"templateLock":"contentOnly","url":"https://www.billard-club-sottevillais.com/wp-content/uploads/2026/03/Ph-03.jpg","alt":"<?php echo esc_attr__( 'La salle du club et ses billards', 'bcs' ); ?>","dimRatio":100,"customGradient":"linear-gradient(0deg,rgba(10,10,11,0.94) 0%,rgba(10,10,11,0.72) 50%,rgba(10,10,11,0.45) 100%)","focalPoint":{"x":0.5,"y":0.4},"minHeight":620,"minHeightUnit":"px","contentPosition":"bottom left","isDark":true,"sizeSlug":"full","tagName":"section","align":"full","className":"bcs-bandeau","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section class="wp-block-cover alignfull has-custom-content-position is-position-bottom-left bcs-bandeau" style="margin-top:0;margin-bottom:0;padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);min-height:620px"><img class="wp-block-cover__image-background size-full" alt="<?php esc_attr_e( 'La salle du club et ses billards', 'bcs' ); ?>" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/03/Ph-03.jpg" style="object-position:50% 40%" data-object-fit="cover" data-object-position="50% 40%"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim-100 has-background-dim wp-block-cover__gradient-background has-background-gradient" style="background:linear-gradient(0deg,rgba(10,10,11,0.94) 0%,rgba(10,10,11,0.72) 50%,rgba(10,10,11,0.45) 100%)"></span><div class="wp-block-cover__inner-container">
+<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"22px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:heading {"level":1,"className":"bcs-bandeau-titre"} -->
+<h1 class="wp-block-heading bcs-bandeau-titre"><?php esc_html_e( 'Le billard français, à deux pas de chez vous', 'bcs' ); ?></h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"bcs-mesure bcs-bandeau-chapeau","fontSize":"large"} -->
+<p class="bcs-mesure bcs-bandeau-chapeau has-large-font-size"><?php esc_html_e( 'Un club associatif, des tapis et des billes changés à chaque saison et des passionnés pour vous accueillir. Poussez la porte : on vous prête une queue.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url_contact( 'Essai' ) ); ?>"><?php esc_html_e( 'Venir essayer', 'bcs' ); ?></a></div>
+<!-- /wp:button -->
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'jouer', 'tarifs' ) ); ?>"><?php esc_html_e( 'Voir les tarifs', 'bcs' ); ?></a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
+</div></section>
+<!-- /wp:cover -->
 <!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"48px","bottom":"48px"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull" style="padding-top:48px;padding-bottom:48px;margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
@@ -25,8 +49,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'Adresse', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p><?php esc_html_e( '123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen', 'bcs' ); ?></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"adresse_complete"}}}}} -->
+<p><?php echo bcs_info( 'adresse_complete' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p><a href="<?php echo esc_url( bcs_url( 'contact', 'acces' ) ); ?>"><?php esc_html_e( 'Voir l\'itinéraire', 'bcs' ); ?></a></p>
@@ -38,8 +62,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'Horaires d\'ouverture', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p><?php esc_html_e( 'Tous les jours, de 14 h à 20 h', 'bcs' ); ?></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"horaires"}}}}} -->
+<p><?php echo bcs_info( 'horaires' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p><a href="<?php echo esc_url( bcs_url( 'jouer', 'horaires' ) ); ?>"><?php esc_html_e( 'Voir les horaires', 'bcs' ); ?></a></p>
@@ -51,8 +75,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'Téléphone', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph {"fontSize":"x-large","style":{"typography":{"fontWeight":"700"}}} -->
-<p class="has-x-large-font-size" style="font-weight:700"><a href="tel:+33964441397">09 64 44 13 97</a></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"telephone_lien"}}}},"fontSize":"x-large","style":{"typography":{"fontWeight":"700"}}} -->
+<p class="has-x-large-font-size" style="font-weight:700"><?php echo bcs_info( 'telephone_lien' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
@@ -61,8 +85,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'E-mail', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph {"style":{"typography":{"fontWeight":"700"}}} -->
-<p style="font-weight:700"><a href="mailto:76300bcs@gmail.com">76300bcs@gmail.com</a></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"email_lien"}}}},"style":{"typography":{"fontWeight":"700"}}} -->
+<p style="font-weight:700"><?php echo bcs_info( 'email_lien' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
@@ -213,3 +237,5 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
+<?php echo bcs_composition( 'bcs/accueil-agenda-resultats' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>
+<?php echo bcs_composition( 'bcs/accueil-actualites' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>

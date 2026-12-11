@@ -967,3 +967,10 @@ a.bcs-tuile--fort:focus {
 	min-height: 40px;
 	line-height: 38px;
 }
+
+/* Écran « Infos du club » : champs larges et hauts (cibles de 44 px), texte lisible. */
+.bcs-infos .form-table input {
+	max-width: 36em;
+	min-height: 44px;
+	font-size: 16px;
+}

@@ -490,7 +490,7 @@ class BCS_Core_Commande_Comptes_Rendus {
 class BCS_Core_Commande_Agenda {
 
 	/**
-	 * Reprend dans l'agenda les dates à venir de l'ancienne page Agenda (140) : séances de formation,
+	 * Reprend dans l'agenda les dates de la saison en cours de l'ancienne page Agenda (140) : séances de formation,
 	 * rencontres par équipes, compétitions individuelles (poules et joueurs engagés). Une date déjà dans
 	 * l'agenda (même jour, même titre) n'est pas reprise. --annuler supprime les dates reprises.
 	 *
@@ -503,7 +503,7 @@ class BCS_Core_Commande_Agenda {
 	 * : Supprime les dates reprises de la page Agenda.
 	 *
 	 * [--depuis=<date>]
-	 * : Première date reprise (AAAA-MM-JJ). Par défaut : aujourd'hui.
+	 * : Première date reprise (AAAA-MM-JJ). Par défaut : le début de la saison en cours (1er septembre).
 	 *
 	 * ## EXAMPLES
 	 *

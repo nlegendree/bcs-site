@@ -879,6 +879,12 @@ defined( 'ABSPATH' ) || exit;
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Résultats : une saison à la fois, la saison en cours d’abord ; en bas de la liste, la saison précédente et la suivante, qui gardent les autres filtres.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:html -->
+<p class="bcs-agenda__liens"><a href="#"><?php esc_html_e( 'Agenda de la saison 2025/2026', 'bcs' ); ?></a></p>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Agenda et résultats se répondent : sous le titre d’une saison, un lien mène à la même saison de l’autre liste. L’agenda d’une saison passée est fait des résultats et des comptes rendus publiés.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
 <nav class="bcs-pagination" aria-label="<?php esc_attr_e( 'Exemple de pagination', 'bcs' ); ?>"><span aria-current="page" class="page-numbers current">1</span><a class="page-numbers" href="#">2</a><a class="page-numbers" href="#">3</a><span class="page-numbers dots">…</span><a class="page-numbers" href="#">16</a><a class="wp-block-query-pagination-next" href="#"><?php esc_html_e( 'Suivant', 'bcs' ); ?> <span aria-hidden="true">→</span></a></nav>
 <!-- /wp:html -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
@@ -1048,6 +1054,45 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph -->
 <p><?php esc_html_e( 'Emplacement d\'une photo pas encore fournie par le club, au format 4:3.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:columns {"className":"bcs-equipe-formation","style":{"spacing":{"blockGap":{"left":"56px"}}}} -->
+<div class="wp-block-columns bcs-equipe-formation">
+<!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%">
+<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"large","linkDestination":"none","className":"bcs-photo-legendee"} -->
+<figure class="wp-block-image size-large bcs-photo-legendee"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/Pierrel-B.jpg" alt="" style="aspect-ratio:4/3;object-fit:cover"/><figcaption class="wp-element-caption"><?php esc_html_e( 'Prénom Nom', 'bcs' ); ?></figcaption></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"className":"bcs-encadrants","layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-encadrants">
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Rôle', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Une ou deux lignes sur la personne ou le groupe.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Autre rôle', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Photo légendée à gauche (nom sous la photo), rôles à droite : étiquette puis texte (page Formation, « L\'équipe de formation »).', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:column -->
 </div>

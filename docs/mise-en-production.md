@@ -215,7 +215,9 @@ Toutes les opérations sont décrites pas à pas dans le README, section
 2. Adresses claires et pages parentes des pages structurelles (tableau de `docs/adresses-des-pages.md`).
    Les anciennes adresses `?page_id=` continuent de marcher.
 3. Contenu des pages : sur l'accueil et chaque page de rubrique, remplacer l'ancien contenu par sa composition,
-   reprendre le titre et l'extrait (README, étapes 4 et 5). Téléverser avant les photos et logos fournis par le
+   reprendre le titre et l'extrait (README, étapes 4 et 5). **Juste après l'activation du thème** : le bandeau de
+   l'accueil et les zones automatiques (agenda, résultats, actualités) de l'accueil, de Formation, de Compétitions
+   et de Vie du club font partie de ces compositions, pour que le club en modifie les titres et les textes. Téléverser avant les photos et logos fournis par le
    club (`playground/medias/`, sous leur nom).
 4. Formulaire de contact, partenaires, pages retirées, pages légales (README, étapes 5 à 8).
 
@@ -230,7 +232,7 @@ site. Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande
 | 2 | `wp bcs lieux importer` | Liste des lieux, d'après les anciens résultats |
 | 3 | `wp bcs resultats migrer` | Pages de résultats → fiches Résultat, sous le même ID |
 | 4 | `wp bcs comptes-rendus migrer` | Pages de la vie du club → comptes rendus, sous le même ID |
-| 5 | `wp bcs agenda importer` | Dates à venir de l'ancienne page Agenda (140) |
+| 5 | `wp bcs agenda importer` | Dates de la saison en cours (depuis le 1er septembre) de l'ancienne page Agenda (140), reliées aux résultats du même jour |
 
 ### 7.1 Essai à blanc et rapports
 
@@ -337,7 +339,10 @@ Dans un navigateur en navigation privée (sans être connecté) :
 - [ ] `/resultats/` montre la saison en cours, les filtres marchent, les liens « saison précédente » aussi.
 - [ ] Trois fiches au hasard (un individuel récent avec plusieurs poules, une rencontre par équipes, une fiche
       légère de 2013) : titre, date, lieu, joueurs, feuilles qui s'ouvrent.
-- [ ] `/agenda/` : les dates à venir, avec leurs horaires de formation.
+- [ ] `/agenda/` : les dates à venir, avec leurs horaires de formation, les dates passées de la saison, et le
+      lien vers la saison précédente (faite des résultats et des comptes rendus).
+- [ ] **Infos du club** (menu de l'administration) : adresse, horaires, téléphone, e-mail et réseaux sont les
+      bons ; ils s'affichent dans le pied de page, l'accueil, Contact et les mentions légales.
 - [ ] La page **Vie du club** et deux comptes rendus anciens (photos visibles).
 - [ ] Le **formulaire de contact** envoie bien un message, à l'adresse du club (en faire un essai).
 - [ ] Sur **téléphone** : accueil, menu, une fiche résultat, l'agenda.
