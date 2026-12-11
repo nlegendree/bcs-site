@@ -105,6 +105,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   toujours ; `formation=inities,stages` (groupes de `bcs_core_groupes_formation()` et stages : l'évènement ne garde que
   l'horaire de ses groupes), `equipes=d1,pierre-lescaut` (équipe ou famille), `disciplines=libre-r4,5-quilles`
   (catégorie discipline-niveau ou discipline entière) ; « aucune » : rien ; absent : tout, à venir compris.
+  Les équipes et catégories proposées sont celles que le club joue : agenda de la saison et résultats de cette saison
+  et de la précédente (`bcs_core_competitions_connues()`).
   On pousse l'abonnement : bouton « S'abonner à l'agenda » (bloc `bcs/agenda-abonnement`) **partout où l'agenda
   s'affiche** (bandeau de la page Agenda, à côté de « Voir tout le calendrier » dans les zones agenda), qui ouvre une
   fenêtre `popover` (sans JavaScript : l'agenda complet ; avec `assets/abonnement.js` : les choix, en **listes à cocher**,

@@ -193,7 +193,8 @@ function bcs_core_groupes_du_flux( WP_Post $date, array $choix ): ?array {
 
 /**
  * Listes à cocher de la fenêtre d'abonnement : groupes de la formation et stages, équipes rangées par famille,
- * compétitions individuelles rangées par discipline. Les compétitions sont celles qui ont des dates cette saison.
+ * compétitions individuelles rangées par discipline. Les compétitions sont celles que le club joue
+ * (bcs_core_competitions_connues()).
  *
  * @return array{formation: array, equipes: array, disciplines: array} Entrées : option (valeur, libelle, court,
  *                                                                     aide) ou groupe (valeur, libelle, options).
@@ -214,8 +215,9 @@ function bcs_core_choix_flux_proposes(): array {
 
 	$equipes     = array();
 	$disciplines = array();
-	foreach ( bcs_core_dates_du_flux() as $date ) {
-		foreach ( wp_get_post_terms( $date->ID, 'bcs_equipe' ) as $terme ) {
+	foreach ( bcs_core_competitions_connues() as $post_id => $de_l_agenda ) {
+		$termes_equipe = wp_get_post_terms( $post_id, 'bcs_equipe' );
+		foreach ( $termes_equipe as $terme ) {
 			$parent = $terme->parent ? get_term( $terme->parent, 'bcs_equipe' ) : null;
 			$cle    = $parent instanceof WP_Term ? $parent->slug : $terme->slug;
 			$equipes[ $cle ] ??= array(
@@ -229,8 +231,14 @@ function bcs_core_choix_flux_proposes(): array {
 				'court'   => $terme->name,
 			);
 		}
-		$niveau = get_term_by( 'slug', (string) bcs_core_terme( $date->ID, 'bcs_niveau', 'slug' ), 'bcs_niveau' );
-		foreach ( wp_get_post_terms( $date->ID, 'bcs_discipline' ) as $terme ) {
+		if ( $termes_equipe ) {
+			continue;
+		}
+		$niveau = get_term_by( 'slug', (string) bcs_core_terme( $post_id, 'bcs_niveau', 'slug' ), 'bcs_niveau' );
+		if ( ! $niveau && ! $de_l_agenda ) {
+			continue; // Ancien résultat sans catégorie : rien à proposer de plus que la discipline.
+		}
+		foreach ( wp_get_post_terms( $post_id, 'bcs_discipline' ) as $terme ) {
 			$disciplines[ $terme->slug ] ??= array(
 				'valeur'  => $terme->slug,
 				'libelle' => $terme->name,
@@ -249,6 +257,41 @@ function bcs_core_choix_flux_proposes(): array {
 		'equipes'     => bcs_core_ranger_choix( $equipes ),
 		'disciplines' => bcs_core_ranger_choix( $disciplines ),
 	);
+}
+
+/**
+ * Compétitions que le club joue : les dates de l'agenda de la saison, et les résultats de cette saison et de la
+ * précédente (un joueur de Libre R3 s'abonne avant que la première date de sa catégorie soit saisie).
+ *
+ * @return array<int, bool> ID => vrai pour une date de l'agenda, faux pour un résultat.
+ */
+function bcs_core_competitions_connues(): array {
+	static $connues = null;
+	if ( null !== $connues ) {
+		return $connues;
+	}
+	$annee     = (int) substr( bcs_core_debut_saison_en_cours(), 0, 4 );
+	$resultats = get_posts(
+		array(
+			'post_type'      => 'bcs_resultat',
+			'posts_per_page' => 500,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- liste courte, une fois par page.
+				array(
+					'taxonomy' => 'bcs_saison',
+					'field'    => 'slug',
+					'terms'    => array( $annee . '-' . ( $annee + 1 ), ( $annee - 1 ) . '-' . $annee ),
+				),
+			),
+		)
+	);
+	update_object_term_cache( $resultats, 'bcs_resultat' );
+	$connues = array_fill_keys( $resultats, false );
+	foreach ( bcs_core_dates_du_flux() as $date ) {
+		$connues[ $date->ID ] = true;
+	}
+	return $connues;
 }
 
 /**
