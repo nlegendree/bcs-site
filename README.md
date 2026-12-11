@@ -46,8 +46,8 @@ Le **design system** (couleurs, boutons, cartes, listes…) se voit à l'adresse
 - **Les résultats** : les 520 anciennes pages deviennent des fiches (joueurs, poules, places, feuilles de match),
   lues une saison à la fois, avec des filtres.
 - **L'agenda** : toute la saison, mois par mois, relié aux résultats et aux comptes rendus.
-  Les membres peuvent **s'y abonner depuis leur téléphone**, en choisissant leurs dates (formation, équipes,
-  disciplines) : elles s'ajoutent toutes seules à leur agenda et suivent chaque changement.
+  Les membres peuvent **s'y abonner depuis leur téléphone**, en choisissant leurs dates (groupe de formation,
+  équipes, catégories) : elles s'ajoutent toutes seules à leur agenda et suivent chaque changement.
 - **Les comptes rendus** de la vie du club, avec leurs photos.
 - **Le billard en vidéo** : une rangée de vidéos YouTube choisies par le club (cours, grands matchs, directs),
   à placer sur n'importe quelle page.

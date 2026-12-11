@@ -154,8 +154,8 @@ l'administration simplifiée :
 - **Écrire un compte rendu** : depuis l'évènement passé, listé sur le tableau de bord ; la mise en page
   (tournoi interne, galette des rois, assemblée générale…) est choisie toute seule.
 - **Les membres peuvent s'abonner à l'agenda** depuis leur téléphone : bouton « S'abonner à l'agenda » sur la page
-  Agenda et sous chaque liste de dates. Chacun choisit ses dates (formation ou non, ses équipes, ses disciplines ;
-  la vie du club toujours). Chaque date que vous ajoutez ou modifiez arrive dans leur agenda en quelques heures.
+  Agenda et sous chaque liste de dates. Chacun choisit ses dates : son groupe de formation (débutants, initiés,
+  confirmés) ou les stages, ses équipes, ses catégories (Libre R4…) ; la vie du club toujours. Chaque date que vous ajoutez ou modifiez arrive dans leur agenda en quelques heures.
 - **Ajouter une vidéo** (section « Le billard en vidéo », en bas de Formation) : copiez l'adresse de la vidéo sur
   YouTube (bouton « Partager », puis « Copier »). Dans la page, cliquez sur une vidéo de la liste, puis sur le **+**
   qui apparaît à côté, choisissez **YouTube**, collez l'adresse et écrivez la légende (le titre de la vidéo) dessous.

@@ -52,7 +52,7 @@ defined( 'ABSPATH' ) || exit;
 <li><strong><?php esc_html_e( 'Google Maps', 'bcs' ); ?></strong> : <?php esc_html_e( 'le plan d\'accès (page Contact).', 'bcs' ); ?> <a href="https://policies.google.com/privacy?hl=fr"><?php esc_html_e( 'Politique de Google', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><strong><?php esc_html_e( 'YouTube', 'bcs' ); ?></strong> : <?php esc_html_e( 'les vidéos sur le billard choisies par le club (lecteur « youtube-nocookie », sans cookie avant la lecture).', 'bcs' ); ?> <a href="https://policies.google.com/privacy?hl=fr"><?php esc_html_e( 'Politique de Google', 'bcs' ); ?></a></li>
+<li><strong><?php esc_html_e( 'YouTube', 'bcs' ); ?></strong> : <?php esc_html_e( 'les vidéos sur le billard choisies par le club : leur vignette, puis le lecteur « youtube-nocookie » quand vous lancez une vidéo.', 'bcs' ); ?> <a href="https://policies.google.com/privacy?hl=fr"><?php esc_html_e( 'Politique de Google', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->

@@ -428,10 +428,12 @@ Dans un navigateur en navigation privée (sans être connecté) :
 - [ ] `/agenda/` : toute la saison (septembre à août), ouverte sur le mois en cours ; une date passée qui a un
       résultat ou un compte rendu y mène ; la liste « Saison » des filtres et le lien vers la saison précédente
       (faite des résultats et des comptes rendus).
-- [ ] **Abonnement à l'agenda** : sur un téléphone, « S'abonner à l'agenda » sur `/agenda/`, décocher une équipe,
-      puis « iPhone, iPad ou Mac » (ou « Google Agenda ») : l'agenda du club s'ajoute, sans les dates de cette équipe.
+- [ ] **Abonnement à l'agenda** : sur un téléphone, « S'abonner à l'agenda » sur `/agenda/` (la page derrière ne
+      défile plus), dans « Compétitions par équipes » décocher une équipe, dans « Formation » ne garder qu'un groupe,
+      puis « iPhone, iPad ou Mac » (ou « Google Agenda ») : l'agenda du club s'ajoute, sans les dates de cette équipe,
+      et la formation à l'horaire de ce groupe seulement.
 - [ ] **Vidéos** (bas de Formation) : refuser les cookies, la carte reste avec « Voir sur YouTube » ; les accepter,
-      la vidéo se lit sur la page.
+      la vignette apparaît, et la vidéo se lit sur la page au toucher (sur un téléphone aussi).
 - [ ] **Infos du club** (menu de l'administration) : adresse, horaires, téléphone, e-mail et réseaux sont les
       bons ; ils s'affichent dans le pied de page, l'accueil, Jouer au BCS, Contact et les mentions légales.
 - [ ] La page **Vie du club** et deux comptes rendus anciens (photos visibles).

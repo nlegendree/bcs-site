@@ -21,25 +21,27 @@ function bcs_core_debut_saison_en_cours(): string {
 
 /**
  * Choix d'un abonné, lus dans l'adresse du flux. La vie du club est toujours incluse ; sans paramètre, tout l'est.
- * formation=0 retire la formation ; equipes=d1,d4 ou disciplines=libre,5-quilles ne gardent que ces compétitions
- * (« aucune » : aucune). Une liste absente vaut « toutes », y compris les équipes et disciplines à venir.
+ * - formation=debutants,stages : ces groupes de la formation (bcs_core_groupes_formation()) et les stages ;
+ * - equipes=d1,pierre-lescaut : ces équipes, ou toutes celles d'une famille ;
+ * - disciplines=libre-r4,5-quilles : ces catégories (discipline-niveau), ou toute une discipline.
+ * « aucune » (ou 0) : rien de cette liste. Une liste absente vaut « tout », y compris ce qui s'ajoutera.
  *
- * @return array{formation: bool, equipes: ?string[], disciplines: ?string[]}
+ * @return array{formation: ?string[], equipes: ?string[], disciplines: ?string[]}
  */
 function bcs_core_choix_flux(): array {
-	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- lecture publique, sans effet.
 	$choix = array(
-		'formation'   => ! isset( $_GET['formation'] ) || '0' !== sanitize_key( wp_unslash( $_GET['formation'] ) ),
+		'formation'   => null,
 		'equipes'     => null,
 		'disciplines' => null,
 	);
-	foreach ( array( 'equipes', 'disciplines' ) as $cle ) {
-		if ( isset( $_GET[ $cle ] ) && is_string( $_GET[ $cle ] ) ) {
-			$valeur        = sanitize_text_field( wp_unslash( $_GET[ $cle ] ) );
-			$choix[ $cle ] = 'aucune' === $valeur ? array() : array_values( array_filter( array_map( 'sanitize_title', explode( ',', $valeur ) ) ) );
+	foreach ( array_keys( $choix ) as $cle ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- lecture publique, sans effet.
+		$valeur = isset( $_GET[ $cle ] ) && is_string( $_GET[ $cle ] ) ? sanitize_text_field( wp_unslash( $_GET[ $cle ] ) ) : '';
+		if ( '' === $valeur || '1' === $valeur ) {
+			continue;
 		}
+		$choix[ $cle ] = in_array( $valeur, array( 'aucune', '0' ), true ) ? array() : array_values( array_filter( array_map( 'sanitize_title', explode( ',', $valeur ) ) ) );
 	}
-	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 	return $choix;
 }
 
@@ -90,6 +92,61 @@ function bcs_core_dates_du_flux(): array {
 }
 
 /**
+ * « a », « a et b », « a, b et c ».
+ *
+ * @param string[] $mots Mots.
+ */
+function bcs_core_enumerer( array $mots ): string {
+	$dernier = array_pop( $mots );
+	/* translators: 1: premiers éléments d'une liste, 2: dernier élément. */
+	return $mots ? sprintf( __( '%1$s et %2$s', 'bcs-core' ), implode( ', ', $mots ), $dernier ) : (string) $dernier;
+}
+
+/**
+ * Groupes de formation d'une date (clés de bcs_core_groupes_formation()).
+ *
+ * @param WP_Post $date Date de l'agenda.
+ * @return string[]
+ */
+function bcs_core_groupes_de_la_date( WP_Post $date ): array {
+	$groupes = array();
+	foreach ( (array) get_post_meta( $date->ID, 'bcs_groupes', true ) as $g ) {
+		if ( is_array( $g ) && '' !== (string) ( $g['groupe'] ?? '' ) ) {
+			$groupes[] = (string) $g['groupe'];
+		}
+	}
+	return $groupes;
+}
+
+/**
+ * Ce qui désigne une date de compétition dans les choix de l'abonné : l'équipe et sa famille (d1, pierre-lescaut),
+ * ou la discipline et sa catégorie (libre, libre-r4 ; libre-sans quand la date n'a pas de catégorie).
+ *
+ * @param WP_Post $date  Date de l'agenda.
+ * @param string  $genre equipe ou individuel.
+ * @return string[]
+ */
+function bcs_core_cles_du_flux( WP_Post $date, string $genre ): array {
+	$cles = array();
+	if ( 'equipe' === $genre ) {
+		foreach ( wp_get_post_terms( $date->ID, 'bcs_equipe' ) as $terme ) {
+			$cles[] = $terme->slug;
+			$parent = $terme->parent ? get_term( $terme->parent, 'bcs_equipe' ) : null;
+			if ( $parent instanceof WP_Term ) {
+				$cles[] = $parent->slug;
+			}
+		}
+		return $cles;
+	}
+	$niveau = (string) bcs_core_terme( $date->ID, 'bcs_niveau', 'slug' );
+	foreach ( wp_get_post_terms( $date->ID, 'bcs_discipline', array( 'fields' => 'slugs' ) ) as $discipline ) {
+		$cles[] = $discipline;
+		$cles[] = $discipline . '-' . ( '' !== $niveau ? $niveau : 'sans' );
+	}
+	return $cles;
+}
+
+/**
  * Vrai si une date entre dans le flux de cet abonné.
  *
  * @param WP_Post $date  Date de l'agenda.
@@ -98,46 +155,123 @@ function bcs_core_dates_du_flux(): array {
 function bcs_core_date_dans_flux( WP_Post $date, array $choix ): bool {
 	$genre = (string) bcs_core_terme( $date->ID, 'bcs_genre', 'slug' );
 	if ( 'formation' === $genre ) {
-		return $choix['formation'];
+		if ( null === $choix['formation'] ) {
+			return true;
+		}
+		if ( 'stage' === get_post_meta( $date->ID, 'bcs_seance', true ) ) {
+			return in_array( 'stages', $choix['formation'], true );
+		}
+		$seances = array_diff( $choix['formation'], array( 'stages' ) );
+		$groupes = bcs_core_groupes_de_la_date( $date );
+		return $groupes ? (bool) array_intersect( $groupes, $seances ) : (bool) $seances;
 	}
 	$listes = array(
-		'equipe'     => array( 'equipes', 'bcs_equipe' ),
-		'individuel' => array( 'disciplines', 'bcs_discipline' ),
+		'equipe'     => 'equipes',
+		'individuel' => 'disciplines',
 	);
 	if ( ! isset( $listes[ $genre ] ) ) {
 		return true; // Vie du club : toujours.
 	}
-	list( $cle, $taxonomie ) = $listes[ $genre ];
-	if ( null === $choix[ $cle ] ) {
-		return true;
-	}
-	$termes = wp_get_post_terms( $date->ID, $taxonomie, array( 'fields' => 'slugs' ) );
-	return ! is_wp_error( $termes ) && (bool) array_intersect( $termes, $choix[ $cle ] );
+	$retenus = $choix[ $listes[ $genre ] ];
+	return null === $retenus || (bool) array_intersect( bcs_core_cles_du_flux( $date, $genre ), $retenus );
 }
 
 /**
- * Équipes et disciplines qui ont des dates cette saison, à proposer dans le choix de l'abonnement.
+ * Groupes de formation à garder dans l'évènement d'une séance (null : tous) : l'abonné du groupe de 19 h
+ * ne reçoit que son horaire.
  *
- * @return array{equipes: array<string, string>, disciplines: array<string, string>}
+ * @param WP_Post $date  Date de l'agenda.
+ * @param array   $choix Choix de l'abonné.
+ * @return ?string[]
+ */
+function bcs_core_groupes_du_flux( WP_Post $date, array $choix ): ?array {
+	if ( null === $choix['formation'] || 'formation' !== bcs_core_terme( $date->ID, 'bcs_genre', 'slug' ) || 'stage' === get_post_meta( $date->ID, 'bcs_seance', true ) ) {
+		return null;
+	}
+	return array_values( array_intersect( bcs_core_groupes_de_la_date( $date ), $choix['formation'] ) );
+}
+
+/**
+ * Listes à cocher de la fenêtre d'abonnement : groupes de la formation et stages, équipes rangées par famille,
+ * compétitions individuelles rangées par discipline. Les compétitions sont celles qui ont des dates cette saison.
+ *
+ * @return array{formation: array, equipes: array, disciplines: array} Entrées : option (valeur, libelle, court,
+ *                                                                     aide) ou groupe (valeur, libelle, options).
  */
 function bcs_core_choix_flux_proposes(): array {
-	$proposes = array(
-		'equipes'     => array(),
-		'disciplines' => array(),
+	$formation = array();
+	foreach ( bcs_core_groupes_formation() as $cle => $groupe ) {
+		$formation[] = array(
+			'valeur'  => $cle,
+			'libelle' => $groupe['libelle'],
+			'aide'    => $groupe['horaire'],
+		);
+	}
+	$formation[] = array(
+		'valeur'  => 'stages',
+		'libelle' => __( 'Stages', 'bcs-core' ),
 	);
+
+	$equipes     = array();
+	$disciplines = array();
 	foreach ( bcs_core_dates_du_flux() as $date ) {
 		foreach ( wp_get_post_terms( $date->ID, 'bcs_equipe' ) as $terme ) {
-			if ( $terme->parent ) {
-				$proposes['equipes'][ $terme->slug ] = bcs_core_libelle_equipe( $terme );
-			}
+			$parent = $terme->parent ? get_term( $terme->parent, 'bcs_equipe' ) : null;
+			$cle    = $parent instanceof WP_Term ? $parent->slug : $terme->slug;
+			$equipes[ $cle ] ??= array(
+				'valeur'  => $cle,
+				'libelle' => $parent instanceof WP_Term ? $parent->name : $terme->name,
+				'options' => array(),
+			);
+			$equipes[ $cle ]['options'][ $terme->slug ] = array(
+				'valeur'  => $terme->slug,
+				'libelle' => bcs_core_libelle_equipe( $terme ),
+				'court'   => $terme->name,
+			);
 		}
+		$niveau = get_term_by( 'slug', (string) bcs_core_terme( $date->ID, 'bcs_niveau', 'slug' ), 'bcs_niveau' );
 		foreach ( wp_get_post_terms( $date->ID, 'bcs_discipline' ) as $terme ) {
-			$proposes['disciplines'][ $terme->slug ] = $terme->name;
+			$disciplines[ $terme->slug ] ??= array(
+				'valeur'  => $terme->slug,
+				'libelle' => $terme->name,
+				'options' => array(),
+			);
+			$cle = $terme->slug . '-' . ( $niveau ? $niveau->slug : 'sans' );
+			$disciplines[ $terme->slug ]['options'][ $cle ] = array(
+				'valeur'  => $cle,
+				'libelle' => $niveau ? $terme->name . ' ' . $niveau->name : $terme->name,
+				'court'   => $niveau ? $niveau->name : __( 'Sans catégorie', 'bcs-core' ),
+			);
 		}
 	}
-	natcasesort( $proposes['equipes'] );
-	natcasesort( $proposes['disciplines'] );
-	return $proposes;
+	return array(
+		'formation'   => $formation,
+		'equipes'     => bcs_core_ranger_choix( $equipes ),
+		'disciplines' => bcs_core_ranger_choix( $disciplines ),
+	);
+}
+
+/**
+ * Range les groupes et leurs options par ordre alphabétique ; un groupe d'une seule option devient cette option.
+ *
+ * @param array $groupes Groupes (valeur, libelle, options).
+ */
+function bcs_core_ranger_choix( array $groupes ): array {
+	$par_nom = static fn( $a, $b ) => strnatcasecmp( $a['libelle'], $b['libelle'] );
+	uasort( $groupes, $par_nom );
+	$entrees = array();
+	foreach ( $groupes as $groupe ) {
+		$options = array_values( $groupe['options'] );
+		usort( $options, $par_nom );
+		if ( 1 === count( $options ) ) {
+			unset( $options[0]['court'] );
+			$entrees[] = $options[0];
+		} else {
+			$groupe['options'] = $options;
+			$entrees[]         = $groupe;
+		}
+	}
+	return $entrees;
 }
 
 /**
@@ -148,7 +282,7 @@ function bcs_core_choix_flux_proposes(): array {
 function bcs_core_flux_agenda( array $choix = array() ): string {
 	$choix  = array_merge(
 		array(
-			'formation'   => true,
+			'formation'   => null,
 			'equipes'     => null,
 			'disciplines' => null,
 		),
@@ -168,7 +302,7 @@ function bcs_core_flux_agenda( array $choix = array() ): string {
 	);
 	foreach ( bcs_core_dates_du_flux() as $date ) {
 		if ( bcs_core_date_dans_flux( $date, $choix ) ) {
-			$lignes = array_merge( $lignes, bcs_core_ics_evenement( $date ) );
+			$lignes = array_merge( $lignes, bcs_core_ics_evenement( $date, bcs_core_groupes_du_flux( $date, $choix ) ) );
 		}
 	}
 	$lignes[] = 'END:VCALENDAR';
@@ -178,10 +312,11 @@ function bcs_core_flux_agenda( array $choix = array() ): string {
 /**
  * Un évènement du flux : titre, jour (et heures quand l'agenda les donne), lieu, détails et lien.
  *
- * @param WP_Post $date Date de l'agenda.
+ * @param WP_Post   $date    Date de l'agenda.
+ * @param ?string[] $retenus Séance de formation : groupes à garder (null : tous).
  * @return string[] Lignes iCalendar.
  */
-function bcs_core_ics_evenement( WP_Post $date ): array {
+function bcs_core_ics_evenement( WP_Post $date, ?array $retenus = null ): array {
 	$jour = (string) get_post_meta( $date->ID, 'bcs_date', true );
 	if ( ! bcs_core_date_valide( $jour ) ) {
 		return array();
@@ -192,6 +327,7 @@ function bcs_core_ics_evenement( WP_Post $date ): array {
 	$heure   = trim( (string) get_post_meta( $date->ID, 'bcs_heure', true ) );
 	$details = array();
 	$heures  = array();
+	$titre   = bcs_core_ics_titre( $date, $genre );
 
 	if ( 'individuel' === $genre ) {
 		$engages = array_filter( array_map( static fn( $e ) => (string) ( $e['nom'] ?? '' ), (array) get_post_meta( $date->ID, 'bcs_engages', true ) ) );
@@ -225,16 +361,22 @@ function bcs_core_ics_evenement( WP_Post $date ): array {
 			$lieu = bcs_core_adresse_du_club();
 		}
 	} elseif ( 'formation' === $genre ) {
-		$liste = bcs_core_groupes_formation();
+		$liste  = bcs_core_groupes_formation();
+		$gardes = array();
 		foreach ( (array) get_post_meta( $date->ID, 'bcs_groupes', true ) as $g ) {
 			$cle = (string) ( $g['groupe'] ?? '' );
-			if ( ! isset( $liste[ $cle ] ) ) {
+			if ( ! isset( $liste[ $cle ] ) || ( null !== $retenus && ! in_array( $cle, $retenus, true ) ) ) {
 				continue;
 			}
+			$gardes[] = mb_strtolower( $liste[ $cle ]['libelle'] );
 			$horaire   = trim( (string) ( $g['horaire'] ?? '' ) );
 			$horaire   = '' !== $horaire ? $horaire : trim( (string) $liste[ $cle ]['horaire'] );
 			$details[] = trim( $liste[ $cle ]['libelle'] . ' ' . $horaire );
 			$heures    = array_merge( $heures, bcs_core_ics_heures( $horaire ) );
+		}
+		if ( null !== $retenus && $gardes && count( $gardes ) < count( bcs_core_groupes_de_la_date( $date ) ) ) {
+			/* translators: %s: groupes gardés par l'abonné (« initiés », « débutants et initiés »). */
+			$titre = sprintf( __( 'Formation %s', 'bcs-core' ), bcs_core_enumerer( $gardes ) );
 		}
 		$animateur = trim( (string) get_post_meta( $date->ID, 'bcs_animateur', true ) );
 		if ( '' !== $animateur ) {
@@ -280,7 +422,7 @@ function bcs_core_ics_evenement( WP_Post $date ): array {
 		$lignes[] = 'DTSTART;VALUE=DATE:' . str_replace( '-', '', $jour );
 		$lignes[] = 'DTEND;VALUE=DATE:' . gmdate( 'Ymd', (int) strtotime( $jour . ' +1 day UTC' ) );
 	}
-	$lignes[] = 'SUMMARY:' . bcs_core_ics_texte( bcs_core_ics_titre( $date, $genre ) );
+	$lignes[] = 'SUMMARY:' . bcs_core_ics_texte( $titre );
 	if ( '' !== $lieu ) {
 		$lignes[] = 'LOCATION:' . bcs_core_ics_texte( $lieu );
 	}
@@ -399,25 +541,56 @@ function bcs_core_module_abonnement(): void {
 add_action( 'init', 'bcs_core_module_abonnement' );
 
 /**
- * Case à cocher de la fenêtre d'abonnement.
+ * Case à cocher d'une liste à cocher.
  *
- * @param string $nom     Nom du champ (vide : case toujours cochée, qu'on ne peut pas décocher).
- * @param string $valeur  Valeur.
- * @param string $libelle Libellé.
- * @param string $aide    Précision affichée après le libellé.
+ * @param string $attributs Attributs de la case, déjà échappés.
+ * @param string $libelle   Libellé.
+ * @param string $aide      Précision affichée après le libellé.
+ * @param string $classe    Classe en plus.
  */
-function bcs_core_case_abonnement( string $nom, string $valeur, string $libelle, string $aide = '' ): string {
-	$champ = '' === $nom
-		? '<input type="checkbox" checked disabled>'
-		: '<input type="checkbox" name="' . esc_attr( $nom ) . '" value="' . esc_attr( $valeur ) . '" checked>';
-	$aide  = '' !== $aide ? ' <span class="bcs-abonnement__aide">' . esc_html( $aide ) . '</span>' : '';
-	return '<li><label class="bcs-abonnement__case">' . $champ . '<span>' . esc_html( $libelle ) . $aide . '</span></label></li>';
+function bcs_core_case_a_cocher( string $attributs, string $libelle, string $aide = '', string $classe = '' ): string {
+	$aide = '' !== $aide ? ' <span class="bcs-choix-multiple__aide">' . esc_html( $aide ) . '</span>' : '';
+	return '<label class="bcs-choix-multiple__case' . ( '' !== $classe ? ' ' . esc_attr( $classe ) : '' ) . '"><input type="checkbox" checked ' . $attributs . '><span>' . esc_html( $libelle ) . $aide . '</span></label>';
+}
+
+/**
+ * Liste à cocher du thème (composant bcs-choix-multiple du design system) : un champ qui se déplie
+ * (details/summary, sans JavaScript), une case « Tout », des groupes qui se cochent d'un coup.
+ * Le module choix-multiple.js du thème tient à jour « Tout », les groupes et le résumé du champ.
+ *
+ * @param string $param    Nom des cases (paramètre du flux).
+ * @param string $nom      Nom du champ.
+ * @param string $tout     Résumé quand tout est coché.
+ * @param array  $entrees  Options (valeur, libelle, court, aide) et groupes (valeur, libelle, options).
+ * @param string $exclusif Nom commun des listes dont une seule reste ouverte.
+ */
+function bcs_core_liste_a_cocher( string $param, string $nom, string $tout, array $entrees, string $exclusif ): string {
+	$option = static fn( array $o ) => '<li>' . bcs_core_case_a_cocher(
+		'name="' . esc_attr( $param ) . '" value="' . esc_attr( $o['valeur'] ) . '" data-bcs-libelle="' . esc_attr( $o['libelle'] ) . '"',
+		$o['court'] ?? $o['libelle'],
+		$o['aide'] ?? ''
+	) . '</li>';
+
+	$html  = '<details class="bcs-choix-multiple" name="' . esc_attr( $exclusif ) . '" data-bcs-param="' . esc_attr( $param ) . '">';
+	$html .= '<summary class="bcs-choix-multiple__champ"><span class="bcs-choix-multiple__nom">' . esc_html( $nom ) . '</span>';
+	$html .= '<span class="bcs-choix-multiple__valeur" data-bcs-tout="' . esc_attr( $tout ) . '" data-bcs-rien="' . esc_attr__( 'Aucune', 'bcs-core' ) . '">' . esc_html( $tout ) . '</span></summary>';
+	$html .= '<div class="bcs-choix-multiple__choix">' . bcs_core_case_a_cocher( 'data-bcs-tout', __( 'Tout', 'bcs-core' ), '', 'bcs-choix-multiple__case--tout' ) . '<ul>';
+	foreach ( $entrees as $entree ) {
+		if ( empty( $entree['options'] ) ) {
+			$html .= $option( $entree );
+			continue;
+		}
+		$html .= '<li class="bcs-choix-multiple__groupe">' . bcs_core_case_a_cocher( 'data-bcs-groupe value="' . esc_attr( $entree['valeur'] ) . '" data-bcs-libelle="' . esc_attr( $entree['libelle'] ) . '"', $entree['libelle'], __( '(tout)', 'bcs-core' ), 'bcs-choix-multiple__case--groupe' ) . '<ul>';
+		$html .= implode( '', array_map( $option, $entree['options'] ) ) . '</ul></li>';
+	}
+	return $html . '</ul></div></details>';
 }
 
 /**
  * Bloc bcs/agenda-abonnement : bouton « S'abonner à l'agenda », qui ouvre une fenêtre (attribut popover, sans
  * JavaScript) : boutons iPhone et Google Agenda, adresse à copier. Avec JavaScript, l'abonné choisit aussi ses dates
- * (vie du club toujours, formation, équipes, disciplines) et les liens suivent ses choix (assets/abonnement.js).
+ * dans des listes à cocher (vie du club toujours ; groupes de formation et stages, équipes, catégories) et les liens
+ * suivent ses choix (assets/abonnement.js).
  * Placé partout où l'agenda s'affiche.
  */
 function bcs_core_bloc_agenda_abonnement(): string {
@@ -430,23 +603,17 @@ function bcs_core_bloc_agenda_abonnement(): string {
 	wp_enqueue_script_module( 'bcs-core-abonnement' );
 
 	$proposes = bcs_core_choix_flux_proposes();
-	$choix    = '<fieldset class="bcs-abonnement__choix" hidden><legend class="bcs-abonnement__etape">' . esc_html__( 'Les dates que vous recevrez', 'bcs-core' ) . '</legend><ul>';
-	$choix   .= bcs_core_case_abonnement( '', '', __( 'Vie du club', 'bcs-core' ), __( '(toujours incluse)', 'bcs-core' ) );
-	$choix   .= bcs_core_case_abonnement( 'formation', '1', __( 'Formation', 'bcs-core' ), __( '(séances et stages)', 'bcs-core' ) );
-	$choix   .= '</ul>';
-	$groupes  = array(
-		'equipes'     => __( 'Compétitions par équipes', 'bcs-core' ),
-		'disciplines' => __( 'Compétitions individuelles', 'bcs-core' ),
+	$listes   = array(
+		'formation'   => array( __( 'Formation', 'bcs-core' ), __( 'Toutes les séances et les stages', 'bcs-core' ) ),
+		'equipes'     => array( __( 'Compétitions par équipes', 'bcs-core' ), __( 'Toutes les équipes', 'bcs-core' ) ),
+		'disciplines' => array( __( 'Compétitions individuelles', 'bcs-core' ), __( 'Toutes les catégories', 'bcs-core' ) ),
 	);
-	foreach ( $groupes as $cle => $titre ) {
-		if ( ! $proposes[ $cle ] ) {
-			continue;
+	$choix    = '<fieldset class="bcs-abonnement__choix" hidden><legend class="bcs-abonnement__etape">' . esc_html__( 'Les dates que vous recevrez', 'bcs-core' ) . '</legend>';
+	$choix   .= '<p class="bcs-abonnement__fixe">' . bcs_core_case_a_cocher( 'disabled', __( 'Vie du club', 'bcs-core' ), __( '(toujours incluse)', 'bcs-core' ) ) . '</p>';
+	foreach ( $listes as $cle => list( $nom, $tout ) ) {
+		if ( $proposes[ $cle ] ) {
+			$choix .= bcs_core_liste_a_cocher( $cle, $nom, $tout, $proposes[ $cle ], $id . '-listes' );
 		}
-		$choix .= '<p class="bcs-abonnement__groupe">' . esc_html( $titre ) . '</p><ul class="bcs-abonnement__liste">';
-		foreach ( $proposes[ $cle ] as $slug => $libelle ) {
-			$choix .= bcs_core_case_abonnement( $cle, $slug, $libelle );
-		}
-		$choix .= '</ul>';
 	}
 	$choix .= '</fieldset>';
 
@@ -463,7 +630,7 @@ function bcs_core_bloc_agenda_abonnement(): string {
 	$html .= '</div>';
 	$html .= '<p class="bcs-abonnement__adresse">' . esc_html__( 'Autre application (Outlook…) : ajoutez un agenda « par adresse internet » et collez celle-ci :', 'bcs-core' ) . ' <code data-bcs-lien="adresse">' . esc_html( $adresse ) . '</code></p>';
 	$html .= '<p class="bcs-abonnement__copie" hidden><button type="button" class="bcs-lien-bouton" data-bcs-copier data-bcs-copie="' . esc_attr__( 'Adresse copiée', 'bcs-core' ) . '">' . esc_html__( 'Copier l’adresse', 'bcs-core' ) . '</button></p>';
-	$html .= '<p class="bcs-abonnement__note">' . esc_html__( 'Un changement de date arrive dans votre agenda en quelques heures. Pour vous désabonner, supprimez l’agenda dans votre application.', 'bcs-core' ) . '</p>';
+	$html .= '<p class="bcs-abonnement__note">' . esc_html__( 'Pour vous désabonner, supprimez l’agenda dans votre application.', 'bcs-core' ) . '</p>';
 	$html .= '</div>';
 
 	return '<div ' . get_block_wrapper_attributes( array( 'class' => 'bcs-abonner' ) ) . '>' . $html . '</div>';

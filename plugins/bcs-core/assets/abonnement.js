@@ -1,23 +1,45 @@
 /**
- * Fenêtre « S'abonner à l'agenda » : l'abonné choisit ses dates (vie du club toujours, formation, équipes,
- * disciplines) et les boutons iPhone, Google Agenda et l'adresse à copier suivent ses choix.
+ * Fenêtre « S'abonner à l'agenda » : l'abonné choisit ses dates dans des listes à cocher (formation, équipes,
+ * catégories ; la vie du club toujours) et les boutons iPhone, Google Agenda et l'adresse à copier suivent ses choix.
  * Sans JavaScript, la fenêtre propose l'agenda complet : les choix restent cachés.
  */
 
-/** Adresse du flux pour les choix cochés : rien d'ajouté quand tout est coché. */
+/**
+ * Valeur d'une liste à cocher dans l'adresse : null quand tout est coché (rien à ajouter), « aucune » quand rien
+ * ne l'est ; un groupe coché en entier s'écrit d'un mot (libre, pierre-lescaut), pour garder ce qui s'y ajoutera.
+ */
+function valeur( liste ) {
+	const options = [ ...liste.querySelectorAll( 'input[name]' ) ];
+	const cochees = options.filter( ( c ) => c.checked );
+	if ( cochees.length === options.length ) {
+		return null;
+	}
+	if ( ! cochees.length ) {
+		return 'aucune';
+	}
+	const valeurs = [];
+	for ( const ligne of liste.querySelectorAll( '.bcs-choix-multiple__choix > ul > li' ) ) {
+		const groupe = ligne.querySelector( 'input[data-bcs-groupe]' );
+		const cases = [ ...ligne.querySelectorAll( 'input[name]' ) ];
+		if ( groupe && cases.every( ( c ) => c.checked ) ) {
+			valeurs.push( groupe.value );
+		} else {
+			valeurs.push( ...cases.filter( ( c ) => c.checked ).map( ( c ) => c.value ) );
+		}
+	}
+	return valeurs.join( ',' );
+}
+
+/** Adresse du flux pour les choix cochés. */
 function adresse( fenetre ) {
 	const url = new URL( fenetre.dataset.bcsFlux );
 	const parametres = [];
-	if ( ! fenetre.querySelector( 'input[name="formation"]' )?.checked ) {
-		parametres.push( 'formation=0' );
-	}
-	for ( const nom of [ 'equipes', 'disciplines' ] ) {
-		const cases = [ ...fenetre.querySelectorAll( `input[name="${ nom }"]` ) ];
-		const cochees = cases.filter( ( c ) => c.checked ).map( ( c ) => c.value );
-		if ( cases.length && cochees.length < cases.length ) {
-			parametres.push( `${ nom }=${ cochees.length ? cochees.join( ',' ) : 'aucune' }` );
+	fenetre.querySelectorAll( '.bcs-choix-multiple[data-bcs-param]' ).forEach( ( liste ) => {
+		const v = valeur( liste );
+		if ( null !== v ) {
+			parametres.push( `${ liste.dataset.bcsParam }=${ v }` );
 		}
-	}
+	} );
 	if ( parametres.length ) {
 		url.search = [ url.search.slice( 1 ), ...parametres ].filter( Boolean ).join( '&' );
 	}

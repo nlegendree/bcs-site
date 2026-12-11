@@ -94,9 +94,11 @@ ces adresses (le pied de page les trouve par leur chemin, puisque leur ID n'est 
 | Adresse | Contenu |
 |---|---|
 | `/agenda.ics` | Toutes les dates de la saison (depuis le 1er septembre), au format des applications d'agenda |
-| `/agenda.ics?formation=0` | Sans la formation (la vie du club est toujours incluse) |
-| `/agenda.ics?equipes=d1,d4` | Seulement ces équipes parmi les compétitions par équipes (`aucune` : aucune) |
-| `/agenda.ics?disciplines=libre` | Seulement ces disciplines parmi les compétitions individuelles (`aucune` : aucune) |
+| `/agenda.ics?formation=inities,stages` | Seulement ces groupes de formation (avec leur horaire) et les stages (`aucune` : pas de formation) |
+| `/agenda.ics?equipes=d1,d4` | Seulement ces équipes ; `pierre-lescaut` : toutes celles de la famille (`aucune` : aucune) |
+| `/agenda.ics?disciplines=libre-r4,5-quilles` | Seulement ces catégories (Libre R4) ou disciplines entières (`aucune` : aucune) |
+
+La vie du club est toujours incluse.
 
 Les paramètres se combinent. Personne n'a à les écrire : la fenêtre « S'abonner à l'agenda » les construit.
 

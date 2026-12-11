@@ -99,6 +99,31 @@ window.addEventListener( 'resize', () => {
 	}, 400 );
 } );
 
+/**
+ * Vidéo : après accord, la vignette de la vidéo et un bouton de lecture ; le lecteur ne se charge qu'au clic,
+ * déjà à sa taille (plusieurs lecteurs chargés d'avance pèsent sur un téléphone, et s'y dessinent parfois mal).
+ */
+function vignette( bloc, cadre ) {
+	const bouton = document.createElement( 'button' );
+	bouton.type = 'button';
+	bouton.className = 'bcs-video__vignette';
+	bouton.setAttribute( 'aria-label', bloc.dataset.bcsLire || bloc.dataset.bcsTitre || '' );
+	const image = document.createElement( 'img' );
+	image.src = bloc.dataset.bcsApercu;
+	image.alt = '';
+	image.loading = 'lazy';
+	image.decoding = 'async';
+	const lecture = document.createElement( 'span' );
+	lecture.className = 'bcs-video__lecture';
+	lecture.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>';
+	bouton.append( image, lecture );
+	bouton.addEventListener( 'click', () => {
+		bouton.replaceWith( cadre );
+		cadre.focus();
+	} );
+	return bouton;
+}
+
 /** Affiche le cadre du service sous le titre du bloc. */
 function charger( bloc ) {
 	if ( bloc.classList.contains( 'is-charge' ) ) {
@@ -113,7 +138,13 @@ function charger( bloc ) {
 
 	const enveloppe = document.createElement( 'div' );
 	enveloppe.className = `bcs-tiers-cadre bcs-tiers-cadre--${ bloc.dataset.bcsService }`;
-	enveloppe.append( cadre );
+	if ( bloc.dataset.bcsApercu ) {
+		cadre.loading = 'eager';
+		cadre.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+		enveloppe.append( vignette( bloc, cadre ) );
+	} else {
+		enveloppe.append( cadre );
+	}
 
 	bloc.classList.add( 'is-charge' );
 	const place = bloc.querySelector( '.bcs-tiers-place' ); // Vidéo : le lecteur prend la place de l'écran d'attente.

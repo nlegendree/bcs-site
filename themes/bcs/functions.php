@@ -47,10 +47,11 @@ add_action( 'wp_enqueue_scripts', 'bcs_enqueue_consentement' );
  */
 function bcs_enregistrer_modules(): void {
 	$dependances = array(
-		'accordeons' => array(),
-		'liste'      => array(),
-		'formulaire' => array( 'bcs-liste' ),
-		'carrousel'  => array(),
+		'accordeons'     => array(),
+		'liste'          => array(),
+		'formulaire'     => array( 'bcs-liste' ),
+		'carrousel'      => array(),
+		'choix-multiple' => array(),
 	);
 	foreach ( $dependances as $module => $requis ) {
 		wp_register_script_module(
@@ -114,6 +115,21 @@ function bcs_module_carrousel( string $html ): string {
 	return $html;
 }
 add_filter( 'render_block_core/group', 'bcs_module_carrousel' );
+
+/**
+ * Charge le module des listes à cocher (composant bcs-choix-multiple) avec la fenêtre d'abonnement à l'agenda
+ * ou un exemple du design system.
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_module_choix_multiple( string $html ): string {
+	if ( str_contains( $html, 'bcs-choix-multiple' ) ) {
+		wp_enqueue_script_module( 'bcs-choix-multiple' );
+	}
+	return $html;
+}
+add_filter( 'render_block_bcs/agenda-abonnement', 'bcs_module_choix_multiple' );
+add_filter( 'render_block_core/html', 'bcs_module_choix_multiple' );
 
 /**
  * Applique la même feuille de style dans l'éditeur de blocs.
@@ -1018,7 +1034,9 @@ function bcs_carte_youtube( string $id, string $legende = '', string $classes = 
 	$titre = '' !== $titre ? $titre : __( 'Vidéo YouTube', 'bcs' );
 	$html  = '<figure class="' . esc_attr( trim( 'wp-block-embed is-type-video is-provider-youtube bcs-video ' . $classes ) ) . '"'
 		. ' data-bcs-service="youtube" data-bcs-nom="YouTube" data-bcs-titre="' . esc_attr( $titre ) . '"'
-		. ' data-bcs-src="' . esc_url( 'https://www.youtube-nocookie.com/embed/' . $id . '?rel=0' ) . '">';
+		. ' data-bcs-src="' . esc_url( 'https://www.youtube-nocookie.com/embed/' . $id . '?rel=0&autoplay=1' ) . '"'
+		. ' data-bcs-apercu="' . esc_url( 'https://i.ytimg.com/vi/' . $id . '/hqdefault.jpg' ) . '"'
+		. ' data-bcs-lire="' . esc_attr( sprintf( /* translators: %s: titre de la vidéo. */ __( 'Lire la vidéo : %s', 'bcs' ), $titre ) ) . '">';
 	$html .= '<div class="bcs-video__ecran bcs-tiers-place"><span class="bcs-video__lecture" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
 	$html .= '<p class="bcs-consentement-texte">' . esc_html__( 'La vidéo se lit ici si vous acceptez les cookies de YouTube.', 'bcs' ) . '</p></div>';
 	if ( '' !== trim( $legende ) ) {

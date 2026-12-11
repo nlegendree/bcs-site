@@ -68,7 +68,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Il est **toujours** accompagné d'un bouton « Suivre le club sur Facebook », qui reste seul si les cookies
   sont refusés ou si le fil ne se charge pas.
 - Même règle pour la carte **Google Maps** (page Contact), avec le lien « Ouvrir le plan dans Google Maps »,
-  et pour les **vidéos YouTube** (lecteur youtube-nocookie.com), avec le lien « Voir sur YouTube ».
+  et pour les **vidéos YouTube** (lecteur youtube-nocookie.com), avec le lien « Voir sur YouTube » : après accord,
+  la vignette de la vidéo, et le lecteur ne se charge qu'au clic.
   L'accord est demandé au clic, service par service, par le module `assets/js/consentement.js`
   (blocs de classe `bcs-facebook` ou `bcs-carte-google`, cartes `bcs-video`), et se modifie dans la page Politique de cookies.
 - Le club ajoute une vidéo avec le bloc natif **YouTube** (Intégration) : le thème remplace son rendu par une carte
@@ -100,11 +101,14 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Les membres s'abonnent à l'agenda par un **flux iCalendar** servi par BCS Core (`includes/flux-agenda.php`) :
   `/agenda.ics` (`/?bcs_flux=agenda` en permaliens simples), dates depuis le 1er septembre de la saison en cours,
   heures du club en UTC, sinon journée entière. Chacun choisit ses dates (`bcs_core_choix_flux()`) : la vie du club
-  toujours, `formation=0` pour s'en passer, `equipes=d1,d4` et `disciplines=libre` pour ne garder que ces compétitions
-  (« aucune » : aucune ; absent : toutes, à venir comprises). On pousse l'abonnement : bouton « S'abonner à l'agenda »
-  (bloc `bcs/agenda-abonnement`) **partout où l'agenda s'affiche** (bandeau de la page Agenda, à côté de « Voir tout le
-  calendrier » dans les zones agenda), qui ouvre une fenêtre `popover` (sans JavaScript : l'agenda complet ;
-  avec `assets/abonnement.js` : les choix). Aucun service tiers.
+  toujours ; `formation=inities,stages` (groupes de `bcs_core_groupes_formation()` et stages : l'évènement ne garde que
+  l'horaire de ses groupes), `equipes=d1,pierre-lescaut` (équipe ou famille), `disciplines=libre-r4,5-quilles`
+  (catégorie discipline-niveau ou discipline entière) ; « aucune » : rien ; absent : tout, à venir compris.
+  On pousse l'abonnement : bouton « S'abonner à l'agenda » (bloc `bcs/agenda-abonnement`) **partout où l'agenda
+  s'affiche** (bandeau de la page Agenda, à côté de « Voir tout le calendrier » dans les zones agenda), qui ouvre une
+  fenêtre `popover` (sans JavaScript : l'agenda complet ; avec `assets/abonnement.js` : les choix, en **listes à cocher**,
+  composant `bcs-choix-multiple` du design system, module `assets/js/choix-multiple.js`). Une fenêtre ouverte bloque
+  le défilement de la page. Aucun service tiers.
 - Ce qui n'est pas renseigné ne s'affiche pas : un bloc sans contenu (prochaine date inconnue, petit mot vide…)
   disparaît, sans état « en attente » ni message de remplacement sur le site. L'administration, elle, signale ce qui
   manque (tableau de bord). Seule exception : une **feuille de match pas encore déposée** garde sa carte, avec
