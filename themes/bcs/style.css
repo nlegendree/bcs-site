@@ -3257,7 +3257,7 @@ mark.has-jaune-background-color {
 	gap: 20px;
 }
 
-.bcs-agenda__filtres ul {
+.bcs-agenda__filtres > ul {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
@@ -3688,10 +3688,18 @@ mark.has-jaune-background-color {
 	margin-left: auto;
 }
 
-/* En haut d'une autre saison : le seul lien, pour revenir à la saison en cours. */
+/* Autre saison : le seul lien du haut, pour revenir à la saison en cours, à droite du titre
+   (sous la liste « Saison » des filtres de l'agenda) ; sur un petit écran, sous le titre. */
 .bcs-saisons--retour {
-	justify-content: flex-start;
-	margin: 0 0 8px;
+	align-self: center;
+	margin: 0 0 0 auto;
+}
+
+@media (max-width: 781px) {
+	.bcs-saisons--retour {
+		flex: 1 1 100%;
+		margin: 12px 0 8px;
+	}
 }
 
 @media (max-width: 781px) {
@@ -4067,7 +4075,7 @@ mark.has-jaune-background-color {
 		}
 
 		/* Agenda : un lien par ligne, sur toute la largeur. */
-		.bcs-panneau[popover] ul {
+		.bcs-panneau[popover] > ul {
 			flex-direction: column;
 			gap: 10px;
 			padding: 12px 0 4px;

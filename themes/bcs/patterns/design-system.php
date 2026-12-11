@@ -879,10 +879,10 @@ defined( 'ABSPATH' ) || exit;
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Résultats : une saison à la fois, la saison en cours d’abord ; en bas de la liste, la saison précédente et la suivante, qui gardent les autres filtres.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:html -->
-<p class="bcs-saisons bcs-saisons--retour"><a class="bcs-saisons__lien bcs-saisons__lien--retour" href="#"><span aria-hidden="true">↻</span> <?php esc_html_e( 'Revenir à la saison en cours', 'bcs' ); ?></a></p>
+<div class="bcs-resultats__tete"><p class="bcs-resultats__saison has-x-large-font-size" style="font-weight:800"><?php esc_html_e( 'Saison 2025/2026', 'bcs' ); ?></p><p class="bcs-resultats__nombre"><?php esc_html_e( '64 dates', 'bcs' ); ?></p><p class="bcs-saisons bcs-saisons--retour"><a class="bcs-saisons__lien bcs-saisons__lien--retour" href="#"><span aria-hidden="true">↻</span> <?php esc_html_e( 'Revenir à la saison en cours', 'bcs' ); ?></a></p></div>
 <!-- /wp:html -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Agenda et résultats d’une autre saison : en haut, un seul lien pour revenir à la saison en cours ; une saison précise se choisit dans les filtres. L’agenda montre toute la saison (septembre à août) et s’ouvre sur le mois en cours ; une ligne qui a un résultat ou un compte rendu y mène, en entier.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Agenda et résultats d’une autre saison : un seul lien en haut, à droite du titre (dessous sur mobile), pour revenir à la saison en cours ; une saison précise se choisit dans les filtres. L’agenda montre toute la saison (septembre à août) et s’ouvre sur le mois en cours ; une ligne qui a un résultat ou un compte rendu y mène, en entier.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:html -->
 <nav class="bcs-pagination" aria-label="<?php esc_attr_e( 'Exemple de pagination', 'bcs' ); ?>"><span aria-current="page" class="page-numbers current">1</span><a class="page-numbers" href="#">2</a><a class="page-numbers" href="#">3</a><span class="page-numbers dots">…</span><a class="page-numbers" href="#">16</a><a class="wp-block-query-pagination-next" href="#"><?php esc_html_e( 'Suivant', 'bcs' ); ?> <span aria-hidden="true">→</span></a></nav>

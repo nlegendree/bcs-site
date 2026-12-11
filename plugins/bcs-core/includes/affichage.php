@@ -1530,7 +1530,8 @@ function bcs_core_choix_saison_agenda( string $panneau, string $saison, string $
 }
 
 /**
- * Lien « Revenir à la saison en cours », en haut de l'agenda ou des résultats d'une autre saison.
+ * Lien « Revenir à la saison en cours », dans la tête de l'agenda ou des résultats d'une autre saison
+ * (à droite du titre sur un grand écran, dessous sur un petit).
  *
  * @param string $url Adresse de la saison en cours.
  */
@@ -1752,11 +1753,11 @@ function bcs_core_tete_saison_agenda( string $saison, int $nombre ): string {
 			_n( '%d date', '%d dates', $nombre, 'bcs-core' ),
 			$nombre
 		)
-	) . '</p></div>';
+	) . '</p>';
 	if ( $saison !== $courante ) {
 		$html .= bcs_core_retour_saison_en_cours( bcs_core_lien_saison_agenda( $courante, remove_query_arg( array( 'saison', 'paged' ) ) ) );
 	}
-	return $html;
+	return $html . '</div>';
 }
 
 /**
@@ -2150,11 +2151,12 @@ function bcs_core_bloc_resultats_liste(): string {
 			_n( '%d résultat', '%d résultats', $total, 'bcs-core' ),
 			$total
 		)
-	) . '</p></div>';
+	) . '</p>';
 	$courante = sanitize_title( bcs_core_saison( current_time( 'Y-m-d' ) ) );
 	if ( $saison !== $courante && isset( $saisons[ $courante ] ) ) {
 		$html .= bcs_core_retour_saison_en_cours( bcs_core_lien_saison( $courante ) );
 	}
+	$html .= '</div>';
 
 	if ( $wp_query->have_posts() ) {
 		$lignes = array();
