@@ -133,9 +133,6 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:list-item -->
 <li><?php esc_html_e( 'Tapis et billes neufs à chaque saison', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Bar géré par le club', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
 </div>

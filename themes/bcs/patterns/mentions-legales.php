@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
 <p><?php esc_html_e( 'Siège : 123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen.', 'bcs' ); ?><br><?php esc_html_e( 'Téléphone :', 'bcs' ); ?> <a href="tel:+33964441397">09 64 44 13 97</a><br><?php esc_html_e( 'E-mail :', 'bcs' ); ?> <a href="mailto:76300bcs@gmail.com">76300bcs@gmail.com</a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Numéro RNA :', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'à confirmer', 'bcs' ); ?></mark><br><?php esc_html_e( 'Numéro SIRET :', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'à confirmer', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Numéro RNA : W763003962', 'bcs' ); ?><br><?php esc_html_e( 'Numéro SIRET : 400 379 525 00019', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Directeur de la publication', 'bcs' ); ?></h2>

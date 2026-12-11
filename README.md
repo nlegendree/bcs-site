@@ -216,7 +216,7 @@ Avant tout : reprise des accès OVH et WordPress, comptes du président et des c
 8. **Pages légales** : créer les pages « Mentions légales » (identifiant `mentions-legales`) et « Politique de
    cookies » (identifiant `politique-de-cookies`), y insérer les compositions du même nom, et reprendre leur
    extrait (liste `PREVIEW_PAGES` de `tools/export/to-wxr.mjs`).
-   Le pied de page les relie automatiquement dès qu'elles existent. Compléter les numéros RNA et SIRET.
+   Le pied de page les relie automatiquement dès qu'elles existent. Numéros RNA (W763003962) et SIRET (400 379 525 00019) repris des annuaires publics : les vérifier sur annuaire-entreprises.data.gouv.fr avant la mise en ligne.
 9. **Cookies, Facebook et Google Maps** : à la première visite, une bannière propose « Tout refuser »,
    « Personnaliser » et « Tout accepter » (module `assets/js/consentement.js`). Le fil Facebook (page du club,
    filtre `bcs_facebook_url`) et le plan Google Maps ne se chargent qu'après accord ; le choix est gardé six mois,
