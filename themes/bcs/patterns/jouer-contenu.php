@@ -88,27 +88,20 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 <!-- wp:group {"className":"bcs-horaire","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group bcs-horaire">
-<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
-<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Tous les jours (lundi – vendredi)', 'bcs' ); ?></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"horaires_jours"}}}},"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php echo bcs_info( 'horaires_jours' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"horaires_courts"}}}},"className":"is-style-bcs-grand-chiffre"} -->
 <p class="is-style-bcs-grand-chiffre"><?php echo bcs_info( 'horaires_courts' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:list {"className":"bcs-horaires"} -->
-<ul class="wp-block-list bcs-horaires">
-<!-- wp:list-item -->
-<li><strong><?php esc_html_e( 'Samedi matin', 'bcs' ); ?></strong><br><?php esc_html_e( 'Salle réservée au Ludosport', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><strong><?php esc_html_e( 'Samedi après-midi', 'bcs' ); ?></strong><br><?php esc_html_e( 'Ouvert aux adhérents qui ont la clé du club', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><strong><?php esc_html_e( 'Dimanche', 'bcs' ); ?></strong><br><?php esc_html_e( 'Jour des compétitions :', 'bcs' ); ?> <a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'voir le calendrier', 'bcs' ); ?></a></li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"horaires_autres"}}}},"className":"bcs-creneaux"} -->
+<p class="bcs-creneaux"><?php echo bcs_info( 'horaires_autres' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'Voir le calendrier des compétitions', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
 <!-- wp:column {"className":"is-style-bcs-carte"} -->

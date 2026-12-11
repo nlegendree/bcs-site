@@ -122,8 +122,10 @@ Les images restent sur le site actuel : aucune n'est téléchargée.
 Le blueprint lance ensuite la migration de la phase 3 (`wp bcs resultats migrer`, `wp bcs comptes-rendus migrer`,
 `wp bcs agenda importer`) : l'aperçu montre donc les anciennes pages de résultats devenues des fiches Résultat,
 les comptes rendus devenus des articles et les dates de la saison de l'agenda (page 140) importées, avec les
-mêmes IDs. L'agenda d'une saison passée (`/agenda/?saison=2025-2026`) se lit directement dans les résultats et
-les comptes rendus publiés : aucune date n'est recopiée.
+mêmes IDs. L'agenda montre toute la saison, de septembre à août, et s'ouvre sur le mois en cours ; une date qui a
+un résultat ou un compte rendu y mène d'un clic. L'agenda d'une saison passée (`/agenda/?saison=2025-2026`, liste
+« Saison » des filtres) se lit directement dans les résultats et les comptes rendus publiés : aucune date n'est
+recopiée.
 L'aperçu ne contient aucun résultat, aucune date ni aucun compte rendu fictif : tout vient des anciennes pages.
 Comme en production, où la composition s'insère sous forme de blocs, le blueprint remplace ensuite, dans ces
 pages, le renvoi à la composition (`<!-- wp:pattern … /-->`) par ses blocs : l'éditeur montre alors la page
@@ -231,8 +233,8 @@ Avant tout : reprise des accès OVH et WordPress, comptes du président et des c
    et le plan Google Maps ne se chargent qu'après accord ; le choix est gardé six mois,
    et le lien « Gérer les cookies » du pied de page rouvre la bannière. Rien à régler, aucune extension de cookies
    à installer.
-   **Infos du club** (menu « Infos du club », pour les éditeurs et les administrateurs) : adresse, horaires,
-   téléphone, e-mail, pages Facebook et Instagram. Écrites une seule fois, elles s'affichent partout : pied de
+   **Infos du club** (menu « Infos du club », pour les éditeurs et les administrateurs) : adresse, horaires
+   (jours, ouverture, fermeture et autres moments), téléphone, e-mail, pages Facebook et Instagram. Écrites une seule fois, elles s'affichent partout : pied de
    page, accueil, Jouer au BCS, Contact (et ses boutons d'itinéraire et d'appel), mentions légales, fil Facebook,
    plan Google Maps (option `bcs_infos`, liaison de blocs `bcs/infos` du thème). Sans l'extension, le thème
    affiche les infos actuelles du club. Un champ vidé ne s'affiche plus.

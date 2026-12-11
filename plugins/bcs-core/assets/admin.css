@@ -974,3 +974,26 @@ a.bcs-tuile--fort:focus {
 	min-height: 44px;
 	font-size: 16px;
 }
+
+.bcs-infos h2 {
+	margin-top: 2em;
+}
+
+/* Autres moments des horaires : deux colonnes à remplir, une ligne par moment. */
+.bcs-infos .bcs-creneaux {
+	max-width: 52em;
+}
+
+.bcs-infos .bcs-creneaux td {
+	padding: 6px 8px;
+}
+
+.bcs-infos .bcs-creneaux th:first-child {
+	width: 35%;
+}
+
+.bcs-infos .bcs-creneaux input {
+	width: 100%;
+	min-height: 44px;
+	font-size: 16px;
+}

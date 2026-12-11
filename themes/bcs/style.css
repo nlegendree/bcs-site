@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.6.0
+Version: 0.7.0
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -1354,25 +1354,24 @@ mark.has-jaune-background-color {
 	margin: 0;
 }
 
-.bcs-horaires {
+/* Autres moments (infos du club) : un moment par ligne, séparés d'un filet. */
+.bcs-creneaux {
 	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.bcs-horaires li {
-	margin: 0;
-	padding: 14px 0;
-	border-bottom: 1px solid var(--wp--preset--color--accent-6);
 	line-height: 1.5;
 }
 
-.bcs-horaires li:last-child {
+.bcs-creneaux .bcs-creneau {
+	display: block;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.bcs-creneaux .bcs-creneau:last-child {
 	border-bottom: 0;
 	padding-bottom: 0;
 }
 
-.bcs-horaires strong {
+.bcs-creneaux strong {
 	font-weight: 700;
 }
 
@@ -3307,8 +3306,7 @@ mark.has-jaune-background-color {
 }
 
 /* Un seul trait au-dessus de la liste : celui de l'intertitre du mois, s'il y en a un. */
-.bcs-agenda > .bcs-dates,
-.bcs-agenda__passees .bcs-dates {
+.bcs-agenda > .bcs-dates {
 	border-top: 2px solid var(--wp--preset--color--contrast);
 }
 
@@ -3404,14 +3402,7 @@ mark.has-jaune-background-color {
 	gap: 8px;
 }
 
-.bcs-date__lien {
-	display: inline-flex;
-	align-items: center;
-	min-height: 44px;
-	font-weight: 700;
-}
-
-/* Ligne qui mène à une fiche (liste des résultats) : toute la ligne est cliquable. */
+/* Ligne qui mène à une fiche (résultat, compte rendu) : toute la ligne est cliquable. */
 .bcs-date--lien {
 	position: relative;
 	transition: background-color var(--wp--custom--duree);
@@ -3444,41 +3435,6 @@ mark.has-jaune-background-color {
 
 .bcs-date--lien a:focus-visible {
 	outline: none;
-}
-
-.bcs-agenda__passees {
-	margin-top: 12px;
-}
-
-.bcs-agenda__passees summary {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	min-height: 44px;
-	margin-bottom: 12px;
-	font-size: 22px;
-	font-weight: 800;
-	list-style: none;
-	cursor: pointer;
-}
-
-.bcs-agenda__passees summary::-webkit-details-marker {
-	display: none;
-}
-
-.bcs-agenda__passees summary::before {
-	content: "";
-	flex: none;
-	width: 10px;
-	height: 10px;
-	border-right: 3px solid var(--wp--preset--color--accent-1);
-	border-bottom: 3px solid var(--wp--preset--color--accent-1);
-	transform: rotate(-45deg);
-	transition: transform var(--wp--custom--duree);
-}
-
-.bcs-agenda__passees[open] summary::before {
-	transform: rotate(45deg);
 }
 
 /* Prochaine date sous un résultat : pas de marge en trop. */
@@ -3618,7 +3574,11 @@ mark.has-jaune-background-color {
 /* Filtres de l'agenda : sur un grand écran, les liens restent dans la page (popover neutralisé). */
 .bcs-agenda__filtres[popover] {
 	position: static;
-	display: block;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px 24px;
 	width: auto;
 	height: auto;
 	margin: 0;
@@ -3631,6 +3591,25 @@ mark.has-jaune-background-color {
 
 .bcs-agenda__filtres .bcs-filtres__tete {
 	display: none;
+}
+
+/* Choix de la saison : une liste et le bouton « Afficher ». */
+.bcs-agenda__saison {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.bcs-agenda__saison .bcs-filtres__champ {
+	min-width: 200px;
+}
+
+.bcs-agenda__saison .bcs-liste-champ {
+	min-height: 52px;
+	padding-block: 10px;
+	border-radius: var(--wp--custom--rayon--bouton);
+	font-size: 17px;
 }
 
 /* Intitulés de groupes dans la liste du thème (championnats des équipes). */
@@ -3677,19 +3656,6 @@ mark.has-jaune-background-color {
 	font-weight: 600;
 }
 
-/* Agenda et résultats d'une même saison : liens de l'un vers l'autre, sous le titre de la saison. */
-.bcs-agenda__liens {
-	margin: 0 0 8px;
-	font-weight: 600;
-}
-
-.bcs-agenda__liens a {
-	display: inline-block;
-	padding: 10px 0;
-	color: var(--wp--preset--color--accent-1);
-	text-underline-offset: 0.2em;
-}
-
 .bcs-saisons {
 	display: flex;
 	flex-wrap: wrap;
@@ -3720,6 +3686,12 @@ mark.has-jaune-background-color {
 
 .bcs-saisons__lien--apres {
 	margin-left: auto;
+}
+
+/* En haut d'une autre saison : le seul lien, pour revenir à la saison en cours. */
+.bcs-saisons--retour {
+	justify-content: flex-start;
+	margin: 0 0 8px;
 }
 
 @media (max-width: 781px) {
@@ -4082,6 +4054,16 @@ mark.has-jaune-background-color {
 
 		.bcs-panneau[popover] .bcs-filtres__actions .bcs-filtres__effacer {
 			display: none;
+		}
+
+		.bcs-panneau[popover] .bcs-agenda__saison {
+			flex-direction: column;
+			align-items: stretch;
+			margin-top: 12px;
+		}
+
+		.bcs-panneau[popover] .bcs-agenda__saison .bcs-filtres__actions .wp-element-button {
+			width: 100%;
 		}
 
 		/* Agenda : un lien par ligne, sur toute la largeur. */

@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 <h1 class="wp-block-heading bcs-bandeau-titre"><?php esc_html_e( 'Le billard français, à deux pas de chez vous', 'bcs' ); ?></h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bcs-mesure bcs-bandeau-chapeau","fontSize":"large"} -->
-<p class="bcs-mesure bcs-bandeau-chapeau has-large-font-size"><?php esc_html_e( 'Un club associatif, des tapis et des billes changés à chaque saison et des passionnés pour vous accueillir. Poussez la porte : on vous prête une queue.', 'bcs' ); ?></p>
+<p class="bcs-mesure bcs-bandeau-chapeau has-large-font-size"><?php esc_html_e( 'Un club associatif, des tapis et des billes changés à chaque saison et des passionnés pour vous accueillir.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">

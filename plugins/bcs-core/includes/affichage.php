@@ -396,6 +396,14 @@ function bcs_core_enregistrer_blocs(): void {
 add_action( 'init', 'bcs_core_enregistrer_blocs' );
 
 /**
+ * Petit module de l'agenda complet : ouvre la page sur le mois en cours (chargé par le bloc, s'il le faut).
+ */
+function bcs_core_module_agenda(): void {
+	wp_register_script_module( 'bcs-core-agenda', BCS_CORE_URL . 'assets/agenda.js', array(), BCS_CORE_VERSION );
+}
+add_action( 'init', 'bcs_core_module_agenda' );
+
+/**
  * Dans l'éditeur, les blocs s'affichent par le rendu du serveur (script natif, sans construction).
  */
 function bcs_core_scripts_blocs(): void {
@@ -1100,7 +1108,8 @@ function bcs_core_pastille_genre( string $genre ): string {
 }
 
 /**
- * Une ligne de l'agenda : jour, titre, détails selon le genre, étiquette ou lien vers le résultat / le compte rendu.
+ * Une ligne de l'agenda : jour, titre, détails selon le genre, étiquette du genre ; la ligne mène au résultat
+ * ou au compte rendu, s'il y en a un.
  *
  * @param WP_Post $date Date d'agenda.
  */
@@ -1182,13 +1191,8 @@ function bcs_core_ligne_agenda( WP_Post $date ): string {
 	if ( $passee && ! $resultat && ! $compte ) {
 		array_unshift( $lignes, '<span class="bcs-date__terminee">' . esc_html__( 'Terminé', 'bcs-core' ) . '</span>' );
 	}
-	if ( $resultat ) {
-		$droite = '<a class="bcs-date__lien" href="' . esc_url( (string) get_permalink( $resultat ) ) . '">' . esc_html__( 'Voir le résultat', 'bcs-core' ) . '<span class="screen-reader-text"> : ' . esc_html( get_the_title( $date ) ) . '</span></a>';
-	} elseif ( $compte ) {
-		$droite = '<a class="bcs-date__lien" href="' . esc_url( (string) get_permalink( $compte ) ) . '">' . esc_html__( 'Lire le compte rendu', 'bcs-core' ) . '<span class="screen-reader-text"> : ' . esc_html( get_the_title( $date ) ) . '</span></a>';
-	} else {
-		$droite = bcs_core_pastille_genre( $genre );
-	}
+	// La ligne entière mène au résultat, sinon au compte rendu ; à droite, l'étiquette du genre.
+	$fiche = $resultat ? $resultat : $compte;
 
 	return bcs_core_ligne_datee(
 		array(
@@ -1196,8 +1200,9 @@ function bcs_core_ligne_agenda( WP_Post $date ): string {
 			'genre'  => $genre,
 			'passee' => $passee,
 			'titre'  => get_the_title( $date ),
+			'url'    => $fiche ? (string) get_permalink( $fiche ) : '',
 			'lignes' => $lignes,
-			'droite' => $droite,
+			'droite' => bcs_core_pastille_genre( $genre ),
 		)
 	);
 }
@@ -1208,21 +1213,32 @@ function bcs_core_ligne_agenda( WP_Post $date ): string {
  * @param array<int, array{0: string, 1: string}> $lignes  Date AAAA-MM-JJ et HTML de la ligne.
  * @param bool                                    $mois    Ranger par mois.
  * @param int                                     $niveau  Niveau des intertitres de mois.
+ * @param string                                  $ancre   Mois (AAAA-MM) dont l'intertitre porte l'ancre
+ *                                                         #mois-en-cours : le premier mois de la liste à partir
+ *                                                         de celui-ci, sinon le dernier. Vide : pas d'ancre.
  */
-function bcs_core_lignes_par_mois( array $lignes, bool $mois, int $niveau = 3 ): string {
+function bcs_core_lignes_par_mois( array $lignes, bool $mois, int $niveau = 3, string $ancre = '' ): string {
+	$lignes = array_values( array_filter( $lignes, static fn( $l ) => '' !== $l[1] ) );
+	$cible  = '';
+	if ( $mois && '' !== $ancre && $lignes ) {
+		$cible = substr( $lignes[ count( $lignes ) - 1 ][0], 0, 7 );
+		foreach ( $lignes as $l ) {
+			if ( substr( $l[0], 0, 7 ) >= $ancre ) {
+				$cible = substr( $l[0], 0, 7 );
+				break;
+			}
+		}
+	}
 	$html    = '';
 	$courant = '';
 	foreach ( $lignes as list( $jour, $ligne ) ) {
-		if ( '' === $ligne ) {
-			continue;
-		}
 		$cle = $mois ? substr( $jour, 0, 7 ) : 'liste';
 		if ( $cle !== $courant ) {
 			$html   .= '' === $courant ? '' : '</ul>';
 			$courant = $cle;
 			if ( $mois ) {
 				$nom   = bcs_core_mois()[ (int) substr( $jour, 5, 2 ) ] ?? '';
-				$html .= '<h' . $niveau . ' class="bcs-agenda__mois">' . esc_html( ucfirst( $nom ) . ' ' . substr( $jour, 0, 4 ) ) . '</h' . $niveau . '>';
+				$html .= '<h' . $niveau . ' class="bcs-agenda__mois"' . ( $cle === $cible ? ' id="mois-en-cours"' : '' ) . '>' . esc_html( ucfirst( $nom ) . ' ' . substr( $jour, 0, 4 ) ) . '</h' . $niveau . '>';
 			}
 			$html .= '<ul class="bcs-dates">';
 		}
@@ -1353,7 +1369,8 @@ add_action( 'added_post_meta', 'bcs_core_oublier_saisons_agenda_meta', 10, 3 );
 add_action( 'updated_post_meta', 'bcs_core_oublier_saisons_agenda_meta', 10, 3 );
 
 /**
- * Adresse de l'agenda d'une saison (« 2025/2026 ») : la saison en cours a l'adresse de l'agenda, sans paramètre.
+ * Adresse de l'agenda d'une saison (« 2025/2026 ») : la saison en cours a l'adresse de l'agenda, sans paramètre,
+ * et s'ouvre sur le mois en cours.
  *
  * @param string $saison Saison.
  * @param string $base   Adresse de départ (filtres gardés), l'agenda du club par défaut.
@@ -1363,7 +1380,7 @@ function bcs_core_lien_saison_agenda( string $saison, string $base = '' ): strin
 	if ( '' === $base ) {
 		return '';
 	}
-	return ( bcs_core_saison( current_time( 'Y-m-d' ) ) === $saison ? $base : add_query_arg( 'saison', sanitize_title( $saison ), $base ) ) . '#agenda';
+	return bcs_core_saison( current_time( 'Y-m-d' ) ) === $saison ? $base . '#mois-en-cours' : add_query_arg( 'saison', sanitize_title( $saison ), $base ) . '#agenda';
 }
 
 /**
@@ -1390,12 +1407,14 @@ function bcs_core_nav_saisons( string $avant, string $apres, callable $lien ): s
 }
 
 /**
- * Bloc bcs/agenda : prochaines dates du club, filtrables par genre (liens, sans JavaScript).
- * Sur un petit écran, les liens des filtres s'ouvrent depuis le bas de l'écran, par la barre « Filtrer »
+ * Bloc bcs/agenda : dates du club, filtrables par genre (liens, sans JavaScript).
+ * Sur un petit écran, les filtres s'ouvrent depuis le bas de l'écran, par la barre « Filtrer »
  * placée à la fin de l'agenda (attribut popover).
  *
  * Attributs : genres (« individuel,equipe »), nombre (0 = toutes), filtres, mois (rangement par mois),
- * passees (dates passées de la saison, repliées), vide (message s'il n'y a aucune date).
+ * saisons (l'agenda complet : une saison entière, du 1er septembre au 31 août, avec l'ancre #mois-en-cours,
+ * une liste des saisons dans les filtres et les saisons voisines en bas), vide (message s'il n'y a aucune date).
+ * L'attribut passees, ancien, n'a plus d'effet : la saison entière s'affiche.
  *
  * @param array $attributs Attributs.
  */
@@ -1412,10 +1431,10 @@ function bcs_core_bloc_agenda( $attributs ): string {
 	$nombre   = max( 0, (int) ( $attributs['nombre'] ?? 0 ) );
 	$today    = current_time( 'Y-m-d' );
 	$depuis   = $mois ? substr( $today, 0, 8 ) . '01' : $today;
-	// Une autre saison que la saison en cours (/agenda/?saison=2025-2026) : toutes ses dates, comme les résultats.
+	$complet  = ! empty( $attributs['saisons'] );
 	$courante = bcs_core_saison( $today );
-	$saison   = ! empty( $attributs['saisons'] ) ? bcs_core_saison_agenda_demandee() : '';
-	$saison   = $saison === $courante ? '' : $saison;
+	$saison   = $complet ? bcs_core_saison_agenda_demandee() : '';
+	$saison   = '' !== $saison ? $saison : $courante;
 	$ancre    = $filtres ? 'agenda' : '';
 	$identite = '' !== $ancre ? array( 'id' => $ancre ) : array();
 	$panneau  = '';
@@ -1424,18 +1443,24 @@ function bcs_core_bloc_agenda( $attributs ): string {
 	$html = '';
 	if ( $filtres ) {
 		$base    = remove_query_arg( array( 'genre', 'paged' ) );
+		$retour  = $complet && $saison === $courante ? '#mois-en-cours' : '#' . $ancre;
 		$liens   = array( '' => __( 'Tout', 'bcs-core' ) ) + array_intersect_key( bcs_core_genres_agenda(), array_flip( array_map( 'trim', explode( ',', (string) ( $attributs['genres'] ?? '' ) ) ) ) );
 		$liens   = count( $liens ) > 1 ? $liens : array( '' => __( 'Tout', 'bcs-core' ) ) + bcs_core_genres_agenda();
 		$panneau = 'bcs-agenda-filtres' . ( ++$numero > 1 ? '-' . $numero : '' );
 		$html   .= '<nav id="' . esc_attr( $panneau ) . '" class="bcs-agenda__filtres bcs-panneau" popover aria-labelledby="' . esc_attr( $panneau . '-titre' ) . '">' . bcs_core_tete_panneau( $panneau, __( 'Filtrer l’agenda', 'bcs-core' ) ) . '<ul>';
 		foreach ( $liens as $slug => $libelle ) {
-			$url   = ( '' === $slug ? $base : add_query_arg( 'genre', $slug, $base ) ) . '#' . $ancre;
+			$url   = ( '' === $slug ? $base : add_query_arg( 'genre', $slug, $base ) ) . $retour;
 			$html .= '<li><a class="bcs-filtre bcs-pastille bcs-pastille--' . esc_attr( '' === $slug ? 'tout' : ( 'vie-du-club' === $slug ? 'vie' : $slug ) ) . ( $slug === $choisi ? ' bcs-pastille--active' : '' ) . '" href="' . esc_url( $url ) . '"' . ( $slug === $choisi ? ' aria-current="true"' : '' ) . '>' . esc_html( $libelle ) . '</a></li>';
 		}
-		$html .= '</ul></nav>';
+		$html .= '</ul>';
+		if ( $complet ) {
+			$html .= bcs_core_choix_saison_agenda( $panneau, $saison, $choisi );
+		}
+		$html .= '</nav>';
 	}
 
-	if ( '' !== $saison ) {
+	if ( $complet ) {
+		// L'agenda complet : la saison entière, de septembre à août, l'intertitre du mois en cours en ancre.
 		$debut  = substr( $saison, 0, 4 );
 		$lignes = bcs_core_entrees_agenda(
 			array(
@@ -1445,12 +1470,15 @@ function bcs_core_bloc_agenda( $attributs ): string {
 			)
 		);
 		$html .= bcs_core_tete_saison_agenda( $saison, count( $lignes ) );
-		$html .= $lignes ? bcs_core_lignes_par_mois( $lignes, true, 3 ) : '<p class="bcs-vide">' . esc_html( '' !== $choisi ? __( 'Aucune date de ce type cette saison.', 'bcs-core' ) : __( 'Aucune date dans l’agenda cette saison.', 'bcs-core' ) ) . '</p>';
+		$html .= $lignes ? bcs_core_lignes_par_mois( $lignes, true, 3, $saison === $courante ? substr( $today, 0, 7 ) : '' ) : '<p class="bcs-vide"' . ( $saison === $courante ? ' id="mois-en-cours"' : '' ) . '>' . esc_html( '' !== $choisi ? __( 'Aucune date de ce type cette saison.', 'bcs-core' ) : __( 'Aucune date dans l’agenda cette saison.', 'bcs-core' ) ) . '</p>';
 		$html .= bcs_core_nav_saisons_agenda( $saison );
 		if ( '' !== $panneau ) {
 			$html .= bcs_core_barre_filtre( $panneau, '' !== $choisi ? 1 : 0 );
 		}
-		return '<div ' . get_block_wrapper_attributes( array_merge( array( 'class' => 'bcs-auto bcs-agenda' ), $identite ) ) . '>' . $html . '</div>';
+		if ( $saison === $courante ) {
+			wp_enqueue_script_module( 'bcs-core-agenda' );
+		}
+		return '<div ' . get_block_wrapper_attributes( array_merge( array( 'class' => 'bcs-auto bcs-agenda bcs-agenda--saison' ), $identite ) ) . '>' . $html . '</div>';
 	}
 
 	$dates = bcs_core_dates(
@@ -1470,37 +1498,47 @@ function bcs_core_bloc_agenda( $attributs ): string {
 		$html .= '<p class="bcs-vide">' . esc_html( '' !== $choisi ? __( 'Aucune date de ce type à venir pour le moment.', 'bcs-core' ) : $vide ) . '</p>';
 	}
 
-	if ( ! empty( $attributs['passees'] ) ) {
-		$saison  = bcs_core_saison( $today );
-		$debut   = substr( $saison, 0, 4 ) . '-09-01';
-		$veille  = gmdate( 'Y-m-d', (int) strtotime( $depuis . ' -1 day' ) );
-		$passees = $debut <= $veille ? bcs_core_entrees_agenda(
-			array(
-				'genres' => $genres,
-				'depuis' => $debut,
-				'jusqua' => $veille,
-				'ordre'  => 'DESC',
-			)
-		) : array();
-		if ( $passees ) {
-			$html .= '<details class="bcs-agenda__passees"><summary>' . esc_html(
-				sprintf(
-					/* translators: %s: saison (2026/2027). */
-					__( 'Dates passées de la saison %s', 'bcs-core' ),
-					$saison
-				)
-			) . '</summary>' . bcs_core_lignes_par_mois( $passees, false ) . '</details>';
-		}
-	}
-	if ( ! empty( $attributs['saisons'] ) ) {
-		$html .= bcs_core_nav_saisons_agenda( $courante );
-	}
-
 	if ( '' !== $panneau ) {
 		$html .= bcs_core_barre_filtre( $panneau, '' !== $choisi ? 1 : 0 );
 	}
 
 	return '<div ' . get_block_wrapper_attributes( array_merge( array( 'class' => 'bcs-auto bcs-agenda' ), $identite ) ) . '>' . $html . '</div>';
+}
+
+/**
+ * Choix de la saison dans les filtres de l'agenda : une liste et un bouton (formulaire ordinaire, sans JavaScript),
+ * qui gardent le genre choisi. La liste porte data-bcs-liste : le thème peut la remplacer par la sienne.
+ *
+ * @param string $panneau Identifiant du panneau des filtres.
+ * @param string $saison  Saison affichée (« 2025/2026 »).
+ * @param string $genre   Genre choisi, ou vide.
+ */
+function bcs_core_choix_saison_agenda( string $panneau, string $saison, string $genre ): string {
+	$action = bcs_core_url_agenda();
+	$action = '' !== $action ? $action : remove_query_arg( array( 'saison', 'genre', 'paged' ) );
+	$id     = $panneau . '-saison';
+	$html   = '<form class="bcs-agenda__saison" method="get" action="' . esc_url( $action . '#agenda' ) . '">';
+	$html  .= '<p class="bcs-filtres__champ"><label for="' . esc_attr( $id ) . '">' . esc_html__( 'Saison', 'bcs-core' ) . '</label><select id="' . esc_attr( $id ) . '" name="saison" data-bcs-liste>';
+	foreach ( bcs_core_saisons_agenda() as $s ) {
+		$html .= '<option value="' . esc_attr( sanitize_title( $s ) ) . '"' . selected( $saison, $s, false ) . '>' . esc_html( $s ) . '</option>';
+	}
+	$html .= '</select></p>';
+	if ( '' !== $genre ) {
+		$html .= '<input type="hidden" name="genre" value="' . esc_attr( $genre ) . '">';
+	}
+	return $html . '<p class="bcs-filtres__actions"><button type="submit" class="wp-element-button">' . esc_html__( 'Afficher', 'bcs-core' ) . '</button></p></form>';
+}
+
+/**
+ * Lien « Revenir à la saison en cours », en haut de l'agenda ou des résultats d'une autre saison.
+ *
+ * @param string $url Adresse de la saison en cours.
+ */
+function bcs_core_retour_saison_en_cours( string $url ): string {
+	if ( '' === $url ) {
+		return '';
+	}
+	return '<p class="bcs-saisons bcs-saisons--retour"><a class="bcs-saisons__lien bcs-saisons__lien--retour" href="' . esc_url( $url ) . '"><span aria-hidden="true">↻</span> ' . esc_html__( 'Revenir à la saison en cours', 'bcs-core' ) . '</a></p>';
 }
 
 /**
@@ -1669,8 +1707,9 @@ function bcs_core_ligne_agenda_resultat( array $r ): string {
 			'genre'  => $r['type'],
 			'passee' => true,
 			'titre'  => $titre,
+			'url'    => (string) get_permalink( $r['id'] ),
 			'lignes' => $lignes,
-			'droite' => '<a class="bcs-date__lien" href="' . esc_url( (string) get_permalink( $r['id'] ) ) . '">' . esc_html__( 'Voir le résultat', 'bcs-core' ) . '<span class="screen-reader-text"> : ' . esc_html( $titre ) . '</span></a>',
+			'droite' => bcs_core_pastille_genre( $r['type'] ),
 		)
 	);
 }
@@ -1689,20 +1728,22 @@ function bcs_core_ligne_agenda_compte_rendu( WP_Post $article, string $jour ): s
 			'genre'  => 'vie-du-club',
 			'passee' => true,
 			'titre'  => $titre,
+			'url'    => (string) get_permalink( $article ),
 			'lignes' => array(),
-			'droite' => '<a class="bcs-date__lien" href="' . esc_url( (string) get_permalink( $article ) ) . '">' . esc_html__( 'Lire le compte rendu', 'bcs-core' ) . '<span class="screen-reader-text"> : ' . esc_html( $titre ) . '</span></a>',
+			'droite' => bcs_core_pastille_genre( 'vie-du-club' ),
 		)
 	);
 }
 
 /**
- * En-tête de l'agenda d'une saison passée : « Saison 2025/2026 », nombre de dates, liens vers les résultats
- * de la saison et vers l'agenda en cours.
+ * En-tête de l'agenda d'une saison : « Saison 2025/2026 », nombre de dates et, pour une autre saison que
+ * la saison en cours, le lien pour y revenir.
  *
  * @param string $saison Saison (« 2025/2026 »).
  * @param int    $nombre Nombre de dates affichées.
  */
 function bcs_core_tete_saison_agenda( string $saison, int $nombre ): string {
+	$courante = bcs_core_saison( current_time( 'Y-m-d' ) );
 	/* translators: %s: saison (« 2025/2026 »). */
 	$html  = '<div class="bcs-resultats__tete"><h2 class="bcs-resultats__saison">' . esc_html( sprintf( __( 'Saison %s', 'bcs-core' ), $saison ) ) . '</h2>';
 	$html .= '<p class="bcs-resultats__nombre" role="status">' . esc_html(
@@ -1712,15 +1753,10 @@ function bcs_core_tete_saison_agenda( string $saison, int $nombre ): string {
 			$nombre
 		)
 	) . '</p></div>';
-	$liens = array();
-	if ( post_type_exists( 'bcs_resultat' ) && isset( bcs_core_saisons_resultats()[ sanitize_title( $saison ) ] ) ) {
-		$liens[] = '<a href="' . esc_url( bcs_core_lien_saison( sanitize_title( $saison ) ) ) . '">' . esc_html(
-			/* translators: %s: saison (« 2025/2026 »). */
-			sprintf( __( 'Résultats de la saison %s', 'bcs-core' ), $saison )
-		) . '</a>';
+	if ( $saison !== $courante ) {
+		$html .= bcs_core_retour_saison_en_cours( bcs_core_lien_saison_agenda( $courante, remove_query_arg( array( 'saison', 'paged' ) ) ) );
 	}
-	$liens[] = '<a href="' . esc_url( remove_query_arg( array( 'saison', 'genre' ) ) . '#agenda' ) . '">' . esc_html__( 'Revenir aux prochaines dates', 'bcs-core' ) . '</a>';
-	return $html . '<p class="bcs-agenda__liens">' . implode( ' · ', $liens ) . '</p>';
+	return $html;
 }
 
 /**
@@ -2115,15 +2151,9 @@ function bcs_core_bloc_resultats_liste(): string {
 			$total
 		)
 	) . '</p></div>';
-	// L'agenda de la même saison (dates, lieux, poules), quand il en a.
-	if ( '' !== $nom && in_array( $nom, bcs_core_saisons_agenda(), true ) ) {
-		$agenda = bcs_core_lien_saison_agenda( $nom );
-		if ( '' !== $agenda ) {
-			$html .= '<p class="bcs-agenda__liens"><a href="' . esc_url( $agenda ) . '">' . esc_html(
-				/* translators: %s: saison (« 2025/2026 »). */
-				sprintf( __( 'Agenda de la saison %s', 'bcs-core' ), $nom )
-			) . '</a></p>';
-		}
+	$courante = sanitize_title( bcs_core_saison( current_time( 'Y-m-d' ) ) );
+	if ( $saison !== $courante && isset( $saisons[ $courante ] ) ) {
+		$html .= bcs_core_retour_saison_en_cours( bcs_core_lien_saison( $courante ) );
 	}
 
 	if ( $wp_query->have_posts() ) {

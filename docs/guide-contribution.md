@@ -94,7 +94,7 @@ et le lien vers les feuilles de la Ligue de Normandie.
 
 ---
 
-## 3. Modifier un tarif, un horaire, un texte (moins d'1 minute)
+## 3. Modifier un tarif, un texte (moins d'1 minute)
 
 1. Sur le tableau de bord, section **Pages du site**, cliquez sur la page : **Jouer au BCS (tarifs et horaires)**.
 2. La page s'ouvre telle qu'elle apparaît sur le site. **Cliquez dans la case du tableau** à changer
@@ -115,6 +115,9 @@ enregistré.
 
 1. Sur le tableau de bord, cliquez sur **Infos du club** (ou dans le menu de gauche).
 2. Corrigez le champ : adresse, horaires, téléphone, e-mail, page Facebook ou compte Instagram.
+   Les horaires tiennent en trois cases : **jours d'ouverture** (« Du lundi au vendredi »), **ouverture** (« 14 h »)
+   et **fermeture** (« 20 h »). Dessous, les **autres moments** (« Samedi matin » : « Salle réservée au Ludosport »),
+   une ligne chacun : deux lignes vides attendent un nouveau moment, et vider la case « Quand » retire une ligne.
 3. **Enregistrer les infos du club**.
 
 ![L'écran « Infos du club »](captures/infos-du-club.png)
@@ -122,7 +125,8 @@ enregistré.
 Écrites une seule fois ici, ces infos changent partout : pied de page, accueil, Jouer au BCS, Contact
 (et ses boutons « Calculer mon itinéraire » et « Appeler le club »), mentions légales, plan Google Maps.
 Un champ vidé ne s'affiche plus (par exemple, sans compte Instagram, le logo Instagram disparaît).
-Le détail des horaires (créneaux, vacances) reste dans la page Jouer au BCS.
+Les horaires s'écrivent tout seuls aux bons endroits : « Du lundi au vendredi, de 14 h à 20 h » dans le pied de
+page et l'accueil, « 14 h – 20 h » et les autres moments dans la page Jouer au BCS. Rien à changer dans les pages.
 
 ---
 
@@ -134,7 +138,7 @@ l'administration simplifiée :
 - le **menu** (ajouter une rubrique demande une page et sa mise en page) ;
 - une **nouvelle mise en page** ou une nouvelle section (le contenu des sections existantes, lui, se modifie) ;
 - les bandeaux des pages **Agenda** et **Résultats**, la **page introuvable** (404), les messages du formulaire de
-  contact et les libellés des listes (filtres, « Voir le résultat »…) ;
+  contact et les libellés des listes (filtres, « Revenir à la saison en cours »…) ;
 - le bandeau des **partenaires** (réservé aux administrateurs : Apparence > Éditeur > Parties de modèle).
 
 ---

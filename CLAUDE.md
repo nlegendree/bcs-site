@@ -84,10 +84,13 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - L'archive des résultats montre **une saison à la fois** (la saison en cours par défaut, `bcs_core_saison_affichee()`),
   avec des liens vers la saison précédente et la suivante : pas de pagination. Ailleurs, la pagination dit
   « Précédent » et « Suivant ».
-- L'agenda se lit **par saison**, comme les résultats (`/agenda/?saison=2025-2026`, navigation partagée
-  `bcs_core_nav_saisons()`, liens croisés « Agenda de la saison » / « Résultats de la saison »). Une saison passée
-  n'est pas recopiée en dates : elle se lit dans les résultats et les comptes rendus publiés
-  (`bcs_core_entrees_agenda()`). L'import de la page 140 part du début de la saison (1er septembre).
+- L'agenda se lit **par saison entière**, comme les résultats : du 1er septembre au 31 août, rangé par mois, l'intertitre
+  du mois en cours en ancre `#mois-en-cours` (la page s'y ouvre). Autre saison : `/agenda/?saison=2025-2026`, par la
+  liste « Saison » des filtres ou les liens du bas (`bcs_core_nav_saisons()`) ; en haut, seulement « Revenir à la
+  saison en cours ». Pas de liens croisés agenda / résultats : une ligne qui a un résultat ou un compte rendu y mène
+  en entier, avec son étiquette de genre (jamais de lien « Voir le résultat »). Une saison passée n'est pas recopiée
+  en dates : elle se lit dans les résultats et les comptes rendus publiés (`bcs_core_entrees_agenda()`).
+  L'import de la page 140 part du début de la saison (1er septembre).
 - Ce qui n'est pas renseigné ne s'affiche pas : un bloc sans contenu (prochaine date inconnue, petit mot vide…)
   disparaît, sans état « en attente » ni message de remplacement sur le site. L'administration, elle, signale ce qui
   manque (tableau de bord). Seule exception : une **feuille de match pas encore déposée** garde sa carte, avec
@@ -121,6 +124,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   l'écran « Infos du club » de BCS Core (`includes/infos.php`, option `bcs_infos`), lues par le thème
   (`bcs_infos()`, `bcs_info()`, valeurs par défaut sans l'extension) et affichées par la liaison de blocs
   `bcs/infos` (`{"cle":"telephone_lien"}`…). Jamais une de ces infos écrite en dur dans une composition.
+  Horaires : jours, ouverture, fermeture et autres moments (`creneaux`) ; les textes affichés en découlent
+  (`horaires`, `horaires_jours`, `horaires_courts`, `horaires_autres`), rien n'est saisi deux fois.
 - Une nouvelle page structurelle s'ajoute à `bcs_core_noms_pages_du_site()` (liste « Pages du site », protégée
   contre la corbeille et les changements d'adresse).
 - Les pages s'ouvrent en entier dans l'éditeur (mode `template-locked`, réglé par le thème) : tout ce qui s'affiche

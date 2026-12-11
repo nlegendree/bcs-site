@@ -339,10 +339,11 @@ Dans un navigateur en navigation privée (sans être connecté) :
 - [ ] `/resultats/` montre la saison en cours, les filtres marchent, les liens « saison précédente » aussi.
 - [ ] Trois fiches au hasard (un individuel récent avec plusieurs poules, une rencontre par équipes, une fiche
       légère de 2013) : titre, date, lieu, joueurs, feuilles qui s'ouvrent.
-- [ ] `/agenda/` : les dates à venir, avec leurs horaires de formation, les dates passées de la saison, et le
-      lien vers la saison précédente (faite des résultats et des comptes rendus).
+- [ ] `/agenda/` : toute la saison (septembre à août), ouverte sur le mois en cours ; une date passée qui a un
+      résultat ou un compte rendu y mène ; la liste « Saison » des filtres et le lien vers la saison précédente
+      (faite des résultats et des comptes rendus).
 - [ ] **Infos du club** (menu de l'administration) : adresse, horaires, téléphone, e-mail et réseaux sont les
-      bons ; ils s'affichent dans le pied de page, l'accueil, Contact et les mentions légales.
+      bons ; ils s'affichent dans le pied de page, l'accueil, Jouer au BCS, Contact et les mentions légales.
 - [ ] La page **Vie du club** et deux comptes rendus anciens (photos visibles).
 - [ ] Le **formulaire de contact** envoie bien un message, à l'adresse du club (en faire un essai).
 - [ ] Sur **téléphone** : accueil, menu, une fiche résultat, l'agenda.

@@ -879,10 +879,10 @@ defined( 'ABSPATH' ) || exit;
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Résultats : une saison à la fois, la saison en cours d’abord ; en bas de la liste, la saison précédente et la suivante, qui gardent les autres filtres.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:html -->
-<p class="bcs-agenda__liens"><a href="#"><?php esc_html_e( 'Agenda de la saison 2025/2026', 'bcs' ); ?></a></p>
+<p class="bcs-saisons bcs-saisons--retour"><a class="bcs-saisons__lien bcs-saisons__lien--retour" href="#"><span aria-hidden="true">↻</span> <?php esc_html_e( 'Revenir à la saison en cours', 'bcs' ); ?></a></p>
 <!-- /wp:html -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Agenda et résultats se répondent : sous le titre d’une saison, un lien mène à la même saison de l’autre liste. L’agenda d’une saison passée est fait des résultats et des comptes rendus publiés.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Agenda et résultats d’une autre saison : en haut, un seul lien pour revenir à la saison en cours ; une saison précise se choisit dans les filtres. L’agenda montre toute la saison (septembre à août) et s’ouvre sur le mois en cours ; une ligne qui a un résultat ou un compte rendu y mène, en entier.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:html -->
 <nav class="bcs-pagination" aria-label="<?php esc_attr_e( 'Exemple de pagination', 'bcs' ); ?>"><span aria-current="page" class="page-numbers current">1</span><a class="page-numbers" href="#">2</a><a class="page-numbers" href="#">3</a><span class="page-numbers dots">…</span><a class="page-numbers" href="#">16</a><a class="wp-block-query-pagination-next" href="#"><?php esc_html_e( 'Suivant', 'bcs' ); ?> <span aria-hidden="true">→</span></a></nav>

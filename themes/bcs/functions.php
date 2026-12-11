@@ -87,17 +87,18 @@ function bcs_module_formulaire( $html, $tag ) {
 add_filter( 'do_shortcode_tag', 'bcs_module_formulaire', 10, 2 );
 
 /**
- * Charge la liste déroulante du thème avec les filtres de l'archive des résultats (extension BCS Core).
+ * Charge la liste déroulante du thème avec les filtres des résultats et de l'agenda (extension BCS Core).
  *
  * @param string $html Rendu du bloc.
  */
 function bcs_module_liste( string $html ): string {
-	if ( '' !== $html ) {
+	if ( str_contains( $html, 'data-bcs-liste' ) ) {
 		wp_enqueue_script_module( 'bcs-liste' );
 	}
 	return $html;
 }
 add_filter( 'render_block_bcs/resultats-filtres', 'bcs_module_liste' );
+add_filter( 'render_block_bcs/agenda', 'bcs_module_liste' );
 
 /**
  * Applique la même feuille de style dans l'éditeur de blocs.
@@ -245,20 +246,36 @@ function bcs_url_par_chemin( string $chemin ): string {
  */
 
 /**
- * Infos du club par défaut.
+ * Infos du club par défaut. Les horaires tiennent en trois champs (jours, ouverture, fermeture) et une liste
+ * d'autres moments (« Samedi matin » : « Salle réservée au Ludosport ») : tout le reste en découle.
  *
- * @return array<string, string>
+ * @return array<string, string|array<int, array{quand: string, precision: string}>>
  */
 function bcs_infos_par_defaut(): array {
 	return array(
-		'adresse'         => __( '123 rue Pierre-Jean de Béranger', 'bcs' ),
-		'ville'           => __( '76300 Sotteville-lès-Rouen', 'bcs' ),
-		'horaires'        => __( 'Tous les jours, de 14 h à 20 h', 'bcs' ),
-		'horaires_courts' => __( '14 h – 20 h', 'bcs' ),
-		'telephone'       => '09 64 44 13 97',
-		'email'           => '76300bcs@gmail.com',
-		'facebook'        => 'https://www.facebook.com/Perefouras1234/',
-		'instagram'       => 'https://www.instagram.com/billard_club_sottevillais/',
+		'adresse'   => __( '123 rue Pierre-Jean de Béranger', 'bcs' ),
+		'ville'     => __( '76300 Sotteville-lès-Rouen', 'bcs' ),
+		'jours'     => __( 'Du lundi au vendredi', 'bcs' ),
+		'ouverture' => __( '14 h', 'bcs' ),
+		'fermeture' => __( '20 h', 'bcs' ),
+		'creneaux'  => array(
+			array(
+				'quand'     => __( 'Samedi matin', 'bcs' ),
+				'precision' => __( 'Salle réservée au Ludosport', 'bcs' ),
+			),
+			array(
+				'quand'     => __( 'Samedi après-midi', 'bcs' ),
+				'precision' => __( 'Ouvert aux adhérents qui ont la clé du club', 'bcs' ),
+			),
+			array(
+				'quand'     => __( 'Dimanche', 'bcs' ),
+				'precision' => __( 'Jour des compétitions', 'bcs' ),
+			),
+		),
+		'telephone' => '09 64 44 13 97',
+		'email'     => '76300bcs@gmail.com',
+		'facebook'  => 'https://www.facebook.com/Perefouras1234/',
+		'instagram' => 'https://www.instagram.com/billard_club_sottevillais/',
 	);
 }
 
@@ -266,7 +283,7 @@ function bcs_infos_par_defaut(): array {
  * Infos du club : celles enregistrées dans l'écran « Infos du club », sinon celles par défaut.
  * Un champ vidé dans l'écran reste vide (l'info ne s'affiche plus).
  *
- * @return array<string, string>
+ * @return array<string, string|array<int, array{quand: string, precision: string}>>
  */
 function bcs_infos(): array {
 	$defaut      = bcs_infos_par_defaut();
@@ -274,7 +291,18 @@ function bcs_infos(): array {
 	$infos       = $defaut;
 	if ( is_array( $enregistres ) ) {
 		foreach ( array_keys( $defaut ) as $cle ) {
-			if ( isset( $enregistres[ $cle ] ) && is_string( $enregistres[ $cle ] ) ) {
+			if ( 'creneaux' === $cle && isset( $enregistres[ $cle ] ) && is_array( $enregistres[ $cle ] ) ) {
+				$infos[ $cle ] = array();
+				foreach ( $enregistres[ $cle ] as $creneau ) {
+					$quand = trim( (string) ( $creneau['quand'] ?? '' ) );
+					if ( '' !== $quand ) {
+						$infos[ $cle ][] = array(
+							'quand'     => $quand,
+							'precision' => trim( (string) ( $creneau['precision'] ?? '' ) ),
+						);
+					}
+				}
+			} elseif ( 'creneaux' !== $cle && isset( $enregistres[ $cle ] ) && is_string( $enregistres[ $cle ] ) ) {
 				$infos[ $cle ] = trim( $enregistres[ $cle ] );
 			}
 		}
@@ -283,7 +311,7 @@ function bcs_infos(): array {
 	/**
 	 * Filtre les infos du club.
 	 *
-	 * @param array<string, string> $infos Adresse, ville, horaires, horaires_courts, telephone, email, facebook, instagram.
+	 * @param array $infos Adresse, ville, jours, ouverture, fermeture, creneaux, telephone, email, facebook, instagram.
 	 */
 	return (array) apply_filters( 'bcs_infos', $infos );
 }
@@ -291,7 +319,9 @@ function bcs_infos(): array {
 /**
  * Une info du club, prête à afficher : texte échappé, lien (téléphone, e-mail) ou adresse web (plans).
  *
- * Clés simples : adresse, ville, horaires, horaires_courts, telephone, email, facebook, instagram.
+ * Clés simples : adresse, ville, telephone, email, facebook, instagram.
+ * Horaires : horaires (« Du lundi au vendredi, de 14 h à 20 h »), horaires_jours, horaires_courts
+ * (« 14 h – 20 h »), horaires_autres (les autres moments, une ligne chacun).
  * Clés composées : adresse_complete (une ligne), adresse_lignes (deux lignes), telephone_lien, email_lien,
  * email_libelle (« E-mail : » et le lien), coordonnees (mentions légales), telephone_url, itineraire et plan
  * (adresses Google Maps, pour l'attribut url d'un bouton).
@@ -300,17 +330,38 @@ function bcs_infos(): array {
  */
 function bcs_info( string $cle ): string {
 	$infos     = bcs_infos();
-	$adresse   = trim( $infos['adresse'] . ', ' . $infos['ville'], ', ' );
-	$chiffres  = preg_replace( '/\D+/', '', $infos['telephone'] );
+	$texte     = static fn( string $c ): string => is_string( $infos[ $c ] ?? null ) ? $infos[ $c ] : '';
+	$adresse   = trim( $texte( 'adresse' ) . ', ' . $texte( 'ville' ), ', ' );
+	$chiffres  = preg_replace( '/\D+/', '', $texte( 'telephone' ) );
 	$tel       = ( 10 === strlen( $chiffres ) && '0' === $chiffres[0] ) ? '+33' . substr( $chiffres, 1 ) : $chiffres;
-	$tel_lien  = '' === $tel ? '' : sprintf( '<a href="%s">%s</a>', esc_url( 'tel:' . $tel ), esc_html( $infos['telephone'] ) );
-	$mail_lien = is_email( $infos['email'] ) ? sprintf( '<a href="%s">%s</a>', esc_url( 'mailto:' . $infos['email'] ), esc_html( $infos['email'] ) ) : '';
+	$tel_lien  = '' === $tel ? '' : sprintf( '<a href="%s">%s</a>', esc_url( 'tel:' . $tel ), esc_html( $texte( 'telephone' ) ) );
+	$mail_lien = is_email( $texte( 'email' ) ) ? sprintf( '<a href="%s">%s</a>', esc_url( 'mailto:' . $texte( 'email' ) ), esc_html( $texte( 'email' ) ) ) : '';
+	$ouverture = $texte( 'ouverture' );
+	$fermeture = $texte( 'fermeture' );
 
 	switch ( $cle ) {
+		case 'horaires':
+			$heures = '';
+			if ( '' !== $ouverture && '' !== $fermeture ) {
+				/* translators: 1: heure d'ouverture (14 h), 2: heure de fermeture (20 h). */
+				$heures = sprintf( __( 'de %1$s à %2$s', 'bcs' ), $ouverture, $fermeture );
+			}
+			return esc_html( implode( ', ', array_filter( array( $texte( 'jours' ), $heures ) ) ) );
+		case 'horaires_jours':
+			return esc_html( $texte( 'jours' ) );
+		case 'horaires_courts':
+			return esc_html( implode( ' – ', array_filter( array( $ouverture, $fermeture ) ) ) );
+		case 'horaires_autres':
+			$lignes = array();
+			foreach ( (array) ( $infos['creneaux'] ?? array() ) as $creneau ) {
+				$lignes[] = '<span class="bcs-creneau"><strong>' . esc_html( (string) $creneau['quand'] ) . '</strong>'
+					. ( '' !== (string) $creneau['precision'] ? '<br>' . esc_html( (string) $creneau['precision'] ) : '' ) . '</span>';
+			}
+			return implode( '', $lignes );
 		case 'adresse_complete':
 			return esc_html( $adresse );
 		case 'adresse_lignes':
-			return implode( '<br>', array_map( 'esc_html', array_filter( array( $infos['adresse'], $infos['ville'] ) ) ) );
+			return implode( '<br>', array_map( 'esc_html', array_filter( array( $texte( 'adresse' ), $texte( 'ville' ) ) ) ) );
 		case 'telephone_lien':
 			return $tel_lien;
 		case 'telephone_url':
@@ -338,36 +389,36 @@ function bcs_info( string $cle ): string {
 			return '' === $adresse ? '' : esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $adresse ) );
 		case 'facebook':
 		case 'instagram':
-			return esc_url( $infos[ $cle ] );
+			return esc_url( $texte( $cle ) );
 	}
-	return isset( $infos[ $cle ] ) ? esc_html( $infos[ $cle ] ) : '';
+	return esc_html( $texte( $cle ) );
 }
 
 /**
- * Toutes les infos prêtes à afficher, par clé (éditeur : liaisons-editeur.js).
+ * Toutes les infos prêtes à afficher, par clé (éditeur : liaisons-editeur.js). L'éditeur ne garde pas les
+ * balises span : les autres moments des horaires y sont séparés par un saut de ligne.
  *
  * @return array<string, string>
  */
 function bcs_infos_affichees(): array {
-	$cles = array_merge(
-		array_keys( bcs_infos_par_defaut() ),
-		array( 'adresse_complete', 'adresse_lignes', 'telephone_lien', 'telephone_url', 'email_lien', 'email_libelle', 'coordonnees', 'itineraire', 'plan' )
-	);
-	return array_combine( $cles, array_map( 'bcs_info', $cles ) );
+	$cles   = array( 'adresse', 'ville', 'telephone', 'email', 'facebook', 'instagram', 'horaires', 'horaires_jours', 'horaires_courts', 'horaires_autres', 'adresse_complete', 'adresse_lignes', 'telephone_lien', 'telephone_url', 'email_lien', 'email_libelle', 'coordonnees', 'itineraire', 'plan' );
+	$infos  = array_combine( $cles, array_map( 'bcs_info', $cles ) );
+	$infos['horaires_autres'] = str_replace( array( '</span><span class="bcs-creneau">', '<span class="bcs-creneau">', '</span>' ), array( '<br>', '', '' ), $infos['horaires_autres'] );
+	return $infos;
 }
 
 /**
  * Adresse de la page Facebook du club (infos du club, filtre bcs_facebook_url ; chaîne vide : pas de page).
  */
 function bcs_facebook_url(): string {
-	return (string) apply_filters( 'bcs_facebook_url', bcs_infos()['facebook'] ?? '' );
+	return (string) apply_filters( 'bcs_facebook_url', (string) ( bcs_infos()['facebook'] ?? '' ) );
 }
 
 /**
  * Adresse du compte Instagram du club (infos du club, filtre bcs_instagram_url), affichée dans le pied de page.
  */
 function bcs_instagram_url(): string {
-	return (string) apply_filters( 'bcs_instagram_url', bcs_infos()['instagram'] ?? '' );
+	return (string) apply_filters( 'bcs_instagram_url', (string) ( bcs_infos()['instagram'] ?? '' ) );
 }
 
 /**
@@ -878,7 +929,7 @@ function bcs_contenus_tiers(): array {
 		'nom'         => 'Google Maps',
 		'description' => __( 'Le plan d\'accès au club, sur la page Contact.', 'bcs' ),
 		'titre'       => __( 'Plan d\'accès au Billard Club Sottevillais', 'bcs' ),
-		'src'         => 'https://www.google.com/maps?q=' . rawurlencode( trim( bcs_infos()['adresse'] . ', ' . bcs_infos()['ville'], ', ' ) ) . '&z=16&output=embed',
+		'src'         => 'https://www.google.com/maps?q=' . rawurlencode( html_entity_decode( bcs_info( 'adresse_complete' ), ENT_QUOTES ) ) . '&z=16&output=embed',
 	);
 
 	/**
