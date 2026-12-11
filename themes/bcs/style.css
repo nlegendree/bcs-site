@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.10.0
+Version: 0.11.0
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -2572,8 +2572,11 @@ mark.has-jaune-background-color {
 }
 
 .bcs-choix-multiple__choix {
+	max-height: min(50dvh, 360px);
 	margin-top: 6px;
 	padding: 6px 12px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
 	border: 1.5px solid #D3D8DF;
 	border-radius: 12px;
 	background: var(--wp--preset--color--base);
@@ -3640,9 +3643,7 @@ mark.has-jaune-background-color {
 	cursor: pointer;
 }
 
-.bcs-abonnement__etape,
-.bcs-abonnement__choix legend {
-	padding: 0;
+.bcs-abonnement__etape {
 	font-weight: 700;
 }
 
@@ -3650,7 +3651,6 @@ mark.has-jaune-background-color {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 10px;
-	min-inline-size: 0; /* Un fieldset s'élargit sinon à son contenu : les résumés sur une ligne le feraient déborder. */
 	margin-inline: 0;
 	padding: 16px 18px 18px;
 	border: 1px solid var(--wp--preset--color--accent-6);
@@ -3658,9 +3658,8 @@ mark.has-jaune-background-color {
 	background: var(--wp--preset--color--accent-5);
 }
 
-.bcs-abonnement__choix legend {
-	float: left;
-	width: 100%;
+.bcs-abonnement__choix[hidden] {
+	display: none;
 }
 
 .bcs-abonnement__choix > :is(p, details) {
@@ -3719,10 +3718,31 @@ html:has(:is(.bcs-abonnement, .bcs-panneau):popover-open) {
 	.bcs-abonnement[popover] {
 		width: 100%;
 		max-width: none;
-		max-height: 92vh;
+		max-height: 92dvh;
 		margin: auto 0 0;
-		padding: var(--wp--preset--spacing--40);
-		border-radius: 16px 16px 0 0;
+		padding: 26px var(--wp--preset--spacing--40) calc(var(--wp--preset--spacing--40) + env(safe-area-inset-bottom));
+		border-radius: 20px 20px 0 0;
+		transition: translate 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+		translate: 0 0;
+	}
+
+	@starting-style {
+		.bcs-abonnement[popover]:popover-open {
+			translate: 0 100%;
+		}
+	}
+
+	/* Poignée, comme le panneau des filtres : on referme en la tirant vers le bas (module feuille.js). */
+	.bcs-abonnement[popover]::before {
+		content: "";
+		position: absolute;
+		top: 8px;
+		left: 50%;
+		width: 44px;
+		height: 5px;
+		margin-left: -22px;
+		border-radius: 3px;
+		background: var(--wp--preset--color--accent-6);
 	}
 
 	.bcs-actions-agenda,

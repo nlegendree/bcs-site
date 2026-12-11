@@ -52,6 +52,7 @@ function bcs_enregistrer_modules(): void {
 		'formulaire'     => array( 'bcs-liste' ),
 		'carrousel'      => array(),
 		'choix-multiple' => array(),
+		'feuille'        => array(),
 	);
 	foreach ( $dependances as $module => $requis ) {
 		wp_register_script_module(
@@ -130,6 +131,22 @@ function bcs_module_choix_multiple( string $html ): string {
 }
 add_filter( 'render_block_bcs/agenda-abonnement', 'bcs_module_choix_multiple' );
 add_filter( 'render_block_core/html', 'bcs_module_choix_multiple' );
+
+/**
+ * Charge le module des panneaux du bas de l'écran (on les referme en les tirant vers le bas) avec les filtres
+ * des résultats et de l'agenda et la fenêtre d'abonnement à l'agenda.
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_module_feuille( string $html ): string {
+	if ( str_contains( $html, 'bcs-panneau' ) || str_contains( $html, 'bcs-abonnement' ) ) {
+		wp_enqueue_script_module( 'bcs-feuille' );
+	}
+	return $html;
+}
+add_filter( 'render_block_bcs/agenda-abonnement', 'bcs_module_feuille' );
+add_filter( 'render_block_bcs/resultats-filtres', 'bcs_module_feuille' );
+add_filter( 'render_block_bcs/agenda', 'bcs_module_feuille' );
 
 /**
  * Applique la même feuille de style dans l'éditeur de blocs.

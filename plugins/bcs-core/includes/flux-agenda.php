@@ -608,14 +608,14 @@ function bcs_core_bloc_agenda_abonnement(): string {
 		'equipes'     => array( __( 'Compétitions par équipes', 'bcs-core' ), __( 'Toutes les équipes', 'bcs-core' ) ),
 		'disciplines' => array( __( 'Compétitions individuelles', 'bcs-core' ), __( 'Toutes les catégories', 'bcs-core' ) ),
 	);
-	$choix    = '<fieldset class="bcs-abonnement__choix" hidden><legend class="bcs-abonnement__etape">' . esc_html__( 'Les dates que vous recevrez', 'bcs-core' ) . '</legend>';
+	$choix    = '<div class="bcs-abonnement__choix" role="group" aria-labelledby="' . esc_attr( $id . '-choix' ) . '" hidden><p class="bcs-abonnement__etape" id="' . esc_attr( $id . '-choix' ) . '">' . esc_html__( 'Les dates que vous recevrez', 'bcs-core' ) . '</p>';
 	$choix   .= '<p class="bcs-abonnement__fixe">' . bcs_core_case_a_cocher( 'disabled', __( 'Vie du club', 'bcs-core' ), __( '(toujours incluse)', 'bcs-core' ) ) . '</p>';
 	foreach ( $listes as $cle => list( $nom, $tout ) ) {
 		if ( $proposes[ $cle ] ) {
 			$choix .= bcs_core_liste_a_cocher( $cle, $nom, $tout, $proposes[ $cle ], $id . '-listes' );
 		}
 	}
-	$choix .= '</fieldset>';
+	$choix .= '</div>';
 
 	$html  = '<button type="button" class="wp-element-button bcs-abonner__bouton" popovertarget="' . esc_attr( $id ) . '" aria-haspopup="dialog">' . $icone . esc_html__( 'S’abonner à l’agenda', 'bcs-core' ) . '</button>';
 	$html .= '<div id="' . esc_attr( $id ) . '" class="bcs-abonnement" popover role="dialog" aria-labelledby="' . esc_attr( $id . '-titre' ) . '" data-bcs-flux="' . esc_url( $adresse ) . '">';

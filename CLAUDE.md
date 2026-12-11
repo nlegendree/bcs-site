@@ -86,7 +86,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   (`/resultats/?bcs_saison=2026-2027&bcs_discipline=libre`). Le thème remplace les listes par les siennes
   (module `assets/js/liste.js`, listes `select[data-bcs-liste]`) ; sur mobile, une barre « Filtrer » collée en bas
   de l'écran (`position: sticky` à la fin de la liste : visible seulement tant que la liste est à l'écran) ouvre le
-  formulaire depuis le bas de l'écran (attribut `popover`, sans JavaScript). Les filtres de l'agenda font de même.
+  formulaire depuis le bas de l'écran (attribut `popover`, sans JavaScript), qu'on referme aussi en le tirant vers
+  le bas (module `assets/js/feuille.js`, comme la fenêtre d'abonnement). Les filtres de l'agenda font de même.
   Tout autre filtre ou panneau mobile du site suit ce modèle (`bcs_core_barre_filtre()`, classe `bcs-panneau`).
 - L'archive des résultats montre **une saison à la fois** (la saison en cours par défaut, `bcs_core_saison_affichee()`),
   avec des liens vers la saison précédente et la suivante : pas de pagination. Ailleurs, la pagination dit
