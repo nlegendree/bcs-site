@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Aperçu de la refonte du site du Billard Club Sottevillais",
-		"description": "Thème enfant BCS (Twenty Twenty-Five), extension BCS Core, ICS Calendar, Contact Form 7 et contenu réel du site actuel.",
+		"description": "Thème enfant BCS (Twenty Twenty-Five), extension BCS Core, Contact Form 7 et contenu réel du site actuel.",
 		"author": "nlegendree",
 		"categories": [
 			"Thème"
@@ -86,20 +86,6 @@
 			"options": {
 				"activate": true,
 				"targetFolderName": "bcs-core"
-			}
-		},
-		{
-			"step": "installPlugin",
-			"progress": {
-				"caption": "Installation d'ICS Calendar"
-			},
-			"pluginData": {
-				"resource": "wordpress.org/plugins",
-				"slug": "ics-calendar"
-			},
-			"ifAlreadyInstalled": "overwrite",
-			"options": {
-				"activate": true
 			}
 		},
 		{

@@ -3,7 +3,7 @@
  * Title: Agenda : toutes les dates
  * Slug: bcs/agenda-liste
  * Categories: bcs
- * Description: Agenda complet du club (formation, compétitions, vie du club), filtrable par type, rangé par mois, sous le bandeau bcs/agenda-bandeau. Zone automatique, alimentée par le menu Agenda de l'administration.
+ * Description: Agenda complet du club (formation, compétitions, vie du club), filtrable par type, rangé par mois, sous le bandeau bcs/agenda-bandeau, puis l'abonnement à l'agenda (flux /agenda.ics). Zone automatique, alimentée par le menu Agenda de l'administration.
  * Inserter: no
  *
  * @package BCS
@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"28px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
 <!-- wp:bcs/agenda {"filtres":true,"mois":true,"saisons":true} /-->
+<!-- wp:bcs/agenda-abonnement /-->
 </div>
 <!-- /wp:group -->
 </section>

@@ -45,7 +45,8 @@ résultats, temps forts, actualités) et leurs titres sont **dans la composition
 par `bcs_composition()` (section `templateLock: contentOnly` + `lock`) : titres, textes et boutons se modifient,
 la liste reste automatique. Le bandeau de l'accueil est lui aussi dans `bcs/accueil-contenu`.
 Un modèle propre à une page porte son **ID** (`page-5.html`, pas `page-formation.html`) : les slugs changent
-à la mise en ligne, les IDs jamais. Le bandeau des pages intérieures (`bcs/page-bandeau`) ne contient aucun
+à la mise en ligne, les IDs jamais. L'éditeur, qui cherche le modèle par l'identifiant de la page, le retrouve par son ID
+(`bcs_modele_page_par_id()`). Le bandeau des pages intérieures (`bcs/page-bandeau`) ne contient aucun
 texte figé : rubrique, titre et extrait de la page, par liaisons de blocs (`bcs/rubrique`, `bcs/chapeau`).
 Exceptions : les pages faites de zones automatiques (résultats, agenda) ont un bandeau fixe à elles
 (`bcs/resultats-archive`, `bcs/agenda-bandeau`).
@@ -91,6 +92,10 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   en entier, avec son étiquette de genre (jamais de lien « Voir le résultat »). Une saison passée n'est pas recopiée
   en dates : elle se lit dans les résultats et les comptes rendus publiés (`bcs_core_entrees_agenda()`).
   L'import de la page 140 part du début de la saison (1er septembre).
+- Les membres s'abonnent à l'agenda par un **flux iCalendar** servi par BCS Core (`includes/flux-agenda.php`) :
+  `/agenda.ics` (`/?bcs_flux=agenda` en permaliens simples), `?genre=formation` pour un seul genre, dates d'un an en
+  arrière à toutes celles à venir, heures du club en UTC, sinon journée entière. Bloc « S'abonner »
+  (`bcs/agenda-abonnement`) sous l'agenda : boutons iPhone (webcal) et Google Agenda, adresse à copier. Aucun service tiers.
 - Ce qui n'est pas renseigné ne s'affiche pas : un bloc sans contenu (prochaine date inconnue, petit mot vide…)
   disparaît, sans état « en attente » ni message de remplacement sur le site. L'administration, elle, signale ce qui
   manque (tableau de bord). Seule exception : une **feuille de match pas encore déposée** garde sa carte, avec
@@ -157,7 +162,7 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   domaines de traduction `bcs` (thème) et `bcs-core` (extension).
 - PHP propre : `defined( 'ABSPATH' ) || exit;` en tête des fichiers, sorties échappées (`esc_html`, `esc_attr`,
   `esc_url`, `wp_kses_post`), textes traduisibles (`__()`, `esc_html__()`), aucune requête SQL directe.
-- Le thème ne dépend d'aucune extension : si ICS Calendar, Contact Form 7 ou une autre extension est absente,
+- Le thème ne dépend d'aucune extension : si Contact Form 7 ou une autre extension est absente,
   la page s'affiche quand même (zone vide ou message de repli, jamais d'erreur).
 - **Couleurs :** le contenu existant utilise déjà des classes de couleurs, de dégradés et de tailles de WordPress
   (`has-vivid-red-color`, `has-very-dark-gray-color`, `has-large-font-size`...). Elles doivent continuer à

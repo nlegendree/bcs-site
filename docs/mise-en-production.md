@@ -124,7 +124,7 @@ le guide à leur transmettre est `docs/guide-contribution.md`.
 | **Contributeur** | Une personne à l'essai | Écrire, sans publier : un Éditeur relit et publie. Ne peut **pas** déposer de fichiers (ni feuilles, ni photos). Peu adapté aux résultats. |
 
 Pour le président : rôle **Éditeur**. C'est le rôle du compte de test `president-test` de l'aperçu (lien
-« président » du README) : ce qu'il voit là, il le verra en production.
+« Pour le président » du README) : ce qu'il voit là, il le verra en production.
 
 ## 3. Avant l'installation
 
@@ -208,18 +208,102 @@ avant, et faire une sauvegarde de la base juste avant.
 
 ## 6. Réglages, adresses et pages
 
-Toutes les opérations sont décrites pas à pas dans le README, section
-« Installation sur le site de production », et dans `docs/adresses-des-pages.md`. Dans l'ordre :
+À faire **juste après l'activation du thème** : tant que les pages n'ont pas reçu leur composition, l'accueil
+montre l'ancien contenu, sans bandeau ni agenda.
+
+### 6.1 Permaliens et adresses
 
 1. Réglages > Permaliens : **Nom de l'article**.
-2. Adresses claires et pages parentes des pages structurelles (tableau de `docs/adresses-des-pages.md`).
-   Les anciennes adresses `?page_id=` continuent de marcher.
-3. Contenu des pages : sur l'accueil et chaque page de rubrique, remplacer l'ancien contenu par sa composition,
-   reprendre le titre et l'extrait (README, étapes 4 et 5). **Juste après l'activation du thème** : le bandeau de
-   l'accueil et les zones automatiques (agenda, résultats, actualités) de l'accueil, de Formation, de Compétitions
-   et de Vie du club font partie de ces compositions, pour que le club en modifie les titres et les textes. Téléverser avant les photos et logos fournis par le
-   club (`playground/medias/`, sous leur nom).
-4. Formulaire de contact, partenaires, pages retirées, pages légales (README, étapes 5 à 8).
+2. Donner aux pages structurelles leur adresse claire et leur page parente (tableau de
+   `docs/adresses-des-pages.md`). Les anciennes adresses `?page_id=` continuent de marcher.
+
+### 6.2 Photos et logos, d'abord
+
+Téléverser dans la médiathèque, **sous leur nom**, les fichiers fournis par le club (dossier `playground/medias/`
+et photos à venir). Les compositions les retrouvent toutes seules :
+
+| Fichier | Où il s'affiche | Sans lui |
+|---|---|---|
+| `herve-famchon.jpg` | Formation | Un emplacement « Photo d'Hervé Famchon à fournir » |
+| `equipe-d1.jpg`, `equipe-d4.jpg`, `equipe-d6.jpg` | Compétitions | Une photo provisoire, prise sur le site |
+| `logo-ffb.png`, `logo-ligue-normandie.png`, `logo-kozoom.png` | Bandeau des partenaires, Le club | Le nom du partenaire, en texte |
+
+Le bandeau des partenaires se modifie dans Apparence > Éditeur > Compositions > Parties de modèle > Partenaires.
+
+### 6.3 Le contenu des pages
+
+Pour chaque page du tableau : ouvrir la page, tout sélectionner, supprimer l'ancien contenu, puis ajouter la
+composition indiquée (catégorie « Billard Club Sottevillais »). Changer aussi le titre de la page.
+
+| Page (ID) | Composition à insérer | Titre de la page |
+| --- | --- | --- |
+| accueil (12321) | Accueil : contenu de la page | (inchangé) |
+| Les tarifs (3510) | Jouer au BCS : contenu de la page | Tarifs, adhésion et horaires |
+| La formation au BCS (5) | Formation : contenu de la page | Apprendre et progresser, à tout âge |
+| Compétitions (43) | Compétitions : contenu de la page | Toute la saison, date par date |
+| Le BCS (75) | Le club : contenu de la page | Une association, des bénévoles, une passion |
+| Vie du club (35) | Vie du club : contenu de la page | Au-delà du tapis, la convivialité |
+| Contact (520) | Contact : contenu de la page | Passez nous voir |
+| Plan du Site (142) | Plan du site : contenu de la page | Plan du site |
+| Pages techniques (39) | Formation : fiches techniques | Fiches techniques |
+| Les 5 Quilles (213) | Fiches techniques : les 5 quilles | Les 5 quilles |
+| Les 3 Bandes (215) | Fiches techniques : les 3 bandes | Les 3 bandes |
+| La page de Jean Noel (219) | Fiches techniques : La page de Jean-Noël Mary | La page de Jean-Noël Mary |
+| La page de Jean Sancho (222) | Fiches techniques : La page de Jean Sancho | La page de Jean Sancho |
+| Informations sportives (14934) | Compétitions : calendriers | Calendriers et classements |
+| L'histoire du club (188) | Le club : histoire du club | L'histoire du club |
+| L'histoire du billard (195) | Le club : histoire du billard | L'histoire du billard |
+
+Bon à savoir :
+
+- **Le bandeau** de chaque page se remplit seul : la rubrique, le titre de la page et son **extrait**
+  (réglages de la page > Extrait ; sans extrait, pas de chapeau). Les extraits à reprendre sont dans
+  `PREVIEW_CONTENT` de `tools/export/to-wxr.mjs`.
+- **Les zones automatiques** (prochaines dates, derniers résultats, actualités) de l'accueil, de Formation, de
+  Compétitions et de Vie du club font partie de ces compositions : sans elles, ces zones n'apparaissent pas.
+- **Les sections sont verrouillées** une fois la composition insérée : textes, images et lignes de tableaux se
+  modifient, la mise en page non.
+- **Calendriers** (14934) : à chaque saison, remplacer le lien du calendrier de la Ligue, la date de sa version
+  et les trois captures du championnat Pierre Lescaut.
+- **Fiches techniques** (213, 215, 219, 222) : elles reprennent les PDF et schémas déjà en ligne. Deux liens faux
+  de l'ancien site sont corrigés (5 quilles : fiches 3 et 13 inversées ; Jean-Noël Mary : fiche n° 3 jamais
+  proposée, n° 4 en double). Pour en ajouter une : voir `docs/guide-contribution.md`.
+
+### 6.4 Formulaire de contact
+
+La page Contact affiche le formulaire Contact Form 7 existant (**ID 12353**). Dans Contact > Formulaires,
+remplacer son contenu par celui de l'aperçu (étape « Formulaire de contact » de `playground/blueprint.json`) :
+
+- champs Nom, E-mail, Objet, Message ;
+- après chaque libellé obligatoire : `<span class="bcs-requis" aria-hidden="true">*</span>` ;
+- avant le bouton : `<p class="bcs-obligatoire" aria-hidden="true">* obligatoire</p>` ;
+- la liste « objet » porte l'option `default:get` et les choix Essai, Inscription, Formation,
+  Proposer une fiche technique, Partenariat, Autre.
+
+Ainsi chaque bouton du site ouvre le formulaire avec le bon objet (`/contact/?objet=Formation#formulaire`).
+Les messages d'erreur et de confirmation viennent du thème, en français : ceux de l'onglet Messages de
+l'extension ne s'affichent plus.
+
+### 6.5 Pages retirées et pages légales
+
+1. **Doublons et anciens articles** : passer en brouillon les pages 3455, 181 et 1681, et les 20 anciens articles
+   (liste dans `docs/adresses-des-pages.md`). BCS Core redirige leurs anciennes adresses.
+2. **Archives** (127) : la ranger sous Compétitions, avec l'identifiant `ancien-site`.
+3. **Pages légales** : créer « Mentions légales » (identifiant `mentions-legales`) et « Politique de cookies »
+   (identifiant `politique-de-cookies`), y insérer la composition du même nom et reprendre leur extrait
+   (`PREVIEW_PAGES` de `tools/export/to-wxr.mjs`). Le pied de page les relie dès qu'elles existent.
+
+### 6.6 Ce qui marche tout seul
+
+Rien à régler pour :
+
+- **Les cookies** : une bannière propose « Tout refuser », « Personnaliser » ou « Tout accepter ». Facebook et
+  Google Maps ne se chargent qu'après accord. Aucune extension de cookies à installer.
+- **Les infos du club** : vérifier seulement l'écran « Infos du club » (adresse, horaires, téléphone, e-mail,
+  réseaux). Elles s'affichent partout : pied de page, accueil, Jouer au BCS, Contact, mentions légales.
+- **L'administration simplifiée** : tout compte qui n'est pas administrateur la reçoit (section 2.2).
+- **L'abonnement à l'agenda** : l'adresse `/agenda.ics` existe dès l'activation de BCS Core, et les boutons
+  « S'abonner » sont en bas de la page Agenda.
 
 ## 7. Migration des anciennes pages
 
@@ -342,6 +426,8 @@ Dans un navigateur en navigation privée (sans être connecté) :
 - [ ] `/agenda/` : toute la saison (septembre à août), ouverte sur le mois en cours ; une date passée qui a un
       résultat ou un compte rendu y mène ; la liste « Saison » des filtres et le lien vers la saison précédente
       (faite des résultats et des comptes rendus).
+- [ ] **Abonnement à l'agenda** : sur un téléphone, le bouton « iPhone, iPad ou Mac » (ou « Google Agenda ») en bas
+      de `/agenda/` ajoute l'agenda du club, avec les prochaines dates.
 - [ ] **Infos du club** (menu de l'administration) : adresse, horaires, téléphone, e-mail et réseaux sont les
       bons ; ils s'affichent dans le pied de page, l'accueil, Jouer au BCS, Contact et les mentions légales.
 - [ ] La page **Vie du club** et deux comptes rendus anciens (photos visibles).

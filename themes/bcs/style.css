@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.7.0
+Version: 0.8.0
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -3435,6 +3435,89 @@ mark.has-jaune-background-color {
 
 .bcs-date--lien a:focus-visible {
 	outline: none;
+}
+
+/* S'abonner à l'agenda (flux /agenda.ics) : une carte, le texte à gauche, les boutons à droite. */
+.bcs-abonnement {
+	display: grid;
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+	align-items: center;
+	gap: 20px 40px;
+	margin-top: var(--wp--preset--spacing--50) !important;
+	padding: var(--wp--preset--spacing--50);
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--carte);
+	background: var(--wp--preset--color--accent-5);
+}
+
+.bcs-abonnement p {
+	margin: 0;
+}
+
+.bcs-abonnement__texte {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.bcs-abonnement__titre {
+	margin: 0;
+	font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.bcs-abonnement__filtre {
+	font-weight: 700;
+}
+
+.bcs-abonnement__actions {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.bcs-abonnement .wp-block-buttons {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 12px;
+	max-width: 360px;
+}
+
+.bcs-abonnement .wp-block-button__link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 52px;
+	box-sizing: border-box;
+	padding-block: 10px;
+}
+
+/* Bouton secondaire écrit par l'extension : rendu du style « Contour ». */
+.bcs-abonnement .is-style-outline .wp-block-button__link {
+	border: 2px solid var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+}
+
+.bcs-abonnement__adresse {
+	color: var(--wp--preset--color--accent-4);
+	font-size: 16px;
+}
+
+.bcs-abonnement__adresse code {
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+
+@media (max-width: 781px) {
+	.bcs-abonnement {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.bcs-abonnement .wp-block-buttons {
+		max-width: none;
+	}
 }
 
 /* Prochaine date sous un résultat : pas de marge en trop. */

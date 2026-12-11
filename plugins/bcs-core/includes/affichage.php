@@ -367,6 +367,12 @@ function bcs_core_blocs(): array {
 			),
 			'inserable' => true,
 		),
+		'agenda-abonnement' => array(
+			'titre'     => __( 'Agenda : s’abonner', 'bcs-core' ),
+			'rendu'     => 'bcs_core_bloc_agenda_abonnement',
+			'attributs' => array(),
+			'inserable' => true,
+		),
 	);
 }
 
@@ -381,7 +387,7 @@ function bcs_core_enregistrer_blocs(): void {
 				'api_version'     => 3,
 				'title'           => $bloc['titre'],
 				'category'        => 'widgets',
-				'icon'            => 'agenda' === $nom ? 'calendar-alt' : 'awards',
+				'icon'            => str_starts_with( $nom, 'agenda' ) ? 'calendar-alt' : 'awards',
 				'attributes'      => $bloc['attributs'],
 				'uses_context'    => array( 'postId', 'postType' ),
 				'supports'        => array(

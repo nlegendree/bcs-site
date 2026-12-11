@@ -1188,6 +1188,34 @@ function bcs_pages_en_entier(): void {
 add_action( 'init', 'bcs_pages_en_entier', 20 );
 
 /**
+ * L'éditeur cherche le modèle d'une page par son identifiant (page-agenda), jamais par son ID : il ouvrirait
+ * la page Agenda (140) ou Formation (5) dans le modèle générique. On ajoute page-{ID} juste après, comme sur le site.
+ *
+ * @param string[] $modeles Modèles candidats, du plus précis au plus général.
+ * @return string[]
+ */
+function bcs_modele_page_par_id( array $modeles ): array {
+	$premier = (string) ( $modeles[0] ?? '' );
+	if ( ! str_starts_with( $premier, 'page-' ) || preg_grep( '/^page-\d+$/', $modeles ) ) {
+		return $modeles;
+	}
+	$pages = get_posts(
+		array(
+			'post_type'      => 'page',
+			'name'           => substr( $premier, 5 ),
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'posts_per_page' => 2,
+			'fields'         => 'ids',
+		)
+	);
+	if ( 1 === count( $pages ) ) {
+		array_splice( $modeles, 1, 0, 'page-' . $pages[0] );
+	}
+	return $modeles;
+}
+add_filter( 'page_template_hierarchy', 'bcs_modele_page_par_id' );
+
+/**
  * Sur une page du site, « Modifier le site » ouvre cette page dans l'éditeur du site (page entière, contenu
  * modifiable), et non son modèle, où le contenu n'est qu'un emplacement.
  *

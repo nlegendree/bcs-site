@@ -106,7 +106,7 @@ const PREVIEW_PAGES = [
 // Contenu remplacé dans l'aperçu : la page d'accueil et les pages des rubriques reçoivent la composition
 // de contenu du thème (bcs/accueil-contenu, bcs/jouer-contenu...), le titre des maquettes (affiché en grand
 // dans le bandeau) et un extrait (chapeau du bandeau). En production, la même opération se fait à la main
-// dans l'éditeur, le jour de la mise en ligne (voir le README) : l'ancien contenu reste en place jusque-là.
+// dans l'éditeur, le jour de la mise en ligne (docs/mise-en-production.md, section 6.3) : l'ancien contenu reste en place jusque-là.
 const PREVIEW_CONTENT = {
 	12321: { pattern: 'bcs/accueil-contenu' },
 	3510: {

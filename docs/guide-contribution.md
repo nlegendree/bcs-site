@@ -103,11 +103,11 @@ et le lien vers les feuilles de la Ligue de Normandie.
 
 ![Modifier un tarif](captures/tarif.png)
 
-La mise en page ne peut pas être cassée : seuls les textes, les photos et les cases des tableaux se modifient.
-Le même geste vaut pour le **bandeau de l'accueil** (photo, grand titre, texte, boutons) et pour les **titres
-des zones automatiques** (« Prochaines dates », « Derniers résultats »…) : les listes, elles, se remplissent
-toutes seules. Une fausse manipulation s'annule avec la flèche ↶ en haut à gauche, tant que vous n'avez pas
-enregistré.
+- **La mise en page ne peut pas être cassée** : seuls les textes, les photos et les cases des tableaux se modifient.
+- Le même geste vaut pour le **bandeau de l'accueil** (photo, grand titre, texte, boutons) et pour les **titres
+  des zones automatiques** (« Prochaines dates », « Derniers résultats »…). Les listes, elles, se remplissent
+  toutes seules.
+- Une fausse manipulation s'annule avec la flèche ↶ en haut à gauche, tant que vous n'avez pas enregistré.
 
 ---
 
@@ -153,4 +153,6 @@ l'administration simplifiée :
 
 - **Écrire un compte rendu** : depuis l'évènement passé, listé sur le tableau de bord ; la mise en page
   (tournoi interne, galette des rois, assemblée générale…) est choisie toute seule.
+- **Les membres peuvent s'abonner à l'agenda** depuis leur téléphone : boutons en bas de la page Agenda.
+  Chaque date que vous ajoutez ou modifiez apparaît ensuite dans leur agenda, en quelques heures, sans rien faire.
 - Une question, un blocage : le message d'aide gris sous chaque champ dit à quoi il sert.

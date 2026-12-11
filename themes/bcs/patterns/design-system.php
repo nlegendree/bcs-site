@@ -682,7 +682,7 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading"><?php esc_html_e( 'Trois types de zones', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
-<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Ce qui bouge en cours de saison vient du Google Agenda, de Facebook ou des fiches Résultat. Les pages, elles, ne changent qu\'une ou deux fois par an.', 'bcs' ); ?></p>
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Ce qui bouge en cours de saison vient de l\'agenda du club, des fiches Résultat ou de Facebook. Les pages, elles, ne changent qu\'une ou deux fois par an.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -720,7 +720,7 @@ defined( 'ABSPATH' ) || exit;
 <h3 class="wp-block-heading"><?php esc_html_e( 'Auto', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Listes de dates (Google Agenda, par l\'extension ICS Calendar), fil Facebook et fiches Résultat. Rien à mettre en page.', 'bcs' ); ?></p>
+<p><?php esc_html_e( 'Dates de l\'agenda et fiches Résultat (extension BCS Core), fil Facebook. Rien à mettre en page.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Sur les maquettes : double trait magenta.', 'bcs' ); ?></p>
@@ -730,7 +730,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:columns -->
 <!-- wp:table {"hasFixedLayout":false} -->
-<figure class="wp-block-table"><table><thead><tr><th><?php esc_html_e( 'Page', 'bcs' ); ?></th><th><?php esc_html_e( 'Contenu qui bouge', 'bcs' ); ?></th><th><?php esc_html_e( 'Source', 'bcs' ); ?></th></tr></thead><tbody><tr><td><strong><?php esc_html_e( 'Accueil', 'bcs' ); ?></strong></td><td><?php esc_html_e( '3 prochaines dates, dernières nouvelles, derniers résultats', 'bcs' ); ?></td><td><?php esc_html_e( 'Google Agenda, Facebook, fiches Résultat', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Jouer au BCS', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun (tarifs et horaires : une fois par an)', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Formation', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Prochaines séances', 'bcs' ); ?></td><td><?php esc_html_e( 'Google Agenda, catégorie Formation', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Compétitions', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Calendrier, résultats des joueurs et des équipes', 'bcs' ); ?></td><td><?php esc_html_e( 'Google Agenda, fiches Résultat', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Le club', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun (bureau : une fois par an)', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Vie du club', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Actualités, rendez-vous du club', 'bcs' ); ?></td><td><?php esc_html_e( 'Facebook, Google Agenda (catégorie Vie du club)', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Contact', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table"><table><thead><tr><th><?php esc_html_e( 'Page', 'bcs' ); ?></th><th><?php esc_html_e( 'Contenu qui bouge', 'bcs' ); ?></th><th><?php esc_html_e( 'Source', 'bcs' ); ?></th></tr></thead><tbody><tr><td><strong><?php esc_html_e( 'Accueil', 'bcs' ); ?></strong></td><td><?php esc_html_e( '3 prochaines dates, dernières nouvelles, derniers résultats', 'bcs' ); ?></td><td><?php esc_html_e( 'Agenda du club, Facebook, fiches Résultat', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Jouer au BCS', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun (tarifs et horaires : une fois par an)', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Formation', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Prochaines séances', 'bcs' ); ?></td><td><?php esc_html_e( 'Agenda du club, type Formation', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Compétitions', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Calendrier, résultats des joueurs et des équipes', 'bcs' ); ?></td><td><?php esc_html_e( 'Agenda du club, fiches Résultat', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Le club', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun (bureau : une fois par an)', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Vie du club', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Actualités, rendez-vous du club', 'bcs' ); ?></td><td><?php esc_html_e( 'Facebook, agenda du club (type Vie du club)', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Contact', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table -->
 </div>
 <!-- /wp:group -->
@@ -883,6 +883,10 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:html -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Agenda et résultats d’une autre saison : un seul lien en haut, à droite du titre (dessous sur mobile), pour revenir à la saison en cours ; une saison précise se choisit dans les filtres. L’agenda montre toute la saison (septembre à août) et s’ouvre sur le mois en cours ; une ligne qui a un résultat ou un compte rendu y mène, en entier.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:bcs/agenda-abonnement /-->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'S’abonner à l’agenda, en bas de la page Agenda : le flux /agenda.ics met les dates du club dans l’application Agenda du téléphone (iPhone, Android avec Google Agenda, Outlook) et les tient à jour. Avec un filtre choisi (« Formation »), l’abonnement ne garde que ces dates.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:html -->
 <nav class="bcs-pagination" aria-label="<?php esc_attr_e( 'Exemple de pagination', 'bcs' ); ?>"><span aria-current="page" class="page-numbers current">1</span><a class="page-numbers" href="#">2</a><a class="page-numbers" href="#">3</a><span class="page-numbers dots">…</span><a class="page-numbers" href="#">16</a><a class="wp-block-query-pagination-next" href="#"><?php esc_html_e( 'Suivant', 'bcs' ); ?> <span aria-hidden="true">→</span></a></nav>

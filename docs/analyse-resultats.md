@@ -219,7 +219,8 @@ séance de formation, vie du club.
   pour recopier d'un coup le calendrier de la Ligue en début de saison). Bouton « Dupliquer » sur chaque date.
 - Site : la page Agenda (140) et les zones « Agenda » de l'accueil, de Compétitions, de Formation et de Vie du club
   listent les dates à venir, filtrables par type (liens, sans JavaScript). Pas de page par date (l'agenda est une liste).
-- Flux `/agenda.ics` : les membres peuvent s'abonner à l'agenda du club depuis l'application Agenda de leur téléphone.
+- Flux `/agenda.ics` (`includes/flux-agenda.php`) : les membres s'abonnent à l'agenda du club depuis l'application Agenda
+  de leur téléphone (bloc « S'abonner » en bas de la page Agenda) ; `?genre=formation` ne garde qu'un type de dates.
 - Taxonomies partagées avec les résultats : `bcs_discipline`, `bcs_niveau`, `bcs_equipe`, et `bcs_genre`
   (Individuel, Équipe, Formation, Vie du club : les pastilles de la maquette 11).
 
