@@ -3,7 +3,7 @@
  * Title: Formation : contenu de la page
  * Slug: bcs/formation-contenu
  * Categories: bcs
- * Description: Contenu modifiable de la page Formation : équipe de formation (photo légendée d'Hervé Famchon), label Club-école, niveaux, tarif, jeunes et scolaires, ressources. La photo de l'encadrant vient de la médiathèque (herve-famchon.jpg).
+ * Description: Contenu modifiable de la page Formation : équipe de formation (photo légendée d'Hervé Famchon), label Club-école, niveaux, tarif, jeunes et scolaires, ressources, prochaines séances, vidéos (bcs/videos). La photo de l'encadrant vient de la médiathèque (herve-famchon.jpg).
  * Keywords: formation, cours, niveaux, jeunes
  * Post Types: page
  * Block Types: core/post-content
@@ -432,4 +432,5 @@ defined( 'ABSPATH' ) || exit;
 </section>
 <!-- /wp:group -->
 <?php echo bcs_composition( 'bcs/formation-agenda' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>
+<?php echo bcs_composition( 'bcs/videos' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>
 <?php echo bcs_composition( 'bcs/formation-appel' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>

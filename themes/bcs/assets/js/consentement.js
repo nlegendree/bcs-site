@@ -1,5 +1,5 @@
 /**
- * Cookies : bannière de consentement et contenus tiers (fil Facebook, carte Google Maps).
+ * Cookies : bannière de consentement et contenus tiers (fil Facebook, carte Google Maps, vidéos YouTube).
  *
  * À la première visite, une bannière propose « Tout refuser », « Personnaliser » et « Tout accepter »
  * (refuser est aussi simple qu'accepter, comme le demande la CNIL). Le choix, accord ou refus, est gardé
@@ -116,8 +116,11 @@ function charger( bloc ) {
 	enveloppe.append( cadre );
 
 	bloc.classList.add( 'is-charge' );
+	const place = bloc.querySelector( '.bcs-tiers-place' ); // Vidéo : le lecteur prend la place de l'écran d'attente.
 	const titre = bloc.firstElementChild;
-	if ( titre ) {
+	if ( place ) {
+		place.append( enveloppe );
+	} else if ( titre ) {
 		titre.after( enveloppe );
 	} else {
 		bloc.append( enveloppe );

@@ -886,7 +886,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 <!-- wp:bcs/agenda-abonnement /-->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'S’abonner à l’agenda, en bas de la page Agenda : le flux /agenda.ics met les dates du club dans l’application Agenda du téléphone (iPhone, Android avec Google Agenda, Outlook) et les tient à jour. Avec un filtre choisi (« Formation »), l’abonnement ne garde que ces dates.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Bouton « S’abonner à l’agenda », partout où l’agenda s’affiche (bandeau de la page Agenda, prochaines dates de l’accueil et des rubriques) : il ouvre une fenêtre, qui monte du bas de l’écran sur téléphone. On y choisit ses dates (la vie du club toujours, la formation, les équipes et les disciplines), puis son application : le flux /agenda.ics met les dates dans l’agenda du téléphone et les tient à jour.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:html -->
 <nav class="bcs-pagination" aria-label="<?php esc_attr_e( 'Exemple de pagination', 'bcs' ); ?>"><span aria-current="page" class="page-numbers current">1</span><a class="page-numbers" href="#">2</a><a class="page-numbers" href="#">3</a><span class="page-numbers dots">…</span><a class="page-numbers" href="#">16</a><a class="wp-block-query-pagination-next" href="#"><?php esc_html_e( 'Suivant', 'bcs' ); ?> <span aria-hidden="true">→</span></a></nav>
@@ -1407,6 +1407,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
+<?php echo bcs_composition( 'bcs/videos' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->

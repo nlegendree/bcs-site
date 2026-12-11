@@ -87,14 +87,18 @@ ces adresses (le pied de page les trouve par leur chemin, puisque leur ID n'est 
 - **Sommaires de saison** (16734 et ceux de 2012/2013 à 2024/2025) : dépubliés par la migration, leur adresse mène
   aux résultats de leur saison (`/resultats/?bcs_saison=2025-2026`), liste dans `bcs_core_sommaires_saison()`.
   Les pages disparues qu'ils listaient (2012-2016) deviennent des fiches légères, à leur ancien ID.
-- **Agenda** : `/agenda/?saison=2025-2026` pour une autre saison, `/agenda/?genre=formation` pour un seul genre.
+- **Agenda** : `/agenda/?saison=2025-2026` pour une autre saison, `/agenda/?genre=formation` pour un seul genre de dates.
 
 ### Abonnement à l'agenda
 
 | Adresse | Contenu |
 |---|---|
-| `/agenda.ics` | Toutes les dates de l'agenda, au format des applications d'agenda (téléphone, Google Agenda, Outlook) |
-| `/agenda.ics?genre=formation` | Seulement les dates d'un genre (`formation`, `equipe`, `individuel`, `vie-du-club`) |
+| `/agenda.ics` | Toutes les dates de la saison (depuis le 1er septembre), au format des applications d'agenda |
+| `/agenda.ics?formation=0` | Sans la formation (la vie du club est toujours incluse) |
+| `/agenda.ics?equipes=d1,d4` | Seulement ces équipes parmi les compétitions par équipes (`aucune` : aucune) |
+| `/agenda.ics?disciplines=libre` | Seulement ces disciplines parmi les compétitions individuelles (`aucune` : aucune) |
+
+Les paramètres se combinent. Personne n'a à les écrire : la fenêtre « S'abonner à l'agenda » les construit.
 
 Cette adresse n'est pas une page : BCS Core la fabrique à chaque demande. Avec les permaliens « simples »,
 elle devient `/?bcs_flux=agenda`.

@@ -3,7 +3,7 @@
  * Title: Politique de cookies
  * Slug: bcs/politique-de-cookies
  * Categories: bcs
- * Description: Contenu modifiable de la page Politique de cookies, avec le module qui permet de modifier ses choix (Facebook, Google Maps).
+ * Description: Contenu modifiable de la page Politique de cookies, avec le module qui permet de modifier ses choix (Facebook, Google Maps, YouTube).
  * Keywords: cookies, RGPD, consentement
  * Post Types: page
  * Block Types: core/post-content
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"style":{"spacing":{"blockGap":"22px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"bcs-chapeau","fontSize":"x-large"} -->
-<p class="bcs-chapeau has-x-large-font-size"><?php esc_html_e( 'Ce site ne vous suit pas : aucun cookie de mesure d\'audience, aucun cookie publicitaire. Les seuls contenus qui déposent des cookies, le fil Facebook et la carte Google Maps, ne se chargent que si vous les acceptez.', 'bcs' ); ?></p>
+<p class="bcs-chapeau has-x-large-font-size"><?php esc_html_e( 'Ce site ne vous suit pas : aucun cookie de mesure d\'audience, aucun cookie publicitaire. Les seuls contenus qui déposent des cookies, le fil Facebook, la carte Google Maps et les vidéos YouTube, ne se chargent que si vous les acceptez.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Ce que le site dépose sans vous demander', 'bcs' ); ?></h2>
@@ -50,6 +50,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><strong><?php esc_html_e( 'Google Maps', 'bcs' ); ?></strong> : <?php esc_html_e( 'le plan d\'accès (page Contact).', 'bcs' ); ?> <a href="https://policies.google.com/privacy?hl=fr"><?php esc_html_e( 'Politique de Google', 'bcs' ); ?></a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong><?php esc_html_e( 'YouTube', 'bcs' ); ?></strong> : <?php esc_html_e( 'les vidéos sur le billard choisies par le club (lecteur « youtube-nocookie », sans cookie avant la lecture).', 'bcs' ); ?> <a href="https://policies.google.com/privacy?hl=fr"><?php esc_html_e( 'Politique de Google', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->

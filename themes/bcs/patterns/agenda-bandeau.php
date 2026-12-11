@@ -3,7 +3,7 @@
  * Title: Agenda : bandeau
  * Slug: bcs/agenda-bandeau
  * Categories: bcs
- * Description: Haut de la page Agenda, construit comme celui des résultats : rubrique, titre et chapeau. Zone fixe.
+ * Description: Haut de la page Agenda, construit comme celui des résultats : rubrique, titre, chapeau et bouton « S'abonner à l'agenda ». Zone fixe.
  * Inserter: no
  *
  * @package BCS
@@ -24,6 +24,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"className":"bcs-mesure bcs-page-chapeau","fontSize":"large"} -->
 <p class="bcs-mesure bcs-page-chapeau has-large-font-size"><?php esc_html_e( 'Formation, compétitions et vie du club : toutes les dates de la saison, mois par mois.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:bcs/agenda-abonnement /-->
 </div>
 <!-- /wp:group -->
 </section>

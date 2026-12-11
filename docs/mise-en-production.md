@@ -302,8 +302,10 @@ Rien à régler pour :
 - **Les infos du club** : vérifier seulement l'écran « Infos du club » (adresse, horaires, téléphone, e-mail,
   réseaux). Elles s'affichent partout : pied de page, accueil, Jouer au BCS, Contact, mentions légales.
 - **L'administration simplifiée** : tout compte qui n'est pas administrateur la reçoit (section 2.2).
-- **L'abonnement à l'agenda** : l'adresse `/agenda.ics` existe dès l'activation de BCS Core, et les boutons
-  « S'abonner » sont en bas de la page Agenda.
+- **L'abonnement à l'agenda** : l'adresse `/agenda.ics` existe dès l'activation de BCS Core. Le bouton
+  « S'abonner à l'agenda » est dans le bandeau de la page Agenda et à côté de chaque « Voir tout le calendrier ».
+- **Les vidéos** : la section « Le billard en vidéo » arrive avec la composition de Formation ; les vidéos ne se
+  chargent qu'après accord des cookies de YouTube.
 
 ## 7. Migration des anciennes pages
 
@@ -426,8 +428,10 @@ Dans un navigateur en navigation privée (sans être connecté) :
 - [ ] `/agenda/` : toute la saison (septembre à août), ouverte sur le mois en cours ; une date passée qui a un
       résultat ou un compte rendu y mène ; la liste « Saison » des filtres et le lien vers la saison précédente
       (faite des résultats et des comptes rendus).
-- [ ] **Abonnement à l'agenda** : sur un téléphone, le bouton « iPhone, iPad ou Mac » (ou « Google Agenda ») en bas
-      de `/agenda/` ajoute l'agenda du club, avec les prochaines dates.
+- [ ] **Abonnement à l'agenda** : sur un téléphone, « S'abonner à l'agenda » sur `/agenda/`, décocher une équipe,
+      puis « iPhone, iPad ou Mac » (ou « Google Agenda ») : l'agenda du club s'ajoute, sans les dates de cette équipe.
+- [ ] **Vidéos** (bas de Formation) : refuser les cookies, la carte reste avec « Voir sur YouTube » ; les accepter,
+      la vidéo se lit sur la page.
 - [ ] **Infos du club** (menu de l'administration) : adresse, horaires, téléphone, e-mail et réseaux sont les
       bons ; ils s'affichent dans le pied de page, l'accueil, Jouer au BCS, Contact et les mentions légales.
 - [ ] La page **Vie du club** et deux comptes rendus anciens (photos visibles).

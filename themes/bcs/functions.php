@@ -42,13 +42,15 @@ add_action( 'wp_enqueue_scripts', 'bcs_enqueue_consentement' );
  *
  * - accordeons.js : sur ordinateur, ouvrir une question referme les autres (bloc Détails) ;
  * - liste.js : liste déroulante aux couleurs du site (listes <select data-bcs-liste>, filtres des résultats) ;
- * - formulaire.js : la même liste dans le formulaire de contact, et l'objet choisi d'après l'adresse.
+ * - formulaire.js : la même liste dans le formulaire de contact, et l'objet choisi d'après l'adresse ;
+ * - carrousel.js : flèches « précédentes / suivantes » d'une rangée de vidéos (classe bcs-videos).
  */
 function bcs_enregistrer_modules(): void {
 	$dependances = array(
 		'accordeons' => array(),
 		'liste'      => array(),
 		'formulaire' => array( 'bcs-liste' ),
+		'carrousel'  => array(),
 	);
 	foreach ( $dependances as $module => $requis ) {
 		wp_register_script_module(
@@ -99,6 +101,19 @@ function bcs_module_liste( string $html ): string {
 }
 add_filter( 'render_block_bcs/resultats-filtres', 'bcs_module_liste' );
 add_filter( 'render_block_bcs/agenda', 'bcs_module_liste' );
+
+/**
+ * Charge les flèches du carrousel avec une rangée de vidéos (groupe de classe bcs-videos).
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_module_carrousel( string $html ): string {
+	if ( str_contains( $html, 'bcs-videos' ) ) {
+		wp_enqueue_script_module( 'bcs-carrousel' );
+	}
+	return $html;
+}
+add_filter( 'render_block_core/group', 'bcs_module_carrousel' );
 
 /**
  * Applique la même feuille de style dans l'éditeur de blocs.
@@ -932,6 +947,14 @@ function bcs_contenus_tiers(): array {
 		'src'         => 'https://www.google.com/maps?q=' . rawurlencode( html_entity_decode( bcs_info( 'adresse_complete' ), ENT_QUOTES ) ) . '&z=16&output=embed',
 	);
 
+	$tiers['bcs-video'] = array(
+		'service'     => 'youtube',
+		'nom'         => 'YouTube',
+		'description' => __( 'Les vidéos sur le billard choisies par le club, lues sur le site.', 'bcs' ),
+		'titre'       => __( 'Vidéo YouTube', 'bcs' ),
+		'src'         => '', // Chaque vidéo a la sienne (bcs_carte_youtube()).
+	);
+
 	/**
 	 * Filtre les contenus tiers chargés après accord.
 	 *
@@ -954,7 +977,7 @@ function bcs_marquer_contenu_tiers( string $html ): string {
 	$balises = new WP_HTML_Tag_Processor( $html );
 	while ( $balises->next_tag() ) {
 		foreach ( bcs_contenus_tiers() as $classe => $tiers ) {
-			if ( $balises->has_class( $classe ) && null === $balises->get_attribute( 'data-bcs-service' ) ) {
+			if ( '' !== $tiers['src'] && $balises->has_class( $classe ) && null === $balises->get_attribute( 'data-bcs-service' ) ) {
 				$balises->set_attribute( 'data-bcs-service', $tiers['service'] );
 				$balises->set_attribute( 'data-bcs-nom', $tiers['nom'] );
 				$balises->set_attribute( 'data-bcs-titre', $tiers['titre'] );
@@ -966,6 +989,88 @@ function bcs_marquer_contenu_tiers( string $html ): string {
 	return $balises->get_updated_html();
 }
 add_filter( 'render_block_core/group', 'bcs_marquer_contenu_tiers' );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Vidéos YouTube : chargées seulement après accord, comme le fil Facebook.
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Identifiant d'une vidéo YouTube (watch?v=, youtu.be/, live/, shorts/, embed/), ou chaîne vide.
+ *
+ * @param string $url Adresse de la vidéo.
+ */
+function bcs_youtube_id( string $url ): string {
+	return preg_match( '~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:[^#]*&)?v=|embed/|live/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})~i', $url, $trouve ) ? $trouve[1] : '';
+}
+
+/**
+ * Carte d'une vidéo YouTube : un écran qui explique l'accord à donner, la légende et le lien « Voir sur YouTube »,
+ * qui reste toujours. Le lecteur (youtube-nocookie.com) n'est chargé qu'après accord, par consentement.js.
+ *
+ * @param string $id      Identifiant de la vidéo.
+ * @param string $legende Légende (titre de la vidéo), HTML déjà enregistré.
+ * @param string $classes Classes en plus.
+ */
+function bcs_carte_youtube( string $id, string $legende = '', string $classes = '' ): string {
+	$titre = trim( wp_strip_all_tags( $legende ) );
+	$titre = '' !== $titre ? $titre : __( 'Vidéo YouTube', 'bcs' );
+	$html  = '<figure class="' . esc_attr( trim( 'wp-block-embed is-type-video is-provider-youtube bcs-video ' . $classes ) ) . '"'
+		. ' data-bcs-service="youtube" data-bcs-nom="YouTube" data-bcs-titre="' . esc_attr( $titre ) . '"'
+		. ' data-bcs-src="' . esc_url( 'https://www.youtube-nocookie.com/embed/' . $id . '?rel=0' ) . '">';
+	$html .= '<div class="bcs-video__ecran bcs-tiers-place"><span class="bcs-video__lecture" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
+	$html .= '<p class="bcs-consentement-texte">' . esc_html__( 'La vidéo se lit ici si vous acceptez les cookies de YouTube.', 'bcs' ) . '</p></div>';
+	if ( '' !== trim( $legende ) ) {
+		$html .= '<figcaption class="wp-element-caption">' . wp_kses_post( $legende ) . '</figcaption>';
+	}
+	$html .= '<p class="bcs-video__lien"><a href="' . esc_url( 'https://www.youtube.com/watch?v=' . $id ) . '" target="_blank" rel="noopener">' . esc_html__( 'Voir sur YouTube', 'bcs' ) . '<span class="screen-reader-text"> ' . esc_html__( '(nouvel onglet)', 'bcs' ) . '</span></a></p>';
+	return $html . '</figure>';
+}
+
+/**
+ * Bloc Intégration YouTube : la carte de la vidéo à la place du lecteur, chargé après accord. L'adresse et la
+ * légende viennent du bloc ; rien n'est demandé à YouTube tant que l'internaute n'a pas accepté.
+ *
+ * @param string $html  Rendu du bloc.
+ * @param array  $block Bloc.
+ */
+function bcs_bloc_youtube( string $html, array $block ): string {
+	$id = bcs_youtube_id( (string) ( $block['attrs']['url'] ?? '' ) );
+	if ( '' === $id ) {
+		return $html;
+	}
+	$legende = preg_match( '~<figcaption[^>]*>(.*?)</figcaption>~s', (string) ( $block['innerHTML'] ?? '' ), $trouve ) ? $trouve[1] : '';
+	return bcs_carte_youtube( $id, $legende, (string) ( $block['attrs']['className'] ?? '' ) );
+}
+add_filter( 'render_block_core/embed', 'bcs_bloc_youtube', 10, 2 );
+
+/**
+ * Adresses YouTube : le serveur ne demande rien à YouTube. Sur le site, la carte (lecteur après accord) ;
+ * dans l'éditeur (aperçu du bloc Intégration), le lecteur youtube-nocookie.com, quand YouTube ne répond pas.
+ *
+ * @param array  $trouve Correspondances.
+ * @param array  $attr   Attributs de l'intégration.
+ * @param string $url    Adresse.
+ */
+function bcs_integration_youtube( $trouve, $attr, $url ): string {
+	$id = bcs_youtube_id( (string) $url );
+	if ( '' === $id ) {
+		return '';
+	}
+	if ( wp_is_serving_rest_request() ) {
+		return '<iframe width="560" height="315" src="' . esc_url( 'https://www.youtube-nocookie.com/embed/' . $id . '?rel=0' ) . '" title="' . esc_attr__( 'Vidéo YouTube', 'bcs' ) . '" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+	}
+	return bcs_carte_youtube( $id );
+}
+
+/**
+ * Inscrit les adresses YouTube auprès de WordPress, avant sa recherche oEmbed.
+ */
+function bcs_inscrire_youtube(): void {
+	wp_embed_register_handler( 'bcs-youtube', '~https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch|live/|shorts/|embed/)|youtu\.be/)\S+~i', 'bcs_integration_youtube' );
+}
+add_action( 'init', 'bcs_inscrire_youtube' );
 
 /**
  * Données du module de consentement : textes traduisibles et liste des services.
@@ -991,7 +1096,7 @@ function bcs_donnees_consentement( array $donnees ): array {
 			'politique' => $politique,
 			'textes'    => array(
 				'titre'         => __( 'Vos choix sur les cookies', 'bcs' ),
-				'texte'         => __( 'Le site du club ne dépose aucun cookie de mesure d\'audience ni de publicité. Seuls le fil Facebook et la carte Google Maps déposent leurs propres cookies, et ne s\'affichent que si vous les acceptez. Votre choix est gardé six mois.', 'bcs' ),
+				'texte'         => __( 'Le site du club ne dépose aucun cookie de mesure d\'audience ni de publicité. Seuls le fil Facebook, la carte Google Maps et les vidéos YouTube déposent leurs propres cookies, et ne s\'affichent que si vous les acceptez. Votre choix est gardé six mois.', 'bcs' ),
 				'plus'          => __( 'En savoir plus', 'bcs' ),
 				'refuser'       => __( 'Tout refuser', 'bcs' ),
 				'accepter'      => __( 'Tout accepter', 'bcs' ),

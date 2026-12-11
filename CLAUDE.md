@@ -67,9 +67,14 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Le bloc Facebook (Page Plugin) n'est chargé **qu'après consentement** de l'internaute.
 - Il est **toujours** accompagné d'un bouton « Suivre le club sur Facebook », qui reste seul si les cookies
   sont refusés ou si le fil ne se charge pas.
-- Même règle pour la carte **Google Maps** (page Contact), avec le lien « Ouvrir le plan dans Google Maps ».
+- Même règle pour la carte **Google Maps** (page Contact), avec le lien « Ouvrir le plan dans Google Maps »,
+  et pour les **vidéos YouTube** (lecteur youtube-nocookie.com), avec le lien « Voir sur YouTube ».
   L'accord est demandé au clic, service par service, par le module `assets/js/consentement.js`
-  (blocs de classe `bcs-facebook` ou `bcs-carte-google`), et se modifie dans la page Politique de cookies.
+  (blocs de classe `bcs-facebook` ou `bcs-carte-google`, cartes `bcs-video`), et se modifie dans la page Politique de cookies.
+- Le club ajoute une vidéo avec le bloc natif **YouTube** (Intégration) : le thème remplace son rendu par une carte
+  (`bcs_carte_youtube()`), et le serveur ne demande jamais rien à YouTube (`bcs_inscrire_youtube()`). La section
+  « Le billard en vidéo » (`bcs/videos`, carrousel, flèches `assets/js/carrousel.js`) s'insère sur n'importe quelle
+  page ; par défaut en bas de Formation. Une vidéo : composition `bcs/video`.
 
 ## Extension bcs-core
 
@@ -93,9 +98,13 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   en dates : elle se lit dans les résultats et les comptes rendus publiés (`bcs_core_entrees_agenda()`).
   L'import de la page 140 part du début de la saison (1er septembre).
 - Les membres s'abonnent à l'agenda par un **flux iCalendar** servi par BCS Core (`includes/flux-agenda.php`) :
-  `/agenda.ics` (`/?bcs_flux=agenda` en permaliens simples), `?genre=formation` pour un seul genre, dates d'un an en
-  arrière à toutes celles à venir, heures du club en UTC, sinon journée entière. Bloc « S'abonner »
-  (`bcs/agenda-abonnement`) sous l'agenda : boutons iPhone (webcal) et Google Agenda, adresse à copier. Aucun service tiers.
+  `/agenda.ics` (`/?bcs_flux=agenda` en permaliens simples), dates depuis le 1er septembre de la saison en cours,
+  heures du club en UTC, sinon journée entière. Chacun choisit ses dates (`bcs_core_choix_flux()`) : la vie du club
+  toujours, `formation=0` pour s'en passer, `equipes=d1,d4` et `disciplines=libre` pour ne garder que ces compétitions
+  (« aucune » : aucune ; absent : toutes, à venir comprises). On pousse l'abonnement : bouton « S'abonner à l'agenda »
+  (bloc `bcs/agenda-abonnement`) **partout où l'agenda s'affiche** (bandeau de la page Agenda, à côté de « Voir tout le
+  calendrier » dans les zones agenda), qui ouvre une fenêtre `popover` (sans JavaScript : l'agenda complet ;
+  avec `assets/abonnement.js` : les choix). Aucun service tiers.
 - Ce qui n'est pas renseigné ne s'affiche pas : un bloc sans contenu (prochaine date inconnue, petit mot vide…)
   disparaît, sans état « en attente » ni message de remplacement sur le site. L'administration, elle, signale ce qui
   manque (tableau de bord). Seule exception : une **feuille de match pas encore déposée** garde sa carte, avec

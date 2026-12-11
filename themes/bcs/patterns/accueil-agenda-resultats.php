@@ -35,6 +35,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"className":"bcs-vide bcs-repli-agenda"} -->
 <p class="bcs-vide bcs-repli-agenda"><?php esc_html_e( 'Les prochaines dates du club s\'afficheront ici automatiquement.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:group {"className":"bcs-actions-agenda","style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group bcs-actions-agenda">
+<!-- wp:bcs/agenda-abonnement /-->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button {"className":"is-style-outline"} -->
@@ -42,6 +45,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 </div>
