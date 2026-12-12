@@ -3,7 +3,7 @@
  * Title: Compétitions : derniers résultats
  * Slug: bcs/competitions-resultats
  * Categories: bcs
- * Description: Les six derniers résultats du club. Zone automatique.
+ * Description: Les six derniers résultats du club. Les titres et textes se modifient dans la page, la liste reste automatique. Incluse dans bcs/competitions-contenu.
  * Inserter: no
  *
  * @package BCS
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"section","lock":{"move":true,"remove":true},"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","lock":{"move":true,"remove":true},"align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">

@@ -35,14 +35,21 @@ Les maquettes dans `design/` font foi. Chaque zone y est étiquetée **FIXE**, *
 - **FIXE** : template parts ou patterns verrouillés (`templateLock`, `lock`). Effets travaillés autorisés.
 - **ÉDITABLE** : blocs natifs modifiables dans l'éditeur. Les effets se font uniquement en CSS, sur des classes
   ou des styles de blocs (`register_block_style`, variations de styles dans `theme.json`), **jamais de HTML figé**.
-- **AUTO** : Query Loop, extension ICS Calendar (Google Agenda) ou bloc Facebook.
+- **AUTO** : Query Loop, blocs de l'extension BCS Core (agenda, résultats), bloc Facebook.
 
-Dans une page, les zones FIXE et AUTO vivent dans le modèle (`templates/`, compositions appelées par
-`wp:pattern`), les zones ÉDITABLES dans le contenu de la page, fourni sous forme de composition à insérer
+Dans une page, les zones FIXE vivent dans le modèle (`templates/`, compositions appelées par `wp:pattern`),
+les zones ÉDITABLES dans le contenu de la page, fourni sous forme de composition à insérer
 (par exemple `bcs/accueil-contenu` pour la page d'accueil, ID 12321). En-tête et pied de page : `parts/`.
+Pour que le club modifie lui-même tous les textes, les **zones AUTO des pages** (prochaines dates, derniers
+résultats, temps forts, actualités) et leurs titres sont **dans la composition de contenu** de la page, incluses
+par `bcs_composition()` (section `templateLock: contentOnly` + `lock`) : titres, textes et boutons se modifient,
+la liste reste automatique. Le bandeau de l'accueil est lui aussi dans `bcs/accueil-contenu`.
 Un modèle propre à une page porte son **ID** (`page-5.html`, pas `page-formation.html`) : les slugs changent
-à la mise en ligne, les IDs jamais. Le bandeau des pages intérieures (`bcs/page-bandeau`) ne contient aucun
+à la mise en ligne, les IDs jamais. L'éditeur, qui cherche le modèle par l'identifiant de la page, le retrouve par son ID
+(`bcs_modele_page_par_id()`). Le bandeau des pages intérieures (`bcs/page-bandeau`) ne contient aucun
 texte figé : rubrique, titre et extrait de la page, par liaisons de blocs (`bcs/rubrique`, `bcs/chapeau`).
+Exceptions : les pages faites de zones automatiques (résultats, agenda) ont un bandeau fixe à elles
+(`bcs/resultats-archive`, `bcs/agenda-bandeau`).
 
 Les informations inconnues restent marquées **[À CONFIRMER]** dans le contenu.
 Les données des maquettes sont en partie fictives : le contenu réel vient de l'export du site (`tools/export`).
@@ -60,19 +67,98 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Le bloc Facebook (Page Plugin) n'est chargé **qu'après consentement** de l'internaute.
 - Il est **toujours** accompagné d'un bouton « Suivre le club sur Facebook », qui reste seul si les cookies
   sont refusés ou si le fil ne se charge pas.
-- Même règle pour la carte **Google Maps** (page Contact), avec le lien « Ouvrir le plan dans Google Maps ».
+- Même règle pour la carte **Google Maps** (page Contact), avec le lien « Ouvrir le plan dans Google Maps »,
+  et pour les **vidéos YouTube** (lecteur youtube-nocookie.com), avec le lien « Voir sur YouTube » : après accord,
+  la vignette de la vidéo, et le lecteur ne se charge qu'au clic.
   L'accord est demandé au clic, service par service, par le module `assets/js/consentement.js`
-  (blocs de classe `bcs-facebook` ou `bcs-carte-google`), et se modifie dans la page Politique de cookies.
+  (blocs de classe `bcs-facebook` ou `bcs-carte-google`, cartes `bcs-video`), et se modifie dans la page Politique de cookies.
+- Le club ajoute une vidéo avec le bloc natif **YouTube** (Intégration) : le thème remplace son rendu par une carte
+  (`bcs_carte_youtube()`), et le serveur ne demande jamais rien à YouTube (`bcs_inscrire_youtube()`). La section
+  « Le billard en vidéo » (`bcs/videos`, carrousel, flèches `assets/js/carrousel.js`) s'insère sur n'importe quelle
+  page ; par défaut en bas de Formation. Une vidéo : composition `bcs/video`.
 
 ## Extension bcs-core
 
 - Le type de contenu Résultat (`bcs_resultat`) et ses taxonomies (discipline, niveau, équipe, saison) vivent
   dans `plugins/bcs-core`, **jamais dans le thème** : le contenu doit survivre à un changement de thème.
-- Les filtres de l'archive des résultats sont des **liens vers les archives de taxonomies**, sans JavaScript.
+- Les filtres de l'archive des résultats forment un **petit formulaire sans JavaScript** (quatre listes déroulantes :
+  saison, type, discipline, équipe, et un bouton « Afficher »), qui envoie les paramètres des taxonomies
+  (`/resultats/?bcs_saison=2026-2027&bcs_discipline=libre`). Le thème remplace les listes par les siennes
+  (module `assets/js/liste.js`, listes `select[data-bcs-liste]`) ; sur mobile, une barre « Filtrer » collée en bas
+  de l'écran (`position: sticky` à la fin de la liste : visible seulement tant que la liste est à l'écran) ouvre le
+  formulaire depuis le bas de l'écran (attribut `popover`, sans JavaScript), qu'on referme aussi en le tirant vers
+  le bas (module `assets/js/feuille.js`, comme la fenêtre d'abonnement). Les filtres de l'agenda font de même.
+  Tout autre filtre ou panneau mobile du site suit ce modèle (`bcs_core_barre_filtre()`, classe `bcs-panneau`).
+- L'archive des résultats montre **une saison à la fois** (la saison en cours par défaut, `bcs_core_saison_affichee()`),
+  avec des liens vers la saison précédente et la suivante : pas de pagination. Ailleurs, la pagination dit
+  « Précédent » et « Suivant ».
+- L'agenda se lit **par saison entière**, comme les résultats : du 1er septembre au 31 août, rangé par mois, l'intertitre
+  du mois en cours en ancre `#mois-en-cours` (la page s'y ouvre). Autre saison : `/agenda/?saison=2025-2026`, par la
+  liste « Saison » des filtres ou les liens du bas (`bcs_core_nav_saisons()`) ; en haut, seulement « Revenir à la
+  saison en cours ». Pas de liens croisés agenda / résultats : une ligne qui a un résultat ou un compte rendu y mène
+  en entier, avec son étiquette de genre (jamais de lien « Voir le résultat »). Une saison passée n'est pas recopiée
+  en dates : elle se lit dans les résultats et les comptes rendus publiés (`bcs_core_entrees_agenda()`).
+  L'import de la page 140 part du début de la saison (1er septembre).
+- Les membres s'abonnent à l'agenda par un **flux iCalendar** servi par BCS Core (`includes/flux-agenda.php`) :
+  `/agenda.ics` (`/?bcs_flux=agenda` en permaliens simples), dates depuis le 1er septembre de la saison en cours,
+  heures du club en UTC, sinon journée entière. Chacun choisit ses dates (`bcs_core_choix_flux()`) : la vie du club
+  toujours ; `formation=inities,stages` (groupes de `bcs_core_groupes_formation()` et stages : l'évènement ne garde que
+  l'horaire de ses groupes), `equipes=d1,pierre-lescaut` (équipe ou famille), `disciplines=libre-r4,5-quilles`
+  (catégorie discipline-niveau ou discipline entière) ; « aucune » : rien ; absent : tout, à venir compris.
+  Les équipes et catégories proposées sont celles que le club joue : agenda de la saison et résultats de cette saison
+  et de la précédente (`bcs_core_competitions_connues()`).
+  On pousse l'abonnement : bouton « S'abonner à l'agenda » (bloc `bcs/agenda-abonnement`) **partout où l'agenda
+  s'affiche** (bandeau de la page Agenda, à côté de « Voir tout le calendrier » dans les zones agenda), qui ouvre une
+  fenêtre `popover` (sans JavaScript : l'agenda complet ; avec `assets/abonnement.js` : les choix, en **listes à cocher**,
+  composant `bcs-choix-multiple` du design system, module `assets/js/choix-multiple.js`). Une fenêtre ouverte bloque
+  le défilement de la page. Aucun service tiers.
+- Ce qui n'est pas renseigné ne s'affiche pas : un bloc sans contenu (prochaine date inconnue, petit mot vide…)
+  disparaît, sans état « en attente » ni message de remplacement sur le site. L'administration, elle, signale ce qui
+  manque (tableau de bord). Seule exception : une **feuille de match pas encore déposée** garde sa carte, avec
+  « La feuille de match n'a pas encore été déposée sur le site » et le lien vers les feuilles de la Ligue de
+  Normandie (`bcs_core_lien_feuilles_ligue()`).
+- Les anciennes pages de résultats sont lues en entier : joueurs du club, poule, place, bilan, titre ou qualification,
+  vainqueur de la poule (`bcs_core_analyser_classement()`) ; seul le récit reste dans « Le mot du club ».
+  Un prénom seul désigne le joueur du club nommé en entier sur la page, sinon le seul joueur du club qui le porte ;
+  « Bruno », c'est Bruno Pierrel (`bcs_core_prenoms_usuels()`). Plusieurs poules : un tableau de joueurs par poule.
+  Sur la fiche, le vainqueur d'une poule n'est pas écrit (la feuille le montre).
+- Titre standard d'une compétition, le même partout : mode de jeu, catégorie, phase (« Libre R4 – Tour 2 »,
+  « PL D1 – Journée 3 », PL pour Pierre Lescaut). Il est proposé, et reste modifiable à la main. Les archives de taxonomies
+  (`/resultats/discipline/libre/`) restent disponibles et utilisent le même modèle.
+- Migration des anciennes pages (phase 3) : `wp bcs resultats migrer`, `wp bcs comptes-rendus migrer`,
+  `wp bcs agenda importer`, toujours avec `--dry-run` d'abord et `--annuler` possible ; mêmes IDs, état d'origine
+  gardé dans `bcs_origine` (détail dans `docs/analyse-resultats.md`, section 14). Le blueprint les lance.
 - Une page qui fait doublon n'est jamais gardée : elle est **retirée** (dépubliée) et BCS Core redirige (301) ses
   anciennes adresses vers sa remplaçante (`bcs_core_redirections()`, même liste que la clé `retirer` de
   `tools/export/adresses.json`). Toute page, même non maquettée, s'affiche dans le style du site
   (modèles `page`, `single`, `archive`, `search`, `404` du thème enfant).
+
+## Administration simplifiée
+
+- Tout compte connecté qui n'est pas administrateur (`manage_options`) a l'administration simplifiée de BCS Core
+  (`plugins/bcs-core/includes/simplification.php`, tableau de bord dans `tableau-de-bord.php`) ; les administrateurs
+  gardent tout. On masque, on ne supprime pas.
+- Toute composition ÉDITABLE de page pose `"templateLock":"contentOnly"` sur ses sections de premier niveau.
+  Une liste qui doit s'allonger (fiches techniques) : conteneur `templateLock: false` avec `allowedBlocks`, chaque
+  élément en `contentOnly` et nommé (`metadata.name`), plus une composition insérable pour un élément.
+- **Infos du club** (adresse, horaires, téléphone, e-mail, Facebook, Instagram) : écrites une seule fois dans
+  l'écran « Infos du club » de BCS Core (`includes/infos.php`, option `bcs_infos`), lues par le thème
+  (`bcs_infos()`, `bcs_info()`, valeurs par défaut sans l'extension) et affichées par la liaison de blocs
+  `bcs/infos` (`{"cle":"telephone_lien"}`…). Jamais une de ces infos écrite en dur dans une composition.
+  Horaires : jours, ouverture, fermeture et autres moments (`creneaux`) ; les textes affichés en découlent
+  (`horaires`, `horaires_jours`, `horaires_courts`, `horaires_autres`), rien n'est saisi deux fois.
+- Une nouvelle page structurelle s'ajoute à `bcs_core_noms_pages_du_site()` (liste « Pages du site », protégée
+  contre la corbeille et les changements d'adresse).
+- Les pages s'ouvrent en entier dans l'éditeur (mode `template-locked`, réglé par le thème) : tout ce qui s'affiche
+  dans le bandeau ou un modèle doit donc aussi s'afficher juste dans l'éditeur (liaisons de blocs déclarées des deux
+  côtés, `assets/js/liaisons-editeur.js`).
+- Saisie rapide (formulaires Résultat et Agenda) : une ligne de joueur vide s'ajoute dès qu'un joueur est nommé,
+  la poule passe au joueur suivant, « B » s'écrit « Poule B » (`bcs_core_libelle_poule()`), chaque poule ou match
+  crée sa ligne de feuille. Objectifs mesurés en phase 5 (`docs/analyse-resultats.md`, section 17) : à garder.
+- Guide du président : `docs/guide-contribution.md` ; reprise des accès, installation et migration :
+  `docs/mise-en-production.md`. Le code s'installe par deux ZIP téléversés dans WordPress (`tools/paquets.sh`).
+- L'aperçu « président » (`playground/apercu-president.json`, généré par `set-branch.mjs`, jamais modifié à la main)
+  ouvre l'administration simplifiée avec le compte de test `president-test` (rôle Éditeur).
 
 ## Compatibilité WordPress
 
@@ -92,7 +178,7 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   domaines de traduction `bcs` (thème) et `bcs-core` (extension).
 - PHP propre : `defined( 'ABSPATH' ) || exit;` en tête des fichiers, sorties échappées (`esc_html`, `esc_attr`,
   `esc_url`, `wp_kses_post`), textes traduisibles (`__()`, `esc_html__()`), aucune requête SQL directe.
-- Le thème ne dépend d'aucune extension : si ICS Calendar, Contact Form 7 ou une autre extension est absente,
+- Le thème ne dépend d'aucune extension : si Contact Form 7 ou une autre extension est absente,
   la page s'affiche quand même (zone vide ou message de repli, jamais d'erreur).
 - **Couleurs :** le contenu existant utilise déjà des classes de couleurs, de dégradés et de tailles de WordPress
   (`has-vivid-red-color`, `has-very-dark-gray-color`, `has-large-font-size`...). Elles doivent continuer à
@@ -121,8 +207,9 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Permaliens en mode « simple » : le contenu contient près de 1 000 liens internes en `?page_id=N`,
   certains sur l'ancienne adresse technique `billardcf.cluster010.ovh.net`. D'où l'importance de garder les IDs.
 - Contenu (export du 9 décembre 2026) : 684 pages, dont environ 520 pages de résultats et 90 pages de vie du club,
-  20 anciens articles (2011-2015), 2 189 médias. L'agenda (page 140) est une page rédigée à la main,
-  sans Google Agenda : l'adresse ICS du calendrier du club est [À CONFIRMER].
+  20 anciens articles (2011-2015), 2 189 médias. L'agenda (page 140) est une page rédigée à la main :
+  il est remplacé par les dates de l'agenda de BCS Core (`bcs_agenda`, bloc `bcs/agenda`), et le texte de la page
+  ne s'affiche plus que si l'extension est absente (classe `bcs-repli-agenda`).
 
 ## Aperçu
 
@@ -145,6 +232,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   on ne télécharge ni ne committe aucune image du site.
   Exception : les photos **fournies par le club** pour l'aperçu vont dans `playground/medias/` (jamais dans le thème) ;
   le blueprint les ajoute à la médiathèque, et les compositions les retrouvent par leur nom (`bcs_photo_url()`).
+  L'aperçu ne contient **aucun contenu fictif** : résultats, dates d'agenda et comptes rendus viennent tous de la
+  migration des anciennes pages (seule la page Design system montre des données d'exemple).
 - Les données brutes de l'export (`tools/export/data/`) ne sont jamais committées.
 
 ## Méthode

@@ -3,7 +3,7 @@
  * Title: Accueil : agenda et résultats
  * Slug: bcs/accueil-agenda-resultats
  * Categories: bcs
- * Description: Prochaines dates (Google Agenda) et derniers résultats. Zone automatique.
+ * Description: Prochaines dates de l'agenda du club et derniers résultats. Les titres et textes se modifient dans la page, la liste reste automatique. Incluse dans bcs/accueil-contenu.
  * Inserter: no
  *
  * @package BCS
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"section","lock":{"move":true,"remove":true},"align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","lock":{"move":true,"remove":true},"align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
@@ -31,9 +31,13 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"className":"bcs-vide"} -->
-<p class="bcs-vide"><?php esc_html_e( 'Les prochaines dates du club s\'afficheront ici automatiquement, à partir de son Google Agenda.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'Adresse du calendrier à confirmer', 'bcs' ); ?></mark></p>
+<!-- wp:bcs/agenda {"nombre":4} /-->
+<!-- wp:paragraph {"className":"bcs-vide bcs-repli-agenda"} -->
+<p class="bcs-vide bcs-repli-agenda"><?php esc_html_e( 'Les prochaines dates du club s\'afficheront ici automatiquement.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:group {"className":"bcs-actions-agenda","style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group bcs-actions-agenda">
+<!-- wp:bcs/agenda-abonnement /-->
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button {"className":"is-style-outline"} -->
@@ -41,6 +45,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 </div>

@@ -4,7 +4,8 @@
 	"slug": "bcs-suite",
 	"title": "Lien de carte",
 	"blockTypes": [
-		"core/paragraph"
+		"core/paragraph",
+		"core/read-more"
 	],
 	"styles": {
 		"typography": {

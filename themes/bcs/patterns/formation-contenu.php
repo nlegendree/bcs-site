@@ -3,7 +3,7 @@
  * Title: Formation : contenu de la page
  * Slug: bcs/formation-contenu
  * Categories: bcs
- * Description: Contenu modifiable de la page Formation : encadrant, label Club-école, niveaux, tarif, jeunes et scolaires, ressources. La photo de l'encadrant vient de la médiathèque (herve-famchon.jpg).
+ * Description: Contenu modifiable de la page Formation : équipe de formation (photo légendée d'Hervé Famchon), label Club-école, niveaux, tarif, jeunes et scolaires, ressources, prochaines séances, vidéos (bcs/videos). La photo de l'encadrant vient de la médiathèque (herve-famchon.jpg).
  * Keywords: formation, cours, niveaux, jeunes
  * Post Types: page
  * Block Types: core/post-content
@@ -14,54 +14,20 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<?php $bcs_photo = bcs_photo_url( 'herve-famchon' ); if ( $bcs_photo ) : ?>
-<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
+<?php $bcs_photo = bcs_photo_url( 'herve-famchon' ); ?>
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<section id="encadrement" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
-<!-- wp:media-text {"mediaType":"image","verticalAlignment":"center","className":"bcs-media-texte"} -->
-<div class="wp-block-media-text is-stacked-on-mobile is-vertically-aligned-center bcs-media-texte"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( $bcs_photo ); ?>" alt="<?php esc_attr_e( 'Hervé Famchon, entraîneur du club, joue un coup au billard', 'bcs' ); ?>"/></figure><div class="wp-block-media-text__content"><!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
-<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
-<!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
-<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Encadrant principal', 'bcs' ); ?></p>
-<!-- /wp:paragraph -->
-<!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Hervé Famchon', 'bcs' ); ?></h2>
-<!-- /wp:heading -->
-</div>
-<!-- /wp:group -->
-<!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size"><?php esc_html_e( 'Master et entraîneur fédéral, formateur rémunéré par le club.', 'bcs' ); ?></p>
-<!-- /wp:paragraph -->
-<!-- wp:list -->
-<ul class="wp-block-list">
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Formateurs spécialisés en 5 quilles et en 3 bandes', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Accompagnement par des initiateurs titulaires du certificat fédéral d\'animateur (CFA)', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
-</div>
-<!-- /wp:group -->
-</div></div>
-<!-- /wp:media-text -->
-</div>
-<!-- /wp:group -->
-</section>
-<!-- /wp:group -->
+<!-- wp:columns {"verticalAlignment":"center","className":"bcs-equipe-formation","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"56px"}}}} -->
+<div class="wp-block-columns are-vertically-aligned-center bcs-equipe-formation">
+<!-- wp:column {"verticalAlignment":"center","width":"46%"} -->
+<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:46%">
+<?php if ( $bcs_photo ) : ?>
+<!-- wp:image {"sizeSlug":"large","className":"bcs-photo-legendee"} -->
+<figure class="wp-block-image size-large bcs-photo-legendee"><img src="<?php echo esc_url( $bcs_photo ); ?>" alt="<?php esc_attr_e( 'Hervé Famchon, entraîneur du club, joue un coup au billard', 'bcs' ); ?>"/><figcaption class="wp-element-caption"><?php esc_html_e( 'Hervé Famchon', 'bcs' ); ?></figcaption></figure>
+<!-- /wp:image -->
 <?php else : ?>
-<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
-<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide">
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"56px"}}}} -->
-<div class="wp-block-columns">
-<!-- wp:column -->
-<div class="wp-block-column">
 <!-- wp:group {"className":"bcs-photo-vide","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->
 <div class="wp-block-group bcs-photo-vide">
 <!-- wp:paragraph -->
@@ -69,35 +35,57 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
+<?php endif; ?>
 </div>
 <!-- /wp:column -->
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center">
-<!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"28px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
-<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Encadrant principal', 'bcs' ); ?></p>
+<p class="is-style-bcs-surtitre"><?php esc_html_e( 'Encadrement', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
-<h2 class="wp-block-heading"><?php esc_html_e( 'Hervé Famchon', 'bcs' ); ?></h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'L\'équipe de formation', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size"><?php esc_html_e( 'Master et entraîneur fédéral, formateur rémunéré par le club.', 'bcs' ); ?></p>
+<!-- wp:group {"className":"bcs-encadrants","style":{"spacing":{"blockGap":"22px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-encadrants">
+<!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Encadrant principal', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:list -->
-<ul class="wp-block-list">
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Formateurs spécialisés en 5 quilles et en 3 bandes', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Accompagnement par des initiateurs titulaires du certificat fédéral d\'animateur (CFA)', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
-</ul>
-<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Hervé Famchon, Master et entraîneur fédéral, formateur rémunéré par le club.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Formateurs spécialisés', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'En 5 quilles et en 3 bandes.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Initiateurs', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Titulaires du certificat fédéral d\'animateur (CFA), ils accompagnent les débutants.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 </div>
@@ -108,8 +96,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-<?php endif; ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-2","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","className":"is-style-section-2","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section id="label" class="wp-block-group alignfull is-style-section-2" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
@@ -179,7 +166,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
@@ -249,7 +236,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-4","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","className":"is-style-section-4","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-4" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
@@ -274,21 +261,14 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:column -->
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center">
-<!-- wp:group {"className":"is-style-bcs-carte bcs-carte-ligne bcs-carte-lien","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
-<div class="wp-block-group is-style-bcs-carte bcs-carte-ligne bcs-carte-lien">
-<!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
-<p class="is-style-bcs-grand-chiffre">0 €</p>
+<!-- wp:group {"className":"bcs-encart","style":{"border":{"radius":"var:custom|rayon|carte"},"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"blockGap":"4px"}},"backgroundColor":"accent-1","textColor":"base","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<div class="wp-block-group bcs-encart has-base-color has-accent-1-background-color has-text-color has-background" style="border-radius:var(--wp--custom--rayon--carte);padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--40)">
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(44px, 6vw, 64px)","fontWeight":"800","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(44px, 6vw, 64px);font-weight:800;letter-spacing:-0.02em;line-height:1"><?php esc_html_e( 'Gratuit', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:group {"style":{"spacing":{"blockGap":"8px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php esc_html_e( 'Gratuit pour les moins de 18 ans', 'bcs' ); ?></h3>
-<!-- /wp:heading -->
-<!-- wp:paragraph {"textColor":"accent-4"} -->
-<p class="has-accent-4-color has-text-color"><?php esc_html_e( 'Tarif adhérents pour les autres.', 'bcs' ); ?> <a href="<?php echo esc_url( bcs_url( 'jouer', 'tarifs' ) ); ?>"><?php esc_html_e( 'Voir les tarifs d\'adhésion', 'bcs' ); ?></a></p>
+<!-- wp:paragraph {"fontSize":"x-large","style":{"typography":{"fontWeight":"700"}}} -->
+<p class="has-x-large-font-size" style="font-weight:700"><?php esc_html_e( 'pour les moins de 18 ans', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
 </div>
 <!-- /wp:group -->
 </div>
@@ -299,7 +279,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
@@ -347,7 +327,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section id="fiches" class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
@@ -451,3 +431,6 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
+<?php echo bcs_composition( 'bcs/formation-agenda' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>
+<?php echo bcs_composition( 'bcs/videos' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>
+<?php echo bcs_composition( 'bcs/formation-appel' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>

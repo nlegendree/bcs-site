@@ -3,7 +3,7 @@
  * Title: Formation : appel à l'action
  * Slug: bcs/formation-appel
  * Categories: bcs
- * Description: Invitation à réserver une séance d'essai, en bas de la page Formation. Zone fixe.
+ * Description: Invitation à réserver une séance d'essai, en bas de la page Formation. Textes et boutons modifiables dans la page. Incluse dans bcs/formation-contenu.
  * Inserter: no
  *
  * @package BCS
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"section","lock":{"move":true,"remove":true},"align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","templateLock":"contentOnly","lock":{"move":true,"remove":true},"align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"24px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">

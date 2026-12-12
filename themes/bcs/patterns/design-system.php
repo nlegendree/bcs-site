@@ -490,7 +490,48 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:columns -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une carte qui se termine par un paragraphe de style « Lien de carte » devient entièrement cliquable. Le grand chiffre bleu est le style « Grand chiffre » du paragraphe.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une carte qui se termine par un paragraphe de style « Lien de carte » devient entièrement cliquable. Dans une carte, tout lien est en gras. Le grand chiffre bleu est le style « Grand chiffre » du paragraphe.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-columns">
+<!-- wp:column {"className":"is-style-bcs-carte"} -->
+<div class="wp-block-column is-style-bcs-carte">
+<!-- wp:image {"aspectRatio":"2/1","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"bcs-carte-photo"} -->
+<figure class="wp-block-image size-full bcs-carte-photo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/01/Galet-2-1.jpg" alt="<?php esc_attr_e( 'La salle du club et ses billards', 'bcs' ); ?>" style="aspect-ratio:2/1;object-fit:cover"/></figure>
+<!-- /wp:image -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading"><?php esc_html_e( 'Carte avec photo', 'bcs' ); ?></h3>
+<!-- /wp:heading -->
+<!-- wp:list {"className":"is-style-bcs-coches"} -->
+<ul class="wp-block-list is-style-bcs-coches">
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Liste à coches (style « Coches » du bloc Liste)', 'bcs' ); ?></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><?php esc_html_e( 'Pour les points forts d\'une offre ou d\'un équipement', 'bcs' ); ?></li>
+<!-- /wp:list-item -->
+</ul>
+<!-- /wp:list -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column {"verticalAlignment":"center","className":"is-style-section-4","style":{"spacing":{"padding":{"top":"var:preset|spacing|40","bottom":"var:preset|spacing|40","left":"var:preset|spacing|40","right":"var:preset|spacing|40"}},"border":{"radius":"var:custom|rayon|carte"}}} -->
+<div class="wp-block-column is-vertically-aligned-center is-style-section-4" style="border-radius:var(--wp--custom--rayon--carte);padding-top:var(--wp--preset--spacing--40);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--40);padding-left:var(--wp--preset--spacing--40)">
+<!-- wp:group {"className":"bcs-encart","style":{"border":{"radius":"var:custom|rayon|carte"},"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|40","right":"var:preset|spacing|40"},"blockGap":"4px"}},"backgroundColor":"accent-1","textColor":"base","layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+<div class="wp-block-group bcs-encart has-base-color has-accent-1-background-color has-text-color has-background" style="border-radius:var(--wp--custom--rayon--carte);padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--40);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--40)">
+<!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(44px, 6vw, 64px)","fontWeight":"800","lineHeight":"1","letterSpacing":"-0.02em"}}} -->
+<p style="font-size:clamp(44px, 6vw, 64px);font-weight:800;letter-spacing:-0.02em;line-height:1"><?php esc_html_e( 'Gratuit', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"fontSize":"x-large","style":{"typography":{"fontWeight":"700"}}} -->
+<p class="has-x-large-font-size" style="font-weight:700"><?php esc_html_e( 'pour les moins de 18 ans', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une image de classe « bcs-carte-photo » en tête de carte prend toute la largeur de la carte. Encart bleu (groupe de classe « bcs-encart ») : une information à faire ressortir sur une section sombre.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:columns {"className":"is-style-bcs-infos"} -->
 <div class="wp-block-columns is-style-bcs-infos">
@@ -501,6 +542,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p><?php esc_html_e( '123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="#"><?php esc_html_e( 'Voir l\'itinéraire', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
@@ -520,7 +564,7 @@ defined( 'ABSPATH' ) || exit;
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'Horaires d\'ouverture', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'À confirmer avec le club', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Tous les jours, de 14 h à 20 h', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
@@ -638,7 +682,7 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading"><?php esc_html_e( 'Trois types de zones', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
-<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Ce qui bouge en cours de saison vient du Google Agenda, de Facebook ou des fiches Résultat. Les pages, elles, ne changent qu\'une ou deux fois par an.', 'bcs' ); ?></p>
+<p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Ce qui bouge en cours de saison vient de l\'agenda du club, des fiches Résultat ou de Facebook. Les pages, elles, ne changent qu\'une ou deux fois par an.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -676,7 +720,7 @@ defined( 'ABSPATH' ) || exit;
 <h3 class="wp-block-heading"><?php esc_html_e( 'Auto', 'bcs' ); ?></h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Listes de dates (Google Agenda, par l\'extension ICS Calendar), fil Facebook et fiches Résultat. Rien à mettre en page.', 'bcs' ); ?></p>
+<p><?php esc_html_e( 'Dates de l\'agenda et fiches Résultat (extension BCS Core), fil Facebook. Rien à mettre en page.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Sur les maquettes : double trait magenta.', 'bcs' ); ?></p>
@@ -686,7 +730,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:columns -->
 <!-- wp:table {"hasFixedLayout":false} -->
-<figure class="wp-block-table"><table><thead><tr><th><?php esc_html_e( 'Page', 'bcs' ); ?></th><th><?php esc_html_e( 'Contenu qui bouge', 'bcs' ); ?></th><th><?php esc_html_e( 'Source', 'bcs' ); ?></th></tr></thead><tbody><tr><td><strong><?php esc_html_e( 'Accueil', 'bcs' ); ?></strong></td><td><?php esc_html_e( '3 prochaines dates, dernières nouvelles, derniers résultats', 'bcs' ); ?></td><td><?php esc_html_e( 'Google Agenda, Facebook, fiches Résultat', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Jouer au BCS', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun (tarifs et horaires : une fois par an)', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Formation', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Prochaines séances', 'bcs' ); ?></td><td><?php esc_html_e( 'Google Agenda, catégorie Formation', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Compétitions', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Calendrier, résultats des joueurs et des équipes', 'bcs' ); ?></td><td><?php esc_html_e( 'Google Agenda, fiches Résultat', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Le club', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun (bureau : une fois par an)', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Vie du club', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Actualités, rendez-vous du club', 'bcs' ); ?></td><td><?php esc_html_e( 'Facebook, Google Agenda (catégorie Vie du club)', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Contact', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr></tbody></table></figure>
+<figure class="wp-block-table"><table><thead><tr><th><?php esc_html_e( 'Page', 'bcs' ); ?></th><th><?php esc_html_e( 'Contenu qui bouge', 'bcs' ); ?></th><th><?php esc_html_e( 'Source', 'bcs' ); ?></th></tr></thead><tbody><tr><td><strong><?php esc_html_e( 'Accueil', 'bcs' ); ?></strong></td><td><?php esc_html_e( '3 prochaines dates, dernières nouvelles, derniers résultats', 'bcs' ); ?></td><td><?php esc_html_e( 'Agenda du club, Facebook, fiches Résultat', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Jouer au BCS', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun (tarifs et horaires : une fois par an)', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Formation', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Prochaines séances', 'bcs' ); ?></td><td><?php esc_html_e( 'Agenda du club, type Formation', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Compétitions', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Calendrier, résultats des joueurs et des équipes', 'bcs' ); ?></td><td><?php esc_html_e( 'Agenda du club, fiches Résultat', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Le club', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun (bureau : une fois par an)', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Vie du club', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Actualités, rendez-vous du club', 'bcs' ); ?></td><td><?php esc_html_e( 'Facebook, agenda du club (type Vie du club)', 'bcs' ); ?></td></tr><tr><td><strong><?php esc_html_e( 'Contact', 'bcs' ); ?></strong></td><td><?php esc_html_e( 'Aucun', 'bcs' ); ?></td><td><?php esc_html_e( 'WordPress', 'bcs' ); ?></td></tr></tbody></table></figure>
 <!-- /wp:table -->
 </div>
 <!-- /wp:group -->
@@ -789,6 +833,72 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
 <p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Victoire : plein bleu. Nul : contour. Défaite : gris. L\'état est toujours écrit en toutes lettres.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:group {"style":{"spacing":{"blockGap":"10px"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group">
+<!-- wp:html -->
+<span class="bcs-distinction"><svg class="bcs-icone" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><?php esc_html_e( 'Champion de Normandie', 'bcs' ); ?></span>
+<!-- /wp:html -->
+<!-- wp:html -->
+<p class="bcs-joueur__nom">Jean Exemple <span class="bcs-pastille bcs-pastille--individuel">Libre</span> <span class="bcs-joueur__etoile" title="<?php esc_attr_e( 'Belle performance', 'bcs' ); ?>"><svg class="bcs-icone" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span class="screen-reader-text"><?php esc_html_e( 'Belle performance', 'bcs' ); ?></span></span></p>
+<!-- /wp:html -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Distinction (coupe) et belle performance (étoile jaune à côté du mode de jeu, en haut à droite de la carte sur mobile) : posées automatiquement par les fiches résultats.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<nav class="bcs-fil" aria-label="<?php esc_attr_e( 'Exemple de fil d’Ariane', 'bcs' ); ?>"><ol><li><a href="#"><?php esc_html_e( 'Accueil', 'bcs' ); ?></a></li><li><a href="#"><?php esc_html_e( 'Compétitions', 'bcs' ); ?></a></li><li><a href="#"><?php esc_html_e( 'Résultats', 'bcs' ); ?></a></li></ol></nav>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Fil d’Ariane : discret, au-dessus du titre ; sur mobile, un seul lien de retour (« ‹ Résultats »).', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<div class="bcs-rencontres"><article class="bcs-rencontre bcs-rencontre--victoire"><p class="bcs-rencontre__score"><span class="bcs-rencontre__cote bcs-rencontre__cote--bcs"><span class="bcs-rencontre__club">BCS</span><b class="bcs-rencontre__points">20</b></span><span class="bcs-rencontre__tiret" aria-hidden="true">–</span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><span class="bcs-rencontre__cote"><b class="bcs-rencontre__points">16</b><span class="bcs-rencontre__club">La Saussaye</span></span></p><p class="bcs-rencontre__issue"><span class="bcs-etat bcs-etat--victoire"><?php esc_html_e( 'Victoire', 'bcs' ); ?></span></p><ul class="bcs-manches"><li><span class="bcs-manches__nom"><?php esc_html_e( 'Aller', 'bcs' ); ?></span><span class="bcs-manches__score"><b>12</b><span aria-hidden="true"> – </span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><b>6</b></span><span class="bcs-etat bcs-etat--victoire"><?php esc_html_e( 'Victoire', 'bcs' ); ?></span></li><li><span class="bcs-manches__nom"><?php esc_html_e( 'Retour', 'bcs' ); ?></span><span class="bcs-manches__score"><b>8</b><span aria-hidden="true"> – </span><span class="screen-reader-text"> <?php esc_html_e( 'à', 'bcs' ); ?> </span><b>10</b></span><span class="bcs-etat bcs-etat--defaite"><?php esc_html_e( 'Défaite', 'bcs' ); ?></span></li></ul></article></div>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Score d’une rencontre par équipes : une carte blanche par club rencontré (l’une sous l’autre, centrées dans la page), le tiret au centre exact de la carte et l’issue dessous ; matchs aller et retour en bas.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:bcs/resultats-filtres /-->
+<!-- wp:html -->
+<div class="bcs-barre-filtre"><button type="button" class="bcs-barre-filtre__bouton" popovertarget="bcs-filtres" aria-haspopup="dialog"><?php esc_html_e( 'Filtrer', 'bcs' ); ?></button></div>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Listes déroulantes du thème (filtres des résultats, formulaire de contact). Sur mobile, les filtres des résultats et de l’agenda s’ouvrent depuis le bas de l’écran par la barre « Filtrer », collée en bas de l’écran tant que la liste est visible, et qui disparaît avec elle ; on referme le panneau par la croix, en touchant à côté, ou en le tirant vers le bas par sa poignée.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<div class="bcs-poules-joueurs"><section class="bcs-poule-joueurs"><h3 class="bcs-poule-joueurs__titre"><?php esc_html_e( 'Poule A', 'bcs' ); ?></h3><p class="bcs-poule-joueurs__infos"><?php esc_html_e( 'Fécamp · 5 joueurs', 'bcs' ); ?></p><ol class="bcs-joueurs bcs-joueurs--poule" style="--bcs-colonnes:0"><li class="bcs-joueur"><p class="bcs-joueur__place"><?php esc_html_e( '1er de poule', 'bcs' ); ?></p><div class="bcs-joueur__qui"><p class="bcs-joueur__nom">Jean Exemple</p><p class="bcs-bilan"><span class="bcs-etat bcs-etat--victoire"><?php esc_html_e( '4 victoires', 'bcs' ); ?></span></p></div></li><li class="bcs-joueur"><p class="bcs-joueur__place"><?php esc_html_e( '3e de poule', 'bcs' ); ?></p><div class="bcs-joueur__qui"><p class="bcs-joueur__nom">Marie Exemple</p></div></li></ol></section><section class="bcs-poule-joueurs"><h3 class="bcs-poule-joueurs__titre"><?php esc_html_e( 'Poule B', 'bcs' ); ?></h3><p class="bcs-poule-joueurs__infos"><?php esc_html_e( 'Rouen · 6 joueurs', 'bcs' ); ?></p><ol class="bcs-joueurs bcs-joueurs--poule" style="--bcs-colonnes:0"><li class="bcs-joueur"><p class="bcs-joueur__place"><?php esc_html_e( '2e de poule', 'bcs' ); ?></p><div class="bcs-joueur__qui"><p class="bcs-joueur__nom">Paul Exemple</p></div></li></ol></section></div>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Joueurs répartis dans plusieurs poules : un tableau par poule (lieu et nombre de joueurs), côte à côte sur ordinateur, l’un sous l’autre sur mobile.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<nav class="bcs-saisons" aria-label="<?php esc_attr_e( 'Exemple de saisons voisines', 'bcs' ); ?>"><a class="bcs-saisons__lien bcs-saisons__lien--avant" href="#"><span aria-hidden="true">←</span> <?php esc_html_e( 'Saison 2025/2026', 'bcs' ); ?></a><a class="bcs-saisons__lien bcs-saisons__lien--apres" href="#"><?php esc_html_e( 'Saison 2027/2028', 'bcs' ); ?> <span aria-hidden="true">→</span></a></nav>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Résultats : une saison à la fois, la saison en cours d’abord ; en bas de la liste, la saison précédente et la suivante, qui gardent les autres filtres.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<div class="bcs-resultats__tete"><p class="bcs-resultats__saison has-x-large-font-size" style="font-weight:800"><?php esc_html_e( 'Saison 2025/2026', 'bcs' ); ?></p><p class="bcs-resultats__nombre"><?php esc_html_e( '64 dates', 'bcs' ); ?></p><p class="bcs-saisons bcs-saisons--retour"><a class="bcs-saisons__lien bcs-saisons__lien--retour" href="#"><span aria-hidden="true">↻</span> <?php esc_html_e( 'Revenir à la saison en cours', 'bcs' ); ?></a></p></div>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Agenda et résultats d’une autre saison : un seul lien en haut, à droite du titre (dessous sur mobile), pour revenir à la saison en cours ; une saison précise se choisit dans les filtres. L’agenda montre toute la saison (septembre à août) et s’ouvre sur le mois en cours ; une ligne qui a un résultat ou un compte rendu y mène, en entier.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:bcs/agenda-abonnement /-->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Bouton « S’abonner à l’agenda », partout où l’agenda s’affiche (bandeau de la page Agenda, prochaines dates de l’accueil et des rubriques) : il ouvre une fenêtre, qui monte du bas de l’écran sur téléphone. On y choisit ses dates dans des listes à cocher (la vie du club toujours ; ses groupes de formation et les stages, ses équipes, ses catégories), puis son application : le flux /agenda.ics met les dates dans l’agenda du téléphone et les tient à jour. La page derrière la fenêtre ne défile pas ; sur téléphone, on la referme aussi en la tirant vers le bas.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<div class="bcs-exemple-choix" style="max-width:480px"><details class="bcs-choix-multiple" open><summary class="bcs-choix-multiple__champ"><span class="bcs-choix-multiple__nom"><?php esc_html_e( 'Compétitions individuelles', 'bcs' ); ?></span><span class="bcs-choix-multiple__valeur" data-bcs-tout="<?php esc_attr_e( 'Toutes les catégories', 'bcs' ); ?>" data-bcs-rien="<?php esc_attr_e( 'Aucune', 'bcs' ); ?>"><?php esc_html_e( 'Toutes les catégories', 'bcs' ); ?></span></summary><div class="bcs-choix-multiple__choix"><label class="bcs-choix-multiple__case bcs-choix-multiple__case--tout"><input type="checkbox" checked data-bcs-tout><span><?php esc_html_e( 'Tout', 'bcs' ); ?></span></label><ul><li class="bcs-choix-multiple__groupe"><label class="bcs-choix-multiple__case bcs-choix-multiple__case--groupe"><input type="checkbox" checked data-bcs-groupe value="libre" data-bcs-libelle="Libre"><span>Libre <span class="bcs-choix-multiple__aide"><?php esc_html_e( '(tout)', 'bcs' ); ?></span></span></label><ul><li><label class="bcs-choix-multiple__case"><input type="checkbox" checked name="exemple" value="libre-n3" data-bcs-libelle="Libre N3"><span>N3</span></label></li><li><label class="bcs-choix-multiple__case"><input type="checkbox" checked name="exemple" value="libre-r4" data-bcs-libelle="Libre R4"><span>R4</span></label></li></ul></li><li><label class="bcs-choix-multiple__case"><input type="checkbox" checked name="exemple" value="4-billes-r1" data-bcs-libelle="4 Billes R1"><span>4 Billes R1</span></label></li><li><label class="bcs-choix-multiple__case"><input type="checkbox" checked name="exemple" value="5-quilles-n1" data-bcs-libelle="5 Quilles N1"><span>5 Quilles N1</span></label></li></ul></div></details></div>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Liste à cocher : le champ des listes déroulantes, qui se déplie sur des cases à cocher (plusieurs choix). « Tout » en tête ; un groupe (une discipline, une famille d’équipes) se coche d’un coup, et se montre à moitié coché quand une partie seulement l’est. Le champ résume les choix (« Toutes les catégories », « Libre R4, 5 Quilles N1 », « Aucune ») ; une longue liste défile à l’intérieur. Essayez : décochez Libre N3.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<nav class="bcs-pagination" aria-label="<?php esc_attr_e( 'Exemple de pagination', 'bcs' ); ?>"><span aria-current="page" class="page-numbers current">1</span><a class="page-numbers" href="#">2</a><a class="page-numbers" href="#">3</a><span class="page-numbers dots">…</span><a class="page-numbers" href="#">16</a><a class="wp-block-query-pagination-next" href="#"><?php esc_html_e( 'Suivant', 'bcs' ); ?> <span aria-hidden="true">→</span></a></nav>
+<!-- /wp:html -->
+<!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Pagination des autres listes (recherche, archives) : numéros sans cadre, page courante en encre, « Précédent » et « Suivant » en boutons.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"bcs-vide"} -->
 <p class="bcs-vide"><?php esc_html_e( 'Aucune date à venir pour le moment.', 'bcs' ); ?></p>
@@ -954,6 +1064,45 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph -->
 <p><?php esc_html_e( 'Emplacement d\'une photo pas encore fournie par le club, au format 4:3.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+<!-- wp:columns {"className":"bcs-equipe-formation","style":{"spacing":{"blockGap":{"left":"56px"}}}} -->
+<div class="wp-block-columns bcs-equipe-formation">
+<!-- wp:column {"width":"40%"} -->
+<div class="wp-block-column" style="flex-basis:40%">
+<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"large","linkDestination":"none","className":"bcs-photo-legendee"} -->
+<figure class="wp-block-image size-large bcs-photo-legendee"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/Pierrel-B.jpg" alt="" style="aspect-ratio:4/3;object-fit:cover"/><figcaption class="wp-element-caption"><?php esc_html_e( 'Prénom Nom', 'bcs' ); ?></figcaption></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:group {"className":"bcs-encadrants","layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-encadrants">
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Rôle', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Une ou deux lignes sur la personne ou le groupe.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php esc_html_e( 'Autre rôle', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><?php esc_html_e( 'Photo légendée à gauche (nom sous la photo), rôles à droite : étiquette puis texte (page Formation, « L\'équipe de formation »).', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:column -->
 </div>
@@ -1264,6 +1413,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
+<?php echo bcs_composition( 'bcs/videos' ); // phpcs:ignore WordPress.Security.EscapeOutput -- composition du thème. ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->

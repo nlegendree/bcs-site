@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section id="tarifs" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
@@ -72,68 +72,62 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section id="horaires" class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
-<!-- wp:columns {"style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"56px"}}}} -->
-<div class="wp-block-columns">
-<!-- wp:column -->
-<div class="wp-block-column">
-<!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
-<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
+<!-- wp:columns {"className":"bcs-horaires-salle","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|40","left":"var:preset|spacing|40"}}}} -->
+<div class="wp-block-columns bcs-horaires-salle">
+<!-- wp:column {"className":"is-style-bcs-carte"} -->
+<div class="wp-block-column is-style-bcs-carte">
 <!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
 <p class="is-style-bcs-surtitre"><?php esc_html_e( 'Quand venir', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Horaires d\'ouverture', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
-</div>
-<!-- /wp:group -->
-<!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size"><mark class="bcs-a-confirmer"><?php esc_html_e( 'Horaires de la salle à confirmer', 'bcs' ); ?></mark></p>
+<!-- wp:group {"className":"bcs-horaire","style":{"spacing":{"blockGap":"6px"}},"layout":{"type":"default"}} -->
+<div class="wp-block-group bcs-horaire">
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"horaires_jours"}}}},"className":"is-style-bcs-etiquette"} -->
+<p class="is-style-bcs-etiquette"><?php echo bcs_info( 'horaires_jours' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"horaires_courts"}}}},"className":"is-style-bcs-grand-chiffre"} -->
+<p class="is-style-bcs-grand-chiffre"><?php echo bcs_info( 'horaires_courts' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"horaires_autres"}}}},"className":"bcs-creneaux"} -->
+<p class="bcs-creneaux"><?php echo bcs_info( 'horaires_autres' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'Voir le calendrier des compétitions', 'bcs' ); ?></a></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->
-<!-- wp:column -->
-<div class="wp-block-column">
-<!-- wp:group {"style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
-<!-- wp:group {"style":{"spacing":{"blockGap":"14px"}},"layout":{"type":"default"}} -->
-<div class="wp-block-group">
+<!-- wp:column {"className":"is-style-bcs-carte"} -->
+<div class="wp-block-column is-style-bcs-carte">
+<!-- wp:image {"aspectRatio":"2/1","scale":"cover","sizeSlug":"full","linkDestination":"none","className":"bcs-carte-photo"} -->
+<figure class="wp-block-image size-full bcs-carte-photo"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/01/Galet-2-1.jpg" alt="<?php esc_attr_e( 'La salle du club et ses billards, un soir d\'animation', 'bcs' ); ?>" style="aspect-ratio:2/1;object-fit:cover"/></figure>
+<!-- /wp:image -->
 <!-- wp:paragraph {"className":"is-style-bcs-surtitre"} -->
 <p class="is-style-bcs-surtitre"><?php esc_html_e( 'La salle', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'L\'équipement', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
-</div>
-<!-- /wp:group -->
-<!-- wp:list -->
-<ul class="wp-block-list">
+<!-- wp:list {"className":"is-style-bcs-coches"} -->
+<ul class="wp-block-list is-style-bcs-coches">
 <!-- wp:list-item -->
-<li><?php esc_html_e( '7 billards : 2 de 3,10 m et 5 de 2,80 m', 'bcs' ); ?></li>
+<li><?php esc_html_e( '7 billards : 2 de 3,10 m et 5 de 2,80 m', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Salle entretenue chaque jour : tapis passés à l\'aspirateur, billes nettoyées en machine', 'bcs' ); ?></li>
+<li><?php esc_html_e( 'Salle entretenue chaque jour : tapis passés à l\'aspirateur, billes nettoyées en machine', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
 <li><?php esc_html_e( 'Tapis et billes neufs à chaque saison', 'bcs' ); ?></li>
 <!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><?php esc_html_e( 'Bar géré par le club', 'bcs' ); ?></li>
-<!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
-<!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-<figure class="wp-block-image size-full"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/01/Galet-2-1.jpg" alt="<?php esc_attr_e( 'La salle du club et ses billards, un soir d\'animation', 'bcs' ); ?>" style="aspect-ratio:4/3;object-fit:cover"/></figure>
-<!-- /wp:image -->
-</div>
-<!-- /wp:group -->
 </div>
 <!-- /wp:column -->
 </div>
@@ -142,7 +136,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-4","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","className":"is-style-section-4","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section id="inscription" class="wp-block-group alignfull is-style-section-4" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">
@@ -210,7 +204,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">

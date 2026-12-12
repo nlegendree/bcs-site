@@ -21,9 +21,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"className":"bcs-mesure","fontSize":"large"} -->
 <p class="bcs-mesure has-large-font-size"><?php esc_html_e( 'Diamond System, système plus, 3-6-9 : de quoi calculer ses trajectoires à trois bandes. Réalisées par Didier Mollet, avec l\'aide de Jean Sancho. Les quatre premières existent aussi en néerlandais et en anglais.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"26rem"}} -->
-<div class="wp-block-group">
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":false,"allowedBlocks":["core/group"],"metadata":{"name":"<?php echo esc_attr_x( 'Liste des fiches', 'nom de bloc', 'bcs' ); ?>"},"className":"bcs-fiches","style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"26rem"}} -->
+<div class="wp-block-group bcs-fiches">
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b01.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Billes n° 2 et n° 3 sur la grande bande opposée »', 'bcs' ); ?>"/></figure>
@@ -49,7 +49,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b02.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Retourné une bande avant, dit « Schaeffer » »', 'bcs' ); ?>"/></figure>
@@ -72,7 +72,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b03.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Diamond System (1) : la méthode »', 'bcs' ); ?>"/></figure>
@@ -95,7 +95,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b04.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Diamond System (2) : les compensations »', 'bcs' ); ?>"/></figure>
@@ -121,7 +121,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b05.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Le système + »', 'bcs' ); ?>"/></figure>
@@ -141,7 +141,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b06.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Bande avant sur bille collée »', 'bcs' ); ?>"/></figure>
@@ -161,7 +161,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b07.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Retourné grande bande »', 'bcs' ); ?>"/></figure>
@@ -181,7 +181,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b08.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « Système 3-6-9 »', 'bcs' ); ?>"/></figure>
@@ -204,7 +204,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b09.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « 2 bandes avant dans le tiers »', 'bcs' ); ?>"/></figure>
@@ -227,7 +227,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b10.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « 2 bandes avant dans la longueur »', 'bcs' ); ?>"/></figure>
@@ -250,7 +250,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<!-- wp:group {"templateLock":"contentOnly","metadata":{"name":"<?php echo esc_attr_x( 'Fiche', 'nom de bloc', 'bcs' ); ?>"},"className":"is-style-bcs-carte bcs-fiche","style":{"spacing":{"blockGap":"20px"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
 <div class="wp-block-group is-style-bcs-carte bcs-fiche">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-fiche-vignette"} -->
 <figure class="wp-block-image size-full bcs-fiche-vignette"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2014/11/th_3b11.gif" alt="<?php esc_attr_e( 'Schéma de la fiche « 3 bandes avant dans la longueur sans effet »', 'bcs' ); ?>"/></figure>
@@ -279,7 +279,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 </section>
 <!-- /wp:group -->
-<!-- wp:group {"tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","className":"is-style-section-1","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-section-1" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignwide">

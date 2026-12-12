@@ -1,0 +1,999 @@
+/**
+ * Formulaires Résultat et Agenda (BCS Core).
+ *
+ * Une colonne sur téléphone, grands champs (16 px pour éviter le zoom d'iOS, 44 px de haut),
+ * deux colonnes et lignes compactes sur ordinateur. Les parties propres à un type
+ * (individuel, équipes, compétition) s'affichent selon le choix en tête du formulaire, en CSS seul.
+ */
+
+.bcs-form {
+	--bcs-bleu: #0b57d0;
+	--bcs-bordure: #c3c4c7;
+	--bcs-fond: #f6f7f7;
+	max-width: 980px;
+	margin: 12px 0 20px;
+	font-size: 15px;
+}
+
+/* ---------- Blocs ---------- */
+
+.bcs-bloc {
+	margin: 0 0 16px;
+	padding: 16px;
+	border: 1px solid var(--bcs-bordure);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.bcs-bloc__titre,
+#poststuff .bcs-form h2.bcs-bloc__titre,
+.bcs-form .bcs-bloc h2.bcs-bloc__titre {
+	margin: 0 0 6px;
+	padding: 0;
+	font-size: 1.3em;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.bcs-bloc__sous-titre {
+	margin: 20px 0 6px;
+	font-size: 1.1em;
+}
+
+.bcs-aide {
+	display: block;
+	margin: 4px 0 12px;
+	color: #50575e;
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+.bcs-champ .bcs-aide {
+	margin: -2px 0 6px;
+	font-size: 13px;
+}
+
+.bcs-encart {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border-left: 4px solid var(--bcs-bleu);
+	border-radius: 4px;
+	background: #f0f6fc;
+	font-size: 15px;
+}
+
+/* ---------- Champs ---------- */
+
+.bcs-grille {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 14px 20px;
+	align-items: end; /* Champs d'une même rangée alignés par le bas, quelle que soit la longueur des libellés. */
+}
+
+.bcs-champ {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.bcs-champ > label,
+.bcs-champ > legend,
+.bcs-fichier__titre {
+	display: block;
+	margin: 0 0 4px;
+	padding: 0;
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.bcs-form input[type="text"],
+.bcs-form input[type="date"],
+.bcs-form input[type="number"],
+.bcs-form select {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	min-height: 44px;
+	padding: 6px 10px;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.bcs-form select {
+	padding-right: 28px;
+}
+
+/* En bloc : pas de ligne de texte sous le champ, les champs voisins s'alignent au pixel. */
+.bcs-champ > input,
+.bcs-champ > select {
+	display: block;
+}
+
+.bcs-case {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 44px;
+	margin-right: 16px;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.bcs-case input {
+	margin: 0;
+}
+
+/* Boutons radio d'un groupe (« Où ? », « Quel genre de séance ? ») : côte à côte. */
+.bcs-champ:not(.bcs-champ--case) > label.bcs-case {
+	display: inline-flex;
+	margin: 0 28px 0 0;
+	font-size: 15px;
+}
+
+/* Écran Listes : les lieux, un seul champ chacun, en colonnes. */
+[data-bcs-lignes="lieux"] {
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.bcs-domicile {
+	align-self: end;
+}
+
+/* ---------- Choix du type (gros pavés) ---------- */
+
+.bcs-choix legend {
+	float: left;
+	width: 100%;
+	margin: 0 0 10px;
+	padding: 0;
+	font-size: 1.3em;
+	font-weight: 600;
+}
+
+.bcs-choix__options {
+	clear: both;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.bcs-choix__option {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	min-height: 56px;
+	padding: 8px 14px;
+	border: 2px solid var(--bcs-bordure);
+	border-radius: 8px;
+	background: #fff;
+	font-size: 17px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.bcs-choix__option:has(input:checked) {
+	border-color: var(--bcs-bleu);
+	background: #eef4fd;
+	color: #0a3d91;
+}
+
+.bcs-choix__option:has(input:focus-visible) {
+	outline: 2px solid var(--bcs-bleu);
+	outline-offset: 2px;
+}
+
+.bcs-choix__option input {
+	margin: 0;
+}
+
+/* Parties propres au type choisi. */
+.bcs-form:not(:has([data-bcs-choix] input[value="individuel"]:checked)) .bcs-pour-individuel,
+.bcs-form:not(:has([data-bcs-choix] input[value="equipe"]:checked)) .bcs-pour-equipe,
+.bcs-form:not(:has([data-bcs-choix] input:is([value="individuel"], [value="equipe"]):checked)) .bcs-pour-competition,
+.bcs-form:not(:has([data-bcs-choix] input[value="formation"]:checked)) .bcs-pour-formation,
+.bcs-form:not(:has([data-bcs-choix] input[value="vie-du-club"]:checked)) .bcs-pour-vie-du-club,
+.bcs-form:has([data-bcs-choix] input[value="formation"]:checked):not(:has(input[name="bcs[seance]"][value="stage"]:checked)) .bcs-sauf-formation,
+.bcs-form:not(:has(input[name="bcs[seance]"][value="stage"]:checked)) .bcs-pour-stage:not(.bcs-sauf-formation),
+.bcs-form:has(input[name="bcs[seance]"][value="stage"]:checked) .bcs-pour-groupes,
+.bcs-form:not(:has(select[data-bcs-modele] option[value="jeu"]:checked)) .bcs-pour-jeu,
+.bcs-form:not(:has([data-bcs-equipe] option[value="__nouvelle"]:checked)) .bcs-nouvelle-equipe {
+	display: none;
+}
+
+.bcs-nouvelle-equipe {
+	display: grid;
+	gap: 14px;
+	padding: 12px;
+	border-radius: 6px;
+	background: var(--bcs-fond);
+}
+
+/* ---------- Lignes répétées (joueurs, matchs, feuilles) ---------- */
+
+.bcs-lignes {
+	display: grid;
+	gap: 12px;
+	margin: 0 0 12px;
+}
+
+.bcs-ligne {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end; /* Voir .bcs-grille. */
+	margin: 0;
+	padding: 14px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: var(--bcs-fond);
+}
+
+.bcs-ligne > * {
+	min-width: 0;
+}
+
+.bcs-ligne > .bcs-champ {
+	flex: 1 1 100%;
+}
+
+/* Place pour le bouton « retirer » en haut à droite. */
+.bcs-ligne > .bcs-champ:first-child {
+	flex-basis: calc(100% - 52px);
+	margin-right: 40px;
+}
+
+.bcs-ligne > .bcs-champ--court {
+	flex: 1 1 calc(50% - 6px);
+}
+
+.bcs-ligne__saut {
+	flex: 0 0 100%;
+	height: 0;
+	margin: -6px 0;
+}
+
+.bcs-ligne > .bcs-champ[hidden] {
+	display: none;
+}
+
+.bcs-retirer {
+	position: absolute;
+	top: 6px;
+	right: 4px;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #8a2424;
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.bcs-retirer:hover {
+	background: #fbeaea;
+}
+
+.bcs-retirer:focus-visible {
+	outline: 2px solid var(--bcs-bleu);
+	outline-offset: 0;
+}
+
+.bcs-form .button.bcs-ajouter {
+	min-height: 44px;
+	padding: 4px 16px;
+	font-size: 15px;
+}
+
+/* Boutons qui n'ont de sens qu'avec le module JavaScript. */
+.wp-core-ui .bcs-form .bcs-js {
+	display: none;
+}
+
+.wp-core-ui .bcs-form.bcs-js-actif .bcs-js {
+	display: inline-block;
+}
+
+.wp-core-ui .bcs-js-actif .bcs-ligne > .bcs-retirer.bcs-js {
+	display: grid;
+}
+
+.bcs-total {
+	margin: 4px 0 0;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.bcs-total:empty {
+	display: none;
+}
+
+/* ---------- Fichiers (feuilles de match, photo) ---------- */
+
+.bcs-fichier {
+	display: grid;
+	gap: 10px;
+	align-self: stretch;
+}
+
+.bcs-fichier__tete,
+.bcs-fichier__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	min-width: 0;
+}
+
+.bcs-fichier__actions {
+	align-items: flex-end;
+}
+
+.bcs-fichier__titre {
+	margin: 0;
+}
+
+.bcs-fichier__apercu {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	min-width: 0;
+}
+
+.bcs-fichier__apercu:empty {
+	display: none;
+}
+
+.bcs-fichier__vignette {
+	width: 64px;
+	height: 64px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	object-fit: cover;
+}
+
+.bcs-fichier__pdf {
+	display: grid;
+	place-items: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 4px;
+	background: #b32d2e;
+	color: #fff;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+}
+
+.bcs-fichier__nom {
+	overflow-wrap: anywhere;
+}
+
+.bcs-fichier__deposer {
+	display: grid;
+	gap: 4px;
+	flex: 1 1 100%;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.bcs-fichier__deposer input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+	font-size: 15px;
+}
+
+.bcs-fichier__deposer input[type="file"]::file-selector-button {
+	min-height: 44px;
+	margin-right: 12px;
+	padding: 6px 16px;
+	border: 1px solid var(--bcs-bleu);
+	border-radius: 4px;
+	background: var(--bcs-bleu);
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.bcs-form .button-link.bcs-fichier__mediatheque {
+	min-height: 44px;
+	font-size: 14px;
+}
+
+.wp-core-ui .bcs-form.bcs-js-actif .bcs-fichier__mediatheque.bcs-js {
+	display: inline-flex;
+	align-items: center;
+}
+
+.bcs-etat {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.bcs-etat--attente {
+	background: #fcf0e3;
+	color: #7a4100;
+}
+
+.bcs-etat--ok {
+	background: #e7f5ea;
+	color: #1e5a2c;
+}
+
+.bcs-discret {
+	color: #646970;
+}
+
+/* ---------- Mot du club et titre ---------- */
+
+.bcs-bloc--mot .wp-editor-wrap {
+	margin-top: 8px;
+}
+
+.bcs-bloc--titre input[data-bcs-titre] {
+	font-size: 18px;
+	font-weight: 600;
+}
+
+/* ---------- Cases à cocher, « Plus de chiffres », « Qui a joué ? » ---------- */
+
+.bcs-champ--case {
+	align-self: end;
+}
+
+.bcs-champ--case .bcs-case {
+	display: flex; /* Pas de ligne de texte autour de la case : elle s'aligne au pixel sur les champs voisins. */
+	margin: 0;
+	font-weight: 600;
+}
+
+.bcs-champ--case input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+}
+
+.bcs-champ--etoile .bcs-case {
+	box-sizing: border-box;
+	width: 100%;
+	gap: 10px;
+	padding: 6px 14px;
+	border: 1px dashed #c9a227;
+	border-radius: 4px;
+	background: #fffbea;
+	line-height: 1.3;
+}
+
+.bcs-champ--etoile:has(input:checked) .bcs-case {
+	border-style: solid;
+	background: #fff1b8;
+}
+
+.bcs-plus {
+	flex: 1 1 100%;
+	min-width: 0;
+}
+
+.bcs-plus > summary {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--bcs-bleu);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.bcs-plus > summary:focus-visible {
+	outline: 2px solid var(--bcs-bleu);
+	outline-offset: 2px;
+}
+
+.bcs-plus__champs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 4px 0 0;
+}
+
+.bcs-plus__champs > .bcs-champ {
+	flex: 1 1 calc(50% - 6px);
+}
+
+.bcs-qui {
+	margin: 0 0 12px;
+	padding: 12px 14px;
+	border: 2px solid var(--bcs-bleu);
+	border-radius: 8px;
+	background: #f0f6fc;
+}
+
+.bcs-qui legend {
+	padding: 0 6px;
+	font-size: 1.1em;
+	font-weight: 600;
+}
+
+.bcs-qui[hidden] {
+	display: none;
+}
+
+.bcs-qui__cases {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 4px 16px;
+}
+
+.bcs-qui__cases .bcs-case {
+	flex-wrap: wrap;
+	gap: 0 6px;
+	margin: 0;
+}
+
+.bcs-qui__mode {
+	color: #50575e;
+	font-size: 13px;
+}
+
+.bcs-seance {
+	margin: 0 0 14px;
+}
+
+.bcs-seance .bcs-aide {
+	margin: 2px 0 0;
+}
+
+.bcs-groupes {
+	display: grid;
+	gap: 10px;
+	margin: 0 0 14px;
+	padding: 0;
+	border: 0;
+}
+
+.bcs-ligne--groupe {
+	padding-right: 14px;
+}
+
+.bcs-ligne--groupe > .bcs-champ:first-child {
+	flex-basis: 100%;
+	margin-right: 0;
+}
+
+/* Écran d'une équipe : effectif. */
+[data-bcs-formulaire="effectif"] {
+	max-width: 760px;
+	margin: 0;
+}
+
+/* ---------- Ajouter plusieurs dates ---------- */
+
+.bcs-plusieurs .bcs-form {
+	max-width: none;
+}
+
+.bcs-ligne--date > .bcs-champ {
+	flex: 1 1 calc(50% - 6px);
+}
+
+/* ---------- Ordinateur ---------- */
+
+@media (min-width: 783px) {
+	.bcs-grille {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.bcs-grille > .bcs-champ--large,
+	.bcs-grille > .bcs-nouvelle-equipe {
+		grid-column: 1 / -1;
+	}
+
+	.bcs-nouvelle-equipe {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.bcs-ligne {
+		padding-right: 56px;
+	}
+
+	.bcs-ligne > .bcs-champ:first-child {
+		flex-basis: 150px;
+		margin-right: 0;
+	}
+
+	.bcs-ligne > .bcs-champ--large:first-child {
+		flex-basis: 220px;
+	}
+
+	.bcs-ligne > .bcs-champ--large {
+		flex: 2 1 220px;
+	}
+
+	.bcs-ligne > .bcs-champ--moyen {
+		flex: 1 1 150px;
+	}
+
+	.bcs-ligne > .bcs-champ--court {
+		flex: 1 1 90px;
+	}
+
+	.bcs-ligne > .bcs-champ--note {
+		flex-basis: 100%;
+	}
+
+	.bcs-plus__champs > .bcs-champ {
+		flex: 1 1 140px;
+	}
+
+	.bcs-ligne > .bcs-champ--distinction {
+		flex: 2 1 280px;
+	}
+
+	.bcs-ligne--groupe > .bcs-champ:first-child {
+		flex: 1 1 150px;
+	}
+
+	.bcs-ligne--date > .bcs-champ {
+		flex: 1 1 140px;
+	}
+
+	.bcs-fichier__deposer {
+		flex: 0 1 auto;
+	}
+
+	.bcs-ligne > .bcs-champ--etoile {
+		flex: 0 0 auto;
+	}
+
+	.bcs-ligne > .bcs-fichier {
+		flex-basis: 100%;
+	}
+
+	[data-bcs-formulaire="agenda"] .bcs-choix__options {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bcs-form * {
+		transition: none !important;
+	}
+}
+
+/* Image d'une feuille Excel : seulement pour un fichier tableur. */
+.bcs-ligne--feuille:not([data-tableur]) .bcs-fichier--image {
+	display: none;
+}
+
+.bcs-fichier--image {
+	padding-left: 14px;
+	border-left: 3px solid #C9DAF2;
+}
+
+/* Forfait : ni chiffres ni petit mot (ils ne s'affichent pas sur le site). */
+.bcs-ligne:has(input[name$="[forfait]"]:checked) :is(.bcs-champ--note, .bcs-plus) {
+	display: none;
+}
+
+/* Listes des formulaires (module listes.js) : le même aspect pour les listes fermées et les champs
+   à suggestions, celui des listes du site. Fixée à l'écran, sous son champ ou au-dessus. */
+.bcs-liste-admin {
+	position: fixed;
+	z-index: 100001;
+	box-sizing: border-box;
+	max-width: min(520px, calc(100vw - 16px));
+	max-height: min(50vh, 360px);
+	margin: 0;
+	padding: 6px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 1.5px solid #D3D8DF;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 12px 32px rgba(17, 24, 39, 0.16);
+	list-style: none;
+	font-size: 15px;
+}
+
+.bcs-liste-admin.is-haut {
+	box-shadow: 0 -12px 32px rgba(17, 24, 39, 0.16);
+}
+
+.bcs-liste-admin[hidden] {
+	display: none;
+}
+
+.bcs-liste-admin__groupe {
+	margin: 8px 0 2px;
+	padding: 6px 12px 4px;
+	color: #4A5260;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.bcs-liste-admin__groupe:first-child {
+	margin-top: 0;
+}
+
+.bcs-liste-admin__option {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 10px;
+	align-items: baseline;
+	min-height: 40px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 9px 12px 9px 36px;
+	border-radius: 8px;
+	color: #1D2327;
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+.bcs-liste-admin--saisie .bcs-liste-admin__option {
+	padding-left: 12px;
+}
+
+.bcs-liste-admin__option.is-actif {
+	background: #E8F0FB;
+	color: #0B63CE;
+}
+
+.bcs-liste-admin__option[aria-selected="true"] {
+	font-weight: 600;
+}
+
+/* Coche devant le choix retenu. */
+.bcs-liste-admin__option[aria-selected="true"]::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 11px;
+	width: 16px;
+	height: 16px;
+	margin-top: -8px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B63CE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.bcs-liste-admin--saisie .bcs-liste-admin__option[aria-selected="true"]::before {
+	display: none;
+}
+
+.bcs-liste-admin__option[aria-disabled="true"] {
+	color: #8C8F94;
+	cursor: default;
+}
+
+/* Précision d'une suggestion (club d'un joueur…). */
+.bcs-liste-admin__precision {
+	color: #50575E;
+	font-size: 13px;
+	font-weight: 400;
+}
+
+/* Champ dont la liste est ouverte : bordure bleue, comme au focus. */
+:is(.bcs-champ, .form-field).is-ouverte :is(select, input) {
+	border-color: #0B63CE;
+	box-shadow: 0 0 0 1px #0B63CE;
+}
+
+/* ---------- Tableau de bord « Que voulez-vous faire ? » ---------- */
+
+.bcs-que-faire {
+	--bcs-bleu: #0b57d0;
+	font-size: 15px;
+}
+
+.bcs-tuiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 12px;
+	margin: 4px 0 20px;
+}
+
+.bcs-tuile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-height: 96px;
+	padding: 16px;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	background: #fff;
+	color: #1d2327;
+	text-decoration: none;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+a.bcs-tuile:hover {
+	border-color: var(--bcs-bleu);
+	box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+	color: #1d2327;
+}
+
+a.bcs-tuile:focus {
+	outline: 3px solid var(--bcs-bleu);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.bcs-tuile .dashicons {
+	width: 28px;
+	height: 28px;
+	font-size: 28px;
+	color: var(--bcs-bleu);
+}
+
+.bcs-tuile__titre {
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.bcs-tuile__detail {
+	color: #50575e;
+	font-size: 14px;
+}
+
+.bcs-tuile--fort {
+	border-color: var(--bcs-bleu);
+	background: var(--bcs-bleu);
+	color: #fff;
+}
+
+a.bcs-tuile--fort:hover,
+a.bcs-tuile--fort:focus {
+	color: #fff;
+}
+
+.bcs-tuile--fort .dashicons,
+.bcs-tuile--fort .bcs-tuile__detail {
+	color: #fff;
+}
+
+.bcs-tuile--inactive {
+	border-style: dashed;
+	background: #f6f7f7;
+}
+
+.bcs-tuile--inactive .dashicons {
+	color: #8c8f94;
+}
+
+.bcs-a-faire {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+	gap: 12px 24px;
+}
+
+.bcs-a-faire__bloc h3 {
+	margin: 8px 0;
+	font-size: 16px;
+}
+
+#bcs-feuilles,
+#bcs-pages {
+	grid-column: 1 / -1;
+}
+
+.bcs-a-faire__bloc {
+	scroll-margin-top: 48px;
+}
+
+.bcs-a-faire__bloc:target h3 {
+	color: var(--bcs-bleu);
+}
+
+.bcs-que-faire__site {
+	margin: 0 0 12px;
+	text-align: right;
+}
+
+.bcs-que-faire__site a {
+	display: inline-block;
+	padding: 10px 0;
+	font-weight: 600;
+}
+
+.bcs-pages-principales {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+
+.bcs-pages-principales li {
+	margin: 0;
+}
+
+.bcs-que-faire .bcs-pages-principales .button {
+	min-height: 44px;
+	padding: 0 16px;
+	line-height: 42px;
+	font-size: 15px;
+}
+
+.bcs-liste-a-faire {
+	margin: 0;
+}
+
+.bcs-liste-a-faire > li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 44px;
+	margin: 0;
+	padding: 6px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.bcs-depot-rapide {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	width: 100%;
+}
+
+.bcs-depot-rapide label {
+	flex: 1 1 260px;
+}
+
+.bcs-depot-rapide input[type="file"] {
+	max-width: 100%;
+	min-height: 44px;
+}
+
+.bcs-que-faire .button {
+	min-height: 40px;
+	line-height: 38px;
+}
+
+/* Écran « Infos du club » : champs larges et hauts (cibles de 44 px), texte lisible. */
+.bcs-infos .form-table input {
+	max-width: 36em;
+	min-height: 44px;
+	font-size: 16px;
+}
+
+.bcs-infos h2 {
+	margin-top: 2em;
+}
+
+/* Autres moments des horaires : deux colonnes à remplir, une ligne par moment. */
+.bcs-infos .bcs-creneaux {
+	max-width: 52em;
+}
+
+.bcs-infos .bcs-creneaux td {
+	padding: 6px 8px;
+}
+
+.bcs-infos .bcs-creneaux th:first-child {
+	width: 35%;
+}
+
+.bcs-infos .bcs-creneaux input {
+	width: 100%;
+	min-height: 44px;
+	font-size: 16px;
+}

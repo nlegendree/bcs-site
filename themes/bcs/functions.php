@@ -41,14 +41,24 @@ add_action( 'wp_enqueue_scripts', 'bcs_enqueue_consentement' );
  * (les modèles à blocs sont rendus avant l'en-tête de la page : le module y est bien imprimé).
  *
  * - accordeons.js : sur ordinateur, ouvrir une question referme les autres (bloc Détails) ;
- * - formulaire.js : liste déroulante aux couleurs du site et objet choisi d'après l'adresse.
+ * - liste.js : liste déroulante aux couleurs du site (listes <select data-bcs-liste>, filtres des résultats) ;
+ * - formulaire.js : la même liste dans le formulaire de contact, et l'objet choisi d'après l'adresse ;
+ * - carrousel.js : flèches « précédentes / suivantes » d'une rangée de vidéos (classe bcs-videos).
  */
 function bcs_enregistrer_modules(): void {
-	foreach ( array( 'accordeons', 'formulaire' ) as $module ) {
+	$dependances = array(
+		'accordeons'     => array(),
+		'liste'          => array(),
+		'formulaire'     => array( 'bcs-liste' ),
+		'carrousel'      => array(),
+		'choix-multiple' => array(),
+		'feuille'        => array(),
+	);
+	foreach ( $dependances as $module => $requis ) {
 		wp_register_script_module(
 			'bcs-' . $module,
 			get_theme_file_uri( 'assets/js/' . $module . '.js' ),
-			array(),
+			$requis,
 			wp_get_theme()->get( 'Version' )
 		);
 	}
@@ -79,6 +89,64 @@ function bcs_module_formulaire( $html, $tag ) {
 	return $html;
 }
 add_filter( 'do_shortcode_tag', 'bcs_module_formulaire', 10, 2 );
+
+/**
+ * Charge la liste déroulante du thème avec les filtres des résultats et de l'agenda (extension BCS Core).
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_module_liste( string $html ): string {
+	if ( str_contains( $html, 'data-bcs-liste' ) ) {
+		wp_enqueue_script_module( 'bcs-liste' );
+	}
+	return $html;
+}
+add_filter( 'render_block_bcs/resultats-filtres', 'bcs_module_liste' );
+add_filter( 'render_block_bcs/agenda', 'bcs_module_liste' );
+
+/**
+ * Charge les flèches du carrousel avec une rangée de vidéos (groupe de classe bcs-videos).
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_module_carrousel( string $html ): string {
+	if ( str_contains( $html, 'bcs-videos' ) ) {
+		wp_enqueue_script_module( 'bcs-carrousel' );
+	}
+	return $html;
+}
+add_filter( 'render_block_core/group', 'bcs_module_carrousel' );
+
+/**
+ * Charge le module des listes à cocher (composant bcs-choix-multiple) avec la fenêtre d'abonnement à l'agenda
+ * ou un exemple du design system.
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_module_choix_multiple( string $html ): string {
+	if ( str_contains( $html, 'bcs-choix-multiple' ) ) {
+		wp_enqueue_script_module( 'bcs-choix-multiple' );
+	}
+	return $html;
+}
+add_filter( 'render_block_bcs/agenda-abonnement', 'bcs_module_choix_multiple' );
+add_filter( 'render_block_core/html', 'bcs_module_choix_multiple' );
+
+/**
+ * Charge le module des panneaux du bas de l'écran (on les referme en les tirant vers le bas) avec les filtres
+ * des résultats et de l'agenda et la fenêtre d'abonnement à l'agenda.
+ *
+ * @param string $html Rendu du bloc.
+ */
+function bcs_module_feuille( string $html ): string {
+	if ( str_contains( $html, 'bcs-panneau' ) || str_contains( $html, 'bcs-abonnement' ) ) {
+		wp_enqueue_script_module( 'bcs-feuille' );
+	}
+	return $html;
+}
+add_filter( 'render_block_bcs/agenda-abonnement', 'bcs_module_feuille' );
+add_filter( 'render_block_bcs/resultats-filtres', 'bcs_module_feuille' );
+add_filter( 'render_block_bcs/agenda', 'bcs_module_feuille' );
 
 /**
  * Applique la même feuille de style dans l'éditeur de blocs.
@@ -214,18 +282,191 @@ function bcs_url_par_chemin( string $chemin ): string {
 	return ( $page && 'publish' === $page->post_status ) ? (string) get_permalink( $page ) : '';
 }
 
-/**
- * Adresse de la page Facebook du club (modifiable par le filtre bcs_facebook_url ; chaîne vide : pas de page).
+/*
+ * ---------------------------------------------------------------------------
+ * Infos du club
+ *
+ * Adresse, horaires, téléphone, e-mail et réseaux, écrits une seule fois : l'écran « Infos du club » de
+ * BCS Core les enregistre dans l'option bcs_infos, et le site les affiche partout où ils reviennent
+ * (pied de page, accueil, Jouer, Contact, mentions légales) par la liaison de blocs « bcs/infos ».
+ * Sans l'extension, ou tant que l'écran n'a pas été enregistré, les valeurs ci-dessous s'affichent.
+ * ---------------------------------------------------------------------------
  */
-function bcs_facebook_url(): string {
-	return (string) apply_filters( 'bcs_facebook_url', 'https://www.facebook.com/Perefouras1234/' );
+
+/**
+ * Infos du club par défaut. Les horaires tiennent en trois champs (jours, ouverture, fermeture) et une liste
+ * d'autres moments (« Samedi matin » : « Salle réservée au Ludosport ») : tout le reste en découle.
+ *
+ * @return array<string, string|array<int, array{quand: string, precision: string}>>
+ */
+function bcs_infos_par_defaut(): array {
+	return array(
+		'adresse'   => __( '123 rue Pierre-Jean de Béranger', 'bcs' ),
+		'ville'     => __( '76300 Sotteville-lès-Rouen', 'bcs' ),
+		'jours'     => __( 'Du lundi au vendredi', 'bcs' ),
+		'ouverture' => __( '14 h', 'bcs' ),
+		'fermeture' => __( '20 h', 'bcs' ),
+		'creneaux'  => array(
+			array(
+				'quand'     => __( 'Samedi matin', 'bcs' ),
+				'precision' => __( 'Salle réservée au Ludosport', 'bcs' ),
+			),
+			array(
+				'quand'     => __( 'Samedi après-midi', 'bcs' ),
+				'precision' => __( 'Ouvert aux adhérents qui ont la clé du club', 'bcs' ),
+			),
+			array(
+				'quand'     => __( 'Dimanche', 'bcs' ),
+				'precision' => __( 'Jour des compétitions', 'bcs' ),
+			),
+		),
+		'telephone' => '09 64 44 13 97',
+		'email'     => '76300bcs@gmail.com',
+		'facebook'  => 'https://www.facebook.com/Perefouras1234/',
+		'instagram' => 'https://www.instagram.com/billard_club_sottevillais/',
+	);
 }
 
 /**
- * Adresse du compte Instagram du club (filtre bcs_instagram_url), affichée dans le pied de page.
+ * Infos du club : celles enregistrées dans l'écran « Infos du club », sinon celles par défaut.
+ * Un champ vidé dans l'écran reste vide (l'info ne s'affiche plus).
+ *
+ * @return array<string, string|array<int, array{quand: string, precision: string}>>
+ */
+function bcs_infos(): array {
+	$defaut      = bcs_infos_par_defaut();
+	$enregistres = get_option( 'bcs_infos', array() );
+	$infos       = $defaut;
+	if ( is_array( $enregistres ) ) {
+		foreach ( array_keys( $defaut ) as $cle ) {
+			if ( 'creneaux' === $cle && isset( $enregistres[ $cle ] ) && is_array( $enregistres[ $cle ] ) ) {
+				$infos[ $cle ] = array();
+				foreach ( $enregistres[ $cle ] as $creneau ) {
+					$quand = trim( (string) ( $creneau['quand'] ?? '' ) );
+					if ( '' !== $quand ) {
+						$infos[ $cle ][] = array(
+							'quand'     => $quand,
+							'precision' => trim( (string) ( $creneau['precision'] ?? '' ) ),
+						);
+					}
+				}
+			} elseif ( 'creneaux' !== $cle && isset( $enregistres[ $cle ] ) && is_string( $enregistres[ $cle ] ) ) {
+				$infos[ $cle ] = trim( $enregistres[ $cle ] );
+			}
+		}
+	}
+
+	/**
+	 * Filtre les infos du club.
+	 *
+	 * @param array $infos Adresse, ville, jours, ouverture, fermeture, creneaux, telephone, email, facebook, instagram.
+	 */
+	return (array) apply_filters( 'bcs_infos', $infos );
+}
+
+/**
+ * Une info du club, prête à afficher : texte échappé, lien (téléphone, e-mail) ou adresse web (plans).
+ *
+ * Clés simples : adresse, ville, telephone, email, facebook, instagram.
+ * Horaires : horaires (« Du lundi au vendredi, de 14 h à 20 h »), horaires_jours, horaires_courts
+ * (« 14 h – 20 h »), horaires_autres (les autres moments, une ligne chacun).
+ * Clés composées : adresse_complete (une ligne), adresse_lignes (deux lignes), telephone_lien, email_lien,
+ * email_libelle (« E-mail : » et le lien), coordonnees (mentions légales), telephone_url, itineraire et plan
+ * (adresses Google Maps, pour l'attribut url d'un bouton).
+ *
+ * @param string $cle Clé de l'info.
+ */
+function bcs_info( string $cle ): string {
+	$infos     = bcs_infos();
+	$texte     = static fn( string $c ): string => is_string( $infos[ $c ] ?? null ) ? $infos[ $c ] : '';
+	$adresse   = trim( $texte( 'adresse' ) . ', ' . $texte( 'ville' ), ', ' );
+	$chiffres  = preg_replace( '/\D+/', '', $texte( 'telephone' ) );
+	$tel       = ( 10 === strlen( $chiffres ) && '0' === $chiffres[0] ) ? '+33' . substr( $chiffres, 1 ) : $chiffres;
+	$tel_lien  = '' === $tel ? '' : sprintf( '<a href="%s">%s</a>', esc_url( 'tel:' . $tel ), esc_html( $texte( 'telephone' ) ) );
+	$mail_lien = is_email( $texte( 'email' ) ) ? sprintf( '<a href="%s">%s</a>', esc_url( 'mailto:' . $texte( 'email' ) ), esc_html( $texte( 'email' ) ) ) : '';
+	$ouverture = $texte( 'ouverture' );
+	$fermeture = $texte( 'fermeture' );
+
+	switch ( $cle ) {
+		case 'horaires':
+			$heures = '';
+			if ( '' !== $ouverture && '' !== $fermeture ) {
+				/* translators: 1: heure d'ouverture (14 h), 2: heure de fermeture (20 h). */
+				$heures = sprintf( __( 'de %1$s à %2$s', 'bcs' ), $ouverture, $fermeture );
+			}
+			return esc_html( implode( ', ', array_filter( array( $texte( 'jours' ), $heures ) ) ) );
+		case 'horaires_jours':
+			return esc_html( $texte( 'jours' ) );
+		case 'horaires_courts':
+			return esc_html( implode( ' – ', array_filter( array( $ouverture, $fermeture ) ) ) );
+		case 'horaires_autres':
+			$lignes = array();
+			foreach ( (array) ( $infos['creneaux'] ?? array() ) as $creneau ) {
+				$lignes[] = '<span class="bcs-creneau"><strong>' . esc_html( (string) $creneau['quand'] ) . '</strong>'
+					. ( '' !== (string) $creneau['precision'] ? '<br>' . esc_html( (string) $creneau['precision'] ) : '' ) . '</span>';
+			}
+			return implode( '', $lignes );
+		case 'adresse_complete':
+			return esc_html( $adresse );
+		case 'adresse_lignes':
+			return implode( '<br>', array_map( 'esc_html', array_filter( array( $texte( 'adresse' ), $texte( 'ville' ) ) ) ) );
+		case 'telephone_lien':
+			return $tel_lien;
+		case 'telephone_url':
+			return '' === $tel ? '' : esc_url( 'tel:' . $tel );
+		case 'email_lien':
+			return $mail_lien;
+		case 'email_libelle':
+			return '' === $mail_lien ? '' : esc_html__( 'E-mail :', 'bcs' ) . ' ' . $mail_lien;
+		case 'coordonnees':
+			$lignes = array();
+			if ( '' !== $adresse ) {
+				/* translators: %s: adresse du club. */
+				$lignes[] = esc_html( sprintf( __( 'Siège : %s.', 'bcs' ), $adresse ) );
+			}
+			if ( '' !== $tel_lien ) {
+				$lignes[] = esc_html__( 'Téléphone :', 'bcs' ) . ' ' . $tel_lien;
+			}
+			if ( '' !== $mail_lien ) {
+				$lignes[] = esc_html__( 'E-mail :', 'bcs' ) . ' ' . $mail_lien;
+			}
+			return implode( '<br>', $lignes );
+		case 'itineraire':
+			return '' === $adresse ? '' : esc_url( 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $adresse ) );
+		case 'plan':
+			return '' === $adresse ? '' : esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $adresse ) );
+		case 'facebook':
+		case 'instagram':
+			return esc_url( $texte( $cle ) );
+	}
+	return esc_html( $texte( $cle ) );
+}
+
+/**
+ * Toutes les infos prêtes à afficher, par clé (éditeur : liaisons-editeur.js). L'éditeur ne garde pas les
+ * balises span : les autres moments des horaires y sont séparés par un saut de ligne.
+ *
+ * @return array<string, string>
+ */
+function bcs_infos_affichees(): array {
+	$cles   = array( 'adresse', 'ville', 'telephone', 'email', 'facebook', 'instagram', 'horaires', 'horaires_jours', 'horaires_courts', 'horaires_autres', 'adresse_complete', 'adresse_lignes', 'telephone_lien', 'telephone_url', 'email_lien', 'email_libelle', 'coordonnees', 'itineraire', 'plan' );
+	$infos  = array_combine( $cles, array_map( 'bcs_info', $cles ) );
+	$infos['horaires_autres'] = str_replace( array( '</span><span class="bcs-creneau">', '<span class="bcs-creneau">', '</span>' ), array( '<br>', '', '' ), $infos['horaires_autres'] );
+	return $infos;
+}
+
+/**
+ * Adresse de la page Facebook du club (infos du club, filtre bcs_facebook_url ; chaîne vide : pas de page).
+ */
+function bcs_facebook_url(): string {
+	return (string) apply_filters( 'bcs_facebook_url', (string) ( bcs_infos()['facebook'] ?? '' ) );
+}
+
+/**
+ * Adresse du compte Instagram du club (infos du club, filtre bcs_instagram_url), affichée dans le pied de page.
  */
 function bcs_instagram_url(): string {
-	return (string) apply_filters( 'bcs_instagram_url', 'https://www.instagram.com/billard_club_sottevillais/' );
+	return (string) apply_filters( 'bcs_instagram_url', (string) ( bcs_infos()['instagram'] ?? '' ) );
 }
 
 /**
@@ -251,6 +492,9 @@ function bcs_reseaux(): string {
 
 	$html = '<ul class="bcs-reseaux" role="list">';
 	foreach ( $reseaux as $service => $reseau ) {
+		if ( '' === $reseau['url'] ) {
+			continue;
+		}
 		$html .= sprintf(
 			'<li><a class="bcs-reseau bcs-reseau--%1$s" href="%2$s" aria-label="%3$s">'
 			. '<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="%4$s"/></svg></a></li>',
@@ -261,6 +505,18 @@ function bcs_reseaux(): string {
 		);
 	}
 	return $html . '</ul>';
+}
+
+/**
+ * Contenu d'une composition du thème, pour l'inclure dans une autre : les zones automatiques (agenda, résultats,
+ * actualités) font partie des compositions de contenu des pages, pour que leurs titres et textes s'y modifient.
+ *
+ * @param string $slug Nom de la composition (« bcs/formation-agenda »).
+ */
+function bcs_composition( string $slug ): string {
+	$composition = WP_Block_Patterns_Registry::get_instance()->get_registered( $slug );
+
+	return $composition ? (string) $composition['content'] : '';
 }
 
 /**
@@ -472,6 +728,14 @@ function bcs_rubriques(): array {
 }
 
 /**
+ * Rubrique des articles : le nom que leur donne le site (« Comptes rendus » avec BCS Core, « Articles » sinon).
+ */
+function bcs_libelle_articles(): string {
+	$type = get_post_type_object( 'post' );
+	return $type ? (string) $type->labels->name : __( 'Articles', 'bcs' );
+}
+
+/**
  * Rubrique d'une page : celle de la page elle-même, sinon celle de son plus proche parent,
  * sinon le nom du site (« Le bureau directeur » → « Le club »).
  *
@@ -479,7 +743,7 @@ function bcs_rubriques(): array {
  */
 function bcs_rubrique( int $page_id ): string {
 	if ( 'post' === get_post_type( $page_id ) ) {
-		return __( 'Articles', 'bcs' );
+		return bcs_libelle_articles();
 	}
 
 	$ids = array_map( 'intval', array_merge( array( $page_id ), get_post_ancestors( $page_id ) ) );
@@ -559,7 +823,8 @@ function bcs_page_du_bloc( WP_Block $bloc ): int {
 }
 
 /**
- * Sources de liaison du bandeau : « bcs/rubrique » (surtitre) et « bcs/chapeau » (chapeau).
+ * Sources de liaison : « bcs/rubrique » (surtitre du bandeau), « bcs/chapeau » (chapeau du bandeau) et
+ * « bcs/infos » (infos du club, argument « cle » : voir bcs_info()).
  */
 function bcs_register_block_bindings(): void {
 	register_block_bindings_source(
@@ -569,6 +834,16 @@ function bcs_register_block_bindings(): void {
 			'uses_context'       => array( 'postId' ),
 			'get_value_callback' => static function ( array $args, WP_Block $bloc ): string {
 				return esc_html( bcs_rubrique( bcs_page_du_bloc( $bloc ) ) );
+			},
+		)
+	);
+
+	register_block_bindings_source(
+		'bcs/infos',
+		array(
+			'label'              => __( 'Infos du club', 'bcs' ),
+			'get_value_callback' => static function ( array $args ): string {
+				return bcs_info( (string) ( $args['cle'] ?? '' ) );
 			},
 		)
 	);
@@ -702,7 +977,15 @@ function bcs_contenus_tiers(): array {
 		'nom'         => 'Google Maps',
 		'description' => __( 'Le plan d\'accès au club, sur la page Contact.', 'bcs' ),
 		'titre'       => __( 'Plan d\'accès au Billard Club Sottevillais', 'bcs' ),
-		'src'         => 'https://www.google.com/maps?q=' . rawurlencode( '123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen' ) . '&z=16&output=embed',
+		'src'         => 'https://www.google.com/maps?q=' . rawurlencode( html_entity_decode( bcs_info( 'adresse_complete' ), ENT_QUOTES ) ) . '&z=16&output=embed',
+	);
+
+	$tiers['bcs-video'] = array(
+		'service'     => 'youtube',
+		'nom'         => 'YouTube',
+		'description' => __( 'Les vidéos sur le billard choisies par le club, lues sur le site.', 'bcs' ),
+		'titre'       => __( 'Vidéo YouTube', 'bcs' ),
+		'src'         => '', // Chaque vidéo a la sienne (bcs_carte_youtube()).
 	);
 
 	/**
@@ -727,7 +1010,7 @@ function bcs_marquer_contenu_tiers( string $html ): string {
 	$balises = new WP_HTML_Tag_Processor( $html );
 	while ( $balises->next_tag() ) {
 		foreach ( bcs_contenus_tiers() as $classe => $tiers ) {
-			if ( $balises->has_class( $classe ) && null === $balises->get_attribute( 'data-bcs-service' ) ) {
+			if ( '' !== $tiers['src'] && $balises->has_class( $classe ) && null === $balises->get_attribute( 'data-bcs-service' ) ) {
 				$balises->set_attribute( 'data-bcs-service', $tiers['service'] );
 				$balises->set_attribute( 'data-bcs-nom', $tiers['nom'] );
 				$balises->set_attribute( 'data-bcs-titre', $tiers['titre'] );
@@ -739,6 +1022,90 @@ function bcs_marquer_contenu_tiers( string $html ): string {
 	return $balises->get_updated_html();
 }
 add_filter( 'render_block_core/group', 'bcs_marquer_contenu_tiers' );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Vidéos YouTube : chargées seulement après accord, comme le fil Facebook.
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Identifiant d'une vidéo YouTube (watch?v=, youtu.be/, live/, shorts/, embed/), ou chaîne vide.
+ *
+ * @param string $url Adresse de la vidéo.
+ */
+function bcs_youtube_id( string $url ): string {
+	return preg_match( '~(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:[^#]*&)?v=|embed/|live/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})~i', $url, $trouve ) ? $trouve[1] : '';
+}
+
+/**
+ * Carte d'une vidéo YouTube : un écran qui explique l'accord à donner, la légende et le lien « Voir sur YouTube »,
+ * qui reste toujours. Le lecteur (youtube-nocookie.com) n'est chargé qu'après accord, par consentement.js.
+ *
+ * @param string $id      Identifiant de la vidéo.
+ * @param string $legende Légende (titre de la vidéo), HTML déjà enregistré.
+ * @param string $classes Classes en plus.
+ */
+function bcs_carte_youtube( string $id, string $legende = '', string $classes = '' ): string {
+	$titre = trim( wp_strip_all_tags( $legende ) );
+	$titre = '' !== $titre ? $titre : __( 'Vidéo YouTube', 'bcs' );
+	$html  = '<figure class="' . esc_attr( trim( 'wp-block-embed is-type-video is-provider-youtube bcs-video ' . $classes ) ) . '"'
+		. ' data-bcs-service="youtube" data-bcs-nom="YouTube" data-bcs-titre="' . esc_attr( $titre ) . '"'
+		. ' data-bcs-src="' . esc_url( 'https://www.youtube-nocookie.com/embed/' . $id . '?rel=0&autoplay=1' ) . '"'
+		. ' data-bcs-apercu="' . esc_url( 'https://i.ytimg.com/vi/' . $id . '/hqdefault.jpg' ) . '"'
+		. ' data-bcs-lire="' . esc_attr( sprintf( /* translators: %s: titre de la vidéo. */ __( 'Lire la vidéo : %s', 'bcs' ), $titre ) ) . '">';
+	$html .= '<div class="bcs-video__ecran bcs-tiers-place"><span class="bcs-video__lecture" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg></span>';
+	$html .= '<p class="bcs-consentement-texte">' . esc_html__( 'La vidéo se lit ici si vous acceptez les cookies de YouTube.', 'bcs' ) . '</p></div>';
+	if ( '' !== trim( $legende ) ) {
+		$html .= '<figcaption class="wp-element-caption">' . wp_kses_post( $legende ) . '</figcaption>';
+	}
+	$html .= '<p class="bcs-video__lien"><a href="' . esc_url( 'https://www.youtube.com/watch?v=' . $id ) . '" target="_blank" rel="noopener">' . esc_html__( 'Voir sur YouTube', 'bcs' ) . '<span class="screen-reader-text"> ' . esc_html__( '(nouvel onglet)', 'bcs' ) . '</span></a></p>';
+	return $html . '</figure>';
+}
+
+/**
+ * Bloc Intégration YouTube : la carte de la vidéo à la place du lecteur, chargé après accord. L'adresse et la
+ * légende viennent du bloc ; rien n'est demandé à YouTube tant que l'internaute n'a pas accepté.
+ *
+ * @param string $html  Rendu du bloc.
+ * @param array  $block Bloc.
+ */
+function bcs_bloc_youtube( string $html, array $block ): string {
+	$id = bcs_youtube_id( (string) ( $block['attrs']['url'] ?? '' ) );
+	if ( '' === $id ) {
+		return $html;
+	}
+	$legende = preg_match( '~<figcaption[^>]*>(.*?)</figcaption>~s', (string) ( $block['innerHTML'] ?? '' ), $trouve ) ? $trouve[1] : '';
+	return bcs_carte_youtube( $id, $legende, (string) ( $block['attrs']['className'] ?? '' ) );
+}
+add_filter( 'render_block_core/embed', 'bcs_bloc_youtube', 10, 2 );
+
+/**
+ * Adresses YouTube : le serveur ne demande rien à YouTube. Sur le site, la carte (lecteur après accord) ;
+ * dans l'éditeur (aperçu du bloc Intégration), le lecteur youtube-nocookie.com, quand YouTube ne répond pas.
+ *
+ * @param array  $trouve Correspondances.
+ * @param array  $attr   Attributs de l'intégration.
+ * @param string $url    Adresse.
+ */
+function bcs_integration_youtube( $trouve, $attr, $url ): string {
+	$id = bcs_youtube_id( (string) $url );
+	if ( '' === $id ) {
+		return '';
+	}
+	if ( wp_is_serving_rest_request() ) {
+		return '<iframe width="560" height="315" src="' . esc_url( 'https://www.youtube-nocookie.com/embed/' . $id . '?rel=0' ) . '" title="' . esc_attr__( 'Vidéo YouTube', 'bcs' ) . '" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+	}
+	return bcs_carte_youtube( $id );
+}
+
+/**
+ * Inscrit les adresses YouTube auprès de WordPress, avant sa recherche oEmbed.
+ */
+function bcs_inscrire_youtube(): void {
+	wp_embed_register_handler( 'bcs-youtube', '~https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch|live/|shorts/|embed/)|youtu\.be/)\S+~i', 'bcs_integration_youtube' );
+}
+add_action( 'init', 'bcs_inscrire_youtube' );
 
 /**
  * Données du module de consentement : textes traduisibles et liste des services.
@@ -764,7 +1131,7 @@ function bcs_donnees_consentement( array $donnees ): array {
 			'politique' => $politique,
 			'textes'    => array(
 				'titre'         => __( 'Vos choix sur les cookies', 'bcs' ),
-				'texte'         => __( 'Le site du club ne dépose aucun cookie de mesure d\'audience ni de publicité. Seuls le fil Facebook et la carte Google Maps déposent leurs propres cookies, et ne s\'affichent que si vous les acceptez. Votre choix est gardé six mois.', 'bcs' ),
+				'texte'         => __( 'Le site du club ne dépose aucun cookie de mesure d\'audience ni de publicité. Seuls le fil Facebook, la carte Google Maps et les vidéos YouTube déposent leurs propres cookies, et ne s\'affichent que si vous les acceptez. Votre choix est gardé six mois.', 'bcs' ),
 				'plus'          => __( 'En savoir plus', 'bcs' ),
 				'refuser'       => __( 'Tout refuser', 'bcs' ),
 				'accepter'      => __( 'Tout accepter', 'bcs' ),
@@ -780,3 +1147,270 @@ function bcs_donnees_consentement( array $donnees ): array {
 	);
 }
 add_filter( 'script_module_data_bcs-consentement', 'bcs_donnees_consentement' );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Comptes rendus : mises en page prêtes à remplir (compositions bcs/compte-rendu-…).
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Partie d'un compte rendu : intertitre facultatif, paragraphes à remplir (texte d'aide, jamais de faux texte)
+ * et galerie vide. Une partie laissée vide n'apparaît pas sur le site (voir bcs_masquer_partie_vide()).
+ *
+ * @param string   $titre   Intertitre (vide pour l'introduction).
+ * @param string[] $aides   Textes d'aide des paragraphes, affichés seulement dans l'éditeur.
+ * @param int      $galerie Colonnes de la galerie de photos (0 pour aucune).
+ * @param bool     $fixe    Partie qu'on ne déplace pas (elle peut être supprimée).
+ * @param string   $aide_titre Texte d'aide d'un intertitre laissé à écrire (à la place de $titre).
+ */
+function bcs_partie_compte_rendu( string $titre, array $aides, int $galerie = 0, bool $fixe = true, string $aide_titre = '' ): string {
+	$attributs = array(
+		'tagName'   => 'section',
+		'className' => 'bcs-cr-partie',
+		'layout'    => array( 'type' => 'default' ),
+	);
+	if ( $fixe ) {
+		$attributs['lock'] = array( 'move' => true );
+	}
+	$html = '<!-- wp:group ' . serialize_block_attributes( $attributs ) . " -->\n<section class=\"wp-block-group bcs-cr-partie\">";
+	if ( '' !== $titre ) {
+		$html .= "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( $titre ) . "</h2>\n<!-- /wp:heading -->\n";
+	} elseif ( '' !== $aide_titre ) {
+		$html .= '<!-- wp:heading ' . serialize_block_attributes( array( 'placeholder' => $aide_titre ) ) . " -->\n<h2 class=\"wp-block-heading\"></h2>\n<!-- /wp:heading -->\n";
+	}
+	foreach ( $aides as $aide ) {
+		$html .= '<!-- wp:paragraph ' . serialize_block_attributes( array( 'placeholder' => $aide ) ) . " -->\n<p></p>\n<!-- /wp:paragraph -->\n";
+	}
+	if ( $galerie ) {
+		$html .= '<!-- wp:gallery ' . serialize_block_attributes(
+			array(
+				'columns'   => $galerie,
+				'linkTo'    => 'none',
+				'className' => 'bcs-galerie',
+			)
+		) . " -->\n<figure class=\"wp-block-gallery has-nested-images columns-" . $galerie . " is-cropped bcs-galerie\"></figure>\n<!-- /wp:gallery -->\n";
+	}
+	return $html . "</section>\n<!-- /wp:group -->\n";
+}
+
+/**
+ * Sur le site, une partie de compte rendu laissée vide disparaît, et avec elle les paragraphes vides
+ * et la galerie sans photo : le contributeur remplit ce qu'il veut, le reste ne se voit pas.
+ *
+ * @param string $html  Rendu du groupe.
+ * @param array  $block Bloc.
+ */
+function bcs_masquer_partie_vide( string $html, array $block ): string {
+	if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'bcs-cr-partie' ) ) {
+		return $html;
+	}
+	$html = (string) preg_replace( '#<(p|h[1-6])(?:\s[^>]*)?>\s*</\1>#', '', $html );
+	$html = (string) preg_replace( '#<figure class="wp-block-gallery[^"]*">\s*</figure>#', '', $html );
+	$sans_titres = (string) preg_replace( '#<h[1-6][^>]*>.*?</h[1-6]>#s', '', $html );
+	if ( '' === trim( wp_strip_all_tags( $sans_titres ) ) && ! preg_match( '#<(img|video|iframe|table)\b#', $sans_titres ) ) {
+		return '';
+	}
+	return $html;
+}
+add_filter( 'render_block_core/group', 'bcs_masquer_partie_vide', 5, 2 );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Résultats et agenda (affichés par l'extension BCS Core)
+ *
+ * Les modèles placent les blocs « bcs/… » de l'extension dans des sections du thème.
+ * Une section marquée bcs-si-rempli disparaît quand son bloc n'a rien affiché
+ * (pas de score pour un résultat individuel, pas de mot du club…). Sans l'extension,
+ * les zones Agenda gardent leur texte de repli (classe bcs-repli-agenda).
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Retire une section automatique restée vide.
+ *
+ * @param string $html  Rendu du groupe.
+ * @param array  $block Bloc.
+ */
+function bcs_masquer_section_vide( string $html, array $block ): string {
+	if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'bcs-si-rempli' ) ) {
+		return $html;
+	}
+	return str_contains( $html, 'bcs-auto' ) ? $html : '';
+}
+add_filter( 'render_block_core/group', 'bcs_masquer_section_vide', 20, 2 );
+
+/**
+ * Le texte de repli d'une zone Agenda (et l'ancien agenda rédigé à la main, page 140)
+ * s'efface dès que l'agenda de l'extension BCS Core est là.
+ *
+ * @param string $html  Rendu du bloc.
+ * @param array  $block Bloc.
+ */
+function bcs_repli_agenda( string $html, array $block ): string {
+	if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'bcs-repli-agenda' ) ) {
+		return $html;
+	}
+	return WP_Block_Type_Registry::get_instance()->is_registered( 'bcs/agenda' ) ? '' : $html;
+}
+add_filter( 'render_block', 'bcs_repli_agenda', 10, 2 );
+
+/*
+ * ---------------------------------------------------------------------------
+ * Temps forts de la vie du club (composition bcs/vie-temps-forts)
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Sans compte rendu publié, la section des temps forts disparaît.
+ *
+ * @param string $html  Rendu du groupe.
+ * @param array  $block Bloc.
+ */
+function bcs_masquer_temps_forts_vides( string $html, array $block ): string {
+	$classes = explode( ' ', (string) ( $block['attrs']['className'] ?? '' ) );
+	if ( ! in_array( 'bcs-temps-forts', $classes, true ) ) {
+		return $html;
+	}
+	return str_contains( $html, 'bcs-carte-recit' ) ? $html : '';
+}
+add_filter( 'render_block_core/group', 'bcs_masquer_temps_forts_vides', 20, 2 );
+
+/**
+ * Carte d'un compte rendu sans image mise en avant : la première photo de l'article la remplace
+ * (les anciens comptes rendus n'ont pas d'image mise en avant). Sans photo, la carte reste sans image.
+ *
+ * @param string   $html     Rendu du bloc (vide sans image mise en avant).
+ * @param array    $block    Bloc.
+ * @param WP_Block $instance Bloc avec son contexte.
+ */
+function bcs_image_de_repli( string $html, array $block, WP_Block $instance ): string {
+	$id = (int) ( $instance->context['postId'] ?? 0 );
+	if ( '' !== trim( $html ) || ! $id || 'post' !== get_post_type( $id ) ) {
+		return $html;
+	}
+	$balises = new WP_HTML_Tag_Processor( (string) get_post_field( 'post_content', $id ) );
+	if ( ! $balises->next_tag( 'img' ) ) {
+		return '';
+	}
+	$src = (string) $balises->get_attribute( 'src' );
+	if ( '' === $src ) {
+		return '';
+	}
+	$ratio = (string) ( $block['attrs']['aspectRatio'] ?? '' );
+	$style = 'width:100%;height:100%;object-fit:cover;' . ( '' !== $ratio ? 'aspect-ratio:' . $ratio . ';' : '' );
+	return '<figure class="wp-block-post-featured-image bcs-image-de-repli"><img src="' . esc_url( $src ) . '" alt="" loading="lazy" decoding="async" style="' . esc_attr( $style ) . '"/></figure>';
+}
+add_filter( 'render_block_core/post-featured-image', 'bcs_image_de_repli', 10, 3 );
+
+/**
+ * Les archives d'une saison, d'une discipline, d'un niveau ou d'une équipe reprennent le modèle
+ * de l'archive des résultats (bandeau, filtres, liste par mois).
+ *
+ * @param string[] $modeles Modèles possibles, du plus précis au plus général.
+ */
+function bcs_modele_archives_resultats( array $modeles ): array {
+	if ( is_tax( array( 'bcs_type', 'bcs_discipline', 'bcs_niveau', 'bcs_equipe', 'bcs_saison' ) ) ) {
+		array_unshift( $modeles, 'archive-bcs_resultat.php' );
+	}
+	return $modeles;
+}
+add_filter( 'taxonomy_template_hierarchy', 'bcs_modele_archives_resultats' );
+
+/**
+ * Une page s'ouvre en entier dans l'éditeur, comme sur le site : en-tête, bandeau, zones automatiques
+ * (agenda, résultats) et pied de page autour de son contenu, qui seul se modifie. Chacun peut revenir au
+ * contenu seul (menu ⋮ > Afficher le modèle) ; WordPress retient ce choix.
+ */
+function bcs_pages_en_entier(): void {
+	add_post_type_support( 'page', 'editor', array( 'default-mode' => 'template-locked' ) );
+}
+add_action( 'init', 'bcs_pages_en_entier', 20 );
+
+/**
+ * L'éditeur cherche le modèle d'une page par son identifiant (page-agenda), jamais par son ID : il ouvrirait
+ * la page Agenda (140) ou Formation (5) dans le modèle générique. On ajoute page-{ID} juste après, comme sur le site.
+ *
+ * @param string[] $modeles Modèles candidats, du plus précis au plus général.
+ * @return string[]
+ */
+function bcs_modele_page_par_id( array $modeles ): array {
+	$premier = (string) ( $modeles[0] ?? '' );
+	if ( ! str_starts_with( $premier, 'page-' ) || preg_grep( '/^page-\d+$/', $modeles ) ) {
+		return $modeles;
+	}
+	$pages = get_posts(
+		array(
+			'post_type'      => 'page',
+			'name'           => substr( $premier, 5 ),
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'posts_per_page' => 2,
+			'fields'         => 'ids',
+		)
+	);
+	if ( 1 === count( $pages ) ) {
+		array_splice( $modeles, 1, 0, 'page-' . $pages[0] );
+	}
+	return $modeles;
+}
+add_filter( 'page_template_hierarchy', 'bcs_modele_page_par_id' );
+
+/**
+ * Sur une page du site, « Modifier le site » ouvre cette page dans l'éditeur du site (page entière, contenu
+ * modifiable), et non son modèle, où le contenu n'est qu'un emplacement.
+ *
+ * @param WP_Admin_Bar $barre Barre d'administration.
+ */
+function bcs_modifier_le_site_sur_la_page( WP_Admin_Bar $barre ): void {
+	$noeud = $barre->get_node( 'site-editor' );
+	if ( ! $noeud || is_admin() || ! is_page() ) {
+		return;
+	}
+	$barre->add_node(
+		array(
+			'id'   => 'site-editor',
+			'href' => add_query_arg(
+				array(
+					'p'      => rawurlencode( '/page/' . get_queried_object_id() ),
+					'canvas' => 'edit',
+				),
+				admin_url( 'site-editor.php' )
+			),
+		)
+	);
+}
+add_action( 'admin_bar_menu', 'bcs_modifier_le_site_sur_la_page', 81 );
+
+/**
+ * Dans l'éditeur, le bandeau des pages montre la vraie rubrique et le vrai chapeau (extrait), comme sur le
+ * site (module assets/js/liaisons-editeur.js, qui reçoit la liste des pages-rubriques).
+ */
+function bcs_liaisons_editeur(): void {
+	$rubriques = array();
+	foreach ( bcs_rubriques() as $cle => $libelle ) {
+		$id = bcs_page_id( $cle );
+		if ( $id ) {
+			$rubriques[ $id ] = $libelle;
+		}
+	}
+	wp_enqueue_script(
+		'bcs-liaisons-editeur',
+		get_theme_file_uri( 'assets/js/liaisons-editeur.js' ),
+		array( 'wp-blocks', 'wp-data', 'wp-core-data' ),
+		(string) wp_get_theme()->get( 'Version' ),
+		true
+	);
+	wp_add_inline_script(
+		'bcs-liaisons-editeur',
+		'window.bcsLiaisons = ' . wp_json_encode(
+			array(
+				'rubriques' => (object) $rubriques,
+				'articles'  => bcs_libelle_articles(),
+				'site'      => get_bloginfo( 'name' ),
+				'infos'     => bcs_infos_affichees(),
+			)
+		) . ';',
+		'before'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'bcs_liaisons_editeur' );

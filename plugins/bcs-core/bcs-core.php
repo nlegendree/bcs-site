@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       BCS Core
  * Plugin URI:        https://www.billard-club-sottevillais.com/
- * Description:       Fonctions du Billard Club Sottevillais indépendantes du thème : redirection des pages retirées (doublons) ; type de contenu Résultat et ses taxonomies (à venir).
- * Version:           0.1.0
+ * Description:       Fonctions du Billard Club Sottevillais indépendantes du thème : résultats et agenda du club (types de contenu, taxonomies, formulaires de saisie), liste des joueurs, comptes rendus écrits depuis l’agenda, infos du club, redirection des pages retirées.
+ * Version:           0.18.2
  * Requires at least: 7.1
  * Requires PHP:      8.1
  * Author:            Billard Club Sottevillais
@@ -15,6 +15,30 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+define( 'BCS_CORE_VERSION', '0.18.2' );
+define( 'BCS_CORE_DIR', plugin_dir_path( __FILE__ ) );
+define( 'BCS_CORE_URL', plugin_dir_url( __FILE__ ) );
+
+require_once BCS_CORE_DIR . 'includes/donnees.php';
+require_once BCS_CORE_DIR . 'includes/types.php';
+require_once BCS_CORE_DIR . 'includes/enregistrement.php';
+require_once BCS_CORE_DIR . 'includes/joueurs.php';
+require_once BCS_CORE_DIR . 'includes/comptes-rendus.php';
+require_once BCS_CORE_DIR . 'includes/affichage.php';
+require_once BCS_CORE_DIR . 'includes/flux-agenda.php';
+require_once BCS_CORE_DIR . 'includes/anciens-contenus.php';
+require_once BCS_CORE_DIR . 'includes/simplification.php';
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+	require_once BCS_CORE_DIR . 'includes/cli.php';
+}
+if ( is_admin() ) {
+	require_once BCS_CORE_DIR . 'includes/formulaires.php';
+	require_once BCS_CORE_DIR . 'includes/admin.php';
+	require_once BCS_CORE_DIR . 'includes/listes.php';
+	require_once BCS_CORE_DIR . 'includes/tableau-de-bord.php';
+	require_once BCS_CORE_DIR . 'includes/infos.php';
+}
 
 /**
  * Pages et articles retirés : ID retiré => ID de la page qui le remplace, et ancre éventuelle.
@@ -53,6 +77,33 @@ function bcs_core_redirections(): array {
 }
 
 /**
+ * Sommaires de saison tenus à la main jusqu'en 2026, remplacés par l'archive des résultats filtrée par saison.
+ * La migration (« wp bcs resultats migrer ») les dépublie ; leurs adresses mènent alors à leur saison.
+ * La page Résultats (14916) devient l'archive elle-même, et la page Archives (7193) reste : ses liens vers
+ * les sommaires mènent aux saisons.
+ *
+ * @return array<int, string> ID du sommaire => saison.
+ */
+function bcs_core_sommaires_saison(): array {
+	return array(
+		3331  => '2012/2013',
+		4668  => '2013/2014',
+		5937  => '2014/2015',
+		7114  => '2015/2016',
+		8296  => '2016/2017',
+		9728  => '2017/2018',
+		11450 => '2018/2019',
+		12374 => '2019/2020',
+		12726 => '2020/2021',
+		13375 => '2021/2022',
+		14237 => '2022/2023',
+		14875 => '2023/2024',
+		15797 => '2024/2025',
+		16734 => '2025/2026',
+	);
+}
+
+/**
  * Redirige (301) une page ou un article retiré vers sa remplaçante, qu'on le demande par ?page_id=, ?p=
  * ou par son adresse, même s'il n'est plus publié.
  *
@@ -63,10 +114,12 @@ function bcs_core_rediriger_pages_retirees(): void {
 		return;
 	}
 
-	$id = 0;
-	foreach ( array( 'page_id', 'p' ) as $parametre ) {
-		if ( isset( $_GET[ $parametre ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- simple lecture d'une adresse.
-			$id = absint( wp_unslash( $_GET[ $parametre ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$id        = 0;
+	$parametre = '';
+	foreach ( array( 'page_id', 'p' ) as $nom ) {
+		if ( isset( $_GET[ $nom ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- simple lecture d'une adresse.
+			$id        = absint( wp_unslash( $_GET[ $nom ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$parametre = $nom;
 			break;
 		}
 	}
@@ -75,7 +128,20 @@ function bcs_core_rediriger_pages_retirees(): void {
 	}
 
 	$redirections = bcs_core_redirections();
-	if ( ! $id || ! isset( $redirections[ $id ] ) ) {
+	if ( ! $id ) {
+		return;
+	}
+	$sommaires = bcs_core_sommaires_saison();
+	if ( isset( $sommaires[ $id ] ) && 'publish' !== get_post_status( $id ) && post_type_exists( 'bcs_resultat' ) ) {
+		$saison  = get_term_by( 'name', $sommaires[ $id ], 'bcs_saison' );
+		$archive = get_post_type_archive_link( 'bcs_resultat' );
+		if ( $archive ) {
+			wp_safe_redirect( ( $saison ? add_query_arg( 'bcs_saison', $saison->slug, $archive ) : $archive ) . '#resultats', 301, 'BCS Core' );
+			exit;
+		}
+	}
+	if ( ! isset( $redirections[ $id ] ) ) {
+		bcs_core_rediriger_contenu_migre( $id, $parametre );
 		return;
 	}
 
@@ -97,3 +163,45 @@ function bcs_core_rediriger_pages_retirees(): void {
 	exit;
 }
 add_action( 'template_redirect', 'bcs_core_rediriger_pages_retirees', 1 );
+
+/**
+ * Une ancienne page devenue fiche Résultat (ou article) garde son ID mais change de type :
+ * son ancienne adresse (?page_id=, ?p=) mène à sa nouvelle adresse (301). De même pour une page disparue
+ * dont la migration a fait une fiche légère.
+ *
+ * @param int    $id        ID demandé.
+ * @param string $parametre page_id ou p (vide pour une adresse claire).
+ */
+function bcs_core_rediriger_contenu_migre( int $id, string $parametre ): void {
+	if ( '' === $parametre ) {
+		return;
+	}
+	$cible = 0;
+	if ( get_post_meta( $id, 'bcs_origine', true ) || get_post_meta( $id, 'bcs_ancien_id', true ) ) {
+		$cible = $id;
+	} elseif ( is_404() ) {
+		// Page disparue dont un sommaire de saison gardait la trace : sa fiche légère, si elle a dû prendre un autre ID.
+		$ids   = get_posts(
+			array(
+				'post_type'      => 'bcs_resultat',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_key'       => 'bcs_ancien_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'     => $id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'no_found_rows'  => true,
+			)
+		);
+		$cible = $ids ? (int) $ids[0] : 0;
+	}
+	$type = get_post_type( $cible );
+	if ( ! $cible || ( 'page_id' === $parametre && 'page' === $type ) || 'publish' !== get_post_status( $cible ) || ! is_post_type_viewable( (string) $type ) ) {
+		return;
+	}
+	$adresse = get_permalink( $cible );
+	if ( $adresse ) {
+		wp_safe_redirect( $adresse, 301, 'BCS Core' );
+		exit;
+	}
+}
+
+register_activation_hook( __FILE__, 'bcs_core_activation' );

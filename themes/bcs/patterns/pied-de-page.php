@@ -30,11 +30,11 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:heading {"className":"bcs-pied-titre"} -->
 <h2 class="wp-block-heading bcs-pied-titre"><?php esc_html_e( 'Nous trouver', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
-<!-- wp:paragraph -->
-<p><?php esc_html_e( '123 rue Pierre-Jean de Béranger', 'bcs' ); ?><br><?php esc_html_e( '76300 Sotteville-lès-Rouen', 'bcs' ); ?></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"adresse_lignes"}}}}} -->
+<p><?php echo bcs_info( 'adresse_lignes' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p><a href="tel:+33964441397">09 64 44 13 97</a></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"telephone_lien"}}}}} -->
+<p><?php echo bcs_info( 'telephone_lien' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p><a href="<?php echo esc_url( bcs_url( 'contact', 'acces' ) ); ?>"><?php esc_html_e( 'Itinéraire et accès', 'bcs' ); ?></a></p>
@@ -46,14 +46,17 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:heading {"className":"bcs-pied-titre"} -->
 <h2 class="wp-block-heading bcs-pied-titre"><?php esc_html_e( 'Horaires', 'bcs' ); ?></h2>
 <!-- /wp:heading -->
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"horaires"}}}}} -->
+<p><?php echo bcs_info( 'horaires' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
+<!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><mark class="bcs-a-confirmer"><?php esc_html_e( 'Horaires à confirmer', 'bcs' ); ?></mark></p>
+<p><a href="<?php echo esc_url( bcs_url( 'jouer', 'horaires' ) ); ?>"><?php esc_html_e( 'Voir les horaires', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
 <p><a href="<?php echo esc_url( bcs_url( 'jouer', 'tarifs' ) ); ?>"><?php esc_html_e( 'Tarifs et adhésion', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'Agenda complet', 'bcs' ); ?></a></p>
+<p><a href="<?php echo esc_url( bcs_url( 'agenda' ) ); ?>"><?php esc_html_e( 'Calendrier', 'bcs' ); ?></a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:column -->

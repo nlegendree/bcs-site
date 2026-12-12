@@ -43,8 +43,8 @@ Chaque section porte une étiquette (visible sur les PNG, et dans l'attribut `da
 
 - **FIXE** (pointillés bleus) : composition du thème, jamais modifiée dans l'éditeur → template parts ou patterns verrouillés.
 - **ÉDITABLE** (trait jaune) : blocs WordPress natifs ; le bloc à utiliser est nommé dans l'étiquette.
-- **AUTO** (double trait magenta) : contenu alimenté automatiquement (Google Agenda via l'extension ICS Calendar,
-  type de contenu Résultat, ou page Facebook).
+- **AUTO** (double trait magenta) : contenu alimenté automatiquement (agenda et résultats de l'extension
+  BCS Core, ou page Facebook).
 
 Les mentions surlignées en jaune sont **à confirmer** avec le club.
 

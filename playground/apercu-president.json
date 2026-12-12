@@ -1,0 +1,248 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Aperçu de la refonte du site du Billard Club Sottevillais (président)",
+		"description": "Thème enfant BCS (Twenty Twenty-Five), extension BCS Core, Contact Form 7 et contenu réel du site actuel. Connecté avec le compte de test président-test (rôle Éditeur) : généré par tools/playground/set-branch.mjs, ne pas modifier à la main.",
+		"author": "nlegendree",
+		"categories": [
+			"Thème"
+		]
+	},
+	"landingPage": "/wp-admin/",
+	"preferredVersions": {
+		"php": "8.4",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": {
+		"username": "president-test",
+		"password": "president-test"
+	},
+	"steps": [
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Suppression du contenu de démonstration"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; foreach ( get_posts( array( 'post_type' => 'any', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $bcs_id ) { wp_delete_post( $bcs_id, true ); }"
+		},
+		{
+			"step": "importWxr",
+			"progress": {
+				"caption": "Import du contenu du site actuel"
+			},
+			"file": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/content.xml"
+			},
+			"fetchAttachments": false,
+			"rewriteUrls": false,
+			"importComments": false
+		},
+		{
+			"step": "installTheme",
+			"progress": {
+				"caption": "Vérification de Twenty Twenty-Five"
+			},
+			"themeData": {
+				"resource": "wordpress.org/themes",
+				"slug": "twentytwentyfive"
+			},
+			"ifAlreadyInstalled": "skip",
+			"options": {
+				"activate": false
+			}
+		},
+		{
+			"step": "installTheme",
+			"progress": {
+				"caption": "Installation du thème BCS"
+			},
+			"themeData": {
+				"resource": "git:directory",
+				"url": "https://github.com/nlegendree/bcs-site",
+				"ref": "claude/admin-contribution",
+				"refType": "branch",
+				"path": "themes/bcs"
+			},
+			"ifAlreadyInstalled": "overwrite",
+			"options": {
+				"activate": true,
+				"targetFolderName": "bcs"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"progress": {
+				"caption": "Installation de l'extension BCS Core"
+			},
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/nlegendree/bcs-site",
+				"ref": "claude/admin-contribution",
+				"refType": "branch",
+				"path": "plugins/bcs-core"
+			},
+			"ifAlreadyInstalled": "overwrite",
+			"options": {
+				"activate": true,
+				"targetFolderName": "bcs-core"
+			}
+		},
+		{
+			"step": "installPlugin",
+			"progress": {
+				"caption": "Installation de Contact Form 7"
+			},
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "contact-form-7"
+			},
+			"ifAlreadyInstalled": "overwrite",
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Formulaire de contact (même ID que sur le site)"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; $bcs_id = wp_insert_post( array( 'import_id' => 12353, 'post_type' => 'wpcf7_contact_form', 'post_status' => 'publish', 'post_title' => 'Formulaire de contact' ) ); $bcs_props = WPCF7_ContactForm::get_template()->get_properties(); $bcs_props['form'] = \"<label> Nom <span class=\\\"bcs-requis\\\" aria-hidden=\\\"true\\\">*</span>\\n    [text* nom autocomplete:name] </label>\\n\\n<label> E-mail <span class=\\\"bcs-requis\\\" aria-hidden=\\\"true\\\">*</span>\\n    [email* email autocomplete:email] </label>\\n\\n<label> Objet\\n    [select objet default:get \\\"Essai\\\" \\\"Inscription\\\" \\\"Formation\\\" \\\"Proposer une fiche technique\\\" \\\"Partenariat\\\" \\\"Autre\\\"] </label>\\n\\n<label> Message <span class=\\\"bcs-requis\\\" aria-hidden=\\\"true\\\">*</span>\\n    [textarea* message] </label>\\n\\n<p class=\\\"bcs-obligatoire\\\" aria-hidden=\\\"true\\\">* obligatoire</p>\\n\\n[submit \\\"Envoyer le message\\\"]\"; $bcs_props['mail']['subject'] = '[_site_title] : [objet]'; $bcs_props['mail']['body'] = \"De : [nom] <[email]>\\nObjet : [objet]\\n\\n[message]\"; $bcs_props['mail']['additional_headers'] = 'Reply-To: [email]'; $bcs_props['mail_2']['active'] = false; $bcs_form = wpcf7_contact_form( $bcs_id ); $bcs_form->set_properties( $bcs_props ); $bcs_form->save();"
+		},
+		{
+			"step": "mkdir",
+			"path": "/tmp/bcs-medias"
+		},
+		{
+			"step": "writeFile",
+			"progress": {
+				"caption": "Photo d'Hervé Famchon, fourni par le club"
+			},
+			"path": "/tmp/bcs-medias/herve-famchon.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/medias/herve-famchon.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"progress": {
+				"caption": "Logo de la FFB, fourni par le club"
+			},
+			"path": "/tmp/bcs-medias/logo-ffb.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/medias/logo-ffb.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"progress": {
+				"caption": "Logo de la Ligue de Normandie, fourni par le club"
+			},
+			"path": "/tmp/bcs-medias/logo-ligue-normandie.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/medias/logo-ligue-normandie.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"progress": {
+				"caption": "Logo de Kozoom, fourni par le club"
+			},
+			"path": "/tmp/bcs-medias/logo-kozoom.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/medias/logo-kozoom.png"
+			}
+		},
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Ajout des photos et logos à la médiathèque"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; require_once ABSPATH . 'wp-admin/includes/image.php'; foreach ( glob( '/tmp/bcs-medias/*' ) as $bcs_source ) { $bcs_fichier = wp_upload_bits( basename( $bcs_source ), null, file_get_contents( $bcs_source ) ); $bcs_nom = pathinfo( $bcs_source, PATHINFO_FILENAME ); $bcs_id = wp_insert_attachment( array( 'post_mime_type' => wp_check_filetype( $bcs_source )['type'], 'post_title' => $bcs_nom, 'post_name' => $bcs_nom, 'post_status' => 'inherit' ), $bcs_fichier['file'] ); wp_update_attachment_metadata( $bcs_id, wp_generate_attachment_metadata( $bcs_id, $bcs_fichier['file'] ) ); }"
+		},
+		{
+			"step": "setSiteLanguage",
+			"progress": {
+				"caption": "Passage du site en français"
+			},
+			"language": "fr_FR"
+		},
+		{
+			"step": "setSiteOptions",
+			"progress": {
+				"caption": "Réglages du site"
+			},
+			"options": {
+				"blogname": "Billard Club Sottevillais",
+				"blogdescription": "Le billard français à Sotteville-lès-Rouen",
+				"timezone_string": "Europe/Paris",
+				"date_format": "j F Y",
+				"time_format": "G\\hi",
+				"start_of_week": 1,
+				"show_on_front": "page",
+				"page_on_front": 12321,
+				"page_for_posts": 0
+			}
+		},
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Permaliens « Nom de l'article »"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; global $wp_rewrite; $wp_rewrite->set_permalink_structure( '/%postname%/' ); flush_rewrite_rules( true );"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; kses_remove_filters(); $bcs_registre = WP_Block_Patterns_Registry::get_instance(); foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'numberposts' => -1 ) ) as $bcs_page ) { if ( ! str_contains( $bcs_page->post_content, '<!-- wp:pattern ' ) ) { continue; } $bcs_contenu = preg_replace_callback( '/<!-- wp:pattern \\{\"slug\":\"([^\"]+)\"\\} \\/-->/', function ( $m ) use ( $bcs_registre ) { $p = $bcs_registre->get_registered( $m[1] ); return $p ? $p['content'] : $m[0]; }, $bcs_page->post_content ); wp_update_post( wp_slash( array( 'ID' => $bcs_page->ID, 'post_content' => $bcs_contenu ) ) ); }"
+		},
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Compte de test « président » (rôle Éditeur)"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; if ( ! username_exists( 'president-test' ) ) { wp_insert_user( array( 'user_login' => 'president-test', 'user_pass' => 'president-test', 'user_email' => 'president-test@example.invalid', 'display_name' => 'Président (test)', 'role' => 'editor' ) ); }"
+		},
+		{
+			"step": "wp-cli",
+			"progress": {
+				"caption": "Liste des joueurs, d'après les résultats et les comptes rendus"
+			},
+			"command": "wp bcs joueurs importer"
+		},
+		{
+			"step": "wp-cli",
+			"progress": {
+				"caption": "Liste des lieux, d'après les anciens résultats"
+			},
+			"command": "wp bcs lieux importer"
+		},
+		{
+			"step": "wp-cli",
+			"progress": {
+				"caption": "Anciennes pages de résultats converties en fiches Résultat"
+			},
+			"command": "wp bcs resultats migrer"
+		},
+		{
+			"step": "wp-cli",
+			"progress": {
+				"caption": "Pages de la vie du club converties en comptes rendus"
+			},
+			"command": "wp bcs comptes-rendus migrer"
+		},
+		{
+			"step": "wp-cli",
+			"progress": {
+				"caption": "Dates de la saison de l'ancienne page Agenda"
+			},
+			"command": "wp bcs agenda importer"
+		}
+	]
+}

@@ -75,10 +75,35 @@ Le site actuel utilise les permaliens « simples » (`?page_id=43`). La refonte 
 Les deux pages légales n'existent pas encore : elles seront créées à la mise en ligne, avec exactement
 ces adresses (le pied de page les trouve par leur chemin, puisque leur ID n'est pas connu d'avance).
 
-Les **pages de résultats** gardent leur nom actuel, déjà lisible (`/libre-r4-t2-6-decembre-2026/`).
-Elles passeront dans le type de contenu Résultat de l'extension BCS Core, sous `/resultats/` :
-l'archive des résultats remplacera alors la page `/resultats/` (14916), et les filtres seront des adresses
-du type `/resultats/discipline/libre/` (à définir avec BCS Core).
+### Contenus convertis par BCS Core
+
+- **Résultats** : les anciennes pages deviennent des fiches Résultat (`wp bcs resultats migrer`), sous `/resultats/`,
+  avec une adresse tirée du titre et de la date (`/resultats/libre-r4-tour-2-6-decembre-2026/`). Même ID :
+  l'ancienne adresse `?page_id=` mène à la fiche (301).
+- **Archive des résultats** : elle remplace la page `/resultats/` (14916). Ses filtres donnent des adresses comme
+  `/resultats/?bcs_saison=2026-2027&bcs_discipline=libre`. Les archives `/resultats/discipline/libre/` existent aussi.
+- **Comptes rendus** : les pages de la vie du club deviennent des articles (`wp bcs comptes-rendus migrer`), même ID
+  et même adresse (`/galette-des-rois-2026/`).
+- **Sommaires de saison** (16734 et ceux de 2012/2013 à 2024/2025) : dépubliés par la migration, leur adresse mène
+  aux résultats de leur saison (`/resultats/?bcs_saison=2025-2026`), liste dans `bcs_core_sommaires_saison()`.
+  Les pages disparues qu'ils listaient (2012-2016) deviennent des fiches légères, à leur ancien ID.
+- **Agenda** : `/agenda/?saison=2025-2026` pour une autre saison, `/agenda/?genre=formation` pour un seul genre de dates.
+
+### Abonnement à l'agenda
+
+| Adresse | Contenu |
+|---|---|
+| `/agenda.ics` | Toutes les dates de la saison (depuis le 1er septembre), au format des applications d'agenda |
+| `/agenda.ics?formation=inities,stages` | Seulement ces groupes de formation (avec leur horaire) et les stages (`aucune` : pas de formation) |
+| `/agenda.ics?equipes=d1,d4` | Seulement ces équipes ; `pierre-lescaut` : toutes celles de la famille (`aucune` : aucune) |
+| `/agenda.ics?disciplines=libre-r4,5-quilles` | Seulement ces catégories (Libre R4) ou disciplines entières (`aucune` : aucune) |
+
+La vie du club est toujours incluse.
+
+Les paramètres se combinent. Personne n'a à les écrire : la fenêtre « S'abonner à l'agenda » les construit.
+
+Cette adresse n'est pas une page : BCS Core la fabrique à chaque demande. Avec les permaliens « simples »,
+elle devient `/?bcs_flux=agenda`.
 
 ## Cas particuliers
 

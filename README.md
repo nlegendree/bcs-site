@@ -1,203 +1,126 @@
 # Site du Billard Club Sottevillais
 
-Refonte du site https://www.billard-club-sottevillais.com/.
+Le nouveau site de [billard-club-sottevillais.com](https://www.billard-club-sottevillais.com/) : un thème WordPress
+(**BCS**) et une petite extension (**BCS Core**), installés sur le site actuel.
+Tout le contenu existant est gardé, et les anciennes adresses continuent de marcher.
 
-Le livrable est un **thème enfant de Twenty Twenty-Five** et une **petite extension**, à installer sur le
-WordPress existant. Le contenu actuel du site reste en place. Les règles du projet sont dans [CLAUDE.md](CLAUDE.md).
+## Voir l'aperçu
 
-## Structure du dépôt
+Les liens s'ouvrent dans le navigateur, sans rien installer. Le premier chargement prend 1 à 2 minutes.
+Ils montrent toujours le dernier état du travail, et rien de ce qu'on y fait n'est enregistré.
 
-```
-docs/                Documentation : adresses des pages (anciennes et nouvelles)
-design/              Maquettes qui font foi : PNG, sources HTML, logo (voir design/README.md)
-themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
-  style.css          En-tête du thème et CSS complémentaire (survols, focus, pastilles, mouvement réduit)
-  theme.json         Réglages visuels : couleurs, polices, tailles, espacements, styles des blocs
-  styles/            Styles de blocs (Carte, Surtitre, Étiquette, Grand chiffre, Lien de carte, Bandeau d'infos,
-                     Blanc, Chiffres à droite) et de sections (fonds)
-  templates/         Modèles : accueil (front-page.html), pages (page.html), Formation (page-5.html),
-                     Compétitions (page-43.html), Vie du club (page-35.html) : IDs des pages, qui ne changent jamais
-  parts/             Parties de modèle : en-tête, pied de page, partenaires
-  patterns/          Compositions de blocs : en-tête, pied de page, bandeau de page, accueil, contenus des pages
-                     (jouer, formation, compétitions, club, vie, contact, plan du site), agendas, partenaires,
-                     page 404, articles, archives et recherche, Design system
-  assets/            Police Manrope (WOFF2, licence OFL) et logo du club
-  functions.php      Chargement des styles, adresses des pages (par ID), menu, derniers résultats,
-                     rubrique et chapeau du bandeau de page, formulaire de repli
-plugins/bcs-core/    Extension : redirection des pages retirées (doublons) ; type de contenu Résultat (à venir)
-playground/          Aperçu WordPress Playground
-  content.xml        Contenu importé dans l'aperçu (généré, ne pas modifier à la main)
-  blueprint.json     Recette de l'aperçu (version de PHP et de WordPress, installations, réglages)
-  medias/            Photos et logos fournis par le club pour l'aperçu (ajoutés à la médiathèque de l'aperçu)
-tools/playground/    set-branch.mjs : fait pointer le blueprint vers une branche
-tools/export/        Récupération du contenu du site actuel
-  export.mjs         Lit l'API REST publique du site, écrit le JSON brut dans data/ (non committé)
-  to-wxr.mjs         Construit playground/content.xml à partir de data/
-  adresses.json      Nouvelles adresses (slugs) des pages structurelles
-```
-
-Aucune étape de build : les fichiers du dépôt sont ceux qu'on installe.
-
-## Ouvrir l'aperçu
-
-L'aperçu s'ouvre dans le navigateur avec WordPress Playground, sans rien installer. Le lien charge
-le blueprint `playground/blueprint.json` d'une branche du dépôt :
-
-```
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/<branche>/playground/blueprint.json
-```
-
-**Aperçu de la branche de travail actuelle** (connexion automatique à l'administration) :
-
-<!-- apercu -->
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/blueprint.json
-<!-- /apercu -->
-
-**Lien à partager** (président, bureau, membres du club) : le même site vu comme un internaute, sans connexion,
-sans barre d'administration ni bouton « Modifier », en plein écran sans l'interface de Playground.
-Rien ne peut être modifié : chaque personne reçoit sa propre copie temporaire, effacée à la fermeture de l'onglet.
+**Pour le club** : le site comme un internaute le verra. C'est le lien à partager.
 
 <!-- apercu-visiteur -->
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/quirky-feynman-9lw45w/playground/apercu-visiteur.json&mode=seamless&storage=temp
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/apercu-visiteur.json&mode=seamless&storage=temp
 <!-- /apercu-visiteur -->
 
-Le blueprint installe Twenty Twenty-Five, le thème BCS et l'extension BCS Core depuis ce dépôt, ICS Calendar
-et Contact Form 7 depuis wordpress.org (avec un formulaire de contact sous le même ID que sur le site, 12353), importe `playground/content.xml`, passe le site en français, règle les permaliens sur
-« Nom de l'article » et la page d'accueil statique. L'aperçu repart de zéro à chaque ouverture du lien :
-rien n'est enregistré. Il faut 1 à 2 minutes pour le premier chargement.
+**Pour le président** : l'administration simplifiée, avec le compte de test `president-test`
+(mot de passe `president-test`).
 
-Le **design system** (couleurs, polices, boutons, cartes, tableaux, pastilles) se voit sur la page
-`/design-system/` de l'aperçu : dans Playground, taper `/design-system/` dans la barre d'adresse de WordPress.
-Cette page n'existe que dans l'aperçu.
+<!-- apercu-president -->
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/apercu-president.json
+<!-- /apercu-president -->
 
-**Si l'aperçu plante** (« WordPress bridge did not start » ou « Could not download required files ») :
-le navigateur n'arrive pas à installer ou à joindre Playground. Essayer d'abord dans une fenêtre de
-navigation privée. Si ça marche, une extension du navigateur ou d'anciennes données de Playground bloquent :
-désactiver les extensions une à une, ou supprimer les données des sites `playground.wordpress.net` et
-`wpsandbox.wordpress.net` (Paramètres > Confidentialité > Données des sites). Sinon, vérifier qu'un
-antivirus ou un réseau filtrant (entreprise, VPN) ne bloque pas `playground.wordpress.net`,
-`wpsandbox.wordpress.net` et `wordpress-playground-cors-proxy.net`.
-**Le lien d'aperçu ne change jamais** : il suit toujours le dernier état de la branche. Mais GitHub et le
-navigateur gardent le blueprint en mémoire 5 minutes : juste après un push, un simple rafraîchissement peut
-remontrer l'ancienne version. Pour forcer la dernière version, ajouter n'importe quel numéro après
-`blueprint.json`, en le changeant à chaque fois : `.../playground/blueprint.json?v=2`, puis `?v=3`, etc.
+**Pour le webmestre** : l'administration complète.
 
-Le blueprint pointe vers une branche précise du dépôt. Sur une nouvelle branche, le mettre à jour avec :
+<!-- apercu -->
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/blueprint.json
+<!-- /apercu -->
+
+Le **design system** (couleurs, boutons, cartes, listes…) se voit à l'adresse `/design-system/` de l'aperçu.
+
+### L'aperçu ne s'ouvre pas ?
+
+- Essayez dans une **fenêtre de navigation privée**.
+- Si ça marche là : désactivez les extensions du navigateur, ou effacez les données des sites
+  `playground.wordpress.net` et `wpsandbox.wordpress.net`.
+- Sinon : un antivirus, un VPN ou un réseau d'entreprise bloque peut-être `playground.wordpress.net`,
+  `wpsandbox.wordpress.net` ou `wordpress-playground-cors-proxy.net`.
+- Juste après une modification, l'ancienne version peut rester 5 minutes. Pour voir la dernière, ajoutez
+  `?v=2` après `blueprint.json` dans le lien (puis `?v=3`, etc.).
+
+## Ce que fait le site
+
+- **Des pages que le bureau modifie lui-même** (textes, tarifs, photos), sans pouvoir casser la mise en page.
+- **Les résultats** : les 520 anciennes pages deviennent des fiches (joueurs, poules, places, feuilles de match),
+  lues une saison à la fois, avec des filtres.
+- **L'agenda** : toute la saison, mois par mois, relié aux résultats et aux comptes rendus.
+  Les membres peuvent **s'y abonner depuis leur téléphone**, en choisissant leurs dates (groupe de formation,
+  équipes, catégories) : elles s'ajoutent toutes seules à leur agenda et suivent chaque changement.
+- **Les comptes rendus** de la vie du club, avec leurs photos.
+- **Le billard en vidéo** : une rangée de vidéos YouTube choisies par le club (cours, grands matchs, directs),
+  à placer sur n'importe quelle page.
+- **Les infos du club** (adresse, horaires, téléphone, e-mail, réseaux) : écrites une fois, affichées partout.
+- **Une administration simplifiée** pour le président : un tableau de bord « Que voulez-vous faire ? ».
+- **Respect de la vie privée** : Facebook, Google Maps et YouTube ne se chargent qu'avec l'accord de l'internaute,
+  et les polices sont hébergées sur le site.
+- **Accessible** : textes lisibles, contrastes, grands boutons, navigation au clavier.
+
+## Les documents
+
+| Document | Pour qui | Ce qu'on y trouve |
+|---|---|---|
+| [Guide de contribution](docs/guide-contribution.md) | Président, bureau | Publier un résultat, déposer une feuille, modifier un texte ou les infos du club |
+| [Mise en production](docs/mise-en-production.md) | Webmestre | Reprendre les accès OVH, installer, convertir les anciennes pages, vérifier, revenir en arrière |
+| [Adresses des pages](docs/adresses-des-pages.md) | Webmestre | Les nouvelles adresses, les pages retirées et leurs redirections |
+| [Analyse des résultats](docs/analyse-resultats.md) | Développeur | Étude des anciennes pages, modèle de données, mesures |
+| [Maquettes](design/README.md) | Développeur | Les planches qui font foi |
+| [Règles du projet](CLAUDE.md) | Développeur | Contraintes techniques et choix du projet |
+
+## Pour les développeurs
+
+### Le dépôt
+
+```
+themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
+plugins/bcs-core/    Extension : résultats, agenda, comptes rendus, flux /agenda.ics, infos du club,
+                     administration simplifiée, migration des anciennes pages, redirections
+playground/          Aperçu : blueprints, contenu importé (content.xml, généré), photos fournies par le club
+tools/playground/    set-branch.mjs : fait pointer l'aperçu sur une branche
+tools/export/        Récupération du contenu du site actuel, adresses des pages (adresses.json)
+tools/paquets.sh     Fabrique les deux ZIP à installer
+docs/                Documentation (tableau ci-dessus)
+design/              Maquettes
+```
+
+Pas d'étape de build : les fichiers du dépôt sont ceux qu'on installe.
+
+### Commandes
+
+Faire pointer l'aperçu sur la branche courante (à relancer après toute modification du blueprint) :
 
 ```bash
 node tools/playground/set-branch.mjs
 ```
 
-## Mettre à jour le contenu de l'aperçu
-
-Avec Node 22 ou plus, sans dépendance :
+Récupérer le contenu du site actuel (Node 22 ou plus ; derrière un proxy, ajouter `NODE_USE_ENV_PROXY=1`) :
 
 ```bash
 node tools/export/export.mjs
 ```
 
+Reconstruire le contenu de l'aperçu à partir de cette copie :
+
 ```bash
 node tools/export/to-wxr.mjs
 ```
 
-Derrière un proxy (par exemple dans une session Claude Code dans le cloud), lancer l'export avec
-`NODE_USE_ENV_PROXY=1`. `content.xml` reprend **toutes les pages publiées du site** (résultats, comptes rendus,
-archives, fiches techniques...), avec leurs IDs d'origine, plus la page Design system (ID 90001, propre à l'aperçu).
-Dans l'aperçu, la page d'accueil et les pages des rubriques (Jouer au BCS, Formation, Compétitions, Le club,
-Vie du club, Contact) reçoivent la composition de contenu du thème à la place de leur ancien contenu, ainsi que
-le titre et l'extrait des maquettes (liste `PREVIEW_CONTENT` de `to-wxr.mjs` ; voir ci-dessous pour la production).
-Les pages et articles retirés (doublons, anciens articles : voir `docs/adresses-des-pages.md`) ne sont pas
-importés : leurs liens mènent à la page qui les remplace.
-Les images restent sur le site actuel : aucune n'est téléchargée.
+Fabriquer `paquets/bcs.zip` et `paquets/bcs-core.zip` pour la production :
 
-## Créer le Google Agenda du club
+```bash
+tools/paquets.sh
+```
 
-Les zones « Agenda » de l'accueil et des rubriques attendent un Google Agenda public, lu par l'extension
-ICS Calendar. Pour le créer (une fois, avec le compte Google du club) :
+### Comment l'aperçu est construit
 
-1. Sur [calendar.google.com](https://calendar.google.com), menu « Autres agendas » > « + » > **Créer un agenda** :
-   nom « Billard Club Sottevillais », fuseau horaire « Heure d'Europe centrale - Paris ».
-2. Dans les paramètres de cet agenda, « Autorisations d'accès aux événements » : cocher
-   **Rendre disponible publiquement** et choisir « Afficher tous les détails des événements ».
-3. Toujours dans les paramètres, rubrique « Intégrer l'agenda » : copier l'**adresse publique au format iCal**
-   (elle se termine par `basic.ics`) et la transmettre pour le branchement sur le site.
-4. Saisir les rendez-vous comme des événements : un titre court (« Formation débutants », « D1 à La Saussaye »),
-   le lieu, et les détails dans la description (joueurs convoqués, horaires). Les séances qui reviennent chaque
-   semaine se créent une fois, avec « Se répète ».
+Le blueprint (`playground/blueprint.json`) :
 
-Plusieurs membres du bureau peuvent le tenir à jour : « Partager avec des personnes spécifiques » >
-« Apporter des modifications aux événements ». Une fois l'agenda branché, la page Agenda (140), tenue à la main
-aujourd'hui, pourra afficher l'agenda complet.
+1. installe Twenty Twenty-Five, le thème BCS et BCS Core depuis ce dépôt, et Contact Form 7 (formulaire 12353) ;
+2. importe `playground/content.xml` : toutes les pages publiées du site, **avec leurs IDs d'origine**.
+   Les pages retirées n'y sont pas, et les images restent sur le site actuel ;
+3. passe le site en français, les permaliens sur « Nom de l'article » et l'accueil en page statique ;
+4. lance la conversion des anciennes pages, comme en production (résultats, comptes rendus, agenda) ;
+5. remplace le contenu des pages principales par les compositions du thème, comme on le fera en production.
 
-## Installation sur le site de production (plus tard)
-
-1. Vérifier que le thème **Twenty Twenty-Five** est installé (il n'a pas besoin d'être activé).
-2. Envoyer le dossier `themes/bcs` dans `wp-content/themes/` et le dossier `plugins/bcs-core` dans `wp-content/plugins/`.
-3. Activer l'extension **BCS Core**, puis le thème **BCS**.
-4. **Page d'accueil** : le modèle du thème affiche le bandeau, l'agenda, les résultats, les actualités et les
-   partenaires. Le reste vient du contenu de la page « accueil » (ID 12321), à remplacer une fois :
-   Pages > accueil > tout sélectionner et supprimer l'ancien contenu > ajouter la composition
-   **« Accueil : contenu de la page »** (catégorie Billard Club Sottevillais). Jusque-là, l'ancien contenu
-   s'affiche entre le bandeau et l'agenda.
-5. **Pages des rubriques** : même opération pour chaque page, avec sa composition :
-
-   | Page (ID) | Composition à insérer | Titre (grand titre du bandeau) |
-   | --- | --- | --- |
-   | Les tarifs (3510) | Jouer au BCS : contenu de la page | Tarifs, adhésion et horaires |
-   | La formation au BCS (5) | Formation : contenu de la page | Apprendre et progresser, à tout âge |
-   | Compétitions (43) | Compétitions : contenu de la page | Toute la saison, date par date |
-   | Le BCS (75) | Le club : contenu de la page | Une association, des bénévoles, une passion |
-   | Vie du club (35) | Vie du club : contenu de la page | Au-delà du tapis, la convivialité |
-   | Contact (520) | Contact : contenu de la page | Passez nous voir |
-   | Plan du Site (142) | Plan du site : contenu de la page | Plan du site |
-   | Pages techniques (39) | Formation : fiches techniques | Fiches techniques |
-   | Les 5 Quilles (213) | Fiches techniques : les 5 quilles | Les 5 quilles |
-   | Les 3 Bandes (215) | Fiches techniques : les 3 bandes | Les 3 bandes |
-   | La page de Jean Noel (219) | Fiches techniques : La page de Jean-Noël Mary | La page de Jean-Noël Mary |
-   | La page de Jean Sancho (222) | Fiches techniques : La page de Jean Sancho | La page de Jean Sancho |
-   | Informations sportives (14934) | Compétitions : calendriers | Calendriers et classements |
-   | L'histoire du club (188) | Le club : histoire du club | L'histoire du club |
-   | L'histoire du billard (195) | Le club : histoire du billard | L'histoire du billard |
-
-   Le **bandeau** de chaque page se remplit seul : le surtitre est la rubrique de la page (ou de sa page
-   parente), le grand titre est le titre de la page, le chapeau est son **extrait** (réglages de la page >
-   Extrait ; sans extrait, pas de chapeau). Textes des extraits : `PREVIEW_CONTENT` dans `tools/export/to-wxr.mjs`.
-   **Formation** : avant d'insérer la composition, téléverser la photo d'Hervé Famchon dans la médiathèque
-   sous le nom `herve-famchon.jpg` (fichier dans `playground/medias/`) : la composition la reprend toute seule.
-   Sans elle, un emplacement « Photo à fournir » s'affiche, à remplacer dans l'éditeur.
-   **Compétitions** : de même, les photos d'équipe se téléversent sous les noms `equipe-d1.jpg`, `equipe-d4.jpg`
-   et `equipe-d6.jpg` avant d'insérer la composition. Les joueurs de chaque équipe sont à revoir chaque saison.
-   **Calendriers** (14934) : à chaque saison, remplacer dans l'éditeur le lien du calendrier de la Ligue, la date
-   de sa version et les trois captures du championnat Pierre Lescaut.
-   **Fiches techniques** (213, 215, 219, 222) : les fiches reprennent les PDF et les schémas déjà en ligne. Pour en
-   ajouter une, dupliquer une carte de fiche dans l'éditeur et changer son schéma, son titre et son lien.
-   Deux liens faux de l'ancien site sont corrigés (5 quilles : fiches 3 et 13 inversées ; Jean-Noël Mary :
-   fiche n° 3 jamais proposée, n° 4 en double).
-   La page Contact affiche le formulaire Contact Form 7 existant (ID 12353). Dans Contact > Formulaires,
-   remplacer son contenu par celui de l'aperçu (étape « Formulaire de contact » de `playground/blueprint.json`) :
-   Nom, E-mail, Objet, Message, astérisque `<span class="bcs-requis" aria-hidden="true">*</span>` après chaque
-   libellé obligatoire et légende `<p class="bcs-obligatoire" aria-hidden="true">* obligatoire</p>` avant le bouton.
-   La liste « objet » porte l'option `default:get` et les choix Essai, Inscription, Formation,
-   Proposer une fiche technique, Partenariat, Autre : chaque bouton du site ouvre le formulaire avec le bon objet
-   (`bcs_url_contact()`, par exemple `/contact/?objet=Formation#formulaire`).
-   Les messages d'erreur et de confirmation sont fournis par le thème, en français (`bcs_messages_formulaire()`) :
-   ceux réglés dans l'onglet Messages de l'extension ne s'affichent plus. Tous les boutons qui mènent au contact
-   ouvrent directement le formulaire (ancre `#formulaire`). Sans l'extension, un message invite à appeler le club.
-6. **Partenaires** : téléverser dans la médiathèque les logos de `playground/medias/`, sous leur nom
-   (`logo-ffb.png`, `logo-ligue-normandie.png`, `logo-kozoom.png`) : le bandeau des partenaires et la page
-   Le club les reprennent tout seuls, reliés aux sites officiels. Le bandeau se modifie dans Apparence > Éditeur >
-   Compositions > Parties de modèle > Partenaires.
-7. **Doublons et anciens articles** : passer en brouillon les pages retirées (3455, 181, 1681) et les
-   20 anciens articles de blog (liste dans `docs/adresses-des-pages.md`) ; BCS Core redirige leurs anciennes
-   adresses. Ranger la page Archives (127) sous Compétitions › Archives, avec l'identifiant `ancien-site`.
-8. **Pages légales** : créer les pages « Mentions légales » (identifiant `mentions-legales`) et « Politique de
-   cookies » (identifiant `politique-de-cookies`), y insérer les compositions du même nom, et reprendre leur
-   extrait (liste `PREVIEW_PAGES` de `tools/export/to-wxr.mjs`).
-   Le pied de page les relie automatiquement dès qu'elles existent. Compléter les numéros RNA et SIRET.
-9. **Cookies, Facebook et Google Maps** : à la première visite, une bannière propose « Tout refuser »,
-   « Personnaliser » et « Tout accepter » (module `assets/js/consentement.js`). Le fil Facebook (page du club,
-   filtre `bcs_facebook_url`) et le plan Google Maps ne se chargent qu'après accord ; le choix est gardé six mois,
-   et le lien « Gérer les cookies » du pied de page rouvre la bannière. Rien à régler, aucune extension de cookies
-   à installer.
-   Le pied de page affiche les logos Facebook et Instagram du club (filtres `bcs_facebook_url` et
-   `bcs_instagram_url` pour changer les adresses).
+L'aperçu ne contient **aucun contenu inventé** : seule la page Design system (ID 90001) montre des exemples.

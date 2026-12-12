@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"bcs-article","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","className":"bcs-article","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull bcs-article" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"style":{"spacing":{"blockGap":"22px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
@@ -27,11 +27,11 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph -->
 <p><?php esc_html_e( 'Billard Club Sottevillais (BCS), association régie par la loi du 1er juillet 1901, affiliée à la Fédération Française de Billard.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph -->
-<p><?php esc_html_e( 'Siège : 123 rue Pierre-Jean de Béranger, 76300 Sotteville-lès-Rouen.', 'bcs' ); ?><br><?php esc_html_e( 'Téléphone :', 'bcs' ); ?> <a href="tel:+33964441397">09 64 44 13 97</a><br><?php esc_html_e( 'E-mail :', 'bcs' ); ?> <a href="mailto:76300bcs@gmail.com">76300bcs@gmail.com</a></p>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"bcs/infos","args":{"cle":"coordonnees"}}}}} -->
+<p><?php echo bcs_info( 'coordonnees' ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans bcs_info(). ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Numéro RNA :', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'à confirmer', 'bcs' ); ?></mark><br><?php esc_html_e( 'Numéro SIRET :', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( 'à confirmer', 'bcs' ); ?></mark></p>
+<p><?php esc_html_e( 'Numéro RNA : W763003962', 'bcs' ); ?><br><?php esc_html_e( 'Numéro SIRET : 400 379 525 00019', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Directeur de la publication', 'bcs' ); ?></h2>
@@ -64,7 +64,7 @@ defined( 'ABSPATH' ) || exit;
 <p><?php esc_html_e( 'Responsable du traitement : le Billard Club Sottevillais. Base légale : votre demande (intérêt légitime à vous répondre). Durée de conservation : le temps de traiter votre demande, puis trois ans au plus.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Vous disposez d\'un droit d\'accès, de rectification, d\'effacement, de limitation et d\'opposition sur vos données. Pour l\'exercer, écrivez au club :', 'bcs' ); ?> <a href="mailto:76300bcs@gmail.com">76300bcs@gmail.com</a>. <?php esc_html_e( 'Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL', 'bcs' ); ?> (<a href="https://www.cnil.fr/">www.cnil.fr</a>).</p>
+<p><?php esc_html_e( 'Vous disposez d\'un droit d\'accès, de rectification, d\'effacement, de limitation et d\'opposition sur vos données. Pour l\'exercer, écrivez au club par e-mail (adresse ci-dessus) ou', 'bcs' ); ?> <a href="<?php echo esc_url( bcs_url( 'contact' ) ); ?>"><?php esc_html_e( 'par la page Contact', 'bcs' ); ?></a>. <?php esc_html_e( 'Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL', 'bcs' ); ?> (<a href="https://www.cnil.fr/">www.cnil.fr</a>).</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Cookies', 'bcs' ); ?></h2>
