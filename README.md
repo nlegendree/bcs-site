@@ -12,20 +12,20 @@ Ils montrent toujours le dernier état du travail, et rien de ce qu'on y fait n'
 **Pour le club** : le site comme un internaute le verra. C'est le lien à partager.
 
 <!-- apercu-visiteur -->
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/apercu-visiteur.json&mode=seamless&storage=temp
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/main/playground/apercu-visiteur.json&mode=seamless&storage=temp
 <!-- /apercu-visiteur -->
 
 **Pour le président** : l'administration simplifiée, avec le compte de test `president-test`
 (mot de passe `president-test`).
 
 <!-- apercu-president -->
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/apercu-president.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/main/playground/apercu-president.json
 <!-- /apercu-president -->
 
 **Pour le webmestre** : l'administration complète.
 
 <!-- apercu -->
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/blueprint.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/main/playground/blueprint.json
 <!-- /apercu -->
 
 Le **design system** (couleurs, boutons, cartes, listes…) se voit à l'adresse `/design-system/` de l'aperçu.
