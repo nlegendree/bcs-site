@@ -251,6 +251,13 @@
 		{
 			"step": "wp-cli",
 			"progress": {
+				"caption": "Comptes rendus repris dans le formulaire des comptes rendus"
+			},
+			"command": "wp bcs comptes-rendus formulaire"
+		},
+		{
+			"step": "wp-cli",
+			"progress": {
 				"caption": "Dates de la saison de l'ancienne page Agenda"
 			},
 			"command": "wp bcs agenda importer"

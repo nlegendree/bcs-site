@@ -312,7 +312,7 @@ Rien à régler pour :
 
 ## 7. Migration des anciennes pages
 
-Six commandes WP-CLI, **dans cet ordre** (celui du blueprint de l'aperçu), lancées en SSH depuis le dossier du
+Sept commandes WP-CLI, **dans cet ordre** (celui du blueprint de l'aperçu), lancées en SSH depuis le dossier du
 site. Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande dit ce qu'elle ferait.
 
 | Ordre | Commande | Ce qu'elle fait |
@@ -321,8 +321,9 @@ site. Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande
 | 2 | `wp bcs lieux importer` | Liste des lieux, d'après les anciens résultats |
 | 3 | `wp bcs resultats migrer` | Pages de résultats → fiches Résultat, sous le même ID |
 | 4 | `wp bcs comptes-rendus migrer` | Pages de la vie du club → comptes rendus, sous le même ID |
-| 5 | `wp bcs agenda importer` | Dates de la saison en cours (depuis le 1er septembre) de l'ancienne page Agenda (140), reliées aux résultats du même jour |
-| 6 | `wp bcs agenda reconstituer` | Une date d'agenda pour chaque résultat et compte rendu qui n'en a pas (saisons passées, environ 900 dates) : l'agenda de l'administration montre toutes les saisons, l'agenda du site ne change pas |
+| 5 | `wp bcs comptes-rendus formulaire` | Comptes rendus repris → formulaire des comptes rendus : le texte rangé dans les parties de la mise en page (ou des parties ajoutées, à leur place), les images en photos. Ceux qui ont un tableau ou une vidéo (3 sur 114) restent tels quels, dans l'éditeur |
+| 6 | `wp bcs agenda importer` | Dates de la saison en cours (depuis le 1er septembre) de l'ancienne page Agenda (140), reliées aux résultats du même jour |
+| 7 | `wp bcs agenda reconstituer` | Une date d'agenda pour chaque résultat et compte rendu qui n'en a pas (saisons passées, environ 900 dates) : l'agenda de l'administration montre toutes les saisons, l'agenda du site ne change pas |
 
 ### 7.1 Essai à blanc et rapports
 
@@ -340,6 +341,10 @@ wp bcs resultats migrer --dry-run --rapport=resultats.csv
 
 ```bash
 wp bcs comptes-rendus migrer --dry-run --rapport=comptes-rendus.csv
+```
+
+```bash
+wp bcs comptes-rendus formulaire --dry-run --rapport=comptes-rendus-formulaire.csv
 ```
 
 ```bash
@@ -397,6 +402,10 @@ wp bcs resultats migrer --rapport=resultats-fait.csv
 
 ```bash
 wp bcs comptes-rendus migrer --rapport=comptes-rendus-fait.csv
+```
+
+```bash
+wp bcs comptes-rendus formulaire --rapport=comptes-rendus-formulaire-fait.csv
 ```
 
 ```bash
@@ -476,6 +485,10 @@ wp bcs agenda reconstituer --annuler
 
 ```bash
 wp bcs agenda importer --annuler
+```
+
+```bash
+wp bcs comptes-rendus formulaire --annuler
 ```
 
 ```bash

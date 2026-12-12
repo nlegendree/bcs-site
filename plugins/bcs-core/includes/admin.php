@@ -10,7 +10,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Feuille de style et modules JavaScript des formulaires (modules natifs, aucune bibliothèque) :
- * formulaire.js (titre, lignes, médiathèque…) et listes.js (listes déroulantes au style du site).
+ * formulaire.js (titre, lignes, médiathèque…) et listes.js (listes déroulantes au style du site, aussi pour
+ * les filtres de la liste de l'agenda).
  *
  * @param string $ecran Écran courant.
  */
@@ -41,6 +42,10 @@ function bcs_core_scripts_admin( string $ecran ): void {
 	}
 
 	wp_enqueue_style( 'bcs-core-admin', BCS_CORE_URL . 'assets/admin.css', array(), BCS_CORE_VERSION );
+	// Liste de l'agenda : les filtres au-dessus du tableau ont les listes du site.
+	if ( 'edit.php' === $ecran && 'bcs_agenda' === $courant->post_type ) {
+		wp_enqueue_script_module( 'bcs-core-listes', BCS_CORE_URL . 'assets/listes.js', array(), BCS_CORE_VERSION );
+	}
 	if ( $formulaire || $plusieurs ) {
 		if ( $formulaire && current_user_can( 'upload_files' ) ) {
 			wp_enqueue_media();
@@ -209,7 +214,13 @@ function bcs_core_contenu_colonne( string $colonne, int $post_id ): void {
 
 		case 'bcs_etat':
 			$lie = bcs_core_contenu_lie_date( $post_id );
-			echo $lie ? bcs_core_etat_contenu( $lie[0] ) : '—'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
+			if ( $lie ) {
+				echo bcs_core_etat_contenu( $lie[0] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
+			} elseif ( bcs_core_date_a_faire( $post_id ) ) {
+				echo '<span class="bcs-etat bcs-etat--a-faire">' . esc_html__( 'À faire', 'bcs-core' ) . '</span>';
+			} else {
+				echo '—';
+			}
 			break;
 	}
 }
@@ -270,7 +281,8 @@ function bcs_core_tri_admin( WP_Query $requete ): void {
 	}
 
 	$sens = 'DESC';
-	if ( 'bcs_agenda' === $type && ! $requete->get( 's' ) && in_array( (string) $requete->get( 'post_status' ), array( '', 'all' ), true ) ) {
+	$agenda = 'bcs_agenda' === $type;
+	if ( $agenda && ! $requete->get( 's' ) && ! bcs_core_filtre_agenda_toutes_dates() && in_array( (string) $requete->get( 'post_status' ), array( '', 'all' ), true ) ) {
 		$periode = bcs_core_periode_agenda();
 		if ( 'toutes' !== $periode ) {
 			$requete->set(
@@ -288,19 +300,25 @@ function bcs_core_tri_admin( WP_Query $requete ): void {
 		}
 	}
 
-	$tri = (string) $requete->get( 'orderby' );
-	if ( '' !== $tri && 'bcs_date' !== $tri ) {
-		return;
+	if ( $agenda ) {
+		bcs_core_appliquer_filtres_agenda( $requete );
 	}
-	$ordre = strtoupper( (string) $requete->get( 'order' ) );
-	$requete->set( 'meta_key', 'bcs_date' );
-	$requete->set(
-		'orderby',
-		array(
-			'meta_value' => in_array( $ordre, array( 'ASC', 'DESC' ), true ) ? $ordre : $sens, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- tri par date de compétition.
-			'ID'         => $sens,
-		)
-	);
+
+	$tri = (string) $requete->get( 'orderby' );
+	if ( '' === $tri || 'bcs_date' === $tri ) {
+		$ordre = strtoupper( (string) $requete->get( 'order' ) );
+		$requete->set( 'meta_key', 'bcs_date' );
+		$requete->set(
+			'orderby',
+			array(
+				'meta_value' => in_array( $ordre, array( 'ASC', 'DESC' ), true ) ? $ordre : $sens, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- tri par date de compétition.
+				'ID'         => $sens,
+			)
+		);
+	}
+	if ( $agenda ) {
+		bcs_core_tri_et_etat_agenda( $requete, $sens );
+	}
 }
 add_action( 'pre_get_posts', 'bcs_core_tri_admin' );
 
@@ -314,17 +332,27 @@ function bcs_core_vues_agenda( array $vues ): array {
 	$courante = bcs_core_periode_agenda();
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- simple filtre d'affichage.
 	$statut  = isset( $_GET['post_status'] ) ? sanitize_key( wp_unslash( $_GET['post_status'] ) ) : '';
+	$statut  = 'all' === $statut ? '' : $statut; // Le formulaire des filtres envoie « all ».
 	$periodes = array(
 		'a-venir' => __( 'À venir', 'bcs-core' ),
 		'passees' => __( 'Passées', 'bcs-core' ),
 		'toutes'  => __( 'Toutes', 'bcs-core' ),
 	);
+	// Les onglets gardent les filtres Genre, Lieu et État (pas le mois ni l'année, qui portent sur toutes les dates).
+	$f       = bcs_core_filtres_agenda();
+	$filtres = array_filter(
+		array(
+			'bcs_f_genre' => $f['genre'],
+			'bcs_f_lieu'  => rawurlencode( $f['lieu'] ),
+			'bcs_f_etat'  => 'a-faire' === $f['etat'] ? '' : $f['etat'],
+		)
+	);
 	$liens = array();
 	foreach ( $periodes as $cle => $libelle ) {
-		$actif         = '' === $statut && $cle === $courante;
+		$actif         = '' === $statut && $cle === ( bcs_core_filtre_agenda_toutes_dates() ? 'toutes' : $courante );
 		$liens[ $cle ] = sprintf(
 			'<a href="%s"%s>%s</a>',
-			esc_url( add_query_arg( array( 'post_type' => 'bcs_agenda', 'bcs_periode' => $cle ), admin_url( 'edit.php' ) ) ),
+			esc_url( add_query_arg( array_merge( $filtres, array( 'post_type' => 'bcs_agenda', 'bcs_periode' => $cle ) ), admin_url( 'edit.php' ) ) ),
 			$actif ? ' class="current" aria-current="page"' : '',
 			esc_html( $libelle )
 		);
@@ -650,6 +678,26 @@ function bcs_core_liens_contenu_lie( int $id, string $quoi, bool $etat = false )
 		$liens[] = '<a class="button bcs-bouton-supprimer" href="' . esc_url( (string) get_delete_post_link( $id ) ) . '">' . esc_html( $textes[1] ) . '</a>';
 	}
 	return '<span class="bcs-actions-lie">' . implode( ' ', $liens ) . '</span>';
+}
+
+/**
+ * Phrase de l'encart d'une date : « Le compte rendu de cette date est publié », « … est en brouillon »…
+ *
+ * @param int    $id   Résultat ou compte rendu.
+ * @param string $quoi « resultat » ou « compte-rendu ».
+ */
+function bcs_core_phrase_contenu_lie( int $id, string $quoi ): string {
+	$resultat = 'resultat' === $quoi;
+	switch ( (string) get_post_status( $id ) ) {
+		case 'publish':
+			return $resultat ? __( 'Le résultat de cette date est publié.', 'bcs-core' ) : __( 'Le compte rendu de cette date est publié.', 'bcs-core' );
+		case 'pending':
+			return $resultat ? __( 'Le résultat de cette date attend sa relecture.', 'bcs-core' ) : __( 'Le compte rendu de cette date attend sa relecture.', 'bcs-core' );
+		case 'future':
+			return $resultat ? __( 'Le résultat de cette date est programmé.', 'bcs-core' ) : __( 'Le compte rendu de cette date est programmé.', 'bcs-core' );
+		default:
+			return $resultat ? __( 'Le résultat de cette date est en brouillon.', 'bcs-core' ) : __( 'Le compte rendu de cette date est en brouillon.', 'bcs-core' );
+	}
 }
 
 /**

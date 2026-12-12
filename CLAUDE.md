@@ -100,9 +100,9 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   **reconstituées** (`wp bcs agenda reconstituer`, meta `bcs_reconstituee`) : une par résultat ou compte rendu, pour
   que l'administration de l'agenda les montre ; sur le site, elles s'affichent comme leur résultat ou compte rendu
   (`bcs_core_entrees_agenda()`), qui reste la source. L'import de la page 140 part du début de la saison (1er septembre).
-- Les filtres (agenda, résultats, galeries) ne s'appliquent qu'au bouton « Afficher » : cases à choix (radios en
+- Les filtres (agenda, résultats) ne s'appliquent qu'au bouton « Afficher » : cases à choix (radios en
   pastilles `bcs-filtre`), jamais de rechargement au clic. Les pages d'archives sont des **galeries de cartes
-  paginées** (comptes rendus : `bcs/animations-contenu`, page 7188, choix de la saison ; résultats : bloc
+  paginées** (comptes rendus : `bcs/animations-contenu`, page 7188 ; résultats : bloc
   `bcs/saisons-resultats`, page 7193) ; les anciennes pages de saison sont retirées et redirigées vers elles.
 - Les membres s'abonnent à l'agenda par un **flux iCalendar** servi par BCS Core (`includes/flux-agenda.php`) :
   `/agenda.ics` (`/?bcs_flux=agenda` en permaliens simples), dates depuis le 1er septembre de la saison en cours,
@@ -158,11 +158,17 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   dans le bandeau ou un modèle doit donc aussi s'afficher juste dans l'éditeur (liaisons de blocs déclarées des deux
   côtés, `assets/js/liaisons-editeur.js`).
 - Les **comptes rendus** se remplissent dans un formulaire (`includes/formulaire-compte-rendu.php`) : titre, date,
-  mise en page, photo de la carte, puis texte et photos de chaque partie de la composition `bcs/compte-rendu-…`.
-  Le contenu en blocs est écrit par le formulaire ; « Modifier la page dans l'éditeur » reste possible, et un compte
-  rendu changé dans l'éditeur (ou migré) s'ouvre ensuite dans l'éditeur (`bcs_cr_empreinte`).
-- Liste de l'agenda (administration) : boutons « Modifier le … », « Voir », « Supprimer le … » ; l'état
-  (Publié, Brouillon…) dans sa colonne « État ».
+  mise en page, photo de la carte, puis texte et photos de chaque partie de la composition `bcs/compte-rendu-…`,
+  et des **parties ajoutées** (intertitre, texte, photos), placées après une partie de la mise en page. Le texte garde
+  liens, gras, italique ; une photo est un média ou l'adresse d'une image de l'ancien site. Titre automatique des
+  évènements annuels : « Galette des rois – 16 janvier 2027 » (`bcs_core_evenements_annuels()`). Le contenu en blocs
+  est écrit par le formulaire ; « Modifier la page dans l'éditeur » reste possible, et un compte rendu changé dans
+  l'éditeur s'ouvre ensuite dans l'éditeur (`bcs_cr_empreinte`). Les comptes rendus migrés passent au formulaire par
+  `wp bcs comptes-rendus formulaire` (réversible) ; ceux qui n'y entrent pas (tableau, vidéo) restent dans l'éditeur.
+- Liste de l'agenda (administration, la plus utilisée) : boutons « Modifier le … », « Voir », « Supprimer le … » ;
+  l'état (Publié, Brouillon…, À faire) dans sa colonne « État ». Filtres Genre, Lieu, État, Mois et Année
+  (`includes/liste-agenda.php`, à la place de la liste des mois de WordPress), tri sur toutes les colonnes, listes
+  au style du site (`assets/listes.js`). Une date d'équipe « Réception au club » a pour lieu « Au club ».
 - Saisie rapide (formulaires Résultat et Agenda) : une ligne de joueur vide s'ajoute dès qu'un joueur est nommé,
   la poule passe au joueur suivant, « B » s'écrit « Poule B » (`bcs_core_libelle_poule()`), chaque poule ou match
   crée sa ligne de feuille. Objectifs mesurés en phase 5 (`docs/analyse-resultats.md`, section 17) : à garder.

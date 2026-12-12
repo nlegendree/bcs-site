@@ -63,6 +63,10 @@ function bcs_core_titre_propose_compte_rendu( int $agenda ): string {
 	if ( 'formation' === bcs_core_terme( $agenda, 'bcs_genre', 'slug' ) ) {
 		return $intitule;
 	}
+	$annuel = bcs_core_titre_evenement_annuel( bcs_core_modele_cr( get_post_meta( $agenda, 'bcs_modele_cr', true ) ), $date );
+	if ( '' !== $annuel ) {
+		return $annuel;
+	}
 	if ( 'jeu' === bcs_core_modele_cr( get_post_meta( $agenda, 'bcs_modele_cr', true ) ) && bcs_core_date_valide( $date ) ) {
 		/* translators: 1: intitulé de la date d'agenda, 2: date de l'évènement. */
 		return sprintf( __( '%1$s – %2$s', 'bcs-core' ), $intitule, wp_date( 'j F Y', (int) strtotime( $date . ' 12:00:00 UTC' ), new DateTimeZone( 'UTC' ) ) );

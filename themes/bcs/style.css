@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.12.0
+Version: 0.13.0
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -4186,11 +4186,6 @@ html:has(:is(.bcs-abonnement, .bcs-panneau):popover-open) {
 	padding-top: 8px;
 	color: var(--wp--preset--color--accent-1);
 	font-weight: 700;
-}
-
-/* Galerie des animations : le choix de la saison, au-dessus des cartes. */
-.bcs-galerie__saison {
-	margin-bottom: var(--wp--preset--spacing--50);
 }
 
 /* Choix de la saison : une liste et le bouton « Afficher ». */

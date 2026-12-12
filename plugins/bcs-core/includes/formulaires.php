@@ -1464,8 +1464,8 @@ function bcs_core_encart_resultat( WP_Post $post, array $v ): void {
 	}
 	$resultat = (int) $v['resultat_id'];
 	if ( $resultat && get_post( $resultat ) && 'trash' !== get_post_status( $resultat ) ) {
-		echo '<p class="bcs-encart">' . esc_html__( 'Le résultat de cette date est saisi.', 'bcs-core' ) . ' ';
-		echo bcs_core_liens_contenu_lie( $resultat, 'resultat', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
+		echo '<p class="bcs-encart">' . esc_html( bcs_core_phrase_contenu_lie( $resultat, 'resultat' ) ) . ' ';
+		echo bcs_core_liens_contenu_lie( $resultat, 'resultat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
 		echo '</p>';
 		return;
 	}
@@ -1487,8 +1487,8 @@ function bcs_core_encart_compte_rendu( WP_Post $post, array $v ): void {
 	}
 	$article = (int) $v['compte_rendu_id'];
 	if ( $article && get_post( $article ) && 'trash' !== get_post_status( $article ) ) {
-		echo '<p class="bcs-encart">' . esc_html__( 'Le compte rendu de cette date est commencé.', 'bcs-core' ) . ' ';
-		echo bcs_core_liens_contenu_lie( $article, 'compte-rendu', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
+		echo '<p class="bcs-encart">' . esc_html( bcs_core_phrase_contenu_lie( $article, 'compte-rendu' ) ) . ' ';
+		echo bcs_core_liens_contenu_lie( $article, 'compte-rendu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
 		echo '</p>';
 		return;
 	}

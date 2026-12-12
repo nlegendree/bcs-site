@@ -3,7 +3,7 @@
  * Plugin Name:       BCS Core
  * Plugin URI:        https://www.billard-club-sottevillais.com/
  * Description:       Fonctions du Billard Club Sottevillais indépendantes du thème : résultats et agenda du club (types de contenu, taxonomies, formulaires de saisie), liste des joueurs, comptes rendus écrits depuis l’agenda, infos du club, redirection des pages retirées.
- * Version:           0.19.0
+ * Version:           0.20.0
  * Requires at least: 7.1
  * Requires PHP:      8.1
  * Author:            Billard Club Sottevillais
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BCS_CORE_VERSION', '0.19.0' );
+define( 'BCS_CORE_VERSION', '0.20.0' );
 define( 'BCS_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BCS_CORE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -36,6 +36,7 @@ if ( is_admin() ) {
 	require_once BCS_CORE_DIR . 'includes/formulaires.php';
 	require_once BCS_CORE_DIR . 'includes/formulaire-compte-rendu.php';
 	require_once BCS_CORE_DIR . 'includes/admin.php';
+	require_once BCS_CORE_DIR . 'includes/liste-agenda.php';
 	require_once BCS_CORE_DIR . 'includes/listes.php';
 	require_once BCS_CORE_DIR . 'includes/tableau-de-bord.php';
 	require_once BCS_CORE_DIR . 'includes/infos.php';
@@ -106,8 +107,8 @@ function bcs_core_sommaires_saison(): array {
 
 /**
  * Anciennes pages « Archives saison… » de la vie du club, listes de comptes rendus tenues à la main, remplacées par
- * la galerie de la page Archives des animations (7188) filtrée par saison. La migration des comptes rendus
- * (« wp bcs comptes-rendus migrer ») les dépublie ; leurs adresses mènent alors à la galerie, sur leur saison.
+ * la galerie de la page Archives des animations (7188). La migration des comptes rendus
+ * (« wp bcs comptes-rendus migrer ») les dépublie ; leurs adresses mènent alors à la galerie.
  *
  * @return array<int, string> ID de la page => saison (« 2024-2025 »).
  */
@@ -169,7 +170,7 @@ function bcs_core_rediriger_pages_retirees(): void {
 	}
 	$animations = bcs_core_archives_animations();
 	if ( isset( $animations[ $id ] ) && 'publish' !== get_post_status( $id ) && 'publish' === get_post_status( 7188 ) ) {
-		wp_safe_redirect( add_query_arg( 'saison', $animations[ $id ], (string) get_permalink( 7188 ) ) . '#animations', 301, 'BCS Core' );
+		wp_safe_redirect( (string) get_permalink( 7188 ), 301, 'BCS Core' );
 		exit;
 	}
 	if ( ! isset( $redirections[ $id ] ) ) {

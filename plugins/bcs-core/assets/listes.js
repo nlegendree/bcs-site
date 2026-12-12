@@ -11,7 +11,7 @@
  * Module natif, aucune bibliothèque.
  */
 
-const FORMULAIRES = '.bcs-form, #addtag, #edittag';
+const FORMULAIRES = '.bcs-form, .bcs-filtres-admin, #addtag, #edittag';
 const LISTES = `:is(${ FORMULAIRES }) select:not([multiple]):not([size])`;
 const SAISIES = `:is(${ FORMULAIRES }) input[list], :is(${ FORMULAIRES }) input[data-bcs-suggestions]`;
 const MAX_SUGGESTIONS = 60;

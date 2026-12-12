@@ -436,6 +436,95 @@
 	color: #1e5a2c;
 }
 
+.bcs-etat--a-faire {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+/* ---------- Liste de l'agenda : filtres Genre, Lieu, État, Mois, Année ---------- */
+
+/* La barre d'outils au-dessus du tableau prend la hauteur des filtres. */
+.post-type-bcs_agenda .tablenav.top {
+	height: auto;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 8px;
+	align-items: flex-end;
+}
+
+.post-type-bcs_agenda .tablenav.top .actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+	float: none;
+	padding: 0;
+	overflow: visible;
+}
+
+.post-type-bcs_agenda .tablenav.top .tablenav-pages {
+	margin-left: auto;
+	float: none;
+}
+
+.bcs-filtres-admin {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+}
+
+.bcs-filtre-admin {
+	width: 12rem;
+}
+
+.bcs-filtre-admin--lieu {
+	width: 14rem;
+}
+
+.wp-core-ui .bcs-filtres-admin select,
+.wp-core-ui .bcs-filtres-admin input[type="text"] {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	min-height: 44px;
+	margin: 0;
+	padding: 6px 28px 6px 10px;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.wp-core-ui .bcs-filtres-admin input[type="text"] {
+	height: 44px;
+	padding-right: 10px;
+}
+
+.wp-core-ui .tablenav.top #post-query-submit,
+.wp-core-ui .tablenav.top .bulkactions .button,
+.wp-core-ui .tablenav.top .bulkactions select {
+	min-height: 44px;
+	margin: 0;
+	padding: 0 16px;
+	font-size: 15px;
+}
+
+.wp-core-ui .tablenav.top .bulkactions select {
+	padding-right: 28px;
+}
+
+.bcs-filtres-admin__effacer {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 15px;
+}
+
+/* Colonnes triables : l'en-tête entier est la cible. */
+.post-type-bcs_agenda .wp-list-table th.sortable a,
+.post-type-bcs_agenda .wp-list-table th.sorted a {
+	min-height: 28px;
+}
+
 /* ---------- Formulaire d'un compte rendu ---------- */
 
 .bcs-form--compte-rendu textarea {

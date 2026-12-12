@@ -471,7 +471,34 @@ function bcs_core_titre_agenda( array $d ): string {
 	if ( 'individuel' === $genre || 'equipe' === $genre ) {
 		return bcs_core_titre_competition( $d );
 	}
+	if ( 'vie-du-club' === $genre ) {
+		return bcs_core_titre_evenement_annuel( (string) ( $d['modele_cr'] ?? '' ), (string) ( $d['date'] ?? '' ) );
+	}
 	return '';
+}
+
+/**
+ * Titre d'un évènement qui revient chaque année : son type et sa date (« Galette des rois – 10 janvier 2027 »,
+ * « Assemblée générale – 21 juin 2027 »). Vide pour les autres évènements, qui ont leur propre intitulé.
+ *
+ * @param string $modele Mise en page du compte rendu (galette, assemblee…).
+ * @param string $date   Jour (AAAA-MM-JJ).
+ */
+function bcs_core_titre_evenement_annuel( string $modele, string $date ): string {
+	if ( ! in_array( $modele, bcs_core_evenements_annuels(), true ) || ! bcs_core_date_valide( $date ) ) {
+		return '';
+	}
+	/* translators: 1: type d'évènement, 2: date. */
+	return sprintf( __( '%1$s – %2$s', 'bcs-core' ), bcs_core_modeles_compte_rendu()[ $modele ], bcs_core_date_longue( $date ) );
+}
+
+/**
+ * Évènements de la vie du club qui reviennent chaque année et prennent un titre automatique.
+ *
+ * @return string[]
+ */
+function bcs_core_evenements_annuels(): array {
+	return array( 'galette', 'assemblee' );
 }
 
 /**

@@ -1,7 +1,8 @@
 <?php
 /**
  * Commandes WP-CLI du club : « wp bcs joueurs importer », « wp bcs lieux importer », « wp bcs resultats migrer »,
- * « wp bcs comptes-rendus migrer », « wp bcs agenda importer ».
+ * « wp bcs comptes-rendus migrer », « wp bcs comptes-rendus formulaire », « wp bcs agenda importer »,
+ * « wp bcs agenda reconstituer ».
  *
  * Toute commande qui modifie le contenu a un mode --dry-run (rien n'est écrit) et une annulation (--annuler).
  * À lancer d'abord dans WordPress Playground, jamais directement sur le site de production.
@@ -12,6 +13,8 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once BCS_CORE_DIR . 'includes/extraction-joueurs.php';
+require_once BCS_CORE_DIR . 'includes/formulaire-compte-rendu.php';
+require_once BCS_CORE_DIR . 'includes/conversion-comptes-rendus.php';
 
 /**
  * Contenus du site à analyser : pages, articles et résultats publiés ou privés.
@@ -482,6 +485,72 @@ class BCS_Core_Commande_Comptes_Rendus {
 			$bilan[] = $nombre . ' ' . $etat;
 		}
 		\WP_CLI::success( sprintf( '%d pages : %s.%s', count( $ids ), $bilan ? implode( ', ', $bilan ) : 'rien à faire', $essai ? ' Rien n’a été écrit.' : '' ) );
+	}
+
+	/**
+	 * Passe les comptes rendus repris de l'ancien site au formulaire des comptes rendus : le texte est rangé dans
+	 * les parties de la mise en page (ou dans des parties ajoutées, à leur place), les images deviennent les photos
+	 * des parties. Un compte rendu qui a un tableau, une vidéo ou un code court reste tel quel, dans l'éditeur.
+	 * --annuler remet le contenu d'avant (sauf s'il a été modifié depuis).
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Affiche ce qui serait fait, sans rien écrire.
+	 *
+	 * [--annuler]
+	 * : Remet le contenu d'avant la conversion.
+	 *
+	 * [--id=<id>]
+	 * : Un seul compte rendu.
+	 *
+	 * [--rapport=<fichier>]
+	 * : Écrit la liste des comptes rendus et de ce qui en est fait dans un fichier CSV.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp bcs comptes-rendus formulaire --dry-run
+	 *     wp bcs comptes-rendus formulaire
+	 *     wp bcs comptes-rendus formulaire --annuler
+	 *
+	 * @param array $args       Arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function formulaire( array $args, array $assoc_args ): void {
+		$essai   = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		$annuler = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'annuler', false );
+		$seul    = absint( \WP_CLI\Utils\get_flag_value( $assoc_args, 'id', 0 ) );
+		$ids     = $seul ? array( $seul ) : bcs_core_comptes_rendus_a_convertir();
+		$lignes  = array();
+		foreach ( $ids as $id ) {
+			$ligne = $annuler ? array(
+				'id'    => $id,
+				'titre' => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
+				'etat'  => bcs_core_annuler_conversion_compte_rendu( $id, $essai ),
+			) : bcs_core_convertir_compte_rendu( $id, $essai );
+			if ( str_starts_with( $ligne['etat'], 'erreur' ) ) {
+				\WP_CLI::warning( sprintf( '%d : %s', $id, $ligne['etat'] ) );
+			}
+			$lignes[] = $ligne;
+		}
+		$rapport = (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'rapport', '' );
+		if ( '' !== $rapport ) {
+			bcs_core_rapport_csv( $rapport, $lignes );
+		} elseif ( $lignes && ( $essai || $seul || $annuler ) ) {
+			\WP_CLI\Utils\format_items( 'table', $lignes, array_keys( $lignes[0] ) );
+		} else {
+			foreach ( $lignes as $ligne ) {
+				if ( ! in_array( $ligne['etat'], array( 'converti', 'déjà au formulaire' ), true ) ) {
+					\WP_CLI::log( sprintf( '%d %s : %s', $ligne['id'], $ligne['titre'], $ligne['etat'] ) );
+				}
+			}
+		}
+		$compte = array_count_values( array_map( static fn( $l ) => str_starts_with( $l['etat'], 'erreur' ) ? 'erreur' : ( str_starts_with( $l['etat'], 'gardé' ) ? 'gardés dans l’éditeur' : $l['etat'] ), $lignes ) );
+		$bilan  = array();
+		foreach ( $compte as $etat => $nombre ) {
+			$bilan[] = $nombre . ' ' . $etat;
+		}
+		\WP_CLI::success( sprintf( '%d comptes rendus : %s.%s', count( $ids ), $bilan ? implode( ', ', $bilan ) : 'aucun', $essai ? ' Rien n’a été écrit.' : '' ) );
 	}
 }
 
