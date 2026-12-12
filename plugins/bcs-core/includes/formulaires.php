@@ -1109,7 +1109,6 @@ function bcs_core_attributs_formulaire( string $formulaire ): string {
 	}
 	$donnees = array(
 		'tours'      => bcs_core_tours(),
-		'mois'       => array_values( bcs_core_mois() ),
 		'joueurs'    => (object) bcs_core_suggestions()['joueurs'],
 		'variantes'  => (object) bcs_core_suggestions()['variantes'],
 		'clubDefaut' => bcs_core_club_defaut(),

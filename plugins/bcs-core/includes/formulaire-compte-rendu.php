@@ -220,7 +220,7 @@ function bcs_core_valeurs_compte_rendu( WP_Post $post ): array {
 function bcs_core_formulaire_compte_rendu( WP_Post $post ): void {
 	$v = bcs_core_valeurs_compte_rendu( $post );
 
-	echo '<div class="bcs-form bcs-form--compte-rendu" data-bcs-formulaire="compte-rendu" data-bcs-donnees="' . esc_attr( (string) wp_json_encode( array( 'mois' => array_values( bcs_core_mois() ) ) ) ) . '">';
+	echo '<div class="bcs-form bcs-form--compte-rendu" data-bcs-formulaire="compte-rendu">';
 	wp_nonce_field( 'bcs_core_enregistrer_' . $post->ID, 'bcs_core_jeton' );
 	echo '<input type="hidden" name="bcs_cr[envoye]" value="1">';
 

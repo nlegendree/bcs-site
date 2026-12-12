@@ -114,8 +114,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:buttons -->
 </div>
 <!-- /wp:group -->
-<!-- wp:columns -->
-<div class="wp-block-columns">
+<!-- wp:columns {"className":"bcs-carrousel-mobile"} -->
+<div class="wp-block-columns bcs-carrousel-mobile">
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
 <!-- wp:heading {"level":3} -->

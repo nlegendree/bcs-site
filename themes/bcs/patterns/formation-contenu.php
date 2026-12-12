@@ -185,8 +185,8 @@ $bcs_label = $bcs_label ? $bcs_label : 'https://www.billard-club-sottevillais.co
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:columns -->
-<div class="wp-block-columns">
+<!-- wp:columns {"className":"bcs-carrousel-mobile"} -->
+<div class="wp-block-columns bcs-carrousel-mobile">
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
 <!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
@@ -349,8 +349,8 @@ $bcs_label = $bcs_label ? $bcs_label : 'https://www.billard-club-sottevillais.co
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"14rem"}} -->
-<div class="wp-block-group">
+<!-- wp:group {"className":"bcs-carrousel-mobile","style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"14rem"}} -->
+<div class="wp-block-group bcs-carrousel-mobile">
 <!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"10px"}}} -->
 <div class="wp-block-group is-style-bcs-carte">
 <!-- wp:paragraph {"className":"is-style-bcs-etiquette"} -->

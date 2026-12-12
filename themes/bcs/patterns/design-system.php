@@ -446,8 +446,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:columns -->
-<div class="wp-block-columns">
+<!-- wp:columns {"className":"bcs-carrousel-mobile"} -->
+<div class="wp-block-columns bcs-carrousel-mobile">
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
 <!-- wp:heading {"level":3} -->
@@ -490,7 +490,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:columns -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une carte qui se termine par un paragraphe de style « Lien de carte » devient entièrement cliquable. Dans une carte, tout lien est en gras. Le grand chiffre bleu est le style « Grand chiffre » du paragraphe.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une carte qui se termine par un paragraphe de style « Lien de carte » devient entièrement cliquable. Dans une carte, tout lien est en gras. Le grand chiffre bleu est le style « Grand chiffre » du paragraphe. Carrousel sur mobile : une rangée de cartes (colonnes ou grille) de classe « bcs-carrousel-mobile » défile au doigt sur un téléphone, avec un point par carte dessous ; sur ordinateur, rien ne change.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns">

@@ -113,8 +113,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:columns -->
-<div class="wp-block-columns">
+<!-- wp:columns {"className":"bcs-carrousel-mobile"} -->
+<div class="wp-block-columns bcs-carrousel-mobile">
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
 <!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->
@@ -181,8 +181,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:columns -->
-<div class="wp-block-columns">
+<!-- wp:columns {"className":"bcs-carrousel-mobile"} -->
+<div class="wp-block-columns bcs-carrousel-mobile">
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
 <!-- wp:image {"aspectRatio":"4/3","scale":"cover","sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false}} -->

@@ -34,8 +34,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:table {"hasFixedLayout":false,"className":"is-style-bcs-chiffres"} -->
 <figure class="wp-block-table is-style-bcs-chiffres"><table><thead><tr><th>Formule</th><th>Adultes</th><th>15-21 ans</th><th>Moins de 15 ans</th></tr></thead><tbody><tr><th scope="row">Adhésion club</th><td>26 €</td><td>26 €</td><td>26 €</td></tr><tr><th scope="row">Licence FFB</th><td>69 €</td><td>15 €</td><td>15 €</td></tr><tr><th scope="row">Licence Découverte <em>(plus de 21 ans, jamais licencié FFB)</em></th><td>44 €</td><td>–</td><td>–</td></tr><tr><th scope="row">10 heures de billard</th><td>30 €</td><td>–</td><td>–</td></tr><tr><th scope="row">Forfait annuel illimité</th><td>252 €</td><td>108 €</td><td>58 €</td></tr></tbody></table></figure>
 <!-- /wp:table -->
-<!-- wp:columns -->
-<div class="wp-block-columns">
+<!-- wp:columns {"className":"bcs-carrousel-mobile"} -->
+<div class="wp-block-columns bcs-carrousel-mobile">
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
 <!-- wp:heading {"level":3} -->
@@ -150,8 +150,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:columns -->
-<div class="wp-block-columns">
+<!-- wp:columns {"className":"bcs-carrousel-mobile"} -->
+<div class="wp-block-columns bcs-carrousel-mobile">
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
 <!-- wp:paragraph {"className":"is-style-bcs-grand-chiffre"} -->

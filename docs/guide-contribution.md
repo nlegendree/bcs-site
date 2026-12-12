@@ -158,7 +158,7 @@ l'administration simplifiée :
   fois), puis « Enregistrer le brouillon » ou « Publier ». Une partie laissée vide n'apparaît pas sur le site.
   Besoin d'une partie de plus ? Remplissez « Ajouter une partie », en bas : intertitre, texte, photos ; enregistrez
   pour en ajouter une autre (« Retirer cette partie » l'enlève). Pour la galette des rois et l'assemblée générale,
-  le titre s'écrit tout seul (« Galette des rois – 16 janvier 2027 »). Les anciens comptes rendus s'ouvrent aussi
+  le titre s'écrit tout seul (« Galette des rois 2027 »). Les anciens comptes rendus s'ouvrent aussi
   dans ce formulaire. Pour aller plus loin (une vidéo, une photo déplacée) : « Modifier la page dans l'éditeur », en
   bas du formulaire ; le compte rendu s'ouvrira ensuite directement dans l'éditeur.
 - **Dans l'agenda** (Agenda > Toutes les dates), chaque date passée montre son résultat ou son compte rendu :

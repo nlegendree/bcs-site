@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.13.0
+Version: 0.14.0
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -3966,6 +3966,95 @@ html:has(:is(.bcs-abonnement, .bcs-panneau):popover-open) {
 .bcs-carrousel__fleche:disabled {
 	opacity: 0.35;
 	cursor: default;
+}
+
+/* Cartes en carrousel sur mobile (classe bcs-carrousel-mobile, posée sur des colonnes ou une grille de cartes :
+ * étapes 1-2-3, fiches, équipes, partenaires…). Sur un petit écran, les cartes ne s'empilent plus : elles
+ * défilent en une rangée, au doigt, la suivante dépassant au bord pour inviter à glisser. Le module
+ * carrousel.js ajoute dessous un point par carte (pagination). Sur un grand écran, rien ne change. */
+.bcs-carrousel__points {
+	display: none;
+}
+
+@media (max-width: 781px) {
+	/* :not(#bcs) : plus fort que les règles de WordPress pour les colonnes et les grilles sur mobile. */
+	.bcs-carrousel-mobile:not(#bcs) {
+		display: flex !important;
+		flex-wrap: nowrap !important;
+		align-items: stretch !important;
+		gap: 16px !important;
+		padding-block: 6px 10px; /* La place de l'ombre et du soulèvement des cartes. */
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+	}
+
+	.bcs-carrousel-mobile:not(#bcs) > * {
+		flex: 0 0 min(85%, 22rem) !important;
+		box-sizing: border-box;
+		min-width: 0;
+		max-width: none;
+		margin: 0 !important;
+		scroll-snap-align: start;
+	}
+
+	/* Avec les points, la barre de défilement n'est plus utile. */
+	.bcs-carrousel-mobile:has(+ .bcs-carrousel__points:not([hidden])) {
+		scrollbar-width: none;
+	}
+
+	.bcs-carrousel-mobile:has(+ .bcs-carrousel__points:not([hidden]))::-webkit-scrollbar {
+		display: none;
+	}
+
+	.bcs-carrousel__points {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin-block-start: 0 !important;
+	}
+
+	.bcs-carrousel__points[hidden] {
+		display: none;
+	}
+}
+
+/* Un point : une cible de 44 px autour d'un rond de 12 px ; celui de la carte affichée est plein et allongé. */
+.bcs-carrousel__point {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.bcs-carrousel__point::before {
+	content: "";
+	box-sizing: border-box;
+	width: 12px;
+	height: 12px;
+	border: 2px solid currentColor;
+	border-radius: 6px;
+	transition: width var(--wp--custom--duree), background-color var(--wp--custom--duree);
+}
+
+.bcs-carrousel__point[aria-current="true"]::before {
+	width: 28px;
+	background: currentColor;
+}
+
+.bcs-carrousel__point:hover:not([aria-current="true"])::before {
+	background: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bcs-carrousel__point::before {
+		transition: none;
+	}
 }
 
 /* Prochaine date sous un résultat : pas de marge en trop. */

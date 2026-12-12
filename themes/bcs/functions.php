@@ -43,7 +43,8 @@ add_action( 'wp_enqueue_scripts', 'bcs_enqueue_consentement' );
  * - accordeons.js : sur ordinateur, ouvrir une question referme les autres (bloc Détails) ;
  * - liste.js : liste déroulante aux couleurs du site (listes <select data-bcs-liste>, filtres des résultats) ;
  * - formulaire.js : la même liste dans le formulaire de contact, et l'objet choisi d'après l'adresse ;
- * - carrousel.js : flèches « précédentes / suivantes » d'une rangée de vidéos (classe bcs-videos).
+ * - carrousel.js : flèches « précédentes / suivantes » d'une rangée de vidéos (classe bcs-videos), et points
+ *   de pagination des cartes qui défilent sur mobile (colonnes ou grille de classe bcs-carrousel-mobile).
  */
 function bcs_enregistrer_modules(): void {
 	$dependances = array(
@@ -105,17 +106,19 @@ add_filter( 'render_block_bcs/resultats-filtres', 'bcs_module_liste' );
 add_filter( 'render_block_bcs/agenda', 'bcs_module_liste' );
 
 /**
- * Charge les flèches du carrousel avec une rangée de vidéos (groupe de classe bcs-videos).
+ * Charge le module des carrousels avec une rangée de vidéos (groupe de classe bcs-videos) ou des cartes
+ * qui défilent sur mobile (colonnes ou grille de classe bcs-carrousel-mobile).
  *
  * @param string $html Rendu du bloc.
  */
 function bcs_module_carrousel( string $html ): string {
-	if ( str_contains( $html, 'bcs-videos' ) ) {
+	if ( str_contains( $html, 'bcs-videos' ) || str_contains( $html, 'bcs-carrousel-mobile' ) ) {
 		wp_enqueue_script_module( 'bcs-carrousel' );
 	}
 	return $html;
 }
 add_filter( 'render_block_core/group', 'bcs_module_carrousel' );
+add_filter( 'render_block_core/columns', 'bcs_module_carrousel' );
 
 /**
  * Charge le module des listes à cocher (composant bcs-choix-multiple) avec la fenêtre d'abonnement à l'agenda

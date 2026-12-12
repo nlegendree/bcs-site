@@ -24,6 +24,10 @@ installés sur le site existant. Le contenu actuel du site reste en place et doi
 - Styles de blocs dans `themes/bcs/styles/blocks/*.json` (styles `bcs-...`) et styles de sections dans
   `themes/bcs/styles/sections/section-1.json` à `section-5.json` (mêmes noms que le parent, qu'ils remplacent).
   Les interactions (survol, transitions, focus, mouvement réduit) sont dans `style.css`.
+- Sur mobile, une rangée de cartes côte à côte (étapes 1-2-3, offres, fiches et « Pour aller plus loin », équipes,
+  partenaires, accès) ne s'empile pas : elle défile en **carrousel**, avec un point par carte dessous (classe
+  `bcs-carrousel-mobile` sur les colonnes ou la grille, module `assets/js/carrousel.js`). Toute nouvelle rangée de
+  cartes de ce genre prend la même classe.
 - La page **Design system** (`/design-system/`, aperçu uniquement) affiche la composition `bcs/design-system` :
   tout nouvel élément du design system y est ajouté, pour pouvoir le montrer au club.
 
@@ -161,7 +165,7 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   mise en page, photo de la carte, puis texte et photos de chaque partie de la composition `bcs/compte-rendu-…`,
   et des **parties ajoutées** (intertitre, texte, photos), placées après une partie de la mise en page. Le texte garde
   liens, gras, italique ; une photo est un média ou l'adresse d'une image de l'ancien site. Titre automatique des
-  évènements annuels : « Galette des rois – 16 janvier 2027 » (`bcs_core_evenements_annuels()`). Le contenu en blocs
+  évènements annuels : « Galette des rois 2027 » (`bcs_core_evenements_annuels()`). Le contenu en blocs
   est écrit par le formulaire ; « Modifier la page dans l'éditeur » reste possible, et un compte rendu changé dans
   l'éditeur s'ouvre ensuite dans l'éditeur (`bcs_cr_empreinte`). Les comptes rendus migrés passent au formulaire par
   `wp bcs comptes-rendus formulaire` (réversible) ; ceux qui n'y entrent pas (tableau, vidéo) restent dans l'éditeur.
