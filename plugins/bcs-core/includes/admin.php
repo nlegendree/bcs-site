@@ -22,6 +22,15 @@ function bcs_core_scripts_admin( string $ecran ): void {
 		wp_enqueue_script_module( 'bcs-core-listes', BCS_CORE_URL . 'assets/listes.js', array(), BCS_CORE_VERSION );
 		return;
 	}
+	// Formulaire d'un compte rendu (pas l'éditeur de blocs).
+	if ( $courant && 'post' === $courant->base && 'post' === $courant->post_type && ! $courant->is_block_editor() ) {
+		wp_enqueue_style( 'bcs-core-admin', BCS_CORE_URL . 'assets/admin.css', array(), BCS_CORE_VERSION );
+		if ( current_user_can( 'upload_files' ) ) {
+			wp_enqueue_media();
+		}
+		wp_enqueue_script_module( 'bcs-core-formulaire', BCS_CORE_URL . 'assets/formulaire.js', array(), BCS_CORE_VERSION );
+		return;
+	}
 	if ( ! $courant || ! in_array( $courant->post_type, array( 'bcs_resultat', 'bcs_agenda' ), true ) ) {
 		return;
 	}
@@ -128,6 +137,7 @@ function bcs_core_colonnes_agenda( array $colonnes ): array {
 		'bcs_genre'    => __( 'Genre', 'bcs-core' ),
 		'bcs_lieu'     => __( 'Lieu', 'bcs-core' ),
 		'bcs_resultat' => __( 'Résultat ou compte rendu', 'bcs-core' ),
+		'bcs_etat'     => __( 'État', 'bcs-core' ),
 	);
 }
 add_filter( 'manage_bcs_agenda_posts_columns', 'bcs_core_colonnes_agenda' );
@@ -183,31 +193,44 @@ function bcs_core_contenu_colonne( string $colonne, int $post_id ): void {
 			break;
 
 		case 'bcs_resultat':
-			$resultat = (int) get_post_meta( $post_id, 'bcs_resultat_id', true );
-			$genre    = (string) bcs_core_terme( $post_id, 'bcs_genre', 'slug' );
-			if ( $resultat && get_post( $resultat ) && 'trash' !== get_post_status( $resultat ) ) {
-				echo bcs_core_liens_contenu_lie( $resultat, 'resultat' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
+			$genre = (string) bcs_core_terme( $post_id, 'bcs_genre', 'slug' );
+			$lie   = bcs_core_contenu_lie_date( $post_id );
+			$passee = (string) get_post_meta( $post_id, 'bcs_date', true ) <= current_time( 'Y-m-d' );
+			if ( $lie ) {
+				echo bcs_core_liens_contenu_lie( $lie[0], $lie[1] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
 			} elseif ( in_array( $genre, array( 'individuel', 'equipe' ), true ) && current_user_can( get_post_type_object( 'bcs_resultat' )->cap->create_posts ) ) {
-				$passee = (string) get_post_meta( $post_id, 'bcs_date', true ) <= current_time( 'Y-m-d' );
 				echo '<a class="button' . ( $passee ? ' button-primary' : '' ) . '" href="' . esc_url( bcs_core_lien_saisir_resultat( $post_id ) ) . '">' . esc_html__( 'Saisir le résultat', 'bcs-core' ) . '</a>';
-			} elseif ( in_array( $genre, array( 'formation', 'vie-du-club' ), true ) ) {
-				$article = (int) get_post_meta( $post_id, 'bcs_compte_rendu_id', true );
-				$passee  = (string) get_post_meta( $post_id, 'bcs_date', true ) <= current_time( 'Y-m-d' );
-				if ( $article && get_post( $article ) && 'trash' !== get_post_status( $article ) ) {
-					echo bcs_core_liens_contenu_lie( $article, 'compte-rendu' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
-				} elseif ( 'vie-du-club' === $genre && current_user_can( get_post_type_object( 'post' )->cap->create_posts ) ) {
-					echo '<a class="button' . ( $passee ? ' button-primary' : '' ) . '" href="' . esc_url( bcs_core_lien_ecrire_compte_rendu( $post_id ) ) . '">' . esc_html__( 'Écrire le compte rendu', 'bcs-core' ) . '</a>';
-				} else {
-					echo '—';
-				}
+			} elseif ( 'vie-du-club' === $genre && current_user_can( get_post_type_object( 'post' )->cap->create_posts ) ) {
+				echo '<a class="button' . ( $passee ? ' button-primary' : '' ) . '" href="' . esc_url( bcs_core_lien_ecrire_compte_rendu( $post_id ) ) . '">' . esc_html__( 'Écrire le compte rendu', 'bcs-core' ) . '</a>';
 			} else {
 				echo '—';
 			}
+			break;
+
+		case 'bcs_etat':
+			$lie = bcs_core_contenu_lie_date( $post_id );
+			echo $lie ? bcs_core_etat_contenu( $lie[0] ) : '—'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la fonction.
 			break;
 	}
 }
 add_action( 'manage_bcs_resultat_posts_custom_column', 'bcs_core_contenu_colonne', 10, 2 );
 add_action( 'manage_bcs_agenda_posts_custom_column', 'bcs_core_contenu_colonne', 10, 2 );
+
+/**
+ * Résultat ou compte rendu relié à une date d'agenda (hors corbeille).
+ *
+ * @param int $date Date d'agenda.
+ * @return array{0:int,1:string}|array{} Identifiant et « resultat » ou « compte-rendu », ou rien.
+ */
+function bcs_core_contenu_lie_date( int $date ): array {
+	$genre = (string) bcs_core_terme( $date, 'bcs_genre', 'slug' );
+	$cle   = in_array( $genre, array( 'formation', 'vie-du-club' ), true ) ? 'bcs_compte_rendu_id' : 'bcs_resultat_id';
+	$id    = (int) get_post_meta( $date, $cle, true );
+	if ( ! $id || ! get_post( $id ) || 'trash' === get_post_status( $id ) ) {
+		return array();
+	}
+	return array( $id, 'bcs_resultat_id' === $cle ? 'resultat' : 'compte-rendu' );
+}
 
 /**
  * La colonne Date se trie.
@@ -599,30 +622,50 @@ function bcs_core_creer_plusieurs_dates(): void {
 add_action( 'admin_post_bcs_plusieurs_dates', 'bcs_core_creer_plusieurs_dates' );
 
 /**
- * Liens d'un résultat ou d'un compte rendu relié à une date d'agenda : Modifier, Voir (s'il est publié),
- * Mettre à la corbeille. La corbeille libère la date (« Saisir le résultat » ou « Écrire le compte rendu »
- * y reviennent) ; un contenu rétabli depuis la corbeille s'y relie de nouveau.
+ * Boutons d'un résultat ou d'un compte rendu relié à une date d'agenda : « Modifier le … », « Voir » (s'il est
+ * publié), « Supprimer le … ». Supprimer le met à la corbeille, d'où il se rétablit : la date est libérée
+ * (« Saisir le résultat » ou « Écrire le compte rendu » y reviennent), et s'y relie de nouveau s'il est rétabli.
+ * L'état (brouillon, en attente…) n'y est pas : il a sa colonne (`bcs_core_etat_contenu()`), sauf avec $etat.
  *
- * @param int    $id      Résultat ou compte rendu.
- * @param string $quoi    « resultat » ou « compte-rendu ».
- * @param bool   $boutons Liens en boutons (écran de la date) ou en liens simples (liste de l'agenda).
+ * @param int    $id   Résultat ou compte rendu.
+ * @param string $quoi « resultat » ou « compte-rendu ».
+ * @param bool   $etat Ajouter l'étiquette d'état avant les boutons (encarts de la fiche d'une date).
+ * @return string HTML échappé.
  */
-function bcs_core_liens_contenu_lie( int $id, string $quoi, bool $boutons = false ): string {
+function bcs_core_liens_contenu_lie( int $id, string $quoi, bool $etat = false ): string {
 	$textes = 'resultat' === $quoi
-		? array( __( 'Modifier le résultat', 'bcs-core' ), __( 'Voir le résultat', 'bcs-core' ) )
-		: array( __( 'Modifier le compte rendu', 'bcs-core' ), __( 'Voir le compte rendu', 'bcs-core' ) );
-	$statut = (string) get_post_status( $id );
-	$liens  = array();
-	if ( current_user_can( 'edit_post', $id ) ) {
-		$liens[] = '<a' . ( $boutons ? ' class="button"' : '' ) . ' href="' . esc_url( (string) get_edit_post_link( $id ) ) . '">' . esc_html( $textes[0] ) . '</a>';
+		? array( __( 'Modifier le résultat', 'bcs-core' ), __( 'Supprimer le résultat', 'bcs-core' ) )
+		: array( __( 'Modifier le compte rendu', 'bcs-core' ), __( 'Supprimer le compte rendu', 'bcs-core' ) );
+	$liens = array();
+	if ( $etat ) {
+		$liens[] = bcs_core_etat_contenu( $id );
 	}
-	if ( 'publish' === $statut ) {
-		$liens[] = '<a' . ( $boutons ? ' class="button-link"' : '' ) . ' href="' . esc_url( (string) get_permalink( $id ) ) . '">' . esc_html( $textes[1] ) . '</a>';
-	} elseif ( in_array( $statut, array( 'draft', 'pending', 'future' ), true ) ) {
-		$liens[] = '<span class="bcs-etat bcs-etat--attente">' . esc_html( (string) get_post_status_object( $statut )->label ) . '</span>';
+	if ( current_user_can( 'edit_post', $id ) ) {
+		$liens[] = '<a class="button" href="' . esc_url( (string) get_edit_post_link( $id ) ) . '">' . esc_html( $textes[0] ) . '</a>';
+	}
+	if ( 'publish' === get_post_status( $id ) ) {
+		$liens[] = '<a class="button bcs-bouton-voir" href="' . esc_url( (string) get_permalink( $id ) ) . '">' . esc_html__( 'Voir', 'bcs-core' ) . '<span class="screen-reader-text"> ' . esc_html( get_the_title( $id ) ) . '</span></a>';
 	}
 	if ( current_user_can( 'delete_post', $id ) ) {
-		$liens[] = '<a class="' . ( $boutons ? 'button-link ' : '' ) . 'submitdelete" href="' . esc_url( (string) get_delete_post_link( $id ) ) . '">' . esc_html__( 'Mettre à la corbeille', 'bcs-core' ) . '</a>';
+		$liens[] = '<a class="button bcs-bouton-supprimer" href="' . esc_url( (string) get_delete_post_link( $id ) ) . '">' . esc_html( $textes[1] ) . '</a>';
 	}
-	return implode( $boutons ? ' ' : ' · ', $liens );
+	return '<span class="bcs-actions-lie">' . implode( ' ', $liens ) . '</span>';
+}
+
+/**
+ * Étiquette d'état d'un contenu : Publié, Brouillon, En attente de relecture, Programmé, Privé.
+ *
+ * @param int $id Contenu.
+ * @return string HTML échappé.
+ */
+function bcs_core_etat_contenu( int $id ): string {
+	$statut  = (string) get_post_status( $id );
+	$libelle = array(
+		'publish' => __( 'Publié', 'bcs-core' ),
+		'draft'   => __( 'Brouillon', 'bcs-core' ),
+		'pending' => __( 'En attente de relecture', 'bcs-core' ),
+		'future'  => __( 'Programmé', 'bcs-core' ),
+		'private' => __( 'Privé', 'bcs-core' ),
+	)[ $statut ] ?? ( get_post_status_object( $statut )->label ?? $statut );
+	return '<span class="bcs-etat bcs-etat--' . ( 'publish' === $statut ? 'ok' : 'attente' ) . '">' . esc_html( $libelle ) . '</span>';
 }

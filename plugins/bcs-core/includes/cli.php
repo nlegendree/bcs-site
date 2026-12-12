@@ -465,6 +465,9 @@ class BCS_Core_Commande_Comptes_Rendus {
 			}
 			$lignes[] = $ligne;
 		}
+		// Les pages « Archives saison… » : leurs listes deviennent la galerie de la page Archives des animations.
+		$archives = $annuler ? bcs_core_remettre_pages( array_keys( bcs_core_archives_animations() ), $essai ) : bcs_core_retirer_pages( array_keys( bcs_core_archives_animations() ), $essai );
+		\WP_CLI::log( sprintf( $annuler ? '%d pages « Archives saison » remises en ligne.' : '%d pages « Archives saison » retirées (galerie des animations).', $archives ) );
 		if ( ! $essai ) {
 			flush_rewrite_rules( false );
 		}
@@ -532,6 +535,50 @@ class BCS_Core_Commande_Agenda {
 			$bilan[] = $nombre . ' ' . $etat;
 		}
 		\WP_CLI::success( sprintf( '%d dates lues : %s.%s', count( $lignes ), $bilan ? implode( ', ', $bilan ) : 'aucune', $essai ? ' Rien n’a été écrit.' : '' ) );
+	}
+
+	/**
+	 * Donne une date d'agenda à chaque résultat et compte rendu publié qui n'en a pas (saisons passées) :
+	 * l'administration de l'agenda montre toutes les saisons, avec « Modifier le résultat » ou
+	 * « Modifier le compte rendu » sur chaque date. L'agenda du site ne change pas. --annuler supprime ces dates.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Affiche ce qui serait fait, sans rien écrire.
+	 *
+	 * [--annuler]
+	 * : Supprime les dates reconstituées.
+	 *
+	 * [--detail]
+	 * : Affiche chaque date.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp bcs agenda reconstituer --dry-run
+	 *     wp bcs agenda reconstituer
+	 *     wp bcs agenda reconstituer --annuler
+	 *
+	 * @param array $args       Arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function reconstituer( array $args, array $assoc_args ): void {
+		$essai = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		if ( \WP_CLI\Utils\get_flag_value( $assoc_args, 'annuler', false ) ) {
+			$supprimees = bcs_core_supprimer_agenda_reconstitue( $essai );
+			\WP_CLI::success( sprintf( $essai ? 'Essai : %d dates reconstituées seraient supprimées. Rien n’a été écrit.' : '%d dates reconstituées supprimées.', $supprimees ) );
+			return;
+		}
+		$lignes = bcs_core_reconstituer_agenda( $essai );
+		if ( $lignes && \WP_CLI\Utils\get_flag_value( $assoc_args, 'detail', false ) ) {
+			\WP_CLI\Utils\format_items( 'table', $lignes, array( 'date', 'titre', 'genre', 'etat' ) );
+		}
+		$compte = array_count_values( array_column( $lignes, 'etat' ) );
+		$bilan  = array();
+		foreach ( $compte as $etat => $nombre ) {
+			$bilan[] = $nombre . ' ' . $etat;
+		}
+		\WP_CLI::success( sprintf( '%d dates : %s.%s', count( $lignes ), $bilan ? implode( ', ', $bilan ) : 'aucune à reconstituer', $essai ? ' Rien n’a été écrit.' : '' ) );
 	}
 }
 

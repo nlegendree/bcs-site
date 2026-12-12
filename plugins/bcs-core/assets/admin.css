@@ -436,6 +436,105 @@
 	color: #1e5a2c;
 }
 
+/* ---------- Formulaire d'un compte rendu ---------- */
+
+.bcs-form--compte-rendu textarea {
+	width: 100%;
+	min-height: 8em;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.bcs-cr-partie-form {
+	min-width: 0;
+}
+
+.bcs-cr-partie-form > legend.bcs-bloc__titre {
+	float: left;
+	width: 100%;
+	padding: 0;
+}
+
+.bcs-cr-partie-form > legend + * {
+	clear: both;
+}
+
+.bcs-cr-photos__liste {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.bcs-cr-photos__liste li {
+	display: grid;
+	gap: 4px;
+	justify-items: start;
+	margin: 0;
+}
+
+.bcs-cr-photos__liste img {
+	width: 96px;
+	height: 96px;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.bcs-cr-photos input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+	font-size: 15px;
+}
+
+.bcs-cr-photos input[type="file"]::file-selector-button {
+	min-height: 44px;
+	margin-right: 12px;
+	padding: 6px 16px;
+	border: 1px solid var(--bcs-bleu);
+	border-radius: 4px;
+	background: #fff;
+	color: var(--bcs-bleu);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* Liste de l'agenda : les boutons d'un contenu relié restent sur une ou deux lignes. */
+.fixed .column-bcs_resultat {
+	width: 22em;
+}
+
+/* Résultat ou compte rendu relié à une date : boutons clairs, l'état dans sa colonne. */
+.bcs-actions-lie {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.wp-core-ui .bcs-actions-lie .button {
+	min-height: 36px;
+	line-height: 34px;
+}
+
+.wp-core-ui .bcs-actions-lie .bcs-bouton-supprimer {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+.wp-core-ui .bcs-actions-lie .bcs-bouton-supprimer:hover,
+.wp-core-ui .bcs-actions-lie .bcs-bouton-supprimer:focus {
+	border-color: #8a2424;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.fixed .column-bcs_etat {
+	width: 9em;
+}
+
 .bcs-discret {
 	color: #646970;
 }

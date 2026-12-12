@@ -3,7 +3,7 @@
  * Title: Vie du club : temps forts
  * Slug: bcs/vie-temps-forts
  * Categories: bcs
- * Description: Les six derniers comptes rendus publiés (articles), en cartes : photo, date, titre, début du texte. La liste se met à jour seule dès qu'un compte rendu est publié, par exemple depuis une date de l'agenda (« Écrire le compte rendu »). Sans compte rendu, la section disparaît. Les titres et textes se modifient dans la page, la liste reste automatique. Incluse dans bcs/vie-contenu.
+ * Description: Les six derniers comptes rendus publiés (articles), en cartes : photo, date, titre, début du texte. La liste se met à jour seule dès qu'un compte rendu est publié, par exemple depuis une date de l'agenda (« Écrire le compte rendu »). Sans compte rendu, la section disparaît. Le bouton « Voir toutes les animations » mène à la galerie de tous les comptes rendus (page Archives des animations). Les titres et textes se modifient dans la page, la liste reste automatique. Incluse dans bcs/vie-contenu.
  * Inserter: no
  *
  * @package BCS
@@ -41,9 +41,13 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:group -->
 <!-- /wp:post-template --></div>
 <!-- /wp:query -->
-<!-- wp:paragraph -->
-<p><a href="<?php echo esc_url( bcs_url( 'animations' ) ); ?>"><?php esc_html_e( 'Toutes les animations des saisons passées', 'bcs' ); ?></a></p>
-<!-- /wp:paragraph -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( bcs_url( 'animations' ) ); ?>"><?php esc_html_e( 'Voir toutes les animations', 'bcs' ); ?></a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
 </div>
 <!-- /wp:group -->
 </section>

@@ -151,8 +151,17 @@ l'administration simplifiée :
 
   ![Les poules et joueurs engagés d'une date d'agenda](captures/agenda-poules.png)
 
-- **Écrire un compte rendu** : depuis l'évènement passé, listé sur le tableau de bord ; la mise en page
-  (tournoi interne, galette des rois, assemblée générale…) est choisie toute seule.
+- **Écrire un compte rendu** : depuis l'évènement passé, listé sur le tableau de bord (ou dans l'agenda,
+  bouton « Écrire le compte rendu »). C'est un formulaire, comme pour un résultat : le titre et la date sont
+  déjà remplis, la mise en page (soirée de jeu, galette des rois, assemblée générale…) aussi. Écrivez un texte
+  dans les parties que vous voulez (une ligne vide entre deux paragraphes), ajoutez des photos (plusieurs à la
+  fois), puis « Enregistrer le brouillon » ou « Publier ». Une partie laissée vide n'apparaît pas sur le site.
+  Pour aller plus loin (une vidéo, une photo déplacée, un mot en gras) : « Modifier la page dans l'éditeur », en bas
+  du formulaire ; le compte rendu s'ouvrira ensuite directement dans l'éditeur.
+- **Dans l'agenda** (Agenda > Toutes les dates), chaque date passée montre son résultat ou son compte rendu :
+  « Modifier le résultat », « Voir », « Supprimer le résultat » (de même pour un compte rendu), et son état
+  (Publié, Brouillon…) dans la colonne « État ». L'onglet « À venir » s'ouvre par défaut ; « Passées » montre
+  toutes les saisons. « Supprimer » met à la corbeille : on peut l'en sortir (Comptes rendus > Corbeille).
 - **Les membres peuvent s'abonner à l'agenda** depuis leur téléphone : bouton « S'abonner à l'agenda » sur la page
   Agenda et sous chaque liste de dates. Chacun choisit ses dates : son groupe de formation (débutants, initiés,
   confirmés) ou les stages, ses équipes, ses catégories (Libre R4…) ; la vie du club toujours. Chaque date que vous ajoutez ou modifiez arrive dans leur agenda en quelques heures.

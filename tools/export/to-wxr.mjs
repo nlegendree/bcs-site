@@ -159,6 +159,16 @@ const PREVIEW_CONTENT = {
 		title: 'La page de Jean Sancho',
 		excerpt: 'Trois fiches d\'un joueur de Pau : la direction de la 2 dans les points d\'échelle et deux systèmes à deux bandes.',
 	},
+	7193: {
+		pattern: 'bcs/archives-competitions',
+		title: 'Archives des compétitions',
+		excerpt: 'Les résultats du club depuis 2012, saison par saison.',
+	},
+	7188: {
+		pattern: 'bcs/animations-contenu',
+		title: 'Toutes les animations',
+		excerpt: 'Les comptes rendus des soirées, galettes, assemblées et sorties du club depuis 2011.',
+	},
 	14934: {
 		pattern: 'bcs/calendriers-contenu',
 		title: 'Calendriers et classements',

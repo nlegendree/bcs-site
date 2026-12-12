@@ -1217,6 +1217,148 @@ add_filter( 'render_block_core/group', 'bcs_masquer_partie_vide', 5, 2 );
 
 /*
  * ---------------------------------------------------------------------------
+ * Galerie des animations (page Archives des animations, composition bcs/animations-contenu)
+ *
+ * Une boucle de requête (classe bcs-galerie-animations) : tous les comptes rendus, douze par page.
+ * Au-dessus, le choix d'une saison (formulaire ordinaire, bouton « Afficher ») : ?saison=2024-2025
+ * ne garde que les comptes rendus publiés du 1er septembre au 31 août de cette saison.
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Saisons qui ont au moins un compte rendu publié, de la plus récente à la plus ancienne.
+ *
+ * @return array<string, int> « 2024-2025 » => nombre de comptes rendus.
+ */
+function bcs_saisons_animations(): array {
+	static $saisons = null;
+	if ( null !== $saisons ) {
+		return $saisons;
+	}
+	$saisons = array();
+	foreach ( get_posts(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	) as $id ) {
+		$mois  = (string) get_post_time( 'Y-m', false, $id );
+		$debut = (int) substr( $mois, 0, 4 ) - ( (int) substr( $mois, 5, 2 ) < 9 ? 1 : 0 );
+		$cle   = $debut . '-' . ( $debut + 1 );
+		$saisons[ $cle ] = ( $saisons[ $cle ] ?? 0 ) + 1;
+	}
+	krsort( $saisons );
+	return $saisons;
+}
+
+/**
+ * Saison demandée à la galerie des animations (« 2024-2025 »), ou vide pour toutes.
+ */
+function bcs_saison_animations(): string {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- simple choix d'affichage.
+	$saison = isset( $_GET['saison'] ) ? sanitize_key( wp_unslash( $_GET['saison'] ) ) : '';
+	return isset( bcs_saisons_animations()[ $saison ] ) ? $saison : '';
+}
+
+/**
+ * Vrai pendant le rendu de la galerie des animations (pour filtrer sa requête par saison).
+ *
+ * @param bool|null $etat Nouvel état, ou null pour le lire.
+ */
+function bcs_galerie_animations_en_cours( ?bool $etat = null ): bool {
+	static $en_cours = false;
+	if ( null !== $etat ) {
+		$en_cours = $etat;
+	}
+	return $en_cours;
+}
+
+/**
+ * Le bloc est-il la galerie des animations ?
+ *
+ * @param array $block Bloc analysé.
+ */
+function bcs_est_galerie_animations( array $block ): bool {
+	return 'core/query' === ( $block['blockName'] ?? '' ) && str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'bcs-galerie-animations' );
+}
+
+/**
+ * Début du rendu de la galerie.
+ *
+ * @param string|null $avant Rendu court-circuité (inchangé).
+ * @param array       $block Bloc.
+ */
+function bcs_debut_galerie_animations( $avant, array $block ) {
+	if ( bcs_est_galerie_animations( $block ) ) {
+		bcs_galerie_animations_en_cours( true );
+	}
+	return $avant;
+}
+add_filter( 'pre_render_block', 'bcs_debut_galerie_animations', 10, 2 );
+
+/**
+ * Requête de la galerie : seulement la saison choisie.
+ *
+ * @param array $requete Arguments de WP_Query.
+ */
+function bcs_requete_galerie_animations( array $requete ): array {
+	$saison = bcs_galerie_animations_en_cours() ? bcs_saison_animations() : '';
+	if ( '' !== $saison ) {
+		$debut                 = (int) substr( $saison, 0, 4 );
+		$requete['date_query'] = array(
+			array(
+				'after'     => $debut . '-09-01 00:00:00',
+				'before'    => ( $debut + 1 ) . '-08-31 23:59:59',
+				'inclusive' => true,
+			),
+		);
+	}
+	return $requete;
+}
+add_filter( 'query_loop_block_query_vars', 'bcs_requete_galerie_animations' );
+
+/**
+ * Au-dessus de la galerie, le choix de la saison : une liste et le bouton « Afficher ».
+ *
+ * @param string $html  Rendu de la boucle.
+ * @param array  $block Bloc.
+ */
+function bcs_choix_saison_animations( string $html, array $block ): string {
+	if ( ! bcs_est_galerie_animations( $block ) ) {
+		return $html;
+	}
+	bcs_galerie_animations_en_cours( false );
+	$saisons = bcs_saisons_animations();
+	if ( count( $saisons ) < 2 ) {
+		return $html;
+	}
+	$page    = 'query-' . (int) ( $block['attrs']['queryId'] ?? 0 ) . '-page';
+	$action  = remove_query_arg( array( 'saison', $page ) );
+	$choisie = bcs_saison_animations();
+	$caches  = '';
+	parse_str( (string) wp_parse_url( $action, PHP_URL_QUERY ), $parametres );
+	foreach ( $parametres as $nom => $valeur ) {
+		if ( is_scalar( $valeur ) ) {
+			$caches .= '<input type="hidden" name="' . esc_attr( (string) $nom ) . '" value="' . esc_attr( (string) $valeur ) . '">';
+		}
+	}
+	$options = '<option value="">' . esc_html__( 'Toutes les saisons', 'bcs' ) . '</option>';
+	foreach ( $saisons as $saison => $nombre ) {
+		/* translators: 1: saison (« 2024/2025 »), 2: nombre de comptes rendus. */
+		$options .= '<option value="' . esc_attr( $saison ) . '"' . selected( $choisie, $saison, false ) . '>' . esc_html( sprintf( _n( '%1$s (%2$d compte rendu)', '%1$s (%2$d comptes rendus)', $nombre, 'bcs' ), str_replace( '-', '/', $saison ), $nombre ) ) . '</option>';
+	}
+	$form  = '<form class="bcs-agenda__saison bcs-galerie__saison" method="get" action="' . esc_url( strtok( $action, '?' ) . '#animations' ) . '">' . $caches;
+	$form .= '<p class="bcs-filtres__champ"><label for="bcs-saison-animations">' . esc_html__( 'Saison', 'bcs' ) . '</label><select id="bcs-saison-animations" name="saison" data-bcs-liste>' . $options . '</select></p>';
+	$form .= '<p class="bcs-filtres__actions"><button type="submit" class="wp-element-button">' . esc_html__( 'Afficher', 'bcs' ) . '</button></p></form>';
+	return bcs_module_liste( $form . $html );
+}
+add_filter( 'render_block_core/query', 'bcs_choix_saison_animations', 10, 2 );
+
+/*
+ * ---------------------------------------------------------------------------
  * Résultats et agenda (affichés par l'extension BCS Core)
  *
  * Les modèles placent les blocs « bcs/… » de l'extension dans des sections du thème.

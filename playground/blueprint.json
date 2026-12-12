@@ -158,6 +158,17 @@
 			}
 		},
 		{
+			"step": "writeFile",
+			"progress": {
+				"caption": "Label fédéral Club-école 2026-2027, fourni par le club"
+			},
+			"path": "/tmp/bcs-medias/label-club-ecole-2027.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/medias/label-club-ecole-2027.jpg"
+			}
+		},
+		{
 			"step": "runPHP",
 			"progress": {
 				"caption": "Ajout des photos et logos à la médiathèque"
@@ -240,6 +251,13 @@
 				"caption": "Dates de la saison de l'ancienne page Agenda"
 			},
 			"command": "wp bcs agenda importer"
+		},
+		{
+			"step": "wp-cli",
+			"progress": {
+				"caption": "Dates des saisons passées, tirées des résultats et des comptes rendus"
+			},
+			"command": "wp bcs agenda reconstituer"
 		}
 	]
 }

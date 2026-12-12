@@ -530,6 +530,16 @@ formulaires.forEach( ( form ) => {
 		}
 	} );
 
+	// Compte rendu : les parties suivent la mise en page choisie.
+	form.addEventListener( 'change', ( e ) => {
+		if ( ! e.target.matches( '[data-bcs-cr-modele]' ) ) {
+			return;
+		}
+		form.querySelectorAll( '[data-bcs-cr-format]' ).forEach( ( bloc ) => {
+			bloc.hidden = bloc.dataset.bcsCrFormat !== e.target.value;
+		} );
+	} );
+
 	// Aperçu immédiat du fichier choisi (photo prise au téléphone, PDF).
 	form.addEventListener( 'change', ( e ) => {
 		const depot = e.target.closest( '[data-bcs-depot]' );

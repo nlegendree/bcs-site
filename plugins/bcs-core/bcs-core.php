@@ -3,7 +3,7 @@
  * Plugin Name:       BCS Core
  * Plugin URI:        https://www.billard-club-sottevillais.com/
  * Description:       Fonctions du Billard Club Sottevillais indépendantes du thème : résultats et agenda du club (types de contenu, taxonomies, formulaires de saisie), liste des joueurs, comptes rendus écrits depuis l’agenda, infos du club, redirection des pages retirées.
- * Version:           0.18.2
+ * Version:           0.19.0
  * Requires at least: 7.1
  * Requires PHP:      8.1
  * Author:            Billard Club Sottevillais
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BCS_CORE_VERSION', '0.18.2' );
+define( 'BCS_CORE_VERSION', '0.19.0' );
 define( 'BCS_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BCS_CORE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -34,6 +34,7 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 }
 if ( is_admin() ) {
 	require_once BCS_CORE_DIR . 'includes/formulaires.php';
+	require_once BCS_CORE_DIR . 'includes/formulaire-compte-rendu.php';
 	require_once BCS_CORE_DIR . 'includes/admin.php';
 	require_once BCS_CORE_DIR . 'includes/listes.php';
 	require_once BCS_CORE_DIR . 'includes/tableau-de-bord.php';
@@ -104,6 +105,32 @@ function bcs_core_sommaires_saison(): array {
 }
 
 /**
+ * Anciennes pages « Archives saison… » de la vie du club, listes de comptes rendus tenues à la main, remplacées par
+ * la galerie de la page Archives des animations (7188) filtrée par saison. La migration des comptes rendus
+ * (« wp bcs comptes-rendus migrer ») les dépublie ; leurs adresses mènent alors à la galerie, sur leur saison.
+ *
+ * @return array<int, string> ID de la page => saison (« 2024-2025 »).
+ */
+function bcs_core_archives_animations(): array {
+	return array(
+		2035  => '2011-2012',
+		3217  => '2012-2013',
+		4693  => '2013-2014',
+		5950  => '2014-2015',
+		7121  => '2015-2016',
+		8306  => '2016-2017',
+		9734  => '2017-2018',
+		11477 => '2018-2019',
+		12443 => '2019-2020',
+		12672 => '2020-2021',
+		13350 => '2021-2022',
+		14184 => '2022-2023',
+		14844 => '2023-2024',
+		15811 => '2024-2025',
+	);
+}
+
+/**
  * Redirige (301) une page ou un article retiré vers sa remplaçante, qu'on le demande par ?page_id=, ?p=
  * ou par son adresse, même s'il n'est plus publié.
  *
@@ -139,6 +166,11 @@ function bcs_core_rediriger_pages_retirees(): void {
 			wp_safe_redirect( ( $saison ? add_query_arg( 'bcs_saison', $saison->slug, $archive ) : $archive ) . '#resultats', 301, 'BCS Core' );
 			exit;
 		}
+	}
+	$animations = bcs_core_archives_animations();
+	if ( isset( $animations[ $id ] ) && 'publish' !== get_post_status( $id ) && 'publish' === get_post_status( 7188 ) ) {
+		wp_safe_redirect( add_query_arg( 'saison', $animations[ $id ], (string) get_permalink( 7188 ) ) . '#animations', 301, 'BCS Core' );
+		exit;
 	}
 	if ( ! isset( $redirections[ $id ] ) ) {
 		bcs_core_rediriger_contenu_migre( $id, $parametre );

@@ -96,9 +96,14 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   du mois en cours en ancre `#mois-en-cours` (la page s'y ouvre). Autre saison : `/agenda/?saison=2025-2026`, par la
   liste « Saison » des filtres ou les liens du bas (`bcs_core_nav_saisons()`) ; en haut, seulement « Revenir à la
   saison en cours ». Pas de liens croisés agenda / résultats : une ligne qui a un résultat ou un compte rendu y mène
-  en entier, avec son étiquette de genre (jamais de lien « Voir le résultat »). Une saison passée n'est pas recopiée
-  en dates : elle se lit dans les résultats et les comptes rendus publiés (`bcs_core_entrees_agenda()`).
-  L'import de la page 140 part du début de la saison (1er septembre).
+  en entier, avec son étiquette de genre (jamais de lien « Voir le résultat »). Les saisons passées ont des dates
+  **reconstituées** (`wp bcs agenda reconstituer`, meta `bcs_reconstituee`) : une par résultat ou compte rendu, pour
+  que l'administration de l'agenda les montre ; sur le site, elles s'affichent comme leur résultat ou compte rendu
+  (`bcs_core_entrees_agenda()`), qui reste la source. L'import de la page 140 part du début de la saison (1er septembre).
+- Les filtres (agenda, résultats, galeries) ne s'appliquent qu'au bouton « Afficher » : cases à choix (radios en
+  pastilles `bcs-filtre`), jamais de rechargement au clic. Les pages d'archives sont des **galeries de cartes
+  paginées** (comptes rendus : `bcs/animations-contenu`, page 7188, choix de la saison ; résultats : bloc
+  `bcs/saisons-resultats`, page 7193) ; les anciennes pages de saison sont retirées et redirigées vers elles.
 - Les membres s'abonnent à l'agenda par un **flux iCalendar** servi par BCS Core (`includes/flux-agenda.php`) :
   `/agenda.ics` (`/?bcs_flux=agenda` en permaliens simples), dates depuis le 1er septembre de la saison en cours,
   heures du club en UTC, sinon journée entière. Chacun choisit ses dates (`bcs_core_choix_flux()`) : la vie du club
@@ -152,6 +157,12 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Les pages s'ouvrent en entier dans l'éditeur (mode `template-locked`, réglé par le thème) : tout ce qui s'affiche
   dans le bandeau ou un modèle doit donc aussi s'afficher juste dans l'éditeur (liaisons de blocs déclarées des deux
   côtés, `assets/js/liaisons-editeur.js`).
+- Les **comptes rendus** se remplissent dans un formulaire (`includes/formulaire-compte-rendu.php`) : titre, date,
+  mise en page, photo de la carte, puis texte et photos de chaque partie de la composition `bcs/compte-rendu-…`.
+  Le contenu en blocs est écrit par le formulaire ; « Modifier la page dans l'éditeur » reste possible, et un compte
+  rendu changé dans l'éditeur (ou migré) s'ouvre ensuite dans l'éditeur (`bcs_cr_empreinte`).
+- Liste de l'agenda (administration) : boutons « Modifier le … », « Voir », « Supprimer le … » ; l'état
+  (Publié, Brouillon…) dans sa colonne « État ».
 - Saisie rapide (formulaires Résultat et Agenda) : une ligne de joueur vide s'ajoute dès qu'un joueur est nommé,
   la poule passe au joueur suivant, « B » s'écrit « Poule B » (`bcs_core_libelle_poule()`), chaque poule ou match
   crée sa ligne de feuille. Objectifs mesurés en phase 5 (`docs/analyse-resultats.md`, section 17) : à garder.

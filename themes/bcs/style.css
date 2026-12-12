@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.11.0
+Version: 0.12.0
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -3382,7 +3382,15 @@ mark.has-jaune-background-color {
 	gap: 20px;
 }
 
-.bcs-agenda__filtres > ul {
+/* Types de date de l'agenda : des boutons radio en pastilles ; rien ne se recharge avant « Afficher ». */
+.bcs-agenda__genres {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.bcs-agenda__genres > ul {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
@@ -3405,6 +3413,35 @@ mark.has-jaune-background-color {
 
 .bcs-filtre.bcs-pastille--active:hover {
 	background: var(--wp--preset--color--contrast);
+}
+
+.bcs-filtre {
+	position: relative;
+	cursor: pointer;
+}
+
+.bcs-filtre input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.bcs-filtre:has(input:checked) {
+	border-color: var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+.bcs-filtre:has(input:checked).bcs-pastille--individuel::before {
+	background: var(--wp--preset--color--base);
+}
+
+.bcs-filtre:has(input:focus-visible) {
+	outline: 3px solid var(--wp--preset--color--accent-1);
+	outline-offset: 3px;
 }
 
 .bcs-pastille--tout::before {
@@ -4087,6 +4124,75 @@ html:has(:is(.bcs-abonnement, .bcs-panneau):popover-open) {
 	display: none;
 }
 
+/* Archives des compétitions : une carte par saison (bloc bcs/saisons-resultats), toute la carte est un lien. */
+.bcs-galerie-saisons {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bcs-galerie-saisons__carte {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	box-sizing: border-box;
+	height: 100%;
+	min-height: 150px;
+	padding: var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--carte);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+	transition: transform var(--wp--custom--duree), box-shadow var(--wp--custom--duree), border-color var(--wp--custom--duree);
+}
+
+.bcs-galerie-saisons__carte:hover {
+	transform: translateY(var(--wp--custom--soulevement--carte));
+	border-color: var(--wp--preset--color--accent-1);
+	box-shadow: var(--wp--preset--shadow--carte);
+}
+
+.bcs-galerie-saisons__carte:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent-1);
+	outline-offset: 3px;
+}
+
+.bcs-galerie-saisons__etiquette {
+	width: fit-content;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: var(--wp--preset--color--accent-1);
+	color: var(--wp--preset--color--base);
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.bcs-galerie-saisons__saison {
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 800;
+	line-height: 1.15;
+}
+
+.bcs-galerie-saisons__nombre {
+	color: var(--wp--preset--color--accent-4);
+}
+
+.bcs-galerie-saisons__suite {
+	margin-top: auto;
+	padding-top: 8px;
+	color: var(--wp--preset--color--accent-1);
+	font-weight: 700;
+}
+
+/* Galerie des animations : le choix de la saison, au-dessus des cartes. */
+.bcs-galerie__saison {
+	margin-bottom: var(--wp--preset--spacing--50);
+}
+
 /* Choix de la saison : une liste et le bouton « Afficher ». */
 .bcs-agenda__saison {
 	display: flex;
@@ -4569,7 +4675,7 @@ html:has(:is(.bcs-abonnement, .bcs-panneau):popover-open) {
 		}
 
 		/* Agenda : un lien par ligne, sur toute la largeur. */
-		.bcs-panneau[popover] > ul {
+		.bcs-panneau[popover] .bcs-agenda__genres > ul {
 			flex-direction: column;
 			gap: 10px;
 			padding: 12px 0 4px;

@@ -32,6 +32,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph {"className":"bcs-mesure","textColor":"accent-4","fontSize":"large"} -->
 <p class="bcs-mesure has-accent-4-color has-text-color has-large-font-size"><?php esc_html_e( 'Résultats du week-end, photos des soirées, annonces : tout est publié sur la page Facebook du club.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bcs-mesure"} -->
+<p class="bcs-mesure"><?php esc_html_e( 'Vous êtes membre ? Les annonces du jour (soirées, changements d\'horaires, covoiturage pour les compétitions…) passent aussi par le groupe WhatsApp interne du club.', 'bcs' ); ?></p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:buttons -->

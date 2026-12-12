@@ -227,6 +227,7 @@ et photos à venir). Les compositions les retrouvent toutes seules :
 | `herve-famchon.jpg` | Formation | Un emplacement « Photo d'Hervé Famchon à fournir » |
 | `equipe-d1.jpg`, `equipe-d4.jpg`, `equipe-d6.jpg` | Compétitions | Une photo provisoire, prise sur le site |
 | `logo-ffb.png`, `logo-ligue-normandie.png`, `logo-kozoom.png` | Bandeau des partenaires, Le club | Le nom du partenaire, en texte |
+| `label-club-ecole-2027.jpg` | Formation (label fédéral Club-école 2026-2027) | L'ancienne image du label |
 
 Le bandeau des partenaires se modifie dans Apparence > Éditeur > Compositions > Parties de modèle > Partenaires.
 
@@ -253,6 +254,8 @@ composition indiquée (catégorie « Billard Club Sottevillais »). Changer auss
 | Informations sportives (14934) | Compétitions : calendriers | Calendriers et classements |
 | L'histoire du club (188) | Le club : histoire du club | L'histoire du club |
 | L'histoire du billard (195) | Le club : histoire du billard | L'histoire du billard |
+| Vie du club, archives (7188) | Vie du club : toutes les animations | Toutes les animations |
+| Compétitions, archives (7193) | Compétitions : archives par saison | Archives des compétitions |
 
 Bon à savoir :
 
@@ -309,7 +312,7 @@ Rien à régler pour :
 
 ## 7. Migration des anciennes pages
 
-Cinq commandes WP-CLI, **dans cet ordre** (celui du blueprint de l'aperçu), lancées en SSH depuis le dossier du
+Six commandes WP-CLI, **dans cet ordre** (celui du blueprint de l'aperçu), lancées en SSH depuis le dossier du
 site. Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande dit ce qu'elle ferait.
 
 | Ordre | Commande | Ce qu'elle fait |
@@ -319,6 +322,7 @@ site. Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande
 | 3 | `wp bcs resultats migrer` | Pages de résultats → fiches Résultat, sous le même ID |
 | 4 | `wp bcs comptes-rendus migrer` | Pages de la vie du club → comptes rendus, sous le même ID |
 | 5 | `wp bcs agenda importer` | Dates de la saison en cours (depuis le 1er septembre) de l'ancienne page Agenda (140), reliées aux résultats du même jour |
+| 6 | `wp bcs agenda reconstituer` | Une date d'agenda pour chaque résultat et compte rendu qui n'en a pas (saisons passées, environ 900 dates) : l'agenda de l'administration montre toutes les saisons, l'agenda du site ne change pas |
 
 ### 7.1 Essai à blanc et rapports
 
@@ -340,6 +344,10 @@ wp bcs comptes-rendus migrer --dry-run --rapport=comptes-rendus.csv
 
 ```bash
 wp bcs agenda importer --dry-run
+```
+
+```bash
+wp bcs agenda reconstituer --dry-run
 ```
 
 > À l'essai, les résultats ne connaissent pas encore les joueurs et lieux que les commandes 1 et 2 ajouteraient :
@@ -393,6 +401,10 @@ wp bcs comptes-rendus migrer --rapport=comptes-rendus-fait.csv
 
 ```bash
 wp bcs agenda importer
+```
+
+```bash
+wp bcs agenda reconstituer
 ```
 
 Chaque commande finit par un bilan (« 518 contenus : 518 migrée, … »). Garder les rapports : ils disent ce qui
@@ -457,6 +469,10 @@ Du plus léger au plus radical. Chaque commande d'annulation accepte aussi `--dr
 
 **Annuler la migration** (les pages redeviennent exactement ce qu'elles étaient, mêmes IDs), dans l'ordre
 **inverse** :
+
+```bash
+wp bcs agenda reconstituer --annuler
+```
 
 ```bash
 wp bcs agenda importer --annuler

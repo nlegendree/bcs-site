@@ -3,7 +3,7 @@
  * Title: Formation : contenu de la page
  * Slug: bcs/formation-contenu
  * Categories: bcs
- * Description: Contenu modifiable de la page Formation : équipe de formation (photo légendée d'Hervé Famchon), label Club-école, niveaux, tarif, jeunes et scolaires, ressources, prochaines séances, vidéos (bcs/videos). La photo de l'encadrant vient de la médiathèque (herve-famchon.jpg).
+ * Description: Contenu modifiable de la page Formation : équipe de formation (photo légendée d'Hervé Famchon), label Club-école (image label-club-ecole-2027 de la médiathèque), niveaux, tarif, jeunes et scolaires, ressources, prochaines séances, vidéos (bcs/videos). La photo de l'encadrant vient de la médiathèque (herve-famchon.jpg).
  * Keywords: formation, cours, niveaux, jeunes
  * Post Types: page
  * Block Types: core/post-content
@@ -14,7 +14,12 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<?php $bcs_photo = bcs_photo_url( 'herve-famchon' ); ?>
+<?php
+$bcs_photo = bcs_photo_url( 'herve-famchon' );
+// Label 2026-2027 fourni par le club (médiathèque : label-club-ecole-2027), sinon le label déjà en ligne.
+$bcs_label = bcs_photo_url( 'label-club-ecole-2027' );
+$bcs_label = $bcs_label ? $bcs_label : 'https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Label-Ecole-1024x650.jpg';
+?>
 <!-- wp:group {"templateLock":"contentOnly","tagName":"section","align":"full","style":{"spacing":{"margin":{"top":"0","bottom":"0"},"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
 <section id="encadrement" class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70);margin-top:0;margin-bottom:0">
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
@@ -133,7 +138,7 @@ defined( 'ABSPATH' ) || exit;
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'Discipline', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Carambole', 'bcs' ); ?></p>
+<p><?php esc_html_e( 'Billard français', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -143,7 +148,7 @@ defined( 'ABSPATH' ) || exit;
 <p class="is-style-bcs-etiquette"><?php esc_html_e( 'Saison', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph -->
-<p><?php esc_html_e( '2025-2026 et 2026-2027', 'bcs' ); ?></p>
+<p><?php esc_html_e( '2026-2027', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -155,8 +160,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:column -->
 <!-- wp:column {"verticalAlignment":"center","width":"42%"} -->
 <div class="wp-block-column is-vertically-aligned-center" style="flex-basis:42%">
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-label-ecole"} -->
-<figure class="wp-block-image size-full bcs-label-ecole"><img src="https://www.billard-club-sottevillais.com/wp-content/uploads/2026/09/Label-Ecole-1024x650.jpg" alt="<?php esc_attr_e( 'Label fédéral « Club-école de la Fédération Française de Billard », niveau 1 Initiation découverte, carambole, attribué au Billard Club Sottevillais, valable pour les saisons 2025-2026 et 2026-2027', 'bcs' ); ?>"/></figure>
+<!-- wp:image {"sizeSlug":"large","linkDestination":"none","lightbox":{"enabled":false},"className":"bcs-label-ecole"} -->
+<figure class="wp-block-image size-large bcs-label-ecole"><img src="<?php echo esc_url( $bcs_label ); ?>" alt="<?php esc_attr_e( 'Label fédéral « Club-école de la Fédération Française de Billard », niveau 1 Initiation et découverte, billard français, attribué au Billard Club Sottevillais pour la saison 2026-2027', 'bcs' ); ?>"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->

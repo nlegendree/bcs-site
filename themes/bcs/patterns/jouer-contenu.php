@@ -238,6 +238,12 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </details>
 <!-- /wp:details -->
+<!-- wp:details -->
+<details class="wp-block-details"><summary><?php esc_html_e( 'Comment suit-on la vie du club, une fois inscrit ?', 'bcs' ); ?></summary><!-- wp:paragraph -->
+<p><?php esc_html_e( 'Les membres ont un groupe WhatsApp interne : soirées, compétitions, changements d\'horaires, nouvelles du club, tout y est annoncé. Un membre du bureau vous y ajoute après votre inscription.', 'bcs' ); ?> <mark class="bcs-a-confirmer"><?php esc_html_e( '[À CONFIRMER]', 'bcs' ); ?></mark></p>
+<!-- /wp:paragraph -->
+</details>
+<!-- /wp:details -->
 </div>
 <!-- /wp:group -->
 </div>
