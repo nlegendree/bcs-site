@@ -178,7 +178,7 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   crée sa ligne de feuille. Objectifs mesurés en phase 5 (`docs/analyse-resultats.md`, section 17) : à garder.
 - Guide du président : `docs/guide-contribution.md` ; reprise des accès, installation et migration :
   `docs/mise-en-production.md`. Le code s'installe par deux ZIP téléversés dans WordPress (`tools/paquets.sh`).
-- L'aperçu « président » (`playground/apercu-president.json`, généré par `set-branch.mjs`, jamais modifié à la main)
+- L'aperçu « président » (`playground/apercu-president.json`, généré par `set-branch.mjs`, jamais modifié à la main, rapide)
   ouvre l'administration simplifiée avec le compte de test `president-test` (rôle Éditeur).
 
 ## Compatibilité WordPress
@@ -240,9 +240,15 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/<branche>/playground/blueprint.json`
 - Le blueprint référence la branche de travail en trois endroits (thème, extension, `content.xml`) :
   sur une nouvelle branche, lancer `node tools/playground/set-branch.mjs`, qui met aussi à jour le lien du README.
-- Le même script génère `playground/apercu-visiteur.json` (le blueprint sans connexion, jamais modifié à la main) :
+- Le même script génère `playground/apercu-visiteur.json` (sans connexion, jamais modifié à la main) :
   c'est le **lien à partager** au club, avec `&mode=seamless&storage=temp` (liens dans le README).
   Le relancer après toute modification de `playground/blueprint.json`.
+- Les aperçus à partager (visiteur, président) sont **rapides** (une vingtaine de secondes) : ils installent le code
+  de la branche, puis restaurent `playground/instantane.zip` (base de données et médias du site complet, déjà migré)
+  au lieu de refaire l'import et les migrations. L'instantané se fabrique depuis le dépôt local avec
+  `node tools/playground/instantane.mjs` (le blueprint complet, quelques minutes) : **le relancer avant chaque commit**
+  qui touche au thème, à l'extension, au blueprint ou au contenu, sinon les aperçus partagés montrent l'ancien contenu.
+  `playground/blueprint.json` reste l'aperçu complet (administrateur) et la référence.
 - Avant chaque push qui touche au blueprint, au thème ou à l'extension, valider `playground/blueprint.json`
   contre le schéma officiel (`https://playground.wordpress.net/blueprint-schema.json`), puis le faire tourner
   après le push avec le CLI de Playground, hors du dépôt :
