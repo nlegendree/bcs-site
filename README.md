@@ -98,7 +98,7 @@ node tools/playground/set-branch.mjs
 ```
 
 Refaire l'instantané des aperçus rapides (base de données et médias du site complet), avant chaque commit qui
-touche au thème, à l'extension, au blueprint ou au contenu (quelques minutes ; derrière un proxy, ajouter
+change le contenu des pages ou des données (compositions, blueprint, migrations, content.xml, photos) (quelques minutes ; derrière un proxy, ajouter
 `NODE_USE_ENV_PROXY=1`) :
 
 ```bash

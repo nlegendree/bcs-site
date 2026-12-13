@@ -1,16 +1,33 @@
 /**
- * Carrousels du site.
+ * Carrousels du site : un seul composant, la rangée de cartes qui défile (CSS : défilement au doigt, aimanté
+ * sur chaque carte), auquel ce module ajoute la pagination et, pour les vidéos, des flèches.
  *
- * - Vidéos (groupe de classe bcs-videos) : la rangée défile seule au doigt et au clavier ; ce module ajoute les
- *   flèches « Vidéos précédentes » et « Vidéos suivantes », utiles à la souris.
- * - Cartes sur mobile (colonnes ou grille de classe bcs-carrousel-mobile) : sur un petit écran, les cartes
- *   défilent en une rangée (CSS) ; ce module ajoute la pagination, un point par carte : le point de la carte
- *   affichée est plein, un point touché amène sa carte. Sur un grand écran, tout tient : pas de points.
+ * - Points (pagination) : un point par position de la rangée, plein pour la position affichée ; un point touché
+ *   amène sa carte. Quand plusieurs cartes tiennent à l'écran, les dernières n'ont pas de point à elles : la
+ *   dernière position est la fin de la rangée. Tout tient à l'écran : pas de points.
+ * - Flèches « précédentes / suivantes » (vidéos) : sur ordinateur, de part et d'autre des cartes, à mi-hauteur des
+ *   images ; sur mobile, au-dessus de la rangée. Au bout de la rangée, la flèche de ce côté est désactivée.
+ *
+ * Rangées : vidéos (groupe de classe bcs-videos, points et flèches, à toutes les tailles d'écran) ; cartes sur
+ * mobile (colonnes ou grille de classe bcs-carrousel-mobile, points seulement, sur un petit écran).
  *
  * Sans JavaScript, les rangées défilent quand même (au doigt, barre de défilement).
  */
 const doux = window.matchMedia( '(prefers-reduced-motion: no-preference)' );
 const comportement = () => ( doux.matches ? 'smooth' : 'auto' );
+
+/** Nom d'une carte pour la pagination : son titre, sinon sa légende ou le texte de sa photo, sinon son rang. */
+function nomCarte( carte, rang, total ) {
+	let texte = '';
+	for ( const selecteur of [ 'h2, h3, h4', '.is-style-bcs-grand-chiffre', 'figcaption', 'img[alt]:not([alt=""])' ] ) {
+		const element = carte.querySelector( selecteur );
+		texte = element ? ( element.getAttribute( 'alt' ) || element.textContent ).replace( /\s+/g, ' ' ).trim() : '';
+		if ( texte ) {
+			break;
+		}
+	}
+	return texte ? `${ texte } (${ rang } sur ${ total })` : `Carte ${ rang } sur ${ total }`;
+}
 
 function fleche( sens, libelle ) {
 	const bouton = document.createElement( 'button' );
@@ -21,85 +38,108 @@ function fleche( sens, libelle ) {
 	return bouton;
 }
 
-document.querySelectorAll( '.bcs-videos' ).forEach( ( rangee ) => {
-	const nav = document.createElement( 'div' );
-	nav.className = 'bcs-carrousel__nav';
-	const arriere = fleche( 'arriere', 'Vidéos précédentes' );
-	const avant = fleche( 'avant', 'Vidéos suivantes' );
-	nav.append( arriere, avant );
-	rangee.before( nav );
-
-	const pas = () => Math.max( rangee.clientWidth * 0.9, 200 );
-	const defiler = ( sens ) => rangee.scrollBy( { left: sens * pas(), behavior: comportement() } );
-	arriere.addEventListener( 'click', () => defiler( -1 ) );
-	avant.addEventListener( 'click', () => defiler( 1 ) );
-
-	const etat = () => {
-		const fin = rangee.scrollWidth - rangee.clientWidth;
-		arriere.disabled = rangee.scrollLeft <= 4;
-		avant.disabled = rangee.scrollLeft >= fin - 4;
-		nav.hidden = fin <= 4; // Tout tient à l'écran : pas de flèches.
-	};
-	rangee.addEventListener( 'scroll', etat, { passive: true } );
-	window.addEventListener( 'resize', etat );
-	etat();
-} );
-
-/** Nom d'une carte pour la pagination : son titre, sinon le texte de sa photo, sinon son rang. */
-function nomCarte( carte, rang, total ) {
-	let texte = '';
-	for ( const selecteur of [ 'h2, h3, h4', '.is-style-bcs-grand-chiffre', 'img[alt]:not([alt=""])' ] ) {
-		const element = carte.querySelector( selecteur );
-		texte = element ? ( element.getAttribute( 'alt' ) || element.textContent ).replace( /\s+/g, ' ' ).trim() : '';
-		if ( texte ) {
-			break;
-		}
-	}
-	return texte ? `${ texte } (${ rang } sur ${ total })` : `Carte ${ rang } sur ${ total }`;
-}
-
-document.querySelectorAll( '.bcs-carrousel-mobile' ).forEach( ( rangee ) => {
+/**
+ * @param {HTMLElement} rangee             Rangée qui défile.
+ * @param {Object}      reglages
+ * @param {string[]}    [reglages.fleches] Libellés des flèches [précédent, suivant] ; sans : pas de flèches.
+ * @param {string}      reglages.groupe    Nom du groupe de points pour les lecteurs d'écran.
+ */
+function carrousel( rangee, { fleches, groupe } ) {
 	const cartes = [ ...rangee.children ].filter( ( e ) => e.nodeType === 1 );
 	if ( cartes.length < 2 ) {
 		return;
 	}
+	const fin = () => Math.max( 0, rangee.scrollWidth - rangee.clientWidth );
+
+	let cadre = null;
+	let nav = null;
+	let arriere = null;
+	let avant = null;
+	if ( fleches ) {
+		// La rangée et ses flèches dans un même cadre : les flèches se placent par rapport aux cartes.
+		cadre = document.createElement( 'div' );
+		cadre.className = 'bcs-carrousel';
+		rangee.before( cadre );
+		nav = document.createElement( 'div' );
+		nav.className = 'bcs-carrousel__nav';
+		arriere = fleche( 'arriere', fleches[ 0 ] );
+		avant = fleche( 'avant', fleches[ 1 ] );
+		nav.append( arriere, avant );
+		cadre.append( nav, rangee );
+		// Un pas : la largeur visible, arrondie à la carte (l'aimantation cale ensuite la rangée).
+		const pas = () => Math.max( cartes[ 0 ].offsetWidth, rangee.clientWidth - cartes[ 0 ].offsetWidth / 2, 200 );
+		arriere.addEventListener( 'click', () => rangee.scrollBy( { left: -pas(), behavior: comportement() } ) );
+		avant.addEventListener( 'click', () => rangee.scrollBy( { left: pas(), behavior: comportement() } ) );
+	}
+
 	const points = document.createElement( 'div' );
 	points.className = 'bcs-carrousel__points';
 	points.setAttribute( 'role', 'group' );
-	points.setAttribute( 'aria-label', 'Choisir la carte affichée' );
-	const boutons = cartes.map( ( carte, i ) => {
-		const bouton = document.createElement( 'button' );
-		bouton.type = 'button';
-		bouton.className = 'bcs-carrousel__point';
-		bouton.setAttribute( 'aria-label', nomCarte( carte, i + 1, cartes.length ) );
-		bouton.addEventListener( 'click', () => {
-			rangee.scrollTo( { left: carte.offsetLeft - cartes[ 0 ].offsetLeft, behavior: comportement() } );
-		} );
-		points.append( bouton );
-		return bouton;
-	} );
-	rangee.after( points );
+	points.setAttribute( 'aria-label', groupe );
+	( cadre || rangee ).after( points );
 
-	// Carte affichée : celle dont le bord gauche est le plus près du début de la rangée (la dernière en fin de course).
+	// Positions de la rangée : le début de chaque carte, jusqu'à la fin de la rangée (dernière position).
+	let positions = [];
+	const calculer = () => {
+		const max = fin();
+		const liste = [];
+		cartes.forEach( ( carte, i ) => {
+			const gauche = Math.min( Math.max( 0, carte.offsetLeft - cartes[ 0 ].offsetLeft ), max );
+			if ( ! liste.length || gauche - liste[ liste.length - 1 ].gauche > 4 ) {
+				liste.push( { gauche, carte: i } );
+			}
+		} );
+		if ( liste.length === positions.length && liste.every( ( p, i ) => p.gauche === positions[ i ].gauche ) ) {
+			return;
+		}
+		positions = liste;
+		points.replaceChildren(
+			...positions.map( ( position ) => {
+				const bouton = document.createElement( 'button' );
+				bouton.type = 'button';
+				bouton.className = 'bcs-carrousel__point';
+				bouton.setAttribute( 'aria-label', nomCarte( cartes[ position.carte ], position.carte + 1, cartes.length ) );
+				bouton.addEventListener( 'click', () => rangee.scrollTo( { left: position.gauche, behavior: comportement() } ) );
+				return bouton;
+			} )
+		);
+	};
+
+	// Position affichée : la plus proche du défilement (la dernière en fin de course).
 	const etat = () => {
-		const fin = rangee.scrollWidth - rangee.clientWidth;
-		points.hidden = fin <= 4; // Tout tient à l'écran (grand écran) : pas de points.
-		let actif = 0;
-		if ( rangee.scrollLeft >= fin - 4 ) {
-			actif = cartes.length - 1;
-		} else {
+		calculer();
+		const max = fin();
+		const x = rangee.scrollLeft;
+		points.hidden = positions.length < 2 || max <= 4;
+		let actif = positions.length - 1;
+		if ( x < max - 4 ) {
 			let ecart = Infinity;
-			cartes.forEach( ( carte, i ) => {
-				const d = Math.abs( carte.offsetLeft - cartes[ 0 ].offsetLeft - rangee.scrollLeft );
-				if ( d < ecart ) {
-					ecart = d;
+			positions.forEach( ( position, i ) => {
+				if ( Math.abs( position.gauche - x ) < ecart ) {
+					ecart = Math.abs( position.gauche - x );
 					actif = i;
 				}
 			} );
 		}
-		boutons.forEach( ( b, i ) => b.setAttribute( 'aria-current', i === actif ? 'true' : 'false' ) );
+		[ ...points.children ].forEach( ( b, i ) => b.setAttribute( 'aria-current', i === actif ? 'true' : 'false' ) );
+		if ( nav ) {
+			arriere.disabled = x <= 4;
+			avant.disabled = x >= max - 4;
+			nav.hidden = max <= 4; // Tout tient à l'écran : pas de flèches.
+			// Sur ordinateur, flèches à mi-hauteur des images (sinon de la rangée).
+			const image = cartes[ 0 ].querySelector( '.bcs-video__ecran, img' );
+			if ( image ) {
+				const haut = image.getBoundingClientRect().top - cadre.getBoundingClientRect().top;
+				cadre.style.setProperty( '--bcs-carrousel-milieu', `${ Math.round( haut + image.offsetHeight / 2 ) }px` );
+			}
+		}
 	};
 	rangee.addEventListener( 'scroll', etat, { passive: true } );
 	window.addEventListener( 'resize', etat );
 	etat();
-} );
+}
+
+document.querySelectorAll( '.bcs-videos' ).forEach( ( rangee ) =>
+	carrousel( rangee, { fleches: [ 'Vidéos précédentes', 'Vidéos suivantes' ], groupe: 'Choisir la vidéo affichée' } )
+);
+document.querySelectorAll( '.bcs-carrousel-mobile' ).forEach( ( rangee ) => carrousel( rangee, { groupe: 'Choisir la carte affichée' } ) );

@@ -78,7 +78,8 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   (blocs de classe `bcs-facebook` ou `bcs-carte-google`, cartes `bcs-video`), et se modifie dans la page Politique de cookies.
 - Le club ajoute une vidéo avec le bloc natif **YouTube** (Intégration) : le thème remplace son rendu par une carte
   (`bcs_carte_youtube()`), et le serveur ne demande jamais rien à YouTube (`bcs_inscrire_youtube()`). La section
-  « Le billard en vidéo » (`bcs/videos`, carrousel, flèches `assets/js/carrousel.js`) s'insère sur n'importe quelle
+  « Le billard en vidéo » (`bcs/videos`, même carrousel que les cartes : points dessous, et flèches, de part et d'autre
+  des cartes sur ordinateur, désactivées au bout de la rangée ; `assets/js/carrousel.js`) s'insère sur n'importe quelle
   page ; par défaut en bas de Formation. Une vidéo : composition `bcs/video`.
 
 ## Extension bcs-core
@@ -247,7 +248,9 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   de la branche, puis restaurent `playground/instantane.zip` (base de données et médias du site complet, déjà migré)
   au lieu de refaire l'import et les migrations. L'instantané se fabrique depuis le dépôt local avec
   `node tools/playground/instantane.mjs` (le blueprint complet, quelques minutes) : **le relancer avant chaque commit**
-  qui touche au thème, à l'extension, au blueprint ou au contenu, sinon les aperçus partagés montrent l'ancien contenu.
+  qui change le contenu des pages ou des données (compositions `patterns/`, blueprint, migrations ou réglages de BCS Core,
+  `content.xml`, photos), sinon les aperçus partagés montrent l'ancien contenu. Le CSS, le JavaScript, les modèles
+  et le PHP d'affichage viennent de la branche : pas besoin de refaire l'instantané pour eux.
   `playground/blueprint.json` reste l'aperçu complet (administrateur) et la référence.
 - Avant chaque push qui touche au blueprint, au thème ou à l'extension, valider `playground/blueprint.json`
   contre le schéma officiel (`https://playground.wordpress.net/blueprint-schema.json`), puis le faire tourner

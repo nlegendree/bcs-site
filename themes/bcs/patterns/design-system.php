@@ -490,7 +490,7 @@ defined( 'ABSPATH' ) || exit;
 </div>
 <!-- /wp:columns -->
 <!-- wp:paragraph {"textColor":"accent-4","fontSize":"small"} -->
-<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une carte qui se termine par un paragraphe de style « Lien de carte » devient entièrement cliquable. Dans une carte, tout lien est en gras. Le grand chiffre bleu est le style « Grand chiffre » du paragraphe. Carrousel sur mobile : une rangée de cartes (colonnes ou grille) de classe « bcs-carrousel-mobile » défile au doigt sur un téléphone, avec un point par carte dessous ; sur ordinateur, rien ne change.', 'bcs' ); ?></p>
+<p class="has-accent-4-color has-text-color has-small-font-size"><?php esc_html_e( 'Une carte qui se termine par un paragraphe de style « Lien de carte » devient entièrement cliquable. Dans une carte, tout lien est en gras. Le grand chiffre bleu est le style « Grand chiffre » du paragraphe. Carrousel sur mobile : une rangée de cartes (colonnes ou grille) de classe « bcs-carrousel-mobile » défile au doigt sur un téléphone, avec un point par carte dessous ; sur ordinateur, rien ne change. Le même carrousel sert aux vidéos (section 12), avec en plus des flèches, de part et d\'autre des cartes sur ordinateur.', 'bcs' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"var:preset|spacing|40"}}}} -->
 <div class="wp-block-columns">

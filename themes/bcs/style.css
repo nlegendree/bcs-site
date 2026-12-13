@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.14.0
+Version: 0.14.1
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -3957,15 +3957,91 @@ html:has(:is(.bcs-abonnement, .bcs-panneau):popover-open) {
 	background: transparent;
 	color: inherit;
 	cursor: pointer;
+	transition: background-color var(--wp--custom--duree), opacity var(--wp--custom--duree);
 }
 
 .bcs-carrousel__fleche:hover:not(:disabled) {
 	background: rgb(255 255 255 / 14%);
 }
 
+/* Au bout de la rangée, la flèche de ce côté est désactivée : pâle, et rien ne se passe au clic. */
 .bcs-carrousel__fleche:disabled {
 	opacity: 0.35;
 	cursor: default;
+}
+
+/* Sur ordinateur : une flèche de chaque côté des cartes, à mi-hauteur des images (fond plein, pour rester
+ * lisible si elle déborde sur une image). */
+@media (min-width: 782px) {
+	.bcs-carrousel {
+		position: relative;
+	}
+
+	.bcs-carrousel > .bcs-carrousel__nav {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		display: block;
+		pointer-events: none;
+	}
+
+	.bcs-carrousel > .bcs-carrousel__nav[hidden] {
+		display: none;
+	}
+
+	.bcs-carrousel > .bcs-carrousel__nav + .bcs-videos {
+		margin-block-start: 0;
+	}
+
+	.bcs-carrousel .bcs-carrousel__fleche {
+		position: absolute;
+		top: var(--bcs-carrousel-milieu, 50%);
+		width: 56px;
+		height: 56px;
+		background: #1E2632;
+		box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+		transform: translateY(-50%);
+		pointer-events: auto;
+	}
+
+	.bcs-carrousel .bcs-carrousel__fleche:hover:not(:disabled) {
+		background: #2E3846;
+	}
+
+	/* Dans la marge de la page quand elle est assez large, sinon à cheval sur le bord des cartes. */
+	.bcs-carrousel .bcs-carrousel__fleche--arriere {
+		left: max(-72px, calc(4px - var(--wp--style--root--padding-left, 28px)));
+	}
+
+	.bcs-carrousel .bcs-carrousel__fleche--avant {
+		right: max(-72px, calc(4px - var(--wp--style--root--padding-right, 28px)));
+	}
+}
+
+/* Points sous les vidéos : à toutes les tailles d'écran, sans barre de défilement. */
+.bcs-carrousel + .bcs-carrousel__points {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	margin-block-start: 6px;
+}
+
+.bcs-carrousel + .bcs-carrousel__points[hidden] {
+	display: none;
+}
+
+.bcs-carrousel:has(+ .bcs-carrousel__points:not([hidden])) .bcs-videos {
+	scrollbar-width: none;
+}
+
+.bcs-carrousel:has(+ .bcs-carrousel__points:not([hidden])) .bcs-videos::-webkit-scrollbar {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bcs-carrousel__fleche {
+		transition: none;
+	}
 }
 
 /* Cartes en carrousel sur mobile (classe bcs-carrousel-mobile, posée sur des colonnes ou une grille de cartes :
