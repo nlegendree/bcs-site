@@ -3,7 +3,7 @@
  * Plugin Name:       BCS Core
  * Plugin URI:        https://www.billard-club-sottevillais.com/
  * Description:       Fonctions du Billard Club Sottevillais indépendantes du thème : résultats et agenda du club (types de contenu, taxonomies, formulaires de saisie), liste des joueurs, comptes rendus écrits depuis l’agenda, infos du club, redirection des pages retirées.
- * Version:           0.21.3
+ * Version:           0.21.4
  * Requires at least: 7.1
  * Requires PHP:      8.1
  * Author:            Billard Club Sottevillais
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BCS_CORE_VERSION', '0.21.3' );
+define( 'BCS_CORE_VERSION', '0.21.4' );
 define( 'BCS_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BCS_CORE_URL', plugin_dir_url( __FILE__ ) );
 
@@ -134,6 +134,19 @@ function bcs_core_archives_animations(): array {
 }
 
 /**
+ * Adresses claires des pages retirées (celles de l'aperçu, ou d'un site déjà passé aux permaliens « Nom de
+ * l'article ») : chemin => ID de la page retirée.
+ *
+ * @return array<string, int>
+ */
+function bcs_core_adresses_retirees(): array {
+	return array(
+		'competitions/archives'             => 7193,
+		'competitions/archives/ancien-site' => 127,
+	);
+}
+
+/**
  * Redirige (301) une page ou un article retiré vers sa remplaçante, qu'on le demande par ?page_id=, ?p=
  * ou par son adresse, même s'il n'est plus publié.
  *
@@ -152,6 +165,11 @@ function bcs_core_rediriger_pages_retirees(): void {
 			$parametre = $nom;
 			break;
 		}
+	}
+	if ( ! $id ) {
+		// Adresse claire d'une page retirée : WordPress y devinerait sinon une autre page (au nom voisin, ou l'accueil).
+		$chemin = trim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- comparé à une liste fixe.
+		$id     = bcs_core_adresses_retirees()[ $chemin ] ?? 0;
 	}
 	if ( ! $id && is_singular() ) {
 		$id = (int) get_queried_object_id();
