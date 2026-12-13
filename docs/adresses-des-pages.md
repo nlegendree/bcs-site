@@ -62,7 +62,6 @@ Le site actuel utilise les permaliens « simples » (`?page_id=43`). La refonte 
 | 195 | L’histoire du Billard | `/le-club/histoire-du-billard/` |
 | 15811 | Année 2024  / 2025 | `/vie-du-club/2024-2025/` |
 | 7188 | Archives Animation | `/vie-du-club/archives/` |
-| 127 | Archives (liens vers l'ancien site bcs76.free.fr, 2010-2011) | `/competitions/archives/ancien-site/` |
 
 ### Pied de page et divers
 
@@ -124,6 +123,7 @@ de fonctionner. La liste fait foi dans `tools/export/adresses.json` (clé `retir
 | 3455 | La formation au BCS | `/formation/` (5) | Doublon exact de la page Formation. |
 | 181 | Le Bureau Directeur | `/le-club/#bureau` (75) | La section « Le bureau directeur » de Le club reprend les membres, leurs rôles et leurs commissions. |
 | 1681 | L’AGENDA | `/agenda/` (140) | Ancienne page d'agenda (calendrier 2019-2020). |
+| 127 | Archives (ancien site) | `/competitions/archives/` (7193) | Liens vers l'ancien site bcs76.free.fr (2010-2011), qui n'existe plus. |
 
 Les **20 articles de blog** (2011 à 2015), reliés à aucune page, sont tous retirés de la même façon :
 
@@ -135,8 +135,6 @@ Les **20 articles de blog** (2011 à 2015), reliés à aucune page, sont tous re
 
 **Rien de ce qui compte n'est retiré** : calendriers, résultats (519 pages), comptes rendus de la vie du club,
 fiches techniques, archives restent publiés, avec leur ID et leur contenu, et s'affichent dans le style du site.
-La page **Archives (127)** est gardée (sous Compétitions › Archives) : elle seule mène aux résultats et
-animations de 2010-2011 de l'ancien site bcs76.free.fr, à vérifier.
 
 ## À faire sur le site de production, le jour de la mise en ligne
 

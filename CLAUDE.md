@@ -78,9 +78,9 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   (blocs de classe `bcs-facebook` ou `bcs-carte-google`, cartes `bcs-video`), et se modifie dans la page Politique de cookies.
 - Le club ajoute une vidéo avec le bloc natif **YouTube** (Intégration) : le thème remplace son rendu par une carte
   (`bcs_carte_youtube()`), et le serveur ne demande jamais rien à YouTube (`bcs_inscrire_youtube()`). La section
-  « Le billard en vidéo » (`bcs/videos`, même carrousel que les cartes : points dessous, et flèches, de part et d'autre
-  des cartes sur ordinateur, désactivées au bout de la rangée ; `assets/js/carrousel.js`) s'insère sur n'importe quelle
-  page ; par défaut en bas de Formation. Une vidéo : composition `bcs/video`.
+  « Le billard en vidéo » (`bcs/videos`, `assets/js/carrousel.js`) s'insère sur n'importe quelle page ; par défaut
+  en bas de Formation. Le composant carrousel est le même partout : **sur ordinateur, flèches et points** (flèches de
+  part et d'autre des cartes, désactivées au bout de la rangée) ; **sur mobile, points seulement**. Une vidéo : composition `bcs/video`.
 
 ## Extension bcs-core
 

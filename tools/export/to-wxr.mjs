@@ -66,7 +66,6 @@ const STRUCTURAL_IDS = {
 	219: 'La page de Jean Noël',
 	222: 'La page de Jean Sancho',
 	142: 'Plan du site',
-	127: 'Archives de l\'ancien site (2010-2011)',
 };
 
 /** Pages parentes dont tous les descendants sont des résultats sportifs. */

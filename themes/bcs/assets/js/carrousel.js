@@ -5,11 +5,12 @@
  * - Points (pagination) : un point par position de la rangée, plein pour la position affichée ; un point touché
  *   amène sa carte. Quand plusieurs cartes tiennent à l'écran, les dernières n'ont pas de point à elles : la
  *   dernière position est la fin de la rangée. Tout tient à l'écran : pas de points.
- * - Flèches « précédentes / suivantes » (vidéos) : sur ordinateur, de part et d'autre des cartes, à mi-hauteur des
- *   images ; sur mobile, au-dessus de la rangée. Au bout de la rangée, la flèche de ce côté est désactivée.
+ * - Flèches « précédentes / suivantes » (vidéos), sur ordinateur seulement : de part et d'autre des cartes, à
+ *   mi-hauteur des images. Au bout de la rangée, la flèche de ce côté est désactivée. Sur mobile, pas de flèches
+ *   (masquées en CSS) : on fait défiler au doigt, les points disent où l'on est.
  *
- * Rangées : vidéos (groupe de classe bcs-videos, points et flèches, à toutes les tailles d'écran) ; cartes sur
- * mobile (colonnes ou grille de classe bcs-carrousel-mobile, points seulement, sur un petit écran).
+ * Rangées : vidéos (groupe de classe bcs-videos, à toutes les tailles d'écran : points, et flèches sur ordinateur) ;
+ * cartes sur mobile (colonnes ou grille de classe bcs-carrousel-mobile, points seulement, sur un petit écran).
  *
  * Sans JavaScript, les rangées défilent quand même (au doigt, barre de défilement).
  */

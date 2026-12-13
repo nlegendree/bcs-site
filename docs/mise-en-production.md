@@ -289,10 +289,9 @@ l'extension ne s'affichent plus.
 
 ### 6.5 Pages retirées et pages légales
 
-1. **Doublons et anciens articles** : passer en brouillon les pages 3455, 181 et 1681, et les 20 anciens articles
-   (liste dans `docs/adresses-des-pages.md`). BCS Core redirige leurs anciennes adresses.
-2. **Archives** (127) : la ranger sous Compétitions, avec l'identifiant `ancien-site`.
-3. **Pages légales** : créer « Mentions légales » (identifiant `mentions-legales`) et « Politique de cookies »
+1. **Doublons et anciens articles** : passer en brouillon les pages 3455, 181, 1681 et 127 (Archives de l'ancien
+   site), et les 20 anciens articles (liste dans `docs/adresses-des-pages.md`). BCS Core redirige leurs anciennes adresses.
+2. **Pages légales** : créer « Mentions légales » (identifiant `mentions-legales`) et « Politique de cookies »
    (identifiant `politique-de-cookies`), y insérer la composition du même nom et reprendre leur extrait
    (`PREVIEW_PAGES` de `tools/export/to-wxr.mjs`). Le pied de page les relie dès qu'elles existent.
 
