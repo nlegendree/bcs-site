@@ -24,6 +24,10 @@ installés sur le site existant. Le contenu actuel du site reste en place et doi
 - Styles de blocs dans `themes/bcs/styles/blocks/*.json` (styles `bcs-...`) et styles de sections dans
   `themes/bcs/styles/sections/section-1.json` à `section-5.json` (mêmes noms que le parent, qu'ils remplacent).
   Les interactions (survol, transitions, focus, mouvement réduit) sont dans `style.css`.
+- Sur mobile, une rangée de cartes côte à côte (étapes 1-2-3, offres, fiches et « Pour aller plus loin », équipes,
+  partenaires, accès) ne s'empile pas : elle défile en **carrousel**, avec un point par carte dessous (classe
+  `bcs-carrousel-mobile` sur les colonnes ou la grille, module `assets/js/carrousel.js`). Toute nouvelle rangée de
+  cartes de ce genre prend la même classe.
 - La page **Design system** (`/design-system/`, aperçu uniquement) affiche la composition `bcs/design-system` :
   tout nouvel élément du design system y est ajouté, pour pouvoir le montrer au club.
 
@@ -74,8 +78,9 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   (blocs de classe `bcs-facebook` ou `bcs-carte-google`, cartes `bcs-video`), et se modifie dans la page Politique de cookies.
 - Le club ajoute une vidéo avec le bloc natif **YouTube** (Intégration) : le thème remplace son rendu par une carte
   (`bcs_carte_youtube()`), et le serveur ne demande jamais rien à YouTube (`bcs_inscrire_youtube()`). La section
-  « Le billard en vidéo » (`bcs/videos`, carrousel, flèches `assets/js/carrousel.js`) s'insère sur n'importe quelle
-  page ; par défaut en bas de Formation. Une vidéo : composition `bcs/video`.
+  « Le billard en vidéo » (`bcs/videos`, `assets/js/carrousel.js`) s'insère sur n'importe quelle page ; par défaut
+  en bas de Formation. Le composant carrousel est le même partout : **sur ordinateur, flèches et points** (flèches de
+  part et d'autre des cartes, désactivées au bout de la rangée) ; **sur mobile, points seulement**. Une vidéo : composition `bcs/video`.
 
 ## Extension bcs-core
 
@@ -96,9 +101,15 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   du mois en cours en ancre `#mois-en-cours` (la page s'y ouvre). Autre saison : `/agenda/?saison=2025-2026`, par la
   liste « Saison » des filtres ou les liens du bas (`bcs_core_nav_saisons()`) ; en haut, seulement « Revenir à la
   saison en cours ». Pas de liens croisés agenda / résultats : une ligne qui a un résultat ou un compte rendu y mène
-  en entier, avec son étiquette de genre (jamais de lien « Voir le résultat »). Une saison passée n'est pas recopiée
-  en dates : elle se lit dans les résultats et les comptes rendus publiés (`bcs_core_entrees_agenda()`).
-  L'import de la page 140 part du début de la saison (1er septembre).
+  en entier, avec son étiquette de genre (jamais de lien « Voir le résultat »). Les saisons passées ont des dates
+  **reconstituées** (`wp bcs agenda reconstituer`, meta `bcs_reconstituee`) : une par résultat ou compte rendu, pour
+  que l'administration de l'agenda les montre ; sur le site, elles s'affichent comme leur résultat ou compte rendu
+  (`bcs_core_entrees_agenda()`), qui reste la source. L'import de la page 140 part du début de la saison (1er septembre).
+- Les filtres (agenda, résultats) ne s'appliquent qu'au bouton « Afficher » : cases à choix (radios en
+  pastilles `bcs-filtre`), jamais de rechargement au clic. Les archives des comptes rendus sont une **galerie de cartes
+  paginée** (`bcs/animations-contenu`, page 7188) ; celles des résultats, c'est la page Résultats elle-même, saison par
+  saison (la page Archives des compétitions, 7193, qui faisait doublon, est retirée). Les anciennes pages de saison
+  sont retirées et redirigées vers elles.
 - Les membres s'abonnent à l'agenda par un **flux iCalendar** servi par BCS Core (`includes/flux-agenda.php`) :
   `/agenda.ics` (`/?bcs_flux=agenda` en permaliens simples), dates depuis le 1er septembre de la saison en cours,
   heures du club en UTC, sinon journée entière. Chacun choisit ses dates (`bcs_core_choix_flux()`) : la vie du club
@@ -126,7 +137,7 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   « PL D1 – Journée 3 », PL pour Pierre Lescaut). Il est proposé, et reste modifiable à la main. Les archives de taxonomies
   (`/resultats/discipline/libre/`) restent disponibles et utilisent le même modèle.
 - Migration des anciennes pages (phase 3) : `wp bcs resultats migrer`, `wp bcs comptes-rendus migrer`,
-  `wp bcs agenda importer`, toujours avec `--dry-run` d'abord et `--annuler` possible ; mêmes IDs, état d'origine
+  `wp bcs agenda importer`, `wp bcs comptes-rendus titres` (galettes et AG au titre standard), toujours avec `--dry-run` d'abord et `--annuler` possible ; mêmes IDs, état d'origine
   gardé dans `bcs_origine` (détail dans `docs/analyse-resultats.md`, section 14). Le blueprint les lance.
 - Une page qui fait doublon n'est jamais gardée : elle est **retirée** (dépubliée) et BCS Core redirige (301) ses
   anciennes adresses vers sa remplaçante (`bcs_core_redirections()`, même liste que la clé `retirer` de
@@ -152,12 +163,24 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
 - Les pages s'ouvrent en entier dans l'éditeur (mode `template-locked`, réglé par le thème) : tout ce qui s'affiche
   dans le bandeau ou un modèle doit donc aussi s'afficher juste dans l'éditeur (liaisons de blocs déclarées des deux
   côtés, `assets/js/liaisons-editeur.js`).
+- Les **comptes rendus** se remplissent dans un formulaire (`includes/formulaire-compte-rendu.php`) : titre, date,
+  mise en page, photo de la carte, puis texte et photos de chaque partie de la composition `bcs/compte-rendu-…`,
+  et des **parties ajoutées** (intertitre, texte, photos), placées après une partie de la mise en page. Le texte garde
+  liens, gras, italique ; une photo est un média ou l'adresse d'une image de l'ancien site. Titre automatique des
+  évènements annuels : « Galette des rois 2027 » (`bcs_core_evenements_annuels()`). Le contenu en blocs
+  est écrit par le formulaire ; « Modifier la page dans l'éditeur » reste possible, et un compte rendu changé dans
+  l'éditeur s'ouvre ensuite dans l'éditeur (`bcs_cr_empreinte`). Les comptes rendus migrés passent au formulaire par
+  `wp bcs comptes-rendus formulaire` (réversible) ; ceux qui n'y entrent pas (tableau, vidéo) restent dans l'éditeur.
+- Liste de l'agenda (administration, la plus utilisée) : boutons « Modifier le … », « Voir », « Supprimer le … » ;
+  l'état (Publié, Brouillon…, À faire) dans sa colonne « État ». Filtres Genre, Lieu, État, Mois et Année
+  (`includes/liste-agenda.php`, à la place de la liste des mois de WordPress), tri sur toutes les colonnes, listes
+  au style du site (`assets/listes.js`). Une date d'équipe « Réception au club » a pour lieu « Au club ».
 - Saisie rapide (formulaires Résultat et Agenda) : une ligne de joueur vide s'ajoute dès qu'un joueur est nommé,
   la poule passe au joueur suivant, « B » s'écrit « Poule B » (`bcs_core_libelle_poule()`), chaque poule ou match
   crée sa ligne de feuille. Objectifs mesurés en phase 5 (`docs/analyse-resultats.md`, section 17) : à garder.
 - Guide du président : `docs/guide-contribution.md` ; reprise des accès, installation et migration :
   `docs/mise-en-production.md`. Le code s'installe par deux ZIP téléversés dans WordPress (`tools/paquets.sh`).
-- L'aperçu « président » (`playground/apercu-president.json`, généré par `set-branch.mjs`, jamais modifié à la main)
+- L'aperçu « président » (`playground/apercu-president.json`, généré par `set-branch.mjs`, jamais modifié à la main, rapide)
   ouvre l'administration simplifiée avec le compte de test `president-test` (rôle Éditeur).
 
 ## Compatibilité WordPress
@@ -219,9 +242,17 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/bcs-site/<branche>/playground/blueprint.json`
 - Le blueprint référence la branche de travail en trois endroits (thème, extension, `content.xml`) :
   sur une nouvelle branche, lancer `node tools/playground/set-branch.mjs`, qui met aussi à jour le lien du README.
-- Le même script génère `playground/apercu-visiteur.json` (le blueprint sans connexion, jamais modifié à la main) :
+- Le même script génère `playground/apercu-visiteur.json` (sans connexion, jamais modifié à la main) :
   c'est le **lien à partager** au club, avec `&mode=seamless&storage=temp` (liens dans le README).
   Le relancer après toute modification de `playground/blueprint.json`.
+- Les aperçus à partager (visiteur, président) sont **rapides** (une vingtaine de secondes) : ils installent le code
+  de la branche, puis restaurent `playground/instantane.zip` (base de données et médias du site complet, déjà migré)
+  au lieu de refaire l'import et les migrations. L'instantané se fabrique depuis le dépôt local avec
+  `node tools/playground/instantane.mjs` (le blueprint complet, quelques minutes) : **le relancer avant chaque commit**
+  qui change le contenu des pages ou des données (compositions `patterns/`, blueprint, migrations ou réglages de BCS Core,
+  `content.xml`, photos), sinon les aperçus partagés montrent l'ancien contenu. Le CSS, le JavaScript, les modèles
+  et le PHP d'affichage viennent de la branche : pas besoin de refaire l'instantané pour eux.
+  `playground/blueprint.json` reste l'aperçu complet (administrateur) et la référence.
 - Avant chaque push qui touche au blueprint, au thème ou à l'extension, valider `playground/blueprint.json`
   contre le schéma officiel (`https://playground.wordpress.net/blueprint-schema.json`), puis le faire tourner
   après le push avec le CLI de Playground, hors du dépôt :

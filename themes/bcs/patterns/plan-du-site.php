@@ -85,12 +85,6 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:list-item -->
 <li><a href="<?php echo esc_url( bcs_url( 'calendriers' ) ); ?>"><?php esc_html_e( 'Calendriers et classements', 'bcs' ); ?></a></li>
 <!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( bcs_url( 'archives' ) ); ?>"><?php esc_html_e( 'Archives des saisons passées', 'bcs' ); ?></a></li>
-<!-- /wp:list-item -->
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( bcs_url( 'ancien-site' ) ); ?>"><?php esc_html_e( 'Archives de l\'ancien site (2010-2011)', 'bcs' ); ?></a></li>
-<!-- /wp:list-item -->
 </ul>
 <!-- /wp:list -->
 </div>

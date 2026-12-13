@@ -32,8 +32,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
-<!-- wp:columns -->
-<div class="wp-block-columns">
+<!-- wp:columns {"className":"bcs-carrousel-mobile"} -->
+<div class="wp-block-columns bcs-carrousel-mobile">
 <!-- wp:column {"className":"is-style-bcs-carte"} -->
 <div class="wp-block-column is-style-bcs-carte">
 <?php $bcs_equipe_d1 = bcs_photo_url( 'equipe-d1' ) ? bcs_photo_url( 'equipe-d1' ) : 'https://www.billard-club-sottevillais.com/wp-content/uploads/2022/03/IMG_6057-1024x768.jpg'; // Photo provisoire, prise sur le site, en attendant celle de l'équipe. ?>

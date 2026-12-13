@@ -83,7 +83,19 @@ const titreGenere = ( form, donnees ) => {
 	if ( type === 'individuel' || type === 'equipe' ) {
 		return titreCompetition( form, type, tour );
 	}
+	if ( type === 'vie-du-club' ) {
+		return titreEvenementAnnuel( form.querySelector( 'select[data-bcs-modele]' ), valeur( form, 'bcs[date]' ) );
+	}
 	return '';
+};
+
+/** Galette des rois, assemblée générale : « Galette des rois 2027 » (bcs_core_titre_evenement_annuel()). */
+const titreEvenementAnnuel = ( liste, date ) => {
+	const m = /^(\d{4})-\d{2}-\d{2}$/.exec( date || '' );
+	if ( ! liste || ! m || ! [ 'galette', 'assemblee' ].includes( liste.value ) ) {
+		return '';
+	}
+	return `${ liste.options[ liste.selectedIndex ].text.trim() } ${ m[ 1 ] }`;
 };
 
 /** Total et issue de chaque rencontre de la journée (une par club rencontré). */
@@ -403,7 +415,7 @@ const devinerModele = ( form ) => {
 formulaires.forEach( ( form ) => {
 	form.classList.add( 'bcs-js-actif' );
 	form.querySelectorAll( '.bcs-sans-js' ).forEach( ( ligne ) => ligne.remove() );
-	const donnees = JSON.parse( form.dataset.bcsDonnees || '{"tours":{},"mois":[],"joueurs":{},"effectifs":{},"groupes":{}}' );
+	const donnees = JSON.parse( form.dataset.bcsDonnees || '{"tours":{},"joueurs":{},"effectifs":{},"groupes":{}}' );
 	const titre = form.querySelector( '[data-bcs-titre]' );
 	const joueurs = indexJoueurs( donnees );
 
@@ -527,6 +539,46 @@ formulaires.forEach( ( form ) => {
 		if ( media ) {
 			e.preventDefault();
 			ouvrirMediatheque( media );
+		}
+	} );
+
+	// Réception au club : le lieu devient « Au club » (et se vide au déplacement, s'il l'était).
+	const majLieuDomicile = () => {
+		const lieu = form.querySelector( 'input[name="bcs[lieu]"]' );
+		const choix = form.querySelector( 'input[name="bcs[domicile]"]:checked' );
+		if ( ! lieu || ! choix || coche( form, 'bcs[type]' ) !== 'equipe' ) {
+			return;
+		}
+		if ( choix.value === '1' && lieu.value.trim() === '' ) {
+			lieu.value = 'Au club';
+		} else if ( choix.value !== '1' && lieu.value.trim() === 'Au club' ) {
+			lieu.value = '';
+		}
+	};
+	form.addEventListener( 'change', ( e ) => {
+		if ( e.target.matches( 'input[name="bcs[domicile]"], input[name="bcs[type]"]' ) ) {
+			majLieuDomicile();
+		}
+	} );
+
+	// Compte rendu : les parties suivent la mise en page choisie ; le titre d'une galette ou d'une assemblée
+	// générale suit la mise en page et la date, tant qu'il n'a pas été écrit à la main.
+	const crTitre = form.querySelector( '#bcs-cr-titre' );
+	const crModele = form.querySelector( '[data-bcs-cr-modele]' );
+	const crDate = form.querySelector( '#bcs-cr-date' );
+	let crAuto = crTitre ? titreEvenementAnnuel( crModele, crDate && crDate.value ) : '';
+	form.addEventListener( 'change', ( e ) => {
+		if ( e.target.matches( '[data-bcs-cr-modele]' ) ) {
+			form.querySelectorAll( '[data-bcs-cr-format]' ).forEach( ( bloc ) => {
+				bloc.hidden = bloc.dataset.bcsCrFormat !== e.target.value;
+			} );
+		}
+		if ( crTitre && e.target.matches( '[data-bcs-cr-modele], #bcs-cr-date' ) ) {
+			const propose = titreEvenementAnnuel( crModele, crDate && crDate.value );
+			if ( propose && ( crTitre.value.trim() === '' || crTitre.value.trim() === crAuto ) ) {
+				crTitre.value = propose;
+			}
+			crAuto = propose;
 		}
 	} );
 

@@ -436,6 +436,194 @@
 	color: #1e5a2c;
 }
 
+.bcs-etat--a-faire {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+/* ---------- Liste de l'agenda : filtres Genre, Lieu, État, Mois, Année ---------- */
+
+/* La barre d'outils au-dessus du tableau prend la hauteur des filtres. */
+.post-type-bcs_agenda .tablenav.top {
+	height: auto;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 8px;
+	align-items: flex-end;
+}
+
+.post-type-bcs_agenda .tablenav.top .actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+	float: none;
+	padding: 0;
+	overflow: visible;
+}
+
+.post-type-bcs_agenda .tablenav.top .tablenav-pages {
+	margin-left: auto;
+	float: none;
+}
+
+.bcs-filtres-admin {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+}
+
+.bcs-filtre-admin {
+	width: 12rem;
+}
+
+.bcs-filtre-admin--lieu {
+	width: 14rem;
+}
+
+.wp-core-ui .bcs-filtres-admin select,
+.wp-core-ui .bcs-filtres-admin input[type="text"] {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	min-height: 44px;
+	margin: 0;
+	padding: 6px 28px 6px 10px;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.wp-core-ui .bcs-filtres-admin input[type="text"] {
+	height: 44px;
+	padding-right: 10px;
+}
+
+.wp-core-ui .tablenav.top #post-query-submit,
+.wp-core-ui .tablenav.top .bulkactions .button,
+.wp-core-ui .tablenav.top .bulkactions select {
+	min-height: 44px;
+	margin: 0;
+	padding: 0 16px;
+	font-size: 15px;
+}
+
+.wp-core-ui .tablenav.top .bulkactions select {
+	padding-right: 28px;
+}
+
+.bcs-filtres-admin__effacer {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 15px;
+}
+
+/* Colonnes triables : l'en-tête entier est la cible. */
+.post-type-bcs_agenda .wp-list-table th.sortable a,
+.post-type-bcs_agenda .wp-list-table th.sorted a {
+	min-height: 28px;
+}
+
+/* ---------- Formulaire d'un compte rendu ---------- */
+
+.bcs-form--compte-rendu textarea {
+	width: 100%;
+	min-height: 8em;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.bcs-cr-partie-form {
+	min-width: 0;
+}
+
+.bcs-cr-partie-form > legend.bcs-bloc__titre {
+	float: left;
+	width: 100%;
+	padding: 0;
+}
+
+.bcs-cr-partie-form > legend + * {
+	clear: both;
+}
+
+.bcs-cr-photos__liste {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.bcs-cr-photos__liste li {
+	display: grid;
+	gap: 4px;
+	justify-items: start;
+	margin: 0;
+}
+
+.bcs-cr-photos__liste img {
+	width: 96px;
+	height: 96px;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.bcs-cr-photos input[type="file"] {
+	width: 100%;
+	max-width: 100%;
+	font-size: 15px;
+}
+
+.bcs-cr-photos input[type="file"]::file-selector-button {
+	min-height: 44px;
+	margin-right: 12px;
+	padding: 6px 16px;
+	border: 1px solid var(--bcs-bleu);
+	border-radius: 4px;
+	background: #fff;
+	color: var(--bcs-bleu);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* Liste de l'agenda : les boutons d'un contenu relié restent sur une ou deux lignes. */
+.fixed .column-bcs_resultat {
+	width: 22em;
+}
+
+/* Résultat ou compte rendu relié à une date : boutons clairs, l'état dans sa colonne. */
+.bcs-actions-lie {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.wp-core-ui .bcs-actions-lie .button {
+	min-height: 36px;
+	line-height: 34px;
+}
+
+.wp-core-ui .bcs-actions-lie .bcs-bouton-supprimer {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+.wp-core-ui .bcs-actions-lie .bcs-bouton-supprimer:hover,
+.wp-core-ui .bcs-actions-lie .bcs-bouton-supprimer:focus {
+	border-color: #8a2424;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.fixed .column-bcs_etat {
+	width: 9em;
+}
+
 .bcs-discret {
 	color: #646970;
 }

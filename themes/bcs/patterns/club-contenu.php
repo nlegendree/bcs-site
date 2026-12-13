@@ -347,8 +347,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
-<!-- wp:group {"style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"13rem"}} -->
-<div class="wp-block-group">
+<!-- wp:group {"className":"bcs-carrousel-mobile","style":{"spacing":{"blockGap":"16px"}},"layout":{"type":"grid","columnCount":4,"minimumColumnWidth":"13rem"}} -->
+<div class="wp-block-group bcs-carrousel-mobile">
 <!-- wp:group {"className":"is-style-bcs-carte","layout":{"type":"default"},"style":{"spacing":{"blockGap":"12px"}}} -->
 <div class="wp-block-group is-style-bcs-carte">
 <!-- wp:group {"className":"bcs-partenaire","layout":{"type":"flex","orientation":"vertical","justifyContent":"center","verticalAlignment":"center"}} -->

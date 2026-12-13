@@ -44,7 +44,6 @@ const STRUCTURAL_IDS = {
 	14916: 'Résultats sportifs (liste de la saison en cours)',
 	16734: 'Résultats sportifs saison 2025/2026',
 	14934: 'Informations sportives (calendriers)',
-	7193: 'Archives compétition',
 	35: 'Vie du club',
 	15811: 'Vie du club : année 2024/2025',
 	7188: 'Archives animation',
@@ -66,7 +65,6 @@ const STRUCTURAL_IDS = {
 	219: 'La page de Jean Noël',
 	222: 'La page de Jean Sancho',
 	142: 'Plan du site',
-	127: 'Archives de l\'ancien site (2010-2011)',
 };
 
 /** Pages parentes dont tous les descendants sont des résultats sportifs. */
@@ -158,6 +156,11 @@ const PREVIEW_CONTENT = {
 		pattern: 'bcs/fiches-jean-sancho',
 		title: 'La page de Jean Sancho',
 		excerpt: 'Trois fiches d\'un joueur de Pau : la direction de la 2 dans les points d\'échelle et deux systèmes à deux bandes.',
+	},
+	7188: {
+		pattern: 'bcs/animations-contenu',
+		title: 'Toutes les animations',
+		excerpt: 'Les comptes rendus des soirées, galettes, assemblées et sorties du club depuis 2011.',
 	},
 	14934: {
 		pattern: 'bcs/calendriers-contenu',

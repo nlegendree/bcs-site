@@ -1,6 +1,7 @@
 <?php
 /**
  * Comptes rendus (articles) écrits depuis une date de l'agenda : « Écrire le compte rendu ».
+ * Ils se remplissent dans un formulaire (includes/formulaire-compte-rendu.php) ; l'éditeur de blocs reste possible.
  *
  * Le nouvel article reçoit le titre de la date et la mise en page choisie (composition bcs/compte-rendu-…
  * du thème : Tournoi ou soirée de jeu, Soirée festive, Galette des rois, Assemblée générale, Autre). À la première publication, il prend la date
@@ -49,29 +50,39 @@ function bcs_core_contenu_modele( string $modele ): string {
 }
 
 /**
- * Titre du nouvel article : celui de la date (« Galette des rois »), suivi de l'année pour les évènements annuels,
- * ou de la date complète pour les soirées de jeu, qui reviennent plusieurs fois par saison
+ * Titre proposé pour un compte rendu écrit depuis une date d'agenda : celui de la date (« Galette des rois »),
+ * suivi de l'année pour les évènements annuels, ou de la date complète pour les soirées de jeu
  * (« Soirée 5 quilles – 20 février 2026 »).
  *
- * @param string  $titre Titre proposé.
- * @param WP_Post $post  Nouvel article.
+ * @param int $agenda Date d'agenda.
  */
-function bcs_core_titre_compte_rendu( string $titre, WP_Post $post ): string {
-	$agenda = 'post' === $post->post_type ? bcs_core_agenda_depuis() : 0;
-	if ( ! $agenda ) {
-		return $titre;
-	}
+function bcs_core_titre_propose_compte_rendu( int $agenda ): string {
 	$intitule = get_post_field( 'post_title', $agenda, 'raw' );
 	$date     = (string) get_post_meta( $agenda, 'bcs_date', true );
 	$annee    = substr( $date, 0, 4 );
 	if ( 'formation' === bcs_core_terme( $agenda, 'bcs_genre', 'slug' ) ) {
 		return $intitule;
 	}
+	$annuel = bcs_core_titre_evenement_annuel( bcs_core_modele_cr( get_post_meta( $agenda, 'bcs_modele_cr', true ) ), $date );
+	if ( '' !== $annuel ) {
+		return $annuel;
+	}
 	if ( 'jeu' === bcs_core_modele_cr( get_post_meta( $agenda, 'bcs_modele_cr', true ) ) && bcs_core_date_valide( $date ) ) {
 		/* translators: 1: intitulé de la date d'agenda, 2: date de l'évènement. */
 		return sprintf( __( '%1$s – %2$s', 'bcs-core' ), $intitule, wp_date( 'j F Y', (int) strtotime( $date . ' 12:00:00 UTC' ), new DateTimeZone( 'UTC' ) ) );
 	}
 	return str_contains( $intitule, $annee ) ? $intitule : trim( $intitule . ' ' . $annee );
+}
+
+/**
+ * Titre du nouvel article (éditeur de blocs) : celui proposé par la date d'agenda.
+ *
+ * @param string  $titre Titre proposé.
+ * @param WP_Post $post  Nouvel article.
+ */
+function bcs_core_titre_compte_rendu( string $titre, WP_Post $post ): string {
+	$agenda = 'post' === $post->post_type ? bcs_core_agenda_depuis() : 0;
+	return $agenda ? bcs_core_titre_propose_compte_rendu( $agenda ) : $titre;
 }
 add_filter( 'default_title', 'bcs_core_titre_compte_rendu', 10, 2 );
 

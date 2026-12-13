@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.11.0
+Version: 0.14.3
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -3382,7 +3382,15 @@ mark.has-jaune-background-color {
 	gap: 20px;
 }
 
-.bcs-agenda__filtres > ul {
+/* Types de date de l'agenda : des boutons radio en pastilles ; rien ne se recharge avant « Afficher ». */
+.bcs-agenda__genres {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.bcs-agenda__genres > ul {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
@@ -3405,6 +3413,35 @@ mark.has-jaune-background-color {
 
 .bcs-filtre.bcs-pastille--active:hover {
 	background: var(--wp--preset--color--contrast);
+}
+
+.bcs-filtre {
+	position: relative;
+	cursor: pointer;
+}
+
+.bcs-filtre input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.bcs-filtre:has(input:checked) {
+	border-color: var(--wp--preset--color--contrast);
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+.bcs-filtre:has(input:checked).bcs-pastille--individuel::before {
+	background: var(--wp--preset--color--base);
+}
+
+.bcs-filtre:has(input:focus-visible) {
+	outline: 3px solid var(--wp--preset--color--accent-1);
+	outline-offset: 3px;
 }
 
 .bcs-pastille--tout::before {
@@ -3895,18 +3932,10 @@ html:has(:is(.bcs-abonnement, .bcs-panneau):popover-open) {
 	color: inherit;
 }
 
+/* Composant carrousel : sur ordinateur, flèches de part et d'autre des cartes et points dessous ;
+   sur mobile, points seulement (on fait défiler au doigt). */
 .bcs-carrousel__nav {
-	display: flex;
-	justify-content: flex-end;
-	gap: 12px;
-}
-
-.bcs-carrousel__nav[hidden] {
 	display: none;
-}
-
-.bcs-carrousel__nav + .bcs-videos {
-	margin-block-start: 14px;
 }
 
 .bcs-carrousel__fleche {
@@ -3920,15 +3949,176 @@ html:has(:is(.bcs-abonnement, .bcs-panneau):popover-open) {
 	background: transparent;
 	color: inherit;
 	cursor: pointer;
+	transition: background-color var(--wp--custom--duree), opacity var(--wp--custom--duree);
 }
 
 .bcs-carrousel__fleche:hover:not(:disabled) {
 	background: rgb(255 255 255 / 14%);
 }
 
+/* Au bout de la rangée, la flèche de ce côté est désactivée : pâle, et rien ne se passe au clic. */
 .bcs-carrousel__fleche:disabled {
 	opacity: 0.35;
 	cursor: default;
+}
+
+/* Sur ordinateur : une flèche de chaque côté des cartes, à mi-hauteur des images (fond plein, pour rester
+ * lisible si elle déborde sur une image). */
+@media (min-width: 782px) {
+	.bcs-carrousel {
+		position: relative;
+	}
+
+	.bcs-carrousel > .bcs-carrousel__nav {
+		position: absolute;
+		inset: 0;
+		z-index: 2;
+		display: block;
+		pointer-events: none;
+	}
+
+	.bcs-carrousel > .bcs-carrousel__nav[hidden] {
+		display: none;
+	}
+
+	.bcs-carrousel .bcs-carrousel__fleche {
+		position: absolute;
+		top: var(--bcs-carrousel-milieu, 50%);
+		width: 56px;
+		height: 56px;
+		background: #1E2632;
+		box-shadow: 0 4px 16px rgb(0 0 0 / 35%);
+		transform: translateY(-50%);
+		pointer-events: auto;
+	}
+
+	.bcs-carrousel .bcs-carrousel__fleche:hover:not(:disabled) {
+		background: #2E3846;
+	}
+
+	/* Dans la marge de la page quand elle est assez large, sinon à cheval sur le bord des cartes. */
+	.bcs-carrousel .bcs-carrousel__fleche--arriere {
+		left: max(-72px, calc(4px - var(--wp--style--root--padding-left, 28px)));
+	}
+
+	.bcs-carrousel .bcs-carrousel__fleche--avant {
+		right: max(-72px, calc(4px - var(--wp--style--root--padding-right, 28px)));
+	}
+}
+
+/* Points sous les vidéos : à toutes les tailles d'écran, sans barre de défilement. */
+.bcs-carrousel + .bcs-carrousel__points {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	margin-block-start: 6px;
+}
+
+.bcs-carrousel + .bcs-carrousel__points[hidden] {
+	display: none;
+}
+
+.bcs-carrousel:has(+ .bcs-carrousel__points:not([hidden])) .bcs-videos {
+	scrollbar-width: none;
+}
+
+.bcs-carrousel:has(+ .bcs-carrousel__points:not([hidden])) .bcs-videos::-webkit-scrollbar {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bcs-carrousel__fleche {
+		transition: none;
+	}
+}
+
+/* Cartes en carrousel sur mobile (classe bcs-carrousel-mobile, posée sur des colonnes ou une grille de cartes :
+ * étapes 1-2-3, fiches, équipes, partenaires…). Sur un petit écran, les cartes ne s'empilent plus : elles
+ * défilent en une rangée, au doigt, la suivante dépassant au bord pour inviter à glisser. Le module
+ * carrousel.js ajoute dessous un point par carte (pagination). Sur un grand écran, rien ne change. */
+.bcs-carrousel__points {
+	display: none;
+}
+
+@media (max-width: 781px) {
+	/* :not(#bcs) : plus fort que les règles de WordPress pour les colonnes et les grilles sur mobile. */
+	.bcs-carrousel-mobile:not(#bcs) {
+		display: flex !important;
+		flex-wrap: nowrap !important;
+		align-items: stretch !important;
+		gap: 16px !important;
+		padding-block: 6px 10px; /* La place de l'ombre et du soulèvement des cartes. */
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+	}
+
+	.bcs-carrousel-mobile:not(#bcs) > * {
+		flex: 0 0 min(85%, 22rem) !important;
+		box-sizing: border-box;
+		min-width: 0;
+		max-width: none;
+		margin: 0 !important;
+		scroll-snap-align: start;
+	}
+
+	/* Avec les points, la barre de défilement n'est plus utile. */
+	.bcs-carrousel-mobile:has(+ .bcs-carrousel__points:not([hidden])) {
+		scrollbar-width: none;
+	}
+
+	.bcs-carrousel-mobile:has(+ .bcs-carrousel__points:not([hidden]))::-webkit-scrollbar {
+		display: none;
+	}
+
+	.bcs-carrousel__points {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin-block-start: 0 !important;
+	}
+
+	.bcs-carrousel__points[hidden] {
+		display: none;
+	}
+}
+
+/* Un point : une cible de 44 px autour d'un rond de 12 px ; celui de la carte affichée est plein et allongé. */
+.bcs-carrousel__point {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.bcs-carrousel__point::before {
+	content: "";
+	box-sizing: border-box;
+	width: 12px;
+	height: 12px;
+	border: 2px solid currentColor;
+	border-radius: 6px;
+	transition: width var(--wp--custom--duree), background-color var(--wp--custom--duree);
+}
+
+.bcs-carrousel__point[aria-current="true"]::before {
+	width: 28px;
+	background: currentColor;
+}
+
+.bcs-carrousel__point:hover:not([aria-current="true"])::before {
+	background: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bcs-carrousel__point::before {
+		transition: none;
+	}
 }
 
 /* Prochaine date sous un résultat : pas de marge en trop. */
@@ -4569,7 +4759,7 @@ html:has(:is(.bcs-abonnement, .bcs-panneau):popover-open) {
 		}
 
 		/* Agenda : un lien par ligne, sur toute la largeur. */
-		.bcs-panneau[popover] > ul {
+		.bcs-panneau[popover] .bcs-agenda__genres > ul {
 			flex-direction: column;
 			gap: 10px;
 			padding: 12px 0 4px;

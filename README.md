@@ -6,7 +6,8 @@ Tout le contenu existant est gardé, et les anciennes adresses continuent de mar
 
 ## Voir l'aperçu
 
-Les liens s'ouvrent dans le navigateur, sans rien installer. Le premier chargement prend 1 à 2 minutes.
+Les liens s'ouvrent dans le navigateur, sans rien installer. Les liens du club et du président s'ouvrent
+en une vingtaine de secondes ; celui du webmestre reconstruit tout le site et prend plusieurs minutes.
 Ils montrent toujours le dernier état du travail, et rien de ce qu'on y fait n'est enregistré.
 
 **Pour le club** : le site comme un internaute le verra. C'est le lien à partager.
@@ -76,8 +77,10 @@ Le **design system** (couleurs, boutons, cartes, listes…) se voit à l'adresse
 themes/bcs/          Thème enfant de Twenty Twenty-Five (thème à blocs)
 plugins/bcs-core/    Extension : résultats, agenda, comptes rendus, flux /agenda.ics, infos du club,
                      administration simplifiée, migration des anciennes pages, redirections
-playground/          Aperçu : blueprints, contenu importé (content.xml, généré), photos fournies par le club
-tools/playground/    set-branch.mjs : fait pointer l'aperçu sur une branche
+playground/          Aperçu : blueprints, contenu importé (content.xml, généré), instantané des aperçus
+                     rapides (instantane.zip, généré), photos fournies par le club
+tools/playground/    set-branch.mjs : fait pointer l'aperçu sur une branche ; instantane.mjs : fabrique
+                     l'instantané
 tools/export/        Récupération du contenu du site actuel, adresses des pages (adresses.json)
 tools/paquets.sh     Fabrique les deux ZIP à installer
 docs/                Documentation (tableau ci-dessus)
@@ -92,6 +95,14 @@ Faire pointer l'aperçu sur la branche courante (à relancer après toute modifi
 
 ```bash
 node tools/playground/set-branch.mjs
+```
+
+Refaire l'instantané des aperçus rapides (base de données et médias du site complet), avant chaque commit qui
+change le contenu des pages ou des données (compositions, blueprint, migrations, content.xml, photos) (quelques minutes ; derrière un proxy, ajouter
+`NODE_USE_ENV_PROXY=1`) :
+
+```bash
+node tools/playground/instantane.mjs
 ```
 
 Récupérer le contenu du site actuel (Node 22 ou plus ; derrière un proxy, ajouter `NODE_USE_ENV_PROXY=1`) :

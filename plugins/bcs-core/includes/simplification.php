@@ -213,8 +213,6 @@ function bcs_core_noms_pages_du_site(): array {
 		222   => __( 'Fiches : Jean Sancho', 'bcs-core' ),
 		43    => __( 'Compétitions', 'bcs-core' ),
 		14934 => __( 'Calendriers et classements', 'bcs-core' ),
-		7193  => __( 'Archives des compétitions', 'bcs-core' ),
-		127   => __( 'Ancien site', 'bcs-core' ),
 		75    => __( 'Le club', 'bcs-core' ),
 		188   => __( 'Histoire du club', 'bcs-core' ),
 		195   => __( 'Histoire du billard', 'bcs-core' ),

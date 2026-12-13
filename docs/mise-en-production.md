@@ -227,6 +227,7 @@ et photos à venir). Les compositions les retrouvent toutes seules :
 | `herve-famchon.jpg` | Formation | Un emplacement « Photo d'Hervé Famchon à fournir » |
 | `equipe-d1.jpg`, `equipe-d4.jpg`, `equipe-d6.jpg` | Compétitions | Une photo provisoire, prise sur le site |
 | `logo-ffb.png`, `logo-ligue-normandie.png`, `logo-kozoom.png` | Bandeau des partenaires, Le club | Le nom du partenaire, en texte |
+| `label-club-ecole-2027.jpg` | Formation (label fédéral Club-école 2026-2027) | L'ancienne image du label |
 
 Le bandeau des partenaires se modifie dans Apparence > Éditeur > Compositions > Parties de modèle > Partenaires.
 
@@ -253,6 +254,7 @@ composition indiquée (catégorie « Billard Club Sottevillais »). Changer auss
 | Informations sportives (14934) | Compétitions : calendriers | Calendriers et classements |
 | L'histoire du club (188) | Le club : histoire du club | L'histoire du club |
 | L'histoire du billard (195) | Le club : histoire du billard | L'histoire du billard |
+| Vie du club, archives (7188) | Vie du club : toutes les animations | Toutes les animations |
 
 Bon à savoir :
 
@@ -286,10 +288,9 @@ l'extension ne s'affichent plus.
 
 ### 6.5 Pages retirées et pages légales
 
-1. **Doublons et anciens articles** : passer en brouillon les pages 3455, 181 et 1681, et les 20 anciens articles
-   (liste dans `docs/adresses-des-pages.md`). BCS Core redirige leurs anciennes adresses.
-2. **Archives** (127) : la ranger sous Compétitions, avec l'identifiant `ancien-site`.
-3. **Pages légales** : créer « Mentions légales » (identifiant `mentions-legales`) et « Politique de cookies »
+1. **Doublons et anciens articles** : passer en brouillon les pages 3455, 181, 1681, 127 (Archives de l'ancien
+   site) et 7193 (Archives des compétitions), et les 20 anciens articles (liste dans `docs/adresses-des-pages.md`). BCS Core redirige leurs anciennes adresses.
+2. **Pages légales** : créer « Mentions légales » (identifiant `mentions-legales`) et « Politique de cookies »
    (identifiant `politique-de-cookies`), y insérer la composition du même nom et reprendre leur extrait
    (`PREVIEW_PAGES` de `tools/export/to-wxr.mjs`). Le pied de page les relie dès qu'elles existent.
 
@@ -309,7 +310,7 @@ Rien à régler pour :
 
 ## 7. Migration des anciennes pages
 
-Cinq commandes WP-CLI, **dans cet ordre** (celui du blueprint de l'aperçu), lancées en SSH depuis le dossier du
+Sept commandes WP-CLI, **dans cet ordre** (celui du blueprint de l'aperçu), lancées en SSH depuis le dossier du
 site. Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande dit ce qu'elle ferait.
 
 | Ordre | Commande | Ce qu'elle fait |
@@ -318,7 +319,10 @@ site. Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande
 | 2 | `wp bcs lieux importer` | Liste des lieux, d'après les anciens résultats |
 | 3 | `wp bcs resultats migrer` | Pages de résultats → fiches Résultat, sous le même ID |
 | 4 | `wp bcs comptes-rendus migrer` | Pages de la vie du club → comptes rendus, sous le même ID |
-| 5 | `wp bcs agenda importer` | Dates de la saison en cours (depuis le 1er septembre) de l'ancienne page Agenda (140), reliées aux résultats du même jour |
+| 5 | `wp bcs comptes-rendus formulaire` | Comptes rendus repris → formulaire des comptes rendus : le texte rangé dans les parties de la mise en page (ou des parties ajoutées, à leur place), les images en photos. Ceux qui ont un tableau ou une vidéo (3 sur 114) restent tels quels, dans l'éditeur |
+| 6 | `wp bcs agenda importer` | Dates de la saison en cours (depuis le 1er septembre) de l'ancienne page Agenda (140), reliées aux résultats du même jour |
+| 7 | `wp bcs agenda reconstituer` | Une date d'agenda pour chaque résultat et compte rendu qui n'en a pas (saisons passées, environ 900 dates) : l'agenda de l'administration montre toutes les saisons, l'agenda du site ne change pas |
+| 8 | `wp bcs comptes-rendus titres` | Titre standard pour les galettes et assemblées générales reprises (« Galette 2013 » → « Galette des rois 2013 », « Assemblée Générale du 8 juin 2013 » → « Assemblée générale 2013 »), et pour leur date d'agenda ; les adresses ne changent pas |
 
 ### 7.1 Essai à blanc et rapports
 
@@ -339,7 +343,19 @@ wp bcs comptes-rendus migrer --dry-run --rapport=comptes-rendus.csv
 ```
 
 ```bash
+wp bcs comptes-rendus formulaire --dry-run --rapport=comptes-rendus-formulaire.csv
+```
+
+```bash
 wp bcs agenda importer --dry-run
+```
+
+```bash
+wp bcs agenda reconstituer --dry-run
+```
+
+```bash
+wp bcs comptes-rendus titres --dry-run
 ```
 
 > À l'essai, les résultats ne connaissent pas encore les joueurs et lieux que les commandes 1 et 2 ajouteraient :
@@ -392,7 +408,19 @@ wp bcs comptes-rendus migrer --rapport=comptes-rendus-fait.csv
 ```
 
 ```bash
+wp bcs comptes-rendus formulaire --rapport=comptes-rendus-formulaire-fait.csv
+```
+
+```bash
 wp bcs agenda importer
+```
+
+```bash
+wp bcs agenda reconstituer
+```
+
+```bash
+wp bcs comptes-rendus titres
 ```
 
 Chaque commande finit par un bilan (« 518 contenus : 518 migrée, … »). Garder les rapports : ils disent ce qui
@@ -459,7 +487,19 @@ Du plus léger au plus radical. Chaque commande d'annulation accepte aussi `--dr
 **inverse** :
 
 ```bash
+wp bcs comptes-rendus titres --annuler
+```
+
+```bash
+wp bcs agenda reconstituer --annuler
+```
+
+```bash
 wp bcs agenda importer --annuler
+```
+
+```bash
+wp bcs comptes-rendus formulaire --annuler
 ```
 
 ```bash

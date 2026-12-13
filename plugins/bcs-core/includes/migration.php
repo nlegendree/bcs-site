@@ -793,8 +793,20 @@ function bcs_core_supprimer_fiches_legeres( bool $essai ): int {
  * @return int Nombre de sommaires retirés.
  */
 function bcs_core_retirer_sommaires( bool $essai ): int {
+	return bcs_core_retirer_pages( array_keys( bcs_core_sommaires_saison() ), $essai );
+}
+
+/**
+ * Dépublie des pages remplacées par une liste automatique (sommaires de saison, archives des animations), en
+ * retenant leur statut, leur adresse et leurs dates pour l'annulation.
+ *
+ * @param int[] $ids   Pages.
+ * @param bool  $essai Ne rien écrire.
+ * @return int Nombre de pages retirées.
+ */
+function bcs_core_retirer_pages( array $ids, bool $essai ): int {
 	$retires = 0;
-	foreach ( array_keys( bcs_core_sommaires_saison() ) as $id ) {
+	foreach ( $ids as $id ) {
 		if ( 'publish' !== get_post_status( $id ) ) {
 			continue;
 		}
@@ -831,8 +843,19 @@ function bcs_core_retirer_sommaires( bool $essai ): int {
  * @return int Nombre de sommaires remis.
  */
 function bcs_core_remettre_sommaires( bool $essai ): int {
+	return bcs_core_remettre_pages( array_keys( bcs_core_sommaires_saison() ), $essai );
+}
+
+/**
+ * Remet en ligne des pages retirées par bcs_core_retirer_pages().
+ *
+ * @param int[] $ids   Pages.
+ * @param bool  $essai Ne rien écrire.
+ * @return int Nombre de pages remises.
+ */
+function bcs_core_remettre_pages( array $ids, bool $essai ): int {
 	$remis = 0;
-	foreach ( array_keys( bcs_core_sommaires_saison() ) as $id ) {
+	foreach ( $ids as $id ) {
 		$avant = get_post_meta( $id, 'bcs_sommaire_statut', true );
 		if ( ! is_array( $avant ) || empty( $avant['post_status'] ) ) {
 			continue;
@@ -1222,4 +1245,157 @@ function bcs_core_relier_date_au_resultat( int $date ): int {
 		}
 	}
 	return 0;
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Dates reconstituées : l'agenda des saisons passées, tiré des résultats et des comptes rendus
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Donne une date d'agenda (meta bcs_reconstituee) à chaque résultat et à chaque compte rendu publié qui n'en a pas :
+ * l'administration de l'agenda montre alors toutes les saisons, avec « Modifier le résultat » ou
+ * « Modifier le compte rendu » sur chaque date passée. Sur le site, une date reconstituée s'affiche comme
+ * son résultat ou son compte rendu (bcs_core_entrees_agenda()) : l'agenda public ne change pas.
+ *
+ * @param bool $essai Ne rien écrire.
+ * @return array<int, array{date:string, titre:string, genre:string, etat:string}>
+ */
+function bcs_core_reconstituer_agenda( bool $essai ): array {
+	$lignes   = array();
+	$contenus = array();
+
+	foreach ( get_posts(
+		array(
+			'post_type'      => 'bcs_resultat',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	) as $id ) {
+		$r = bcs_core_resultat( (int) $id );
+		$contenus[] = array(
+			'id'     => (int) $id,
+			'jour'   => $r['date'],
+			'genre'  => $r['type'],
+			'termes' => array(
+				'bcs_discipline' => $r['discipline'] ? array( (int) $r['discipline']->term_id ) : array(),
+				'bcs_niveau'     => $r['niveau'] ? array( (int) $r['niveau']->term_id ) : array(),
+				'bcs_equipe'     => $r['equipe'] ? array( (int) $r['equipe']->term_id ) : array(),
+			),
+			'metas'  => array(
+				'bcs_tour'        => $r['tour'],
+				'bcs_lieu'        => $r['lieu'],
+				'bcs_adversaire'  => $r['adversaire'],
+				'bcs_domicile'    => $r['domicile'] ? '1' : '',
+				'bcs_resultat_id' => (int) $id,
+			),
+		);
+	}
+
+	foreach ( get_posts(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'no_found_rows'  => true,
+			'meta_key'       => 'bcs_modele_cr', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+		)
+	) as $article ) {
+		$contenus[] = array(
+			'id'     => (int) $article->ID,
+			'jour'   => bcs_core_jour_du_compte_rendu( $article ),
+			'genre'  => 'vie-du-club',
+			'termes' => array(),
+			'metas'  => array(
+				'bcs_modele_cr'       => bcs_core_modele_cr( get_post_meta( $article->ID, 'bcs_modele_cr', true ) ),
+				'bcs_jeu'             => (string) get_post_meta( $article->ID, 'bcs_jeu', true ),
+				'bcs_compte_rendu_id' => (int) $article->ID,
+			),
+		);
+	}
+
+	wp_defer_term_counting( true );
+	foreach ( $contenus as $c ) {
+		$titre = html_entity_decode( get_the_title( $c['id'] ), ENT_QUOTES, 'UTF-8' );
+		$ligne = array(
+			'date'  => $c['jour'],
+			'titre' => $titre,
+			'genre' => $c['genre'],
+			'etat'  => 'créée',
+		);
+		$lie = (int) get_post_meta( $c['id'], 'bcs_agenda_id', true );
+		if ( $lie && get_post( $lie ) ) {
+			continue; // Déjà une date dans l'agenda (même en brouillon) : rien à reconstituer.
+		}
+		if ( ! bcs_core_date_valide( $c['jour'] ) || $c['jour'] > current_time( 'Y-m-d' ) ) {
+			$ligne['etat'] = 'ignorée : date inconnue ou à venir';
+			$lignes[]      = $ligne;
+			continue;
+		}
+		if ( ! $essai ) {
+			$date = wp_insert_post(
+				array(
+					'post_type'   => 'bcs_agenda',
+					'post_status' => 'publish',
+					'post_title'  => $titre,
+					'post_date'   => $c['jour'] . ' 12:00:00',
+					'meta_input'  => array_filter( $c['metas'] ) + array(
+						'bcs_date'         => $c['jour'],
+						'bcs_reconstituee' => 1,
+					),
+				),
+				true
+			);
+			if ( is_wp_error( $date ) ) {
+				$ligne['etat'] = 'erreur : ' . $date->get_error_message();
+				$lignes[]      = $ligne;
+				continue;
+			}
+			wp_set_object_terms( $date, array( $c['genre'] ), 'bcs_genre' );
+			foreach ( $c['termes'] as $taxonomie => $termes ) {
+				if ( $termes ) {
+					wp_set_object_terms( $date, $termes, $taxonomie );
+				}
+			}
+			update_post_meta( $c['id'], 'bcs_agenda_id', (int) $date );
+		}
+		$lignes[] = $ligne;
+	}
+	wp_defer_term_counting( false );
+	usort( $lignes, static fn( $a, $b ) => strcmp( $a['date'], $b['date'] ) );
+	return $lignes;
+}
+
+/**
+ * Supprime les dates reconstituées ; leurs résultats et comptes rendus n'ont plus de date d'agenda.
+ *
+ * @param bool $essai Ne rien écrire.
+ * @return int Nombre de dates (à) supprimer.
+ */
+function bcs_core_supprimer_agenda_reconstitue( bool $essai ): int {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'bcs_agenda',
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_key'       => 'bcs_reconstituee', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'no_found_rows'  => true,
+		)
+	);
+	if ( ! $essai ) {
+		foreach ( $ids as $id ) {
+			foreach ( array( 'bcs_resultat_id', 'bcs_compte_rendu_id' ) as $cle ) {
+				$contenu = (int) get_post_meta( (int) $id, $cle, true );
+				if ( $contenu && (int) get_post_meta( $contenu, 'bcs_agenda_id', true ) === (int) $id ) {
+					delete_post_meta( $contenu, 'bcs_agenda_id' );
+				}
+			}
+			wp_delete_post( (int) $id, true );
+		}
+	}
+	return count( $ids );
 }

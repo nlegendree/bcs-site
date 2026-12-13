@@ -3934,7 +3934,7 @@ Bruno a également souhaité la bienvenue à son ami Cédric Legendre, Vice-pré
 <h4><a href="/?page_id=13469">Equipe D2 – 11 Octobre 2022</a></h4>
 <p>l’équipe D2 St Nicolas B &#8211; Sotteville A</p>
 <h4> </h4>
-<h4><a href="/?page_id=7193">Archives compétition</a></h4>
+<h4><a href="/?page_id=14916">Archives compétition</a></h4>
 <h4> </h4>
 
 
@@ -6283,7 +6283,7 @@ La formation pour la saison à venir sera réalisée par Nathan. Le programme pr
 
 
 
-<p class="wp-block-paragraph"><a href="/?page_id=7193">Archives compétition</a></p>
+<p class="wp-block-paragraph"><a href="/?page_id=14916">Archives compétition</a></p>
 
 
 
@@ -16392,29 +16392,14 @@ Peu après 9h30, le Président Bruno Pierrel ouvrait la séance devant une assem
 	</item>
 
 	<item>
-		<title><![CDATA[Archives Animation]]></title>
+		<title><![CDATA[Toutes les animations]]></title>
 		<link>https://www.billard-club-sottevillais.com/?page_id=7188</link>
 		<pubDate>Mon, 12 Sep 2016 12:51:02 GMT</pubDate>
 		<dc:creator><![CDATA[bcs]]></dc:creator>
 		<guid isPermaLink="false">http://www.billard-club-sottevillais.com/?page_id=7188</guid>
 		<description></description>
-		<content:encoded><![CDATA[<h4><a href="/?page_id=15811">Archives saison 2024 / 2025</a></h4>
-<h4><a href="/?page_id=14844">Archives saison 2023 / 2024</a></h4>
-<h4><a href="/?page_id=14184">Archives saison 2022 / 2023</a></h4>
-<h4><a href="/?page_id=13350">Archives saison 2021 / 2022</a></h4>
-<h4><a href="/?page_id=12672">Archives saison 2020 / 2021</a></h4>
-<h4><a href="/?page_id=12443">Archives saison 2019 / 2020</a></h4>
-<h4><a href="/?page_id=11477">Archives saison 2018 / 2019</a></h4>
-<h4><a href="/?page_id=9734">Archives saison 2017 / 2018</a></h4>
-<h4><a href="/?page_id=8306">Archives saison 2016 / 2017</a></h4>
-<h4><a href="/?page_id=7121">Archives saison 2015 / 2016</a></h4>
-<h4><a href="/?page_id=5950">Archives saison 2014 / 2015</a></h4>
-<h4><a href="/?page_id=4693">Archives saison 2013 / 2014</a></h4>
-<h4><a href="/?page_id=3217">Archives saison 2012 / 2013</a></h4>
-<h4><a href="/?page_id=2035">Archives saison 2011 / 2012</a></h4>
-<p>&nbsp;</p>
-]]></content:encoded>
-		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"bcs/animations-contenu"} /-->]]></content:encoded>
+		<excerpt:encoded><![CDATA[Les comptes rendus des soirées, galettes, assemblées et sorties du club depuis 2011.]]></excerpt:encoded>
 		<wp:post_id>7188</wp:post_id>
 		<wp:post_date><![CDATA[2016-09-12 12:51:02]]></wp:post_date>
 		<wp:post_date_gmt><![CDATA[2016-09-12 12:51:02]]></wp:post_date_gmt>
@@ -16425,37 +16410,6 @@ Peu après 9h30, le Président Bruno Pierrel ouvrait la séance devant une assem
 		<wp:post_name><![CDATA[archives]]></wp:post_name>
 		<wp:status><![CDATA[publish]]></wp:status>
 		<wp:post_parent>35</wp:post_parent>
-		<wp:menu_order>0</wp:menu_order>
-		<wp:post_type><![CDATA[page]]></wp:post_type>
-		<wp:post_password><![CDATA[]]></wp:post_password>
-		<wp:is_sticky>0</wp:is_sticky>
-	</item>
-
-	<item>
-		<title><![CDATA[Archives compétition]]></title>
-		<link>https://www.billard-club-sottevillais.com/?page_id=7193</link>
-		<pubDate>Mon, 12 Sep 2016 13:00:05 GMT</pubDate>
-		<dc:creator><![CDATA[bcs]]></dc:creator>
-		<guid isPermaLink="false">http://www.billard-club-sottevillais.com/?page_id=7193</guid>
-		<description></description>
-		<content:encoded><![CDATA[<h4><a href="/?page_id=16734">Résultats sportifs &#8211; Saison 2025 / 2026</a></h4>
-<h4><a href="/?page_id=15797">Résultats sportifs &#8211; Saison 2024 / 2025</a></h4>
-<h4><a href="/?page_id=14875">Résultats sportifs &#8211; Saison 2023 / 2024</a></h4>
-<h4><a href="/?page_id=14237">Résultats sportifs &#8211; Saison 2022 / 2023</a></h4>
-<h4><a href="/?page_id=13375">Résultats sportifs &#8211; Saison 2021 / 2022</a></h4>
-<h4></h4>
-]]></content:encoded>
-		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
-		<wp:post_id>7193</wp:post_id>
-		<wp:post_date><![CDATA[2016-09-12 13:00:05]]></wp:post_date>
-		<wp:post_date_gmt><![CDATA[2016-09-12 13:00:05]]></wp:post_date_gmt>
-		<wp:post_modified><![CDATA[2026-08-23 17:39:45]]></wp:post_modified>
-		<wp:post_modified_gmt><![CDATA[2026-08-23 17:39:45]]></wp:post_modified_gmt>
-		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
-		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
-		<wp:post_name><![CDATA[archives]]></wp:post_name>
-		<wp:status><![CDATA[publish]]></wp:status>
-		<wp:post_parent>43</wp:post_parent>
 		<wp:menu_order>0</wp:menu_order>
 		<wp:post_type><![CDATA[page]]></wp:post_type>
 		<wp:post_password><![CDATA[]]></wp:post_password>
@@ -19110,7 +19064,7 @@ Vers midi, le Président a prononcé la clôture de l&rsquo;assemblée en remerc
 <h4><a href="/?page_id=7257">4 Billes T1 &#8211; 09 Octobre 2016</a></h4>
 <p>Le 1er tour de 4 Billes à Rouen</p>
 <p>&nbsp;</p>
-<h4><a href="/?page_id=7193">Archives compétition</a></h4>
+<h4><a href="/?page_id=14916">Archives compétition</a></h4>
 <p>&nbsp;</p>
 ]]></content:encoded>
 		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
@@ -27206,7 +27160,7 @@ Progressivement, Paolo a creusé l&rsquo;écart avec son adversaire. Gérard s&r
 <p>Le 1er tour de Cadre N3 à St Marcel</p>
 <h4><a href="/?page_id=12761">Equipe D2 – 12 Octobre 2021</a></h4>
 <p>l’équipe D2&nbsp; Sotteville A – Cany A</p>
-<h4><a href="/?page_id=7193">Archives compétition</a></h4>
+<h4><a href="/?page_id=14916">Archives compétition</a></h4>
 <h4>&nbsp;</h4>
 
 
@@ -27442,46 +27396,6 @@ Progressivement, Paolo a creusé l&rsquo;écart avec son adversaire. Gérard s&r
 		<wp:post_name><![CDATA[2025-2026]]></wp:post_name>
 		<wp:status><![CDATA[publish]]></wp:status>
 		<wp:post_parent>43</wp:post_parent>
-		<wp:menu_order>0</wp:menu_order>
-		<wp:post_type><![CDATA[page]]></wp:post_type>
-		<wp:post_password><![CDATA[]]></wp:post_password>
-		<wp:is_sticky>0</wp:is_sticky>
-	</item>
-
-	<item>
-		<title><![CDATA[Archives]]></title>
-		<link>https://www.billard-club-sottevillais.com/?page_id=127</link>
-		<pubDate>Sun, 09 Oct 2011 15:31:27 GMT</pubDate>
-		<dc:creator><![CDATA[bcs]]></dc:creator>
-		<guid isPermaLink="false">http://billardcf.cluster010.ovh.net/?page_id=127</guid>
-		<description></description>
-		<content:encoded><![CDATA[<h3 style="padding-left: 30px;">Voici les archives du site:</h3>
-<ul style="padding-left: 60px;">
-<ul>
-<li>
-<h3><span class="Apple-style-span" style="font-weight: bold;"><a title="Les animations" href="http://bcs76.free.fr/vieclub/anim/anim.htm" target="_blank">Animations</a></span></h3>
-</li>
-<li>
-<h3><span class="Apple-style-span" style="font-weight: bold;"><a title="Les anciens résultats" href="http://bcs76.free.fr/vieclub/res_spor/2010_2011/res-sportifs.htm" target="_blank">Résultats</a></span></h3>
-</li>
-<li>
-<h3><span class="Apple-style-span" style="font-weight: bold;"><a title="Les archives des compétitions" href="http://bcs76.free.fr/vieclub/vieclub/archives%20competitions/archives%20competitions.htm" target="_blank">Compétitions</a></span></h3>
-</li>
-</ul>
-</ul>
-<p style="text-align: center; padding-left: 60px;"><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-131" title="archive" src="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/archive-icon.png" alt="" width="128" height="128" srcset="https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/archive-icon.png 128w, https://www.billard-club-sottevillais.com/wp-content/uploads/2011/10/archive-icon-48x48.png 48w" sizes="auto, (max-width: 128px) 100vw, 128px" /></p>
-]]></content:encoded>
-		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
-		<wp:post_id>127</wp:post_id>
-		<wp:post_date><![CDATA[2011-10-09 15:31:27]]></wp:post_date>
-		<wp:post_date_gmt><![CDATA[2011-10-09 15:31:27]]></wp:post_date_gmt>
-		<wp:post_modified><![CDATA[2011-10-09 15:59:18]]></wp:post_modified>
-		<wp:post_modified_gmt><![CDATA[2011-10-09 15:59:18]]></wp:post_modified_gmt>
-		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
-		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
-		<wp:post_name><![CDATA[ancien-site]]></wp:post_name>
-		<wp:status><![CDATA[publish]]></wp:status>
-		<wp:post_parent>7193</wp:post_parent>
 		<wp:menu_order>0</wp:menu_order>
 		<wp:post_type><![CDATA[page]]></wp:post_type>
 		<wp:post_password><![CDATA[]]></wp:post_password>

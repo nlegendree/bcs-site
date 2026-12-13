@@ -90,12 +90,19 @@ function bcs_core_normaliser( array $brut, string $type ): array {
 		}
 		$d['adversaire'] = bcs_core_texte( $brut['adversaire'] ?? '' );
 		$d['domicile']   = ! empty( $brut['domicile'] );
+		// Réception au club : le lieu est le club, s'il n'est pas déjà écrit.
+		if ( $d['domicile'] && '' === $d['lieu'] ) {
+			$d['lieu'] = __( 'Au club', 'bcs-core' );
+		}
 	} else {
 		$d['tour'] = '';
 		if ( 'formation' === $genre ) {
 			// Séance de groupe (groupes et horaires habituels) ou stage ponctuel (intitulé et horaire libres).
 			$d['seance']  = 'stage' === ( $brut['seance'] ?? '' ) ? 'stage' : '';
 			$d['groupes'] = 'stage' === $d['seance'] ? array() : bcs_core_nettoyer_groupes( $brut['groupes'] ?? array() );
+		}
+		if ( 'vie-du-club' === $genre ) {
+			$d['modele_cr'] = bcs_core_modele_cr( $brut['modele_cr'] ?? '' );
 		}
 	}
 

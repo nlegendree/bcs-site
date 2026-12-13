@@ -1,7 +1,8 @@
 <?php
 /**
  * Commandes WP-CLI du club : « wp bcs joueurs importer », « wp bcs lieux importer », « wp bcs resultats migrer »,
- * « wp bcs comptes-rendus migrer », « wp bcs agenda importer ».
+ * « wp bcs comptes-rendus migrer », « wp bcs comptes-rendus formulaire », « wp bcs agenda importer »,
+ * « wp bcs agenda reconstituer ».
  *
  * Toute commande qui modifie le contenu a un mode --dry-run (rien n'est écrit) et une annulation (--annuler).
  * À lancer d'abord dans WordPress Playground, jamais directement sur le site de production.
@@ -12,6 +13,8 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once BCS_CORE_DIR . 'includes/extraction-joueurs.php';
+require_once BCS_CORE_DIR . 'includes/formulaire-compte-rendu.php';
+require_once BCS_CORE_DIR . 'includes/conversion-comptes-rendus.php';
 
 /**
  * Contenus du site à analyser : pages, articles et résultats publiés ou privés.
@@ -465,6 +468,9 @@ class BCS_Core_Commande_Comptes_Rendus {
 			}
 			$lignes[] = $ligne;
 		}
+		// Les pages « Archives saison… » : leurs listes deviennent la galerie de la page Archives des animations.
+		$archives = $annuler ? bcs_core_remettre_pages( array_keys( bcs_core_archives_animations() ), $essai ) : bcs_core_retirer_pages( array_keys( bcs_core_archives_animations() ), $essai );
+		\WP_CLI::log( sprintf( $annuler ? '%d pages « Archives saison » remises en ligne.' : '%d pages « Archives saison » retirées (galerie des animations).', $archives ) );
 		if ( ! $essai ) {
 			flush_rewrite_rules( false );
 		}
@@ -479,6 +485,134 @@ class BCS_Core_Commande_Comptes_Rendus {
 			$bilan[] = $nombre . ' ' . $etat;
 		}
 		\WP_CLI::success( sprintf( '%d pages : %s.%s', count( $ids ), $bilan ? implode( ', ', $bilan ) : 'rien à faire', $essai ? ' Rien n’a été écrit.' : '' ) );
+	}
+
+	/**
+	 * Passe les comptes rendus repris de l'ancien site au formulaire des comptes rendus : le texte est rangé dans
+	 * les parties de la mise en page (ou dans des parties ajoutées, à leur place), les images deviennent les photos
+	 * des parties. Un compte rendu qui a un tableau, une vidéo ou un code court reste tel quel, dans l'éditeur.
+	 * --annuler remet le contenu d'avant (sauf s'il a été modifié depuis).
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Affiche ce qui serait fait, sans rien écrire.
+	 *
+	 * [--annuler]
+	 * : Remet le contenu d'avant la conversion.
+	 *
+	 * [--id=<id>]
+	 * : Un seul compte rendu.
+	 *
+	 * [--rapport=<fichier>]
+	 * : Écrit la liste des comptes rendus et de ce qui en est fait dans un fichier CSV.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp bcs comptes-rendus formulaire --dry-run
+	 *     wp bcs comptes-rendus formulaire
+	 *     wp bcs comptes-rendus formulaire --annuler
+	 *
+	 * @param array $args       Arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function formulaire( array $args, array $assoc_args ): void {
+		$essai   = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		$annuler = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'annuler', false );
+		$seul    = absint( \WP_CLI\Utils\get_flag_value( $assoc_args, 'id', 0 ) );
+		$ids     = $seul ? array( $seul ) : bcs_core_comptes_rendus_a_convertir();
+		$lignes  = array();
+		foreach ( $ids as $id ) {
+			$ligne = $annuler ? array(
+				'id'    => $id,
+				'titre' => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
+				'etat'  => bcs_core_annuler_conversion_compte_rendu( $id, $essai ),
+			) : bcs_core_convertir_compte_rendu( $id, $essai );
+			if ( str_starts_with( $ligne['etat'], 'erreur' ) ) {
+				\WP_CLI::warning( sprintf( '%d : %s', $id, $ligne['etat'] ) );
+			}
+			$lignes[] = $ligne;
+		}
+		$rapport = (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'rapport', '' );
+		if ( '' !== $rapport ) {
+			bcs_core_rapport_csv( $rapport, $lignes );
+		} elseif ( $lignes && ( $essai || $seul || $annuler ) ) {
+			\WP_CLI\Utils\format_items( 'table', $lignes, array_keys( $lignes[0] ) );
+		} else {
+			foreach ( $lignes as $ligne ) {
+				if ( ! in_array( $ligne['etat'], array( 'converti', 'déjà au formulaire' ), true ) ) {
+					\WP_CLI::log( sprintf( '%d %s : %s', $ligne['id'], $ligne['titre'], $ligne['etat'] ) );
+				}
+			}
+		}
+		$compte = array_count_values( array_map( static fn( $l ) => str_starts_with( $l['etat'], 'erreur' ) ? 'erreur' : ( str_starts_with( $l['etat'], 'gardé' ) ? 'gardés dans l’éditeur' : $l['etat'] ), $lignes ) );
+		$bilan  = array();
+		foreach ( $compte as $etat => $nombre ) {
+			$bilan[] = $nombre . ' ' . $etat;
+		}
+		\WP_CLI::success( sprintf( '%d comptes rendus : %s.%s', count( $ids ), $bilan ? implode( ', ', $bilan ) : 'aucun', $essai ? ' Rien n’a été écrit.' : '' ) );
+	}
+
+	/**
+	 * Donne leur titre standard aux comptes rendus des évènements annuels repris de l'ancien site :
+	 * « Galette 2013 », « Galette des rois » ou « Assemblée Générale du 8 juin 2013 » deviennent
+	 * « Galette des rois 2013 » et « Assemblée générale 2013 », comme le formulaire les nomme aujourd'hui.
+	 * Leur date d'agenda, si elle porte le même titre, suit. Les adresses des pages ne changent pas.
+	 * --annuler remet les anciens titres (sauf ceux changés depuis).
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Affiche ce qui serait fait, sans rien écrire.
+	 *
+	 * [--annuler]
+	 * : Remet les anciens titres.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp bcs comptes-rendus titres --dry-run
+	 *     wp bcs comptes-rendus titres
+	 *     wp bcs comptes-rendus titres --annuler
+	 *
+	 * @param array $args       Arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function titres( array $args, array $assoc_args ): void {
+		$essai   = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		$annuler = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'annuler', false );
+		$lignes  = array();
+		if ( $annuler ) {
+			foreach ( bcs_core_titres_renommes() as $id ) {
+				$garde    = get_post_meta( $id, 'bcs_titre_avant', true );
+				$lignes[] = array(
+					'id'    => $id,
+					'avant' => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
+					'apres' => is_array( $garde ) ? (string) ( $garde['avant'] ?? '' ) : '',
+					'etat'  => bcs_core_remettre_titre( $id, $essai ),
+				);
+			}
+		} else {
+			foreach ( bcs_core_comptes_rendus_a_convertir() as $id ) {
+				$ligne = bcs_core_standardiser_titre_compte_rendu( $id, $essai );
+				if ( 'pas un évènement annuel' !== $ligne['etat'] ) {
+					$lignes[] = $ligne;
+				}
+			}
+		}
+		foreach ( $lignes as $ligne ) {
+			if ( str_starts_with( $ligne['etat'], 'erreur' ) ) {
+				\WP_CLI::warning( sprintf( '%d : %s', $ligne['id'], $ligne['etat'] ) );
+			}
+		}
+		if ( $lignes ) {
+			\WP_CLI\Utils\format_items( 'table', $lignes, array_keys( $lignes[0] ) );
+		}
+		$compte = array_count_values( array_map( static fn( $l ) => str_starts_with( $l['etat'], 'erreur' ) ? 'erreur' : $l['etat'], $lignes ) );
+		$bilan  = array();
+		foreach ( $compte as $etat => $nombre ) {
+			$bilan[] = $nombre . ' ' . $etat;
+		}
+		\WP_CLI::success( sprintf( '%d titres : %s.%s', count( $lignes ), $bilan ? implode( ', ', $bilan ) : 'rien à faire', $essai ? ' Rien n’a été écrit.' : '' ) );
 	}
 }
 
@@ -532,6 +666,50 @@ class BCS_Core_Commande_Agenda {
 			$bilan[] = $nombre . ' ' . $etat;
 		}
 		\WP_CLI::success( sprintf( '%d dates lues : %s.%s', count( $lignes ), $bilan ? implode( ', ', $bilan ) : 'aucune', $essai ? ' Rien n’a été écrit.' : '' ) );
+	}
+
+	/**
+	 * Donne une date d'agenda à chaque résultat et compte rendu publié qui n'en a pas (saisons passées) :
+	 * l'administration de l'agenda montre toutes les saisons, avec « Modifier le résultat » ou
+	 * « Modifier le compte rendu » sur chaque date. L'agenda du site ne change pas. --annuler supprime ces dates.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Affiche ce qui serait fait, sans rien écrire.
+	 *
+	 * [--annuler]
+	 * : Supprime les dates reconstituées.
+	 *
+	 * [--detail]
+	 * : Affiche chaque date.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp bcs agenda reconstituer --dry-run
+	 *     wp bcs agenda reconstituer
+	 *     wp bcs agenda reconstituer --annuler
+	 *
+	 * @param array $args       Arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function reconstituer( array $args, array $assoc_args ): void {
+		$essai = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		if ( \WP_CLI\Utils\get_flag_value( $assoc_args, 'annuler', false ) ) {
+			$supprimees = bcs_core_supprimer_agenda_reconstitue( $essai );
+			\WP_CLI::success( sprintf( $essai ? 'Essai : %d dates reconstituées seraient supprimées. Rien n’a été écrit.' : '%d dates reconstituées supprimées.', $supprimees ) );
+			return;
+		}
+		$lignes = bcs_core_reconstituer_agenda( $essai );
+		if ( $lignes && \WP_CLI\Utils\get_flag_value( $assoc_args, 'detail', false ) ) {
+			\WP_CLI\Utils\format_items( 'table', $lignes, array( 'date', 'titre', 'genre', 'etat' ) );
+		}
+		$compte = array_count_values( array_column( $lignes, 'etat' ) );
+		$bilan  = array();
+		foreach ( $compte as $etat => $nombre ) {
+			$bilan[] = $nombre . ' ' . $etat;
+		}
+		\WP_CLI::success( sprintf( '%d dates : %s.%s', count( $lignes ), $bilan ? implode( ', ', $bilan ) : 'aucune à reconstituer', $essai ? ' Rien n’a été écrit.' : '' ) );
 	}
 }
 
