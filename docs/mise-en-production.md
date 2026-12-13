@@ -323,6 +323,7 @@ site. Chacune s'essaie d'abord avec `--dry-run` : rien n'est écrit, la commande
 | 5 | `wp bcs comptes-rendus formulaire` | Comptes rendus repris → formulaire des comptes rendus : le texte rangé dans les parties de la mise en page (ou des parties ajoutées, à leur place), les images en photos. Ceux qui ont un tableau ou une vidéo (3 sur 114) restent tels quels, dans l'éditeur |
 | 6 | `wp bcs agenda importer` | Dates de la saison en cours (depuis le 1er septembre) de l'ancienne page Agenda (140), reliées aux résultats du même jour |
 | 7 | `wp bcs agenda reconstituer` | Une date d'agenda pour chaque résultat et compte rendu qui n'en a pas (saisons passées, environ 900 dates) : l'agenda de l'administration montre toutes les saisons, l'agenda du site ne change pas |
+| 8 | `wp bcs comptes-rendus titres` | Titre standard pour les galettes et assemblées générales reprises (« Galette 2013 » → « Galette des rois 2013 », « Assemblée Générale du 8 juin 2013 » → « Assemblée générale 2013 »), et pour leur date d'agenda ; les adresses ne changent pas |
 
 ### 7.1 Essai à blanc et rapports
 
@@ -352,6 +353,10 @@ wp bcs agenda importer --dry-run
 
 ```bash
 wp bcs agenda reconstituer --dry-run
+```
+
+```bash
+wp bcs comptes-rendus titres --dry-run
 ```
 
 > À l'essai, les résultats ne connaissent pas encore les joueurs et lieux que les commandes 1 et 2 ajouteraient :
@@ -413,6 +418,10 @@ wp bcs agenda importer
 
 ```bash
 wp bcs agenda reconstituer
+```
+
+```bash
+wp bcs comptes-rendus titres
 ```
 
 Chaque commande finit par un bilan (« 518 contenus : 518 migrée, … »). Garder les rapports : ils disent ce qui
@@ -477,6 +486,10 @@ Du plus léger au plus radical. Chaque commande d'annulation accepte aussi `--dr
 
 **Annuler la migration** (les pages redeviennent exactement ce qu'elles étaient, mêmes IDs), dans l'ordre
 **inverse** :
+
+```bash
+wp bcs comptes-rendus titres --annuler
+```
 
 ```bash
 wp bcs agenda reconstituer --annuler

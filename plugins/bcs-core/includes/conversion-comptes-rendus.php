@@ -445,3 +445,143 @@ function bcs_core_annuler_conversion_compte_rendu( int $id, bool $essai ): strin
 	delete_post_meta( $id, 'bcs_cr_empreinte' );
 	return 'remis';
 }
+
+/**
+ * Titre standard d'un compte rendu d'évènement annuel, d'après sa mise en page et sa date : « Galette des rois 2013 »,
+ * « Assemblée générale 2013 » (« Assemblée générale extraordinaire 2018 » pour une assemblée extraordinaire).
+ * Vide pour les autres comptes rendus, qui gardent leur titre.
+ *
+ * @param int $id Compte rendu.
+ */
+function bcs_core_titre_standard_compte_rendu( int $id ): string {
+	$modele     = bcs_core_modele_cr( get_post_meta( $id, 'bcs_modele_cr', true ) );
+	$formulaire = get_post_meta( $id, 'bcs_cr_formulaire', true );
+	$date       = is_array( $formulaire ) ? (string) ( $formulaire['date'] ?? '' ) : '';
+	if ( ! bcs_core_date_valide( $date ) ) {
+		$date = substr( (string) get_post_field( 'post_date', $id, 'raw' ), 0, 10 );
+	}
+	$titre = bcs_core_titre_evenement_annuel( $modele, $date );
+	if ( '' !== $titre && 'assemblee' === $modele && false !== stripos( remove_accents( (string) get_post_field( 'post_title', $id, 'raw' ) ), 'extraordinaire' ) ) {
+		/* translators: %s: année. */
+		$titre = sprintf( __( 'Assemblée générale extraordinaire %s', 'bcs-core' ), substr( $date, 0, 4 ) );
+	}
+	return $titre;
+}
+
+/**
+ * Change le titre d'un article (sans toucher à son contenu ni à son adresse) et garde l'ancien pour l'annulation.
+ *
+ * @param int    $id    Article ou date d'agenda.
+ * @param string $avant Titre actuel.
+ * @param string $apres Nouveau titre.
+ * @return string Vide si tout va bien, sinon le message d'erreur.
+ */
+function bcs_core_changer_titre( int $id, string $avant, string $apres ): string {
+	bcs_core_filtrage_html( true );
+	$resultat = wp_update_post(
+		array(
+			'ID'         => $id,
+			'post_title' => wp_slash( $apres ),
+		),
+		true
+	);
+	bcs_core_filtrage_html( false );
+	if ( is_wp_error( $resultat ) ) {
+		return $resultat->get_error_message();
+	}
+	if ( ! metadata_exists( 'post', $id, 'bcs_titre_avant' ) ) {
+		update_post_meta( $id, 'bcs_titre_avant', wp_slash( array( 'avant' => $avant, 'apres' => $apres ) ) );
+	} else {
+		$garde = get_post_meta( $id, 'bcs_titre_avant', true );
+		update_post_meta( $id, 'bcs_titre_avant', wp_slash( array( 'avant' => (string) ( $garde['avant'] ?? $avant ), 'apres' => $apres ) ) );
+	}
+	return '';
+}
+
+/**
+ * Donne son titre standard à un compte rendu d'évènement annuel (« Galette 2013 » → « Galette des rois 2013 »),
+ * et à sa date d'agenda si elle porte le même titre. L'adresse de la page ne change pas.
+ *
+ * @param int  $id    Compte rendu.
+ * @param bool $essai Ne rien écrire.
+ * @return array Ligne du rapport.
+ */
+function bcs_core_standardiser_titre_compte_rendu( int $id, bool $essai ): array {
+	$avant = html_entity_decode( (string) get_post_field( 'post_title', $id, 'raw' ), ENT_QUOTES, 'UTF-8' );
+	$apres = bcs_core_titre_standard_compte_rendu( $id );
+	$ligne = array(
+		'id'    => $id,
+		'avant' => $avant,
+		'apres' => $apres,
+		'etat'  => '',
+	);
+	if ( '' === $apres ) {
+		$ligne['etat'] = 'pas un évènement annuel';
+		return $ligne;
+	}
+	if ( $apres === $avant ) {
+		$ligne['etat'] = 'déjà au format';
+		return $ligne;
+	}
+	if ( $essai ) {
+		$ligne['etat'] = 'à renommer';
+		return $ligne;
+	}
+	$erreur = bcs_core_changer_titre( $id, $avant, $apres );
+	if ( '' !== $erreur ) {
+		$ligne['etat'] = 'erreur : ' . $erreur;
+		return $ligne;
+	}
+	$agenda = (int) get_post_meta( $id, 'bcs_agenda_id', true );
+	if ( $agenda && 'bcs_agenda' === get_post_type( $agenda ) && html_entity_decode( (string) get_post_field( 'post_title', $agenda, 'raw' ), ENT_QUOTES, 'UTF-8' ) === $avant ) {
+		bcs_core_changer_titre( $agenda, $avant, $apres );
+	}
+	$ligne['etat'] = 'renommé';
+	return $ligne;
+}
+
+/**
+ * Articles (comptes rendus, dates d'agenda) renommés par « wp bcs comptes-rendus titres ».
+ *
+ * @return int[]
+ */
+function bcs_core_titres_renommes(): array {
+	return array_map(
+		'intval',
+		get_posts(
+			array(
+				'post_type'      => array( 'post', 'bcs_agenda' ),
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'meta_key'       => 'bcs_titre_avant', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- commande ponctuelle.
+			)
+		)
+	);
+}
+
+/**
+ * Remet l'ancien titre d'un article renommé, s'il n'a pas été changé depuis.
+ *
+ * @param int  $id    Article ou date d'agenda.
+ * @param bool $essai Ne rien écrire.
+ */
+function bcs_core_remettre_titre( int $id, bool $essai ): string {
+	$garde = get_post_meta( $id, 'bcs_titre_avant', true );
+	if ( ! is_array( $garde ) || ! isset( $garde['avant'], $garde['apres'] ) ) {
+		return 'pas renommé';
+	}
+	if ( html_entity_decode( (string) get_post_field( 'post_title', $id, 'raw' ), ENT_QUOTES, 'UTF-8' ) !== $garde['apres'] ) {
+		return 'titre changé depuis : laissé tel quel';
+	}
+	if ( $essai ) {
+		return 'à remettre';
+	}
+	$erreur = bcs_core_changer_titre( $id, (string) $garde['apres'], (string) $garde['avant'] );
+	if ( '' !== $erreur ) {
+		return 'erreur : ' . $erreur;
+	}
+	delete_post_meta( $id, 'bcs_titre_avant' );
+	return 'remis';
+}

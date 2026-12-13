@@ -265,6 +265,13 @@
 				"caption": "Dates des saisons passées, tirées des résultats et des comptes rendus"
 			},
 			"command": "wp bcs agenda reconstituer"
+		},
+		{
+			"step": "wp-cli",
+			"progress": {
+				"caption": "Titres des galettes et assemblées générales"
+			},
+			"command": "wp bcs comptes-rendus titres"
 		}
 	]
 }

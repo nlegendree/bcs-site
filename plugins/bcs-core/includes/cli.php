@@ -552,6 +552,68 @@ class BCS_Core_Commande_Comptes_Rendus {
 		}
 		\WP_CLI::success( sprintf( '%d comptes rendus : %s.%s', count( $ids ), $bilan ? implode( ', ', $bilan ) : 'aucun', $essai ? ' Rien n’a été écrit.' : '' ) );
 	}
+
+	/**
+	 * Donne leur titre standard aux comptes rendus des évènements annuels repris de l'ancien site :
+	 * « Galette 2013 », « Galette des rois » ou « Assemblée Générale du 8 juin 2013 » deviennent
+	 * « Galette des rois 2013 » et « Assemblée générale 2013 », comme le formulaire les nomme aujourd'hui.
+	 * Leur date d'agenda, si elle porte le même titre, suit. Les adresses des pages ne changent pas.
+	 * --annuler remet les anciens titres (sauf ceux changés depuis).
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Affiche ce qui serait fait, sans rien écrire.
+	 *
+	 * [--annuler]
+	 * : Remet les anciens titres.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp bcs comptes-rendus titres --dry-run
+	 *     wp bcs comptes-rendus titres
+	 *     wp bcs comptes-rendus titres --annuler
+	 *
+	 * @param array $args       Arguments.
+	 * @param array $assoc_args Options.
+	 */
+	public function titres( array $args, array $assoc_args ): void {
+		$essai   = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'dry-run', false );
+		$annuler = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'annuler', false );
+		$lignes  = array();
+		if ( $annuler ) {
+			foreach ( bcs_core_titres_renommes() as $id ) {
+				$garde    = get_post_meta( $id, 'bcs_titre_avant', true );
+				$lignes[] = array(
+					'id'    => $id,
+					'avant' => html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' ),
+					'apres' => is_array( $garde ) ? (string) ( $garde['avant'] ?? '' ) : '',
+					'etat'  => bcs_core_remettre_titre( $id, $essai ),
+				);
+			}
+		} else {
+			foreach ( bcs_core_comptes_rendus_a_convertir() as $id ) {
+				$ligne = bcs_core_standardiser_titre_compte_rendu( $id, $essai );
+				if ( 'pas un évènement annuel' !== $ligne['etat'] ) {
+					$lignes[] = $ligne;
+				}
+			}
+		}
+		foreach ( $lignes as $ligne ) {
+			if ( str_starts_with( $ligne['etat'], 'erreur' ) ) {
+				\WP_CLI::warning( sprintf( '%d : %s', $ligne['id'], $ligne['etat'] ) );
+			}
+		}
+		if ( $lignes ) {
+			\WP_CLI\Utils\format_items( 'table', $lignes, array_keys( $lignes[0] ) );
+		}
+		$compte = array_count_values( array_map( static fn( $l ) => str_starts_with( $l['etat'], 'erreur' ) ? 'erreur' : $l['etat'], $lignes ) );
+		$bilan  = array();
+		foreach ( $compte as $etat => $nombre ) {
+			$bilan[] = $nombre . ' ' . $etat;
+		}
+		\WP_CLI::success( sprintf( '%d titres : %s.%s', count( $lignes ), $bilan ? implode( ', ', $bilan ) : 'rien à faire', $essai ? ' Rien n’a été écrit.' : '' ) );
+	}
 }
 
 \WP_CLI::add_command( 'bcs comptes-rendus', 'BCS_Core_Commande_Comptes_Rendus' );
