@@ -40,7 +40,7 @@
 			"themeData": {
 				"resource": "git:directory",
 				"url": "https://github.com/nlegendree/bcs-site",
-				"ref": "claude/admin-contribution",
+				"ref": "main",
 				"refType": "branch",
 				"path": "themes/bcs"
 			},
@@ -58,7 +58,7 @@
 			"pluginData": {
 				"resource": "git:directory",
 				"url": "https://github.com/nlegendree/bcs-site",
-				"ref": "claude/admin-contribution",
+				"ref": "main",
 				"refType": "branch",
 				"path": "plugins/bcs-core"
 			},
@@ -96,7 +96,7 @@
 			},
 			"zipFile": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/claude/admin-contribution/playground/instantane.zip"
+				"url": "https://raw.githubusercontent.com/nlegendree/bcs-site/main/playground/instantane.zip"
 			},
 			"extractToPath": "/tmp/bcs-instantane"
 		},
