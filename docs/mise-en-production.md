@@ -255,7 +255,6 @@ composition indiquée (catégorie « Billard Club Sottevillais »). Changer auss
 | L'histoire du club (188) | Le club : histoire du club | L'histoire du club |
 | L'histoire du billard (195) | Le club : histoire du billard | L'histoire du billard |
 | Vie du club, archives (7188) | Vie du club : toutes les animations | Toutes les animations |
-| Compétitions, archives (7193) | Compétitions : archives par saison | Archives des compétitions |
 
 Bon à savoir :
 
@@ -289,8 +288,8 @@ l'extension ne s'affichent plus.
 
 ### 6.5 Pages retirées et pages légales
 
-1. **Doublons et anciens articles** : passer en brouillon les pages 3455, 181, 1681 et 127 (Archives de l'ancien
-   site), et les 20 anciens articles (liste dans `docs/adresses-des-pages.md`). BCS Core redirige leurs anciennes adresses.
+1. **Doublons et anciens articles** : passer en brouillon les pages 3455, 181, 1681, 127 (Archives de l'ancien
+   site) et 7193 (Archives des compétitions), et les 20 anciens articles (liste dans `docs/adresses-des-pages.md`). BCS Core redirige leurs anciennes adresses.
 2. **Pages légales** : créer « Mentions légales » (identifiant `mentions-legales`) et « Politique de cookies »
    (identifiant `politique-de-cookies`), y insérer la composition du même nom et reprendre leur extrait
    (`PREVIEW_PAGES` de `tools/export/to-wxr.mjs`). Le pied de page les relie dès qu'elles existent.

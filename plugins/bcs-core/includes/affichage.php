@@ -373,12 +373,6 @@ function bcs_core_blocs(): array {
 			'attributs' => array(),
 			'inserable' => true,
 		),
-		'saisons-resultats' => array(
-			'titre'     => __( 'Résultats : toutes les saisons', 'bcs-core' ),
-			'rendu'     => 'bcs_core_bloc_saisons_resultats',
-			'attributs' => array(),
-			'inserable' => true,
-		),
 	);
 }
 
@@ -1416,40 +1410,6 @@ function bcs_core_nav_saisons( string $avant, string $apres, callable $lien ): s
 		$html .= '<a class="bcs-saisons__lien bcs-saisons__lien--apres" href="' . esc_url( $lien( $apres ) ) . '">' . esc_html( sprintf( __( 'Saison %s', 'bcs-core' ), $apres ) ) . ' <span aria-hidden="true">→</span></a>';
 	}
 	return $html . '</nav>';
-}
-
-/**
- * Bloc bcs/saisons-resultats : une carte par saison qui a des résultats, de la plus récente à la plus ancienne,
- * menant aux résultats de cette saison (/resultats/?bcs_saison=2024-2025). Sans résultat, rien ne s'affiche.
- */
-function bcs_core_bloc_saisons_resultats(): string {
-	if ( ! taxonomy_exists( 'bcs_saison' ) ) {
-		return '';
-	}
-	$termes = get_terms(
-		array(
-			'taxonomy'   => 'bcs_saison',
-			'hide_empty' => true,
-			'orderby'    => 'name',
-			'order'      => 'DESC',
-		)
-	);
-	if ( ! is_array( $termes ) || ! $termes ) {
-		return '';
-	}
-	$archive  = (string) get_post_type_archive_link( 'bcs_resultat' );
-	$courante = sanitize_title( bcs_core_saison( current_time( 'Y-m-d' ) ) );
-	$html     = '<ul class="bcs-galerie-saisons">';
-	foreach ( $termes as $t ) {
-		$html .= '<li><a class="bcs-galerie-saisons__carte" href="' . esc_url( add_query_arg( 'bcs_saison', $t->slug, $archive ) . '#resultats' ) . '">';
-		$html .= $t->slug === $courante ? '<span class="bcs-galerie-saisons__etiquette">' . esc_html__( 'Saison en cours', 'bcs-core' ) . '</span>' : '';
-		/* translators: %s: saison (« 2024/2025 »). */
-		$html .= '<span class="bcs-galerie-saisons__saison">' . esc_html( sprintf( __( 'Saison %s', 'bcs-core' ), $t->name ) ) . '</span>';
-		/* translators: %d: nombre de résultats. */
-		$html .= '<span class="bcs-galerie-saisons__nombre">' . esc_html( sprintf( _n( '%d résultat', '%d résultats', (int) $t->count, 'bcs-core' ), (int) $t->count ) ) . '</span>';
-		$html .= '<span class="bcs-galerie-saisons__suite">' . esc_html__( 'Voir les résultats', 'bcs-core' ) . ' <span aria-hidden="true">→</span></span></a></li>';
-	}
-	return '<div ' . get_block_wrapper_attributes( array( 'class' => 'bcs-auto' ) ) . '>' . $html . '</ul></div>';
 }
 
 /**

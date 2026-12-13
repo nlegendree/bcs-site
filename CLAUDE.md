@@ -106,9 +106,10 @@ Les données des maquettes sont en partie fictives : le contenu réel vient de l
   que l'administration de l'agenda les montre ; sur le site, elles s'affichent comme leur résultat ou compte rendu
   (`bcs_core_entrees_agenda()`), qui reste la source. L'import de la page 140 part du début de la saison (1er septembre).
 - Les filtres (agenda, résultats) ne s'appliquent qu'au bouton « Afficher » : cases à choix (radios en
-  pastilles `bcs-filtre`), jamais de rechargement au clic. Les pages d'archives sont des **galeries de cartes
-  paginées** (comptes rendus : `bcs/animations-contenu`, page 7188 ; résultats : bloc
-  `bcs/saisons-resultats`, page 7193) ; les anciennes pages de saison sont retirées et redirigées vers elles.
+  pastilles `bcs-filtre`), jamais de rechargement au clic. Les archives des comptes rendus sont une **galerie de cartes
+  paginée** (`bcs/animations-contenu`, page 7188) ; celles des résultats, c'est la page Résultats elle-même, saison par
+  saison (la page Archives des compétitions, 7193, qui faisait doublon, est retirée). Les anciennes pages de saison
+  sont retirées et redirigées vers elles.
 - Les membres s'abonnent à l'agenda par un **flux iCalendar** servi par BCS Core (`includes/flux-agenda.php`) :
   `/agenda.ics` (`/?bcs_flux=agenda` en permaliens simples), dates depuis le 1er septembre de la saison en cours,
   heures du club en UTC, sinon journée entière. Chacun choisit ses dates (`bcs_core_choix_flux()`) : la vie du club

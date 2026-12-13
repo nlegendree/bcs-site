@@ -211,7 +211,6 @@ function bcs_pages(): array {
 		'jean-noel'    => array( 219, '/formation/fiches-techniques/jean-noel/' ),
 		'jean-sancho'  => array( 222, '/formation/fiches-techniques/jean-sancho/' ),
 		'calendriers'  => array( 14934, '/competitions/calendriers/' ),
-		'archives'     => array( 7193, '/competitions/archives/' ),
 		'animations'   => array( 7188, '/vie-du-club/archives/' ),
 		'plan'         => array( 142, '/plan-du-site/' ),
 	);
@@ -760,7 +759,7 @@ function bcs_rubrique( int $page_id ): string {
 
 	// Pages rangées à la racine (résultats, comptes rendus) : la rubrique de la liste qui les recense.
 	foreach ( array(
-		'resultats'  => array( 'resultats', 'archives' ),
+		'resultats'  => array( 'resultats' ),
 		'vie'        => array( 'animations' ),
 	) as $rubrique => $listes ) {
 		foreach ( $listes as $liste ) {

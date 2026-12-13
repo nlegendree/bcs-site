@@ -4,7 +4,7 @@ Theme URI: https://www.billard-club-sottevillais.com/
 Description: Thème enfant de Twenty Twenty-Five pour le Billard Club Sottevillais.
 Author: Billard Club Sottevillais
 Template: twentytwentyfive
-Version: 0.14.2
+Version: 0.14.3
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
@@ -4275,70 +4275,6 @@ html:has(:is(.bcs-abonnement, .bcs-panneau):popover-open) {
 
 .bcs-agenda__filtres .bcs-filtres__tete {
 	display: none;
-}
-
-/* Archives des compétitions : une carte par saison (bloc bcs/saisons-resultats), toute la carte est un lien. */
-.bcs-galerie-saisons {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-	gap: 16px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.bcs-galerie-saisons__carte {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-	box-sizing: border-box;
-	height: 100%;
-	min-height: 150px;
-	padding: var(--wp--preset--spacing--40);
-	border: 1px solid var(--wp--preset--color--accent-6);
-	border-radius: var(--wp--custom--rayon--carte);
-	background: var(--wp--preset--color--base);
-	color: var(--wp--preset--color--contrast);
-	text-decoration: none;
-	transition: transform var(--wp--custom--duree), box-shadow var(--wp--custom--duree), border-color var(--wp--custom--duree);
-}
-
-.bcs-galerie-saisons__carte:hover {
-	transform: translateY(var(--wp--custom--soulevement--carte));
-	border-color: var(--wp--preset--color--accent-1);
-	box-shadow: var(--wp--preset--shadow--carte);
-}
-
-.bcs-galerie-saisons__carte:focus-visible {
-	outline: 3px solid var(--wp--preset--color--accent-1);
-	outline-offset: 3px;
-}
-
-.bcs-galerie-saisons__etiquette {
-	width: fit-content;
-	padding: 2px 10px;
-	border-radius: 999px;
-	background: var(--wp--preset--color--accent-1);
-	color: var(--wp--preset--color--base);
-	font-size: 14px;
-	font-weight: 700;
-}
-
-.bcs-galerie-saisons__saison {
-	font-size: var(--wp--preset--font-size--x-large);
-	font-weight: 800;
-	line-height: 1.15;
-}
-
-.bcs-galerie-saisons__nombre {
-	color: var(--wp--preset--color--accent-4);
-}
-
-.bcs-galerie-saisons__suite {
-	margin-top: auto;
-	padding-top: 8px;
-	color: var(--wp--preset--color--accent-1);
-	font-weight: 700;
 }
 
 /* Choix de la saison : une liste et le bouton « Afficher ». */
